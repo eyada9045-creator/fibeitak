@@ -375,3 +375,12 @@ button{font:inherit;cursor:pointer}
 .link-btn{background:none;border:0;padding:0;font:inherit;font-size:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
 .link-btn:hover{color:var(--accent-ink)}
 @media (max-width:520px){.cookie-actions{width:100%}.cookie-actions .btn{flex:1 1 0}}
+
+/* ---------- category / level intro body ---------- */
+.intro-body{max-width:74ch}
+.intro-body p{color:var(--ink-2);font-size:15.5px;line-height:1.95;margin-bottom:12px}
+.intro-body p:last-child{margin-bottom:0}
+.intro-body h3{font-size:1rem;margin:20px 0 8px}
+.intro-body ul{display:grid;gap:8px;margin:0 0 14px}
+.intro-body ul li{position:relative;padding-inline-start:20px;color:var(--ink-2);font-size:15px;line-height:1.85}
+.intro-body ul li::before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:.75}

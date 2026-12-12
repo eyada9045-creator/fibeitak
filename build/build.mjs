@@ -93,6 +93,9 @@ const ICONS = {
   sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>',
   moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
 };
+const renderIntroBody = (blocks) => blocks.map((b) => (typeof b === 'string'
+  ? `<p>${b}</p>`
+  : `<h3>${b.h}</h3><ul>${b.items.map((i) => `<li>${i}</li>`).join('')}</ul>`)).join('\n');
 const icon = (k, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
 /* ---------------- layout ---------------- */
@@ -620,6 +623,10 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
+  ${c.body && c.body.length ? `<div class="section">
+    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>عن وظائف ${esc(c.name)} عن بعد</h2></div></div>
+    <div class="intro-body">${renderIntroBody(c.body)}</div>
+  </div>` : ''}
   <div class="section"><div class="section-head"><div><div class="label">تصفح بطريقة أخرى</div><h2>الدول ومستويات الخبرة</h2></div></div>
     <div class="filters">
       ${countries.filter((x) => x.built && x.slug !== 'worldwide').map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
@@ -631,8 +638,8 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
   <div class="cat-grid">${others.map(catCard).join('\n')}</div></div>` : ''}
 </div>`;
   return layout({
-    title: `وظائف ${c.name} عن بعد (${list.length} وظيفة) | ${site.name}`,
-    description: `${c.intro}`.slice(0, 158),
+    title: `وظائف ${c.name} عن بعد — تقديم من مصر والخليج | ${site.name}`,
+    description: (c.meta || c.intro || '').slice(0, 158),
     canonical: url(`/categories/${c.slug}/`),
     content: body,
     active: 'categories',
@@ -715,10 +722,14 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
   </div>
   <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${l.body && l.body.length ? `<div class="section">
+    <div class="section-head"><div><div class="label">مستوى الخبرة</div><h2>عن وظائف ${esc(l.name)} عن بعد</h2></div></div>
+    <div class="intro-body">${renderIntroBody(l.body)}</div>
+  </div>` : ''}
 </div>`;
   return layout({
-    title: `وظائف عن بعد ${l.name} (${list.length} وظيفة) | ${site.name}`,
-    description: `${l.desc}. ${list.length} وظيفة مفتوحة الآن مع رابط التقديم الأصلي وملخص عربي لكل وظيفة.`,
+    title: `وظائف عن بعد ${l.name} — تناسب مستواك | ${site.name}`,
+    description: (l.meta || l.desc || '').slice(0, 158),
     canonical: url(`/levels/${l.slug}/`),
     content: body,
     active: 'jobs',
