@@ -100,6 +100,11 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   const nav = [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/guides/', 'أدلة', 'guides'], ['/trust/', 'كيف نتحقق', 'trust'], ['/companies/', 'للشركات', 'companies'], ['/about/', 'عن الموقع', 'about']];
   const navHtml = nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="is-active"' : ''}>${label}</a>`).join('');
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
+  const ga = /^G-[A-Z0-9]+$/i.test(gaId)
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gaId)}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(gaId)}');</script>`
+    : '';
   const ads = site.adsense && site.adsense.enabled && site.adsense.publisherId
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsense.publisherId)}" crossorigin="anonymous"></script>`
     : '';
@@ -130,6 +135,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
 ${ads}
+${ga}
 ${ld}
 </head>
 <body>
@@ -902,7 +908,7 @@ const privacyHtml = `
 <h2>بيانات فنية</h2>
 <p>مثل أي موقع، يمر الطلب عبر مزوّد الاستضافة الذي قد يسجل بيانات فنية أساسية (عنوان IP، نوع المتصفح، الصفحة المطلوبة) لأغراض التشغيل والأمان. لا نستخدم هذه البيانات لتعريف الأشخاص.</p>
 <h2>ملفات تعريف الارتباط والإعلانات</h2>
-<p>لا نضع ملفات تعريف ارتباط خاصة بنا. قد نعرض إعلانات من شبكات إعلانية مثل <b>Google AdSense</b> لتغطية تكلفة تشغيل الموقع، وهذه الشبكات تعمل بسياساتها الخاصة:</p>
+<p>ملفات تعريف الارتباط على الموقع كلها من Google: واحدة للتحليلات، ولو ظهرت إعلانات تبقى من شبكات إعلانية مثل <b>Google AdSense</b> لتغطية تكلفة تشغيل الموقع. مش بنحط ملفات تعريف ارتباط من عندنا، وهذه الشبكات تعمل بسياساتها الخاصة:</p>
 <ul>
   <li>قد يستخدم مزوّدو الطرف الثالث، ومنهم Google، ملفات تعريف ارتباط لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع أو مواقع أخرى.</li>
   <li>استخدام Google لملف تعريف ارتباط الإعلانات (DoubleClick) يمكّنها وشركاءها من عرض إعلانات لك بناءً على زيارتك لموقعنا و/أو مواقع أخرى على الإنترنت.</li>
@@ -911,7 +917,8 @@ const privacyHtml = `
   <li>لا نتحكم في ملفات تعريف الارتباط التي تضعها شبكات الإعلانات، ولا في البيانات التي تجمعها.</li>
 </ul>
 <h2>التحليلات</h2>
-<p>لا نستخدم حالياً أدوات تحليل زيارات. لو أضفنا أداة تحليل لاحقاً سنحدّث هذه الصفحة قبل تفعيلها.</p>
+<p>بنستخدم Google Analytics عشان نعرف عدد الزيارات والصفحات اللي بتتزار أكتر، ونحسّن المحتوى على أساسها. الأداة بتسجّل بيانات عامة زي الصفحة المطلوبة ونوع المتصفح والدولة، ومش بنستخدمها لمعرفة مين أنت.</p>
+<p>لو مش عايز تظهر في التحليلات، تقدر توقفها من <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="nofollow noopener">إضافة إيقاف Google Analytics</a>.</p>
 <h2>الخطوط والملفات</h2>
 <p>خطوط الموقع مستضافة عندنا ولا تُحمَّل من خوادم خارجية، فلا يُرسل عنوان IP الخاص بك إلى جهة أخرى أثناء تحميل الخطوط.</p>
 <h2>الروابط الخارجية</h2>
