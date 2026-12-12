@@ -430,6 +430,15 @@ function jobPage(j) {
   const co = companies[j.company] || {};
   const isClosed = j.status === 'closed';
   const related = open.filter((x) => x.category === j.category && x.slug !== j.slug).slice(0, 3);
+  const primaryCountry = (() => {
+    const slugs = countrySlugsOf(j).filter((s) => s !== 'worldwide');
+    if (!slugs.length) return null;
+    const cc = countries.find((x) => x.slug === slugs[0]);
+    return cc && cc.built ? cc : null;
+  })();
+  const nearby = primaryCountry
+    ? open.filter((x) => x.slug !== j.slug && !related.includes(x) && countrySlugsOf(x).includes(primaryCountry.slug)).slice(0, 3)
+    : [];
   const descHtml = [
     `<p>${esc(j.summary)}</p>`,
     `<h3>المهام</h3><ul>${j.responsibilities.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`,
@@ -534,6 +543,10 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
 ${related.length ? `<section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">${esc(c.name)}</div><h2>وظائف أخرى في نفس القسم</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
   <div class="job-grid">${related.map(jobCard).join('\n')}</div>
+</div></section>` : ''}
+${nearby.length ? `<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">${esc(primaryCountry.name)}</div><h2>وظائف أخرى تقبل التقديم من ${esc(primaryCountry.name)}</h2></div><a class="link-more" href="/countries/${primaryCountry.slug}/">كل وظائف ${esc(primaryCountry.name)} ${icon('arrow')}</a></div>
+  <div class="job-grid">${nearby.map(jobCard).join('\n')}</div>
 </div></section>` : ''}`;
   return layout({
     title: `${j.titleAr} — ${j.company} | ${site.name}`,
