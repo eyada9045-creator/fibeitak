@@ -1,4 +1,24 @@
 (function () {
+  /* ---------- cookie consent ---------- */
+  var CKEY = 'fibeitak-consent';
+  var banner = document.getElementById('cookieBanner');
+  function consentValue() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
+  if (banner) {
+    if (!consentValue()) banner.hidden = false;
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-consent]') : null;
+      if (!b) return;
+      var v = b.getAttribute('data-consent');
+      try { localStorage.setItem(CKEY, v); } catch (err) {}
+      banner.hidden = true;
+      if (v === 'granted' && typeof window.__fbGa === 'function') window.__fbGa();
+    });
+  }
+  var cookieSettings = document.getElementById('cookieSettings');
+  if (cookieSettings) {
+    cookieSettings.addEventListener('click', function () { if (banner) banner.hidden = false; });
+  }
+
   /* ---------- theme ---------- */
   var KEY = 'fibeitak-theme';
   var root = document.documentElement;

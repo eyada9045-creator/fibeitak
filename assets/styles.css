@@ -361,3 +361,17 @@ button{font:inherit;cursor:pointer}
 .mini-job:hover b{color:var(--accent-ink)}
 .linklist{display:grid;gap:8px}
 .linklist a{color:var(--accent-ink);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- cookie consent ---------- */
+.cookie-banner{position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:0 -10px 34px -22px rgba(0,0,0,.45);padding:14px 0}
+.cookie-banner[hidden]{display:none}
+.cookie-inner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cookie-text{min-width:0;flex:1 1 340px}
+.cookie-text b{font-size:14.5px;display:block;margin-bottom:3px}
+.cookie-text p{font-size:13.5px;line-height:1.7;color:var(--muted)}
+.cookie-text a{color:var(--accent-ink);text-decoration:underline}
+.cookie-actions{display:flex;gap:8px;flex:0 0 auto}
+.cookie-actions .btn{padding:9px 18px;font-size:14px}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-size:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+.link-btn:hover{color:var(--accent-ink)}
+@media (max-width:520px){.cookie-actions{width:100%}.cookie-actions .btn{flex:1 1 0}}

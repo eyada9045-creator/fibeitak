@@ -102,8 +102,22 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
   const ga = /^G-[A-Z0-9]+$/i.test(gaId)
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gaId)}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(gaId)}');</script>`
+    ? `<meta name="ga4-id" content="${esc(gaId)}">
+<script>(function(){window.__fbGa=function(){var m=document.querySelector('meta[name="ga4-id"]');if(!m||window.__fbGaLoaded)return;var id=m.content;if(!/^G-[A-Z0-9]+$/i.test(id))return;window.__fbGaLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)};try{if(localStorage.getItem('fibeitak-consent')==='granted')window.__fbGa()}catch(e){}})();</script>`
+    : '';
+  const consentBanner = ga
+    ? `<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="ملفات تعريف الارتباط" hidden>
+  <div class="wrap cookie-inner">
+    <div class="cookie-text">
+      <b>ملفات تعريف الارتباط</b>
+      <p>بنستخدم Google Analytics عشان نعرف الصفحات اللي بتتزار أكتر ونحسّن المحتوى. تقدر توافق أو ترفض، والموقع بيشتغل عادي في الحالتين. <a href="/privacy/">التفاصيل</a></p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary" data-consent="granted">موافق</button>
+      <button type="button" class="btn btn-ghost" data-consent="denied">رفض</button>
+    </div>
+  </div>
+</div>`
     : '';
   const ads = site.adsense && site.adsense.enabled && site.adsense.publisherId
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsense.publisherId)}" crossorigin="anonymous"></script>`
@@ -185,10 +199,11 @@ ${content}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — جميع الحقوق محفوظة.</span>
-      <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
+      <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة${ga ? ' · <button type="button" class="link-btn" id="cookieSettings">إعدادات ملفات تعريف الارتباط</button>' : ''}</span>
     </div>
   </div>
 </footer>
+${consentBanner}
 <script src="/assets/app.js" defer></script>
 </body>
 </html>`;
@@ -918,7 +933,8 @@ const privacyHtml = `
 </ul>
 <h2>التحليلات</h2>
 <p>بنستخدم Google Analytics عشان نعرف عدد الزيارات والصفحات اللي بتتزار أكتر، ونحسّن المحتوى على أساسها. الأداة بتسجّل بيانات عامة زي الصفحة المطلوبة ونوع المتصفح والدولة، ومش بنستخدمها لمعرفة مين أنت.</p>
-<p>لو مش عايز تظهر في التحليلات، تقدر توقفها من <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="nofollow noopener">إضافة إيقاف Google Analytics</a>.</p>
+<p>أول ما تدخل الموقع بنسألك توافق على التحليلات أو لأ، ولو رفضت مش بنحمّل أداة التحليلات أصلاً. تقدر تغيّر اختيارك في أي وقت من رابط «إعدادات ملفات تعريف الارتباط» في آخر الصفحة.</p>
+<p>ولو عايز توقفها من المتصفح نفسه، فيه <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="nofollow noopener">إضافة رسمية من Google</a> بتوقف التحليلات على كل المواقع.</p>
 <h2>الخطوط والملفات</h2>
 <p>خطوط الموقع مستضافة عندنا ولا تُحمَّل من خوادم خارجية، فلا يُرسل عنوان IP الخاص بك إلى جهة أخرى أثناء تحميل الخطوط.</p>
 <h2>الروابط الخارجية</h2>
