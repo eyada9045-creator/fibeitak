@@ -19,6 +19,11 @@ const categories = readJSON(path.join(ROOT, 'data/categories.json'));
 const countries = readJSON(path.join(ROOT, 'data/countries.json'));
 const levels = readJSON(path.join(ROOT, 'data/levels.json'));
 const companies = readJSON(path.join(ROOT, 'data/companies.json'));
+const guidesDir = path.join(ROOT, 'data/guides');
+const guides = fs.existsSync(guidesDir)
+  ? fs.readdirSync(guidesDir).filter((f) => f.endsWith('.json')).map((f) => readJSON(path.join(guidesDir, f)))
+    .sort((a, c) => c.updated.localeCompare(a.updated))
+  : [];
 const jobsDir = path.join(ROOT, 'data/jobs');
 const allJobs = fs.readdirSync(jobsDir).filter((f) => f.endsWith('.json'))
   .map((f) => readJSON(path.join(jobsDir, f)));
@@ -59,6 +64,11 @@ const jobsForLevel = (key) => open.filter((j) => j.level === key);
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
 const salaryLine = (j) => j.salary ? j.salary.text : null;
+const countryLinks = (j) => countrySlugsOf(j).map((slug) => {
+  const c = countries.find((x) => x.slug === slug);
+  if (!c) return '';
+  return c.built ? `<a href="/countries/${slug}/" class="inline-link">${esc(c.name)}</a>` : esc(c.name);
+}).filter(Boolean).join('، ');
 
 const ICONS = {
   ai:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M4.6 7.6l2.6 1.5M16.8 14.9l2.6 1.5M4.6 16.4l2.6-1.5M16.8 9.1l2.6-1.5"/>',
@@ -85,7 +95,7 @@ const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || '
 
 /* ---------------- layout ---------------- */
 function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website' }) {
-  const nav = [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/trust/', 'كيف نتحقق', 'trust'], ['/about/', 'عن الموقع', 'about']];
+  const nav = [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/guides/', 'أدلة', 'guides'], ['/trust/', 'كيف نتحقق', 'trust'], ['/about/', 'عن الموقع', 'about']];
   const navHtml = nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="is-active"' : ''}>${label}</a>`).join('');
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const ads = site.adsense && site.adsense.enabled && site.adsense.publisherId
@@ -150,6 +160,7 @@ ${content}
       </div>
       <div class="footer-col">
         <b>معلومات</b>
+        <a href="/guides/">أدلة العمل عن بعد</a>
         <a href="/about/">عن الموقع</a>
         <a href="/trust/">كيف نتحقق من الوظائف</a>
         <a href="/contact/">تواصل معنا</a>
@@ -333,6 +344,11 @@ ${featured.length ? `<section class="section"><div class="wrap">
   <div class="cat-grid">${visibleCats.map(catCard).join('\n')}</div>
 </div></section>
 
+${guides.length ? `<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>أدلة عملية</h2><p>أدلة قصيرة تجيب على الأسئلة التي تتكرر قبل التقديم على أول وظيفة عن بعد.</p></div><a class="link-more" href="/guides/">كل الأدلة ${icon('arrow')}</a></div>
+  <div class="guide-cards">${guides.slice(0, 3).map((g) => `<a class="guide-card" href="/guides/${g.slug}/"><b>${esc(g.title)}</b><p>${esc(g.description)}</p><span class="link-more">اقرأ الدليل ${icon('arrow')}</span></a>`).join('\n')}</div>
+</div></section>` : ''}
+
 <section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>كيف نختار الوظائف</h2><p>ثلاث خطوات نقوم بها قبل أن يظهر أي إعلان على الموقع.</p></div><a class="link-more" href="/trust/">التفاصيل ${icon('arrow')}</a></div>
   <div class="steps">
@@ -351,7 +367,7 @@ ${featured.length ? `<section class="section"><div class="wrap">
   </div>
 </div></section>`;
   return layout({
-    title: `${site.name} | وظائف عن بعد`,
+    title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
     description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${visibleCats.length} مجالات.`,
     canonical: url('/'),
     content: body,
@@ -368,8 +384,9 @@ function jobsIndexPage() {
   const body = `
 <div class="wrap">
   <div class="page-head">
-    <h1>كل الوظائف</h1>
+    <h1>وظائف عن بعد مفتوحة الآن</h1>
     <p>${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</p>
+    <p class="muted-note" style="margin-top:10px">كل وظيفة هنا لها صفحة عربية مستقلة فيها المهام والمتطلبات والدول المؤهلة وتاريخ آخر مراجعة، ورابط التقديم الأصلي على موقع الشركة. نحدّث القائمة يومياً ونحذف الإعلان إذا أُغلق.</p>
   </div>
   ${filterBar()}
   <p class="count-line" id="countLine" aria-live="polite">${open.length} وظيفة</p>
@@ -386,7 +403,7 @@ function jobsIndexPage() {
   </div>
 </div>`;
   return layout({
-    title: `كل وظائف العمل عن بعد (${open.length}) | ${site.name}`,
+    title: `وظائف عن بعد مفتوحة الآن (${open.length} وظيفة) | ${site.name}`,
     description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${categories.length} مجالات: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
     content: body,
@@ -474,6 +491,14 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       </div>
       <h2>قبل ما تقدم</h2>
       <p>التقديم يتم على موقع الشركة نفسها. ${esc(site.name)} ليس وكيل توظيف ولا طرفاً في العملية، ولا يطلب مالاً من المتقدمين ولا يضمن القبول. اقرأ الإعلان الأصلي كاملاً فهو المرجع الرسمي في الشروط والراتب.</p>
+      <h2>روابط مفيدة</h2>
+      <ul class="linklist">
+        <li><a href="/categories/${c.slug}/">كل وظائف ${esc(c.name)} المفتوحة</a></li>
+        <li><a href="/levels/${lv.slug}/">وظائف ${esc(lv.name)} عن بعد</a></li>
+        ${countrySlugsOf(j).filter((s) => s !== 'worldwide').map((s) => { const cc = countries.find((x) => x.slug === s); return (cc && cc.built) ? `<li><a href="/countries/${s}/">وظائف عن بعد تقبل التقديم من ${esc(cc.name)}</a></li>` : ''; }).join('')}
+        <li><a href="/guides/spot-fake-remote-jobs/">كيف تعرف أن إعلان الوظيفة حقيقي</a></li>
+        <li><a href="/guides/remote-cv-guide/">كيف تكتب سيرة ذاتية للعمل عن بعد</a></li>
+      </ul>
       <div class="report-row">${reportLink(j)}</div>
     </div>
     <aside class="side">
@@ -489,7 +514,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
           <div class="row"><dt>نوع التعاقد</dt><dd>${esc(j.typeAr)}</dd></div>
           <div class="row"><dt>مستوى الخبرة</dt><dd>${esc(lv.name)}</dd></div>
           <div class="row"><dt>المكان</dt><dd>${esc(scopeLabel(j))}</dd></div>
-          <div class="row"><dt>الدول المؤهلة</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : esc(countryNamesAr(j))}</dd></div>
+          <div class="row"><dt>الدول المؤهلة</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : countryLinks(j)}</dd></div>
           <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}</dd></div>
           <div class="row"><dt>أُضيف للموقع</dt><dd>${fmtDate(j.addedOn)}</dd></div>
           <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
@@ -552,11 +577,18 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
+  <div class="section"><div class="section-head"><div><div class="label">تصفح بطريقة أخرى</div><h2>الدول ومستويات الخبرة</h2></div></div>
+    <div class="filters">
+      ${countries.filter((x) => x.built && x.slug !== 'worldwide').map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
+      ${levels.map((x) => `<a class="filter" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
+    </div>
+    ${guides.length ? `<p class="muted-note" style="margin-top:14px">قبل التقديم: <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a> · <a href="/guides/remote-cv-guide/" class="inline-link">كيف تكتب سيرتك</a> · <a href="/guides/remote-interview-questions/" class="inline-link">أسئلة المقابلة</a></p>` : ''}
+  </div>
   ${others.length ? `<div class="section"><div class="section-head"><div><div class="label">أقسام أخرى</div><h2>جرّب مجالاً قريباً</h2></div></div>
   <div class="cat-grid">${others.map(catCard).join('\n')}</div></div>` : ''}
 </div>`;
   return layout({
-    title: `وظائف ${c.name} عن بعد بالعربي | ${site.name}`,
+    title: `وظائف ${c.name} عن بعد (${list.length} وظيفة) | ${site.name}`,
     description: `${c.intro}`.slice(0, 158),
     canonical: url(`/categories/${c.slug}/`),
     content: body,
@@ -606,6 +638,10 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
   </div>
   <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(c.name)}</h2></div></div>
+    <div class="filters">${categories.filter((x) => list.some((j) => j.category === x.slug)).map((x) => `<a class="filter" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>
+    <p class="muted-note" style="margin-top:14px">لو لم تجد ما يناسبك: <a href="/guides/start-remote-work-from-egypt/" class="inline-link">دليل البدء بدون خبرة</a> · <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a></p>
+  </div>
 </div>`;
   return layout({
     title: `وظائف عن بعد من ${c.name} (${list.length} وظيفة) | ${site.name}`,
@@ -638,7 +674,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
 </div>`;
   return layout({
-    title: `وظائف عن بعد ${l.name} (${list.length}) | ${site.name}`,
+    title: `وظائف عن بعد ${l.name} (${list.length} وظيفة) | ${site.name}`,
     description: `${l.desc}. ${list.length} وظيفة مفتوحة الآن مع رابط التقديم الأصلي وملخص عربي لكل وظيفة.`,
     canonical: url(`/levels/${l.slug}/`),
     content: body,
@@ -647,6 +683,74 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
       { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد ${l.name}`, url: url(`/levels/${l.slug}/`), inLanguage:'ar',
         mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
       breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/levels/${l.slug}/`, l.name]]),
+    ],
+  });
+}
+
+/* ---------------- guides ---------------- */
+const miniJob = (j) => `<a class="mini-job" href="/jobs/${j.slug}/"><b>${esc(j.titleAr)}</b><span>${esc(j.company)} · ${esc(scopeLabel(j))}</span></a>`;
+
+function guidesIndex() {
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], [null, 'الأدلة']])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>أدلة العمل عن بعد</h1>
+    <p>أدلة قصيرة وعملية نكتبها لأسئلة يبحث عنها من يبدأ العمل عن بعد في المنطقة العربية: كيف تبدأ، كيف تتحقق من الإعلان، كيف تكتب سيرتك، وكيف تجيب في المقابلة.</p>
+  </div>
+  <div class="section"><div class="guide-cards">
+    ${guides.map((g) => `<a class="guide-card" href="/guides/${g.slug}/"><b>${esc(g.title)}</b><p>${esc(g.description)}</p><span class="link-more">اقرأ الدليل ${icon('arrow')}</span></a>`).join('\n')}
+  </div></div>
+</div>`;
+  return layout({
+    title: `أدلة العمل عن بعد: البدء والسيرة والمقابلة | ${site.name}`,
+    description: 'أدلة عربية عملية للعمل عن بعد: كيف تبدأ بدون خبرة، كيف تتحقق من إعلان الوظيفة، كيف تكتب سيرة ذاتية، وأسئلة مقابلة العمل عن بعد.',
+    canonical: url('/guides/'),
+    content: body,
+    active: 'guides',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:'أدلة العمل عن بعد', url: url('/guides/'), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: guides.length, itemListElement: guides.map((g,i)=>({ '@type':'ListItem', position:i+1, url:url(`/guides/${g.slug}/`), name:g.title })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/guides/', 'الأدلة']]),
+    ],
+  });
+}
+
+function guidePage(g) {
+  const others = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
+  const toc = g.sections.map((s, i) => `<li><a href="#s${i}">${esc(s.h2)}</a></li>`).join('');
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g.title]])}
+<div class="wrap"><div class="guide-layout">
+  <article class="doc guide">
+    <h1>${esc(g.title)}</h1>
+    <p class="updated">آخر تحديث: ${fmtDate(g.updated)} · بقلم ${esc(site.authorName)}</p>
+    <p class="lede">${esc(g.intro)}</p>
+    <nav class="toc" aria-label="محتويات الدليل"><b>محتويات الدليل</b><ol>${toc}</ol></nav>
+    ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+    <div class="guide-links"><b>اقرأ أيضاً</b><ul>${(g.links || []).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></div>
+    <div class="callout"><b>تصفح الوظائف المفتوحة</b><p>كل وظيفة على الموقع مراجعة يدوياً ولها رابط تقديم أصلي وتاريخ آخر مراجعة. <a href="/jobs/">ابدأ من هنا</a>.</p></div>
+  </article>
+  <aside class="side">
+    <div class="side-box"><b>أحدث الوظائف</b>${open.slice(0, 5).map(miniJob).join('')}<a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a></div>
+    <div class="side-box"><b>أدلة أخرى</b>${others.map((o) => `<a class="mini-job" href="/guides/${o.slug}/"><b>${esc(o.title)}</b></a>`).join('')}</div>
+  </aside>
+</div></div>`;
+  return layout({
+    title: `${g.seoTitle || g.title + ' | ' + site.name}`,
+    description: g.description,
+    canonical: url(`/guides/${g.slug}/`),
+    content: body,
+    active: 'guides',
+    ogType: 'article',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'BlogPosting', headline: g.title, description: g.description,
+        inLanguage:'ar', datePublished: g.updated, dateModified: g.updated,
+        author: { '@type':'Person', name: site.authorName || site.ownerName },
+        publisher: { '@type':'Organization', name: site.name, url: site.baseUrl },
+        mainEntityOfPage: url(`/guides/${g.slug}/`),
+        articleSection: 'العمل عن بعد' },
+      breadcrumbLd([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [`/guides/${g.slug}/`, g.title]]),
     ],
   });
 }
@@ -809,6 +913,7 @@ function sitemap() {
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, TODAY, '0.6']),
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, TODAY, '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...(guides.length ? [['/guides/', TODAY, '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', TODAY, '0.4'], ['/trust/', TODAY, '0.5'], ['/contact/', TODAY, '0.3'],
     ['/privacy/', TODAY, '0.2'], ['/terms/', TODAY, '0.2'],
   ];
@@ -842,6 +947,10 @@ write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من 
 write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل ${site.name} لإرسال وظيفة عن بعد أو للإبلاغ عن إعلان لا يعمل.`, html: contactHtml }));
 write('privacy/index.html', docPage({ slug:'privacy', title:'سياسة الخصوصية', description:'البيانات التي يتعامل معها الموقع، وملفات تعريف الارتباط، وسياسة إعلانات Google.', html: privacyHtml }));
 write('terms/index.html', docPage({ slug:'terms', title:'شروط الاستخدام', description:`شروط استخدام ${site.name} وحدود مسؤوليتنا.`, html: termsHtml }));
+if (guides.length) {
+  write('guides/index.html', guidesIndex());
+  for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
+}
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',

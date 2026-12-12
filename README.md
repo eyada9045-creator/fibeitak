@@ -46,9 +46,13 @@ assets/                 CSS، JS، الأيقونة، الخطوط
 dist/                   الناتج (لا يُرفع إلى git)
 ```
 
+## الأدلة (محتوى أصلي)
+
+`data/guides/*.json` — كل دليل ملف JSON فيه عنوان، وصف، مقدمة، أقسام (h2 + فقرات + قوائم)، وروابط داخلية. البناء يولّد `/guides/` وصفحة لكل دليل مع جدول محتويات وبيانات `BlogPosting`.
+
 ## الصفحات
 
-`/` · `/jobs/` (فلاتر: مجال، دولة، خبرة، نوع عمل، راتب معلن، حديث) · `/jobs/<slug>/` · `/categories/` + 11 قسم · `/countries/` + 7 صفحات دول · `/levels/<مستوى>/` · `/about/` · `/trust/` · `/contact/` · `/privacy/` · `/terms/` · `404` · `sitemap.xml` · `robots.txt` · `feed.xml`
+`/` · `/jobs/` (فلاتر: مجال، دولة، خبرة، نوع عمل، راتب معلن، حديث) · `/jobs/<slug>/` · `/categories/` + 11 قسم · `/countries/` + 7 صفحات دول · `/levels/<مستوى>/` · `/guides/` + 5 أدلة · `/about/` · `/trust/` · `/contact/` · `/privacy/` · `/terms/` · `404` · `sitemap.xml` · `robots.txt` · `feed.xml`
 
 ## قواعد الجودة (لا تكسرها)
 

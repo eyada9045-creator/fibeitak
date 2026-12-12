@@ -300,3 +300,36 @@ button{font:inherit;cursor:pointer}
 @media (min-width:720px){
   .filter-fields{display:contents}
 }
+
+/* ============ guides ============ */
+.guide-cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.guide-cards{grid-template-columns:repeat(3,1fr)}}
+.guide-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,transform .15s ease}
+.guide-card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));transform:translateY(-2px)}
+.guide-card b{font-size:16px;line-height:1.55}
+.guide-card p{font-size:14px;color:var(--muted);line-height:1.8}
+.guide-card .link-more{margin-top:auto;font-size:13.5px}
+.guide-layout{display:grid;gap:28px;padding:26px 0 40px;grid-template-columns:1fr}
+@media (min-width:900px){.guide-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+.doc.guide{max-width:none}
+.doc.guide h2{font-size:1.2rem;margin:26px 0 8px}
+.doc.guide p{font-size:15.5px;line-height:1.95}
+.doc.guide .lede{font-size:1.05rem;color:var(--ink)}
+.toc{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:22px 0}
+.toc b{display:block;font-size:13.5px;margin-bottom:8px}
+.toc ol{margin:0;padding-inline-start:20px;list-style:decimal;display:grid;gap:5px}
+.toc a{font-size:14px;color:var(--accent-ink)}
+.toc a:hover{text-decoration:underline}
+.guide-links{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.guide-links b{display:block;margin-bottom:8px;font-size:14.5px}
+.guide-links ul{display:grid;gap:6px}
+.guide-links a{color:var(--accent-ink);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.side-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:6px}
+.side-box>b{font-size:13px;color:var(--muted);margin-bottom:2px}
+.mini-job{display:block;padding:9px 0;border-top:1px solid var(--line)}
+.mini-job:first-of-type{border-top:0}
+.mini-job b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.mini-job span{font-size:12.5px;color:var(--muted)}
+.mini-job:hover b{color:var(--accent-ink)}
+.linklist{display:grid;gap:8px}
+.linklist a{color:var(--accent-ink);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
