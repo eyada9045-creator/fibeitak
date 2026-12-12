@@ -112,6 +112,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
+<meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk">
 <meta name="theme-color" content="#0A6B54">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
