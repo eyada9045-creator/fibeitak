@@ -1,0 +1,10 @@
+{
+  "name": "shughl-remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "شغل ريموت — موقع وظائف عمل عن بعد بالعربي (static)",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check"
+  }
+}

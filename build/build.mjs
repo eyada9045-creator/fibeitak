@@ -1,0 +1,857 @@
+#!/usr/bin/env node
+/**
+ * مقصد — static site builder
+ * إضافة وظيفة: ملف JSON في data/jobs ثم: node build/build.mjs
+ * تغيير اسم الموقع: data/site.json فقط.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { validateJobs } from './lib/schema.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const OUT = path.join(ROOT, 'dist');
+const CHECK_ONLY = process.argv.includes('--check');
+const PREVIEW = process.argv.includes('--preview');
+
+const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const site = readJSON(path.join(ROOT, 'data/site.json'));
+const categories = readJSON(path.join(ROOT, 'data/categories.json'));
+const countries = readJSON(path.join(ROOT, 'data/countries.json'));
+const levels = readJSON(path.join(ROOT, 'data/levels.json'));
+const companies = readJSON(path.join(ROOT, 'data/companies.json'));
+const jobsDir = path.join(ROOT, 'data/jobs');
+const allJobs = fs.readdirSync(jobsDir).filter((f) => f.endsWith('.json'))
+  .map((f) => readJSON(path.join(jobsDir, f)));
+
+/* ---------------- validation ---------------- */
+const problems = validateJobs(allJobs, { categories, companies, levels });
+if (problems.length) {
+  console.error('✗ Validation failed:\n' + problems.map((p) => '  - ' + p).join('\n'));
+  process.exit(1);
+}
+if (CHECK_ONLY) {
+  console.log(`✓ ${allJobs.length} jobs valid (${allJobs.filter(j=>j.status==='open').length} open, ${allJobs.filter(j=>j.status==='draft').length} draft, ${allJobs.filter(j=>j.status==='closed').length} closed), ${categories.length} categories`);
+  process.exit(0);
+}
+
+/* ---------------- derived ---------------- */
+const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
+const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
+const featured = open.filter((j) => j.featured).slice(0, 4);
+
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
+const TODAY = new Date().toISOString().slice(0, 10);
+const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
+const isNew = (j) => daysAgo(j.datePosted) <= 21;
+const url = (p) => site.baseUrl + p;
+const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
+const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
+const countIn = (slug) => open.filter((j) => j.category === slug).length;
+const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
+const initial = (name) => name.trim()[0];
+const countrySlugsOf = (j) => j.scope === 'worldwide' ? ['worldwide'] : j.countries.map((en) => (countries.find((c) => c.en === en) || {}).slug).filter(Boolean);
+const jobsForCountry = (slug) => slug === 'worldwide'
+  ? open.filter((j) => j.scope === 'worldwide')
+  : open.filter((j) => j.scope === 'worldwide' || countrySlugsOf(j).includes(slug));
+const jobsForLevel = (key) => open.filter((j) => j.level === key);
+const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
+const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
+const salaryLine = (j) => j.salary ? j.salary.text : null;
+
+const ICONS = {
+  ai:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M4.6 7.6l2.6 1.5M16.8 14.9l2.6 1.5M4.6 16.4l2.6-1.5M16.8 9.1l2.6-1.5"/>',
+  translate:'<path d="M4 5h8M8 5v2c0 3-2 5-4.5 6"/><path d="M6 11c1.5 2.5 3.5 4 6.5 4.5"/><path d="M13 19l3.5-9 3.5 9M14.4 16.2h4.2"/>',
+  support:'<path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M20 19a4 4 0 01-4 3h-2"/>',
+  code:'<path d="M8.5 8.5L4 12l4.5 3.5M15.5 8.5L20 12l-4.5 3.5M13.5 5l-3 14"/>',
+  marketing:'<path d="M4 10v4a1 1 0 001 1h2l5 4V5L7 9H5a1 1 0 00-1 1z"/><path d="M16.5 9.2a4 4 0 010 5.6"/>',
+  sales:'<path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+  pm:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+  data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  design:'<path d="M12 3l2.6 5.6L21 9.4l-4.4 4.3 1 6.3L12 17l-5.6 3 1-6.3L3 9.4l6.4-.8z"/>',
+  hr:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><path d="M16 6.5a3 3 0 010 5.8M18 20a5 5 0 00-3-4.6"/>',
+  education:'<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/>',
+  arrow:'<path d="M14 6l-6 6 6 6"/>',
+  external:'<path d="M14 5h5v5M19 5l-8 8M18 14v4a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2h4"/>',
+  check:'<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  briefcase:'<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 012-2h2a2 2 0 012 2v1.5M3 12.5h18"/>',
+  flag:'<path d="M5 21V4M5 4h9l-1 3 1 3H5"/><path d="M5 10h8"/>',
+  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+
+/* ---------------- layout ---------------- */
+function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website' }) {
+  const nav = [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/trust/', 'كيف نتحقق', 'trust'], ['/about/', 'عن الموقع', 'about']];
+  const navHtml = nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="is-active"' : ''}>${label}</a>`).join('');
+  const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  const ads = site.adsense && site.adsense.enabled && site.adsense.publisherId
+    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsense.publisherId)}" crossorigin="anonymous"></script>`
+    : '';
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
+<meta name="theme-color" content="#0A6B54">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url('/feed.xml')}">
+<link rel="preload" href="/assets/fonts/plex-ar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/styles.css">
+${ads}
+${ld}
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">${icon('briefcase')}</span>
+      <span>${esc(site.name)}<small>وظائف عن بعد بالعربي</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">${navHtml}</nav>
+    <a class="btn btn-primary header-cta" href="/jobs/">تصفح الوظائف</a>
+    <button class="menu-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">${navHtml}<a href="/contact/">تواصل معنا</a></div>
+</header>
+<main id="main">
+${content}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">${icon('briefcase')}</span><span>${esc(site.name)}<small>وظائف عن بعد بالعربي</small></span></a>
+        <p style="margin-top:12px">${esc(site.description)}</p>
+      </div>
+      <div class="footer-col">
+        <b>تصفح</b>
+        <a href="/jobs/">كل الوظائف</a>
+        <a href="/categories/">الأقسام</a>
+        <a href="/countries/">الدول</a>
+        <a href="/jobs/?fresh=1">أُضيفت هذا الشهر</a>
+      </div>
+      <div class="footer-col">
+        <b>معلومات</b>
+        <a href="/about/">عن الموقع</a>
+        <a href="/trust/">كيف نتحقق من الوظائف</a>
+        <a href="/contact/">تواصل معنا</a>
+        <a href="/privacy/">سياسة الخصوصية</a>
+        <a href="/terms/">شروط الاستخدام</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ${new Date().getFullYear()} ${esc(site.name)} — جميع الحقوق محفوظة.</span>
+      <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>`;
+}
+
+/* ---------------- components ---------------- */
+function jobCard(j) {
+  const c = catOf(j.category);
+  const sal = salaryLine(j);
+  return `<article class="job-card">
+  <div class="job-card-top">
+    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+    <span class="company">${esc(j.company)}</span>
+    ${j.featured ? '<span class="chip chip-featured">مميزة</span>' : ''}
+  </div>
+  <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
+  <div class="tags">
+    <span class="chip chip-accent">${esc(c.name)}</span>
+    <span class="chip">${esc(j.typeAr)}</span>
+    <span class="chip">${esc(levelOf(j.level).name)}</span>
+  </div>
+  ${sal ? `<p class="salary">${esc(sal)}</p>` : ''}
+  <div class="foot">
+    <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
+    <span class="foot-date">${fmtDate(j.datePosted)}</span>
+  </div>
+</article>`;
+}
+
+function jobItem(j) {
+  const attrs = [
+    `data-cat="${esc(j.category)}"`,
+    `data-country="${esc(countrySlugsOf(j).join(' '))}"`,
+    `data-level="${esc(j.level)}"`,
+    `data-type="${esc(j.employmentType)}"`,
+    `data-salary="${j.salary ? '1' : '0'}"`,
+    `data-date="${esc(j.datePosted)}"`,
+    `data-search="${esc([j.titleAr, j.titleEn, j.company, j.typeAr, j.locationAr, catOf(j.category).name, levelOf(j.level).name, j.tags.join(' ')].join(' ').toLowerCase())}"`,
+  ].join(' ');
+  return `<div class="job-item" ${attrs}>${jobCard(j)}</div>`;
+}
+
+function catCard(c) {
+  const n = countIn(c.slug);
+  return `<a class="cat-card" href="/categories/${c.slug}/">
+  <span class="cat-icon">${icon(c.icon)}</span>
+  <b>${esc(c.name)}</b>
+  <span>${n ? `${n} ${n === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا توجد وظائف مفتوحة الآن'}</span>
+</a>`;
+}
+
+function breadcrumbs(items) {
+  const parts = items.map(([href, label], i) => i === items.length - 1
+    ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a>`);
+  return `<nav class="crumbs wrap" aria-label="مسار التنقل">${parts.join('<span class="sep">/</span>')}</nav>`;
+}
+function breadcrumbLd(items) {
+  return { '@context':'https://schema.org', '@type':'BreadcrumbList',
+    itemListElement: items.map(([href, label], i) => ({ '@type':'ListItem', position:i+1, name:label, item:url(href) })) };
+}
+function reportLink(j) {
+  if (site.contactEmail) {
+    const subject = encodeURIComponent(`إبلاغ عن إعلان: ${j.titleAr} (${j.company})`);
+    const body = encodeURIComponent(`الإعلان: ${url(`/jobs/${j.slug}/`)}\nالسبب: `);
+    return `<a class="report-link" href="mailto:${esc(site.contactEmail)}?subject=${subject}&amp;body=${body}">${icon('flag')} أبلغ عن هذا الإعلان</a>`;
+  }
+  return `<a class="report-link" href="/contact/?report=${esc(j.slug)}">${icon('flag')} أبلغ عن هذا الإعلان</a>`;
+}
+
+/* ---------------- filters ---------------- */
+const TYPE_LABELS = [['FULL_TIME','دوام كامل'],['PART_TIME','دوام جزئي'],['CONTRACTOR','عقد حر'],['TEMPORARY','مؤقت'],['INTERN','تدريب']];
+function filterBar() {
+  const builtCountries = countries.filter((c) => c.built);
+  return `<form class="filterbar" id="filterForm" role="search" aria-label="تصفية الوظائف">
+  <div class="field field-wide">
+    <label for="f-q">بحث</label>
+    <input id="f-q" name="q" type="search" placeholder="اسم الوظيفة أو الشركة" autocomplete="off">
+  </div>
+  <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filterFields">
+    <span>الفلاتر: المجال والدولة والخبرة</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="filter-fields" id="filterFields">
+  <div class="field">
+    <label for="f-cat">المجال</label>
+    <select id="f-cat" name="cat"><option value="">كل المجالات</option>
+      ${categories.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-country">الدولة</label>
+    <select id="f-country" name="country"><option value="">كل الدول</option>
+      ${builtCountries.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-level">الخبرة</label>
+    <select id="f-level" name="level"><option value="">كل المستويات</option>
+      ${levels.map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-type">نوع العمل</label>
+    <select id="f-type" name="type"><option value="">كل الأنواع</option>
+      ${TYPE_LABELS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
+    </select>
+  </div>
+  <div class="toggles">
+    <button type="button" class="toggle" data-toggle="salary" aria-pressed="false">معلنة الراتب</button>
+    <button type="button" class="toggle" data-toggle="fresh" aria-pressed="false">أُضيفت هذا الشهر</button>
+    <a class="toggle toggle-reset" href="/jobs/">مسح الفلاتر</a>
+  </div>
+  </div>
+</form>`;
+}
+
+/* ---------------- home ---------------- */
+function homePage() {
+  const newest = open.slice(0, 6);
+  const visibleCats = categories.filter((c) => countIn(c.slug) > 0);
+  const body = `
+<section class="hero"><div class="wrap hero-inner">
+  <span class="eyebrow"><span class="dot"></span>آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
+  <h1>وظائف عن بعد حقيقية، مكتوبة بالعربي</h1>
+  <p class="lead">نجمع الوظائف التي تقبل التقديم من مصر والخليج وباقي الدول العربية، ونكتب لكل واحدة ملخصاً بالعربي: المهام، المتطلبات، مستوى الخبرة، والدول المؤهلة. <strong>لا إعلانات منتهية ولا نسخ ولصق.</strong></p>
+  <form class="search" action="/jobs/" method="get" role="search">
+    <label for="q" class="visually-hidden">ابحث في الوظائف</label>
+    <input id="q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">
+    <button class="btn btn-primary" type="submit">ابحث</button>
+  </form>
+  <div class="quickfilters">
+    <a class="qf" href="/jobs/?level=none">بدون خبرة</a>
+    <a class="qf" href="/jobs/?country=worldwide">من أي مكان</a>
+    <a class="qf" href="/jobs/?salary=1">الراتب معلن</a>
+    <a class="qf" href="/jobs/?fresh=1">أُضيفت حديثاً</a>
+  </div>
+  <div class="stats">
+    <span><b>${open.length}</b> وظيفة مفتوحة</span>
+    <span><b>${visibleCats.length}</b> أقسام</span>
+    <span><b>${new Set(open.map((j) => j.company)).size}</b> شركات</span>
+    <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> من أي مكان</span>
+  </div>
+</div></section>
+
+${featured.length ? `<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">اختيار المحرر</div><h2>وظائف مميزة</h2><p>وظائف مفتوحة الآن، اخترناها لأنها واضحة الشروط وتقبل التقديم من مصر أو من أي مكان.</p></div>
+    <a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a>
+  </div>
+  <div class="job-grid">${featured.map(jobCard).join('\n')}</div>
+</div></section>` : ''}
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">أُضيفت حديثاً</div><h2>أحدث الوظائف</h2></div>
+    <a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a>
+  </div>
+  <div class="job-grid">${newest.map(jobCard).join('\n')}</div>
+  <div style="margin-top:22px"><a class="btn btn-ghost" href="/jobs/">تصفح كل الوظائف (${open.length})</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">ابحث حسب مجالك</div><h2>الأقسام</h2>
+    <p>الوظائف مقسمة بحسب نوع الشغل، لأن الباحث عن دعم فني لا يبحث بنفس كلمات المترجم.</p></div>
+    <a class="link-more" href="/categories/">كل الأقسام ${icon('arrow')}</a>
+  </div>
+  <div class="cat-grid">${visibleCats.map(catCard).join('\n')}</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>كيف نختار الوظائف</h2><p>ثلاث خطوات نقوم بها قبل أن يظهر أي إعلان على الموقع.</p></div><a class="link-more" href="/trust/">التفاصيل ${icon('arrow')}</a></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><b>نتحقق من الرابط</b><p>نفتح رابط التقديم ونتأكد أن الإعلان موجود فعلاً على صفحة توظيف الشركة أو منصة معروفة، وليس إعلاناً محذوفاً.</p></div>
+    <div class="step"><div class="num">2</div><b>نكتب بالعربي</b><p>نقرأ الإعلان الأصلي ونكتب ملخصاً ومتطلبات ومستوى الخبرة بلغتنا، بدل نسخ النص الإنجليزي كما هو.</p></div>
+    <div class="step"><div class="num">3</div><b>نراجع دورياً</b><p>نعيد فحص الروابط، ونحذف الإعلان من الموقع إذا أُغلق، ونذكر تاريخ آخر مراجعة على كل صفحة.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="trustband">
+    <div class="trust-item">${icon('check')}<b>مصدر معلن</b><span>كل إعلان يذكر من أين جاء، ورابط الإعلان الأصلي ظاهر في الصفحة.</span></div>
+    <div class="trust-item">${icon('check')}<b>تاريخ مراجعة</b><span>تاريخ النشر وتاريخ آخر مراجعة مكتوبان، بلا ادعاءات تحقق وهمية.</span></div>
+    <div class="trust-item">${icon('check')}<b>مجاني للباحثين</b><span>لا نطلب فلوساً من الباحث عن عمل، ولا نتوسط في التوظيف.</span></div>
+    <div class="trust-item">${icon('flag')}<b>إبلاغ سهل</b><span>زر إبلاغ في كل صفحة وظيفة، ونراجع البلاغ ونحذف الإعلان إن ثبت خطؤه.</span></div>
+  </div>
+</div></section>`;
+  return layout({
+    title: `${site.name} | وظائف عن بعد`,
+    description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${visibleCats.length} مجالات.`,
+    canonical: url('/'),
+    content: body,
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'WebSite', name: site.name, url: site.baseUrl, inLanguage: 'ar', description: site.description,
+        potentialAction: { '@type':'SearchAction', target: { '@type':'EntryPoint', urlTemplate: url('/jobs/?q={search_term_string}') }, 'query-input':'required name=search_term_string' } },
+      { '@context':'https://schema.org', '@type':'Organization', name: site.name, url: site.baseUrl, description: site.description },
+    ],
+  });
+}
+
+/* ---------------- all jobs ---------------- */
+function jobsIndexPage() {
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>كل الوظائف</h1>
+    <p>${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</p>
+  </div>
+  ${filterBar()}
+  <p class="count-line" id="countLine" aria-live="polite">${open.length} وظيفة</p>
+  <div class="job-grid" id="jobGrid">
+    ${open.map(jobItem).join('\n')}
+  </div>
+  <div class="empty" id="emptyState" hidden>
+    <b>لا توجد وظيفة مطابقة لهذه الفلاتر.</b>
+    <p>جرّب توسيع البحث: احذف الدولة أو مستوى الخبرة، أو <a href="/jobs/">اعرض كل الوظائف</a>.</p>
+  </div>
+  <div class="section">
+    <div class="section-head"><div><div class="label">اختصارات</div><h2>تصفح حسب المستوى</h2></div></div>
+    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(l.name)}</b><span>${jobsForLevel(l.key).length} وظيفة</span></a>`).join('')}</div>
+  </div>
+</div>`;
+  return layout({
+    title: `كل وظائف العمل عن بعد (${open.length}) | ${site.name}`,
+    description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${categories.length} مجالات: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
+    canonical: url('/jobs/'),
+    content: body,
+    active: 'jobs',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:'كل الوظائف', url: url('/jobs/'), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: open.length, itemListElement: open.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف']]),
+    ],
+  });
+}
+
+/* ---------------- single job ---------------- */
+function jobPage(j) {
+  const c = catOf(j.category);
+  const lv = levelOf(j.level);
+  const co = companies[j.company] || {};
+  const isClosed = j.status === 'closed';
+  const related = open.filter((x) => x.category === j.category && x.slug !== j.slug).slice(0, 3);
+  const descHtml = [
+    `<p>${esc(j.summary)}</p>`,
+    `<h3>المهام</h3><ul>${j.responsibilities.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`,
+    `<h3>المتطلبات</h3><ul>${j.requirements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`,
+    (j.niceToHave && j.niceToHave.length) ? `<h3>يفضَّل أن يكون لديك</h3><ul>${j.niceToHave.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
+  ].join('');
+  const posting = {
+    '@context':'https://schema.org', '@type':'JobPosting',
+    title: j.titleAr, description: descHtml,
+    identifier: { '@type':'PropertyValue', name: j.company, value: j.slug },
+    datePosted: j.datePosted,
+    employmentType: j.employmentType,
+    hiringOrganization: { '@type':'Organization', name: j.company },
+    jobLocationType: 'TELECOMMUTE',
+    applicantLocationRequirements: j.countries.map((n) => ({ '@type':'Country', name: n })),
+    directApply: false,
+    url: url(`/jobs/${j.slug}/`),
+  };
+  if (j.companyUrl) posting.hiringOrganization.sameAs = j.companyUrl;
+  if (j.validThrough) posting.validThrough = j.validThrough;
+  if (j.salary && j.salary.min && j.salary.max) {
+    posting.baseSalary = { '@type':'MonetaryAmount', currency: j.salary.currency || 'USD',
+      value: { '@type':'QuantitativeValue', minValue: j.salary.min, maxValue: j.salary.max, unitText: j.salary.period || 'MONTH' } };
+  }
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/categories/${c.slug}/`, c.name], [null, j.titleAr]])}
+<div class="wrap">
+  ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
+  <div class="job-head">
+    <h1>${esc(j.titleAr)}</h1>
+    <p class="orig">${esc(j.titleEn)}</p>
+    <div class="job-meta">
+      <a class="chip chip-accent" href="/categories/${c.slug}/">${esc(c.name)}</a>
+      <span class="chip">${esc(j.typeAr)}</span>
+      <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
+      <span class="chip">${esc(scopeLabel(j))}</span>
+      ${j.featured ? '<span class="chip chip-featured">مميزة</span>' : ''}
+      ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
+    </div>
+    ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">قدّم من موقع الشركة ${icon('external')}</a>`}
+  </div>
+  <div class="job-body">
+    <div class="prose">
+      <p class="lede">${esc(j.summary)}</p>
+      <h2>المهام</h2>
+      <ul>${j.responsibilities.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>المهارات المطلوبة</h2>
+      <div class="skilltags">${j.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      <h2>المتطلبات</h2>
+      <ul>${j.requirements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${(j.niceToHave && j.niceToHave.length) ? `<h2>يفضَّل أن يكون لديك</h2><ul>${j.niceToHave.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <h2>الخبرة المطلوبة</h2>
+      <p>${esc(j.levelText)} <span class="muted-note">(مستوى ${esc(lv.name)} — تقديرنا بناءً على المتطلبات المعلنة في الإعلان)</span></p>
+      <h2>الراتب والمميزات</h2>
+      ${j.salary ? `<p class="salary-big">${esc(j.salary.text)}</p>` : `<p class="muted-note">الإعلان لا يذكر راتباً. لا نضع تقديرات من عندنا.</p>`}
+      ${(j.benefits && j.benefits.length) ? `<ul>${j.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      <div class="callout"><b>مناسبة لمين؟</b><p>${esc(j.suits)}</p></div>
+      <h2>عن الشركة</h2>
+      <div class="company-box">
+        <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+        <div>
+          <b>${esc(j.company)}</b>
+          <p>${esc(co.about || '')}</p>
+          ${j.companyUrl ? `<a href="${esc(j.companyUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">موقع الشركة ${icon('external')}</a>` : ''}
+        </div>
+      </div>
+      <h2>قبل ما تقدم</h2>
+      <p>التقديم يتم على موقع الشركة نفسها. ${esc(site.name)} ليس وكيل توظيف ولا طرفاً في العملية، ولا يطلب مالاً من المتقدمين ولا يضمن القبول. اقرأ الإعلان الأصلي كاملاً فهو المرجع الرسمي في الشروط والراتب.</p>
+      <div class="report-row">${reportLink(j)}</div>
+    </div>
+    <aside class="side">
+      ${isClosed ? `<div class="apply-card"><p class="closed-note">أُغلق هذا الإعلان ولم يعد يقبل التقديم.</p><a class="btn btn-ghost btn-block" href="/jobs/">وظائف مفتوحة الآن</a></div>`
+      : `<div class="apply-card">
+        <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">قدّم من موقع الشركة ${icon('external')}</a>
+        <p class="note">يفتح في تبويب جديد — التقديم على موقع الشركة</p>
+      </div>`}
+      <div class="verified">${icon('check')} راجعنا الإعلان وفتحنا رابط التقديم في ${fmtDate(j.lastReviewed)}</div>
+      <div class="facts">
+        <dl>
+          <div class="row"><dt>الشركة</dt><dd>${esc(j.company)}</dd></div>
+          <div class="row"><dt>نوع التعاقد</dt><dd>${esc(j.typeAr)}</dd></div>
+          <div class="row"><dt>مستوى الخبرة</dt><dd>${esc(lv.name)}</dd></div>
+          <div class="row"><dt>المكان</dt><dd>${esc(scopeLabel(j))}</dd></div>
+          <div class="row"><dt>الدول المؤهلة</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : esc(countryNamesAr(j))}</dd></div>
+          <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}</dd></div>
+          <div class="row"><dt>أُضيف للموقع</dt><dd>${fmtDate(j.addedOn)}</dd></div>
+          <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
+          <div class="row"><dt>المصدر</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</div>
+${related.length ? `<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">${esc(c.name)}</div><h2>وظائف أخرى في نفس القسم</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
+  <div class="job-grid">${related.map(jobCard).join('\n')}</div>
+</div></section>` : ''}`;
+  return layout({
+    title: `${j.titleAr} — ${j.company} | ${site.name}`,
+    description: `${j.summary}`.slice(0, 158),
+    canonical: url(`/jobs/${j.slug}/`),
+    content: body,
+    active: 'jobs',
+    noindex: isClosed,
+    jsonLd: isClosed
+      ? [breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/jobs/${j.slug}/`, j.titleAr]])]
+      : [posting, breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/categories/${c.slug}/`, c.name], [`/jobs/${j.slug}/`, j.titleAr]])],
+  });
+}
+
+/* ---------------- categories ---------------- */
+function categoriesPage() {
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], [null, 'الأقسام']])}
+<div class="wrap">
+  <div class="page-head"><h1>الأقسام</h1><p>اختار المجال اللي يهمك وشوف الوظائف المفتوحة فيه. الأقسام مبنية على نوع الشغل نفسه، لا على مسمّى الوظيفة.</p></div>
+  <div class="section"><div class="cat-grid">${categories.map(catCard).join('\n')}</div></div>
+</div>`;
+  return layout({
+    title: `أقسام وظائف العمل عن بعد | ${site.name}`,
+    description: 'أقسام وظائف العمل عن بعد بالعربي: البرمجة، التصميم، التسويق، خدمة العملاء، الكتابة والترجمة، المبيعات، إدارة الأعمال، إدخال البيانات، الموارد البشرية، والتعليم.',
+    canonical: url('/categories/'),
+    content: body,
+    active: 'categories',
+    jsonLd: [breadcrumbLd([['/', 'الرئيسية'], ['/categories/', 'الأقسام']])],
+  });
+}
+
+function categoryPage(c) {
+  const list = open.filter((j) => j.category === c.slug);
+  const others = categories.filter((x) => x.slug !== c.slug && countIn(x.slug) > 0).slice(0, 4);
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [null, c.name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>وظائف ${esc(c.name)} عن بعد</h1>
+    <p>${esc(c.intro)}</p>
+    <div class="filters">
+      <a class="filter" href="/jobs/">كل الوظائف</a>
+      ${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter${x.slug === c.slug ? ' is-active' : ''}" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}
+    </div>
+  </div>
+  <p class="count-line">${list.length ? `${list.length} ${list.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
+  ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
+    : `<div class="empty"><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
+      <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
+  ${others.length ? `<div class="section"><div class="section-head"><div><div class="label">أقسام أخرى</div><h2>جرّب مجالاً قريباً</h2></div></div>
+  <div class="cat-grid">${others.map(catCard).join('\n')}</div></div>` : ''}
+</div>`;
+  return layout({
+    title: `وظائف ${c.name} عن بعد بالعربي | ${site.name}`,
+    description: `${c.intro}`.slice(0, 158),
+    canonical: url(`/categories/${c.slug}/`),
+    content: body,
+    active: 'categories',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name: `وظائف ${c.name} عن بعد`, url: url(`/categories/${c.slug}/`), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [`/categories/${c.slug}/`, c.name]]),
+    ],
+  });
+}
+
+/* ---------------- countries ---------------- */
+function countriesPage() {
+  const built = countries.filter((c) => c.built);
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], [null, 'الدول']])}
+<div class="wrap">
+  <div class="page-head"><h1>وظائف عن بعد حسب الدولة</h1><p>كل دولة لها ظروفها: بعض الشركات تقبل التقديم من أي مكان، وبعضها يشترط الإقامة أو حساباً بنكياً محلياً. اختر دولتك لترى الوظائف التي تقبل التقديم منها.</p></div>
+  <div class="section"><div class="cat-grid">
+    ${built.map((c) => `<a class="cat-card" href="/countries/${c.slug}/"><span class="cat-icon">${icon('pin')}</span><b>${esc(c.name)}</b><span>${jobsForCountry(c.slug).length} وظيفة تقبل التقديم</span></a>`).join('\n')}
+  </div></div>
+</div>`;
+  return layout({
+    title: `وظائف عن بعد حسب الدولة | ${site.name}`,
+    description: 'وظائف العمل عن بعد التي تقبل التقديم من مصر والسعودية والإمارات والأردن والمغرب والجزائر، وأي مكان في العالم.',
+    canonical: url('/countries/'),
+    content: body,
+    active: 'countries',
+    jsonLd: [breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول']])],
+  });
+}
+
+function countryPage(c) {
+  const list = jobsForCountry(c.slug);
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, c.name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>وظائف عن بعد تقبل التقديم من ${esc(c.name)}</h1>
+    <p>${esc(c.intro)}</p>
+    <div class="filters">
+      <a class="filter is-active" href="/countries/${c.slug}/">${esc(c.name)}</a>
+      ${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
+    </div>
+  </div>
+  <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان</p>
+  <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+</div>`;
+  return layout({
+    title: `وظائف عن بعد من ${c.name} (${list.length} وظيفة) | ${site.name}`,
+    description: `${c.intro}`.slice(0, 158),
+    canonical: url(`/countries/${c.slug}/`),
+    content: body,
+    active: 'countries',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد تقبل التقديم من ${c.name}`, url: url(`/countries/${c.slug}/`), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول'], [`/countries/${c.slug}/`, c.name]]),
+    ],
+  });
+}
+
+function levelPage(l) {
+  const list = jobsForLevel(l.key);
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [null, l.name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>وظائف عن بعد ${esc(l.name)}</h1>
+    <p>${esc(l.desc)}. مستوى الخبرة على كل وظيفة تقديرنا بناءً على المتطلبات المكتوبة في الإعلان الأصلي، وليس تصنيفاً رسمياً من الشركة، فراجع الإعلان نفسه دائماً.</p>
+    <div class="filters">
+      <a class="filter" href="/jobs/">كل الوظائف</a>
+      ${levels.filter((x) => jobsForLevel(x.key).length > 0).map((x) => `<a class="filter${x.key === l.key ? ' is-active' : ''}" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
+    </div>
+  </div>
+  <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'}</p>
+  <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+</div>`;
+  return layout({
+    title: `وظائف عن بعد ${l.name} (${list.length}) | ${site.name}`,
+    description: `${l.desc}. ${list.length} وظيفة مفتوحة الآن مع رابط التقديم الأصلي وملخص عربي لكل وظيفة.`,
+    canonical: url(`/levels/${l.slug}/`),
+    content: body,
+    active: 'jobs',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد ${l.name}`, url: url(`/levels/${l.slug}/`), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/levels/${l.slug}/`, l.name]]),
+    ],
+  });
+}
+
+/* ---------------- static pages ---------------- */
+function docPage({ slug, title, description, html, active = '' }) {
+  const body = `
+${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
+<div class="wrap"><div class="doc">
+  <h1>${esc(title)}</h1>
+  <p class="updated">آخر تحديث: ${fmtDate(TODAY)}</p>
+  ${html}
+</div></div>`;
+  return layout({
+    title: `${title} | ${site.name}`,
+    description,
+    canonical: url(`/${slug}/`),
+    content: body,
+    active,
+    jsonLd: [breadcrumbLd([['/', 'الرئيسية'], [`/${slug}/`, title]])],
+  });
+}
+
+const aboutHtml = `
+<p>${esc(site.name)} موقع عربي يجمع وظائف العمل عن بعد التي تقبل التقديم من الدول العربية أو من أي مكان في العالم، ويكتب لكل وظيفة صفحة بالعربي بدل نسخ الإعلان الأصلي.</p>
+<h2>مين بيكتب الموقع</h2>
+<div class="author-box">
+  <span class="logo" data-tone="2" aria-hidden="true">${esc((site.authorName || site.name)[0])}</span>
+  <div>
+    <b>${esc(site.authorName || site.ownerName)}</b>
+    <p>${esc(site.authorBio || 'أكتب صفحات الوظائف على الموقع: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي.')}</p>
+  </div>
+</div>
+<h2>إزاي بنختار الوظائف</h2>
+<ul>
+  <li>نجيب الإعلانات من صفحات التوظيف الرسمية للشركات (مثل Lever وGreenhouse وWorkable وAshby) ومن منصات توظيف معروفة.</li>
+  <li>نفتح رابط التقديم ونتأكد أن الإعلان موجود فعلاً ولم يُحذف.</li>
+  <li>نقرأ الإعلان ونكتب له ملخصاً ومهام ومتطلبات ومستوى خبرة تقديرياً بالعربي.</li>
+  <li>نذكر المصدر وتاريخ النشر وتاريخ آخر مراجعة في كل صفحة.</li>
+</ul>
+<h2>إحنا مش شركة توظيف</h2>
+<p>الموقع لا يوظّف ولا يتوسط ولا يطلب مالاً من الباحثين عن عمل، ولا يضمن القبول في أي وظيفة. التقديم يتم على موقع الشركة، وهي المرجع الرسمي في الشروط والراتب.</p>
+<h2>الأخطاء والتصحيح</h2>
+<p>لو لقيت معلومة غلط في ملخص، أو رابط لا يعمل، أو إعلاناً أُغلق، استخدم زر الإبلاغ في صفحة الوظيفة أو <a href="/contact/">صفحة التواصل</a>. نصحح أو نحذف، والأولوية دائماً للإعلان الأصلي.</p>
+<h2>الشفافية</h2>
+<p>لا نأخذ أموالاً مقابل ترتيب الوظائف أو إخفائها. الوظائف المميزة اختيار تحريري، ولسنا مدفوعين له. تفاصيل طريقة التحقق في صفحة <a href="/trust/">كيف نتحقق من الوظائف</a>.</p>`;
+
+const trustHtml = `
+<p>هذه الصفحة تشرح بالضبط ما نفحصه قبل نشر أي وظيفة، وما لا نستطيع التحقق منه، حتى تعرف ما الذي تعتمد عليه.</p>
+<h2>ما نفحصه فعلاً</h2>
+<ul>
+  <li><b>رابط التقديم:</b> نفتح الرابط ونتأكد أنه يعمل ويؤدي إلى إعلان الوظيفة نفسه، لا إلى صفحة عامة.</li>
+  <li><b>مصدر الإعلان:</b> ننشر فقط إعلانات من صفحات توظيف الشركات أو منصات توظيف معروفة، ونذكر المصدر في الصفحة.</li>
+  <li><b>وضوح الإعلان:</b> الإعلان لازم يذكر مهام ومتطلبات حقيقية. الإعلانات الغامضة أو التي تطلب رسوماً لا ننشرها.</li>
+  <li><b>الدول المؤهلة:</b> نذكر الدولة أو الدول المكتوبة في الإعلان، ومن أي مكان لو كان الإعلان مفتوحاً عالمياً.</li>
+  <li><b>المراجعة الدورية:</b> نعيد فحص الروابط، ولو الإعلان اتقفل بنشيله من القوائم ونكتب على صفحته أنه مغلق.</li>
+</ul>
+<h2>ما لا نضمنه</h2>
+<ul>
+  <li>لا نضمن أن الشركة سترد أو توظفك.</li>
+  <li>لا نتحقق من داخل الشركة ولا من نواياها بعد النشر.</li>
+  <li>لا نضمن دقة الراتب أو الشروط، فهي من الإعلان الأصلي وقد تتغير.</li>
+  <li>مستوى الخبرة على كل وظيفة تقدير تحريري بناءً على نص الإعلان، وليس تصنيفاً رسمياً.</li>
+</ul>
+<h2>لو لقيت إعلاناً مشبوهاً</h2>
+<p>استخدم زر <b>أبلغ عن هذا الإعلان</b> في صفحة الوظيفة. أبلغنا فوراً إذا طلبت منك الشركة فلوساً أو بيانات بنكية أو رسوماً للتدريب، أو لو كان الرابط لا يعمل. نراجع البلاغ ونحذف الإعلان إن ثبت خطؤه.</p>
+<h2>إعلانات مغلقة</h2>
+<p>لا نترك إعلاناً منتهياً في القوائم أو في خريطة الموقع. صفحة الإعلان المغلق تبقى للوصول من الروابط القديمة، لكنها تُوسم بأنها مغلقة، وتُحذف منها بيانات الوظيفة المنظمة، وتُستبعد من الفهرسة.</p>
+<h2>المال</h2>
+<p>لا نطلب ولا نقبل مالاً من الباحثين عن عمل. لا رسوم تقديم، ولا رسوم تسجيل، ولا وسطاء.</p>`;
+
+const contactHtml = site.contactEmail
+  ? `<p>لأي استفسار، أو لإرسال وظيفة عن بعد تريد نشرها، أو للإبلاغ عن إعلان لا يعمل، راسلنا على:</p>
+<p class="contact-mail"><a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>
+<h2>لو بتبلغ عن إعلان</h2>
+<ul><li>رابط صفحة الوظيفة على موقعنا أو رابط الإعلان الأصلي.</li><li>سبب الإبلاغ: الرابط لا يعمل، الإعلان أُغلق، طلب رسوم، أو معلومات غلط.</li></ul>
+<h2>لو بتبعت وظيفة</h2>
+<ul><li>رابط الإعلان الأصلي على صفحة توظيف الشركة.</li><li>اسم الشركة ونوع التعاقد.</li><li>الدول المسموح لها بالتقديم، وهل تقبل مصر.</li></ul>
+<p>نراجع كل طلب قبل النشر، والنشر مجاني ولا يأخذ منك أي بيانات دفع.</p>`
+  : `<p class="notice">بريد الموقع قيد التجهيز وسيُضاف هنا قبل الإطلاق. حالياً أي ملاحظة أو إبلاغ يمكن إرساله عبر القناة التي عرفت منها الموقع.</p>
+<h2>لو بتبلغ عن إعلان</h2>
+<ul><li>رابط صفحة الوظيفة على موقعنا أو رابط الإعلان الأصلي.</li><li>سبب الإبلاغ: الرابط لا يعمل، الإعلان أُغلق، طلب رسوم، أو معلومات غلط.</li></ul>
+<h2>لو بتبعت وظيفة</h2>
+<ul><li>رابط الإعلان الأصلي على صفحة توظيف الشركة.</li><li>اسم الشركة ونوع التعاقد.</li><li>الدول المسموح لها بالتقديم، وهل تقبل مصر.</li></ul>
+<p>نراجع كل طلب قبل النشر، والنشر مجاني.</p>`;
+
+const privacyHtml = `
+<p>هذه الصفحة توضح البيانات التي يتعامل معها ${esc(site.name)} وكيف، وأي خدمات خارجية قد تعمل على الموقع.</p>
+<h2>لا حسابات ولا تسجيل</h2>
+<p>الموقع لا يطلب إنشاء حساب، ولا يطلب اسماً أو بريداً أو رقم هاتف لتصفح الوظائف. لا تعليقات ولا نماذج تسجيل ولا رفع سيرة ذاتية.</p>
+<h2>بيانات فنية</h2>
+<p>مثل أي موقع، يمر الطلب عبر مزوّد الاستضافة الذي قد يسجل بيانات فنية أساسية (عنوان IP، نوع المتصفح، الصفحة المطلوبة) لأغراض التشغيل والأمان. لا نستخدم هذه البيانات لتعريف الأشخاص.</p>
+<h2>ملفات تعريف الارتباط والإعلانات</h2>
+<p>لا نضع ملفات تعريف ارتباط خاصة بنا. قد نعرض إعلانات من شبكات إعلانية مثل <b>Google AdSense</b> لتغطية تكلفة تشغيل الموقع، وهذه الشبكات تعمل بسياساتها الخاصة:</p>
+<ul>
+  <li>قد يستخدم مزوّدو الطرف الثالث، ومنهم Google، ملفات تعريف ارتباط لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع أو مواقع أخرى.</li>
+  <li>استخدام Google لملف تعريف ارتباط الإعلانات (DoubleClick) يمكّنها وشركاءها من عرض إعلانات لك بناءً على زيارتك لموقعنا و/أو مواقع أخرى على الإنترنت.</li>
+  <li>يمكنك إيقاف الإعلانات المخصصة من إعدادات إعلانات Google على الرابط <a href="https://www.google.com/settings/ads" target="_blank" rel="nofollow noopener">google.com/settings/ads</a>، أو إيقاف ملفات تعريف الارتباط لبعض مزوّدي الطرف الثالث من <a href="https://www.aboutads.info/choices/" target="_blank" rel="nofollow noopener">aboutads.info</a>.</li>
+  <li>لمزيد من التفاصيل راجع <a href="https://policies.google.com/technologies/ads" target="_blank" rel="nofollow noopener">سياسة Google للإعلانات</a>.</li>
+  <li>لا نتحكم في ملفات تعريف الارتباط التي تضعها شبكات الإعلانات، ولا في البيانات التي تجمعها.</li>
+</ul>
+<h2>التحليلات</h2>
+<p>لا نستخدم حالياً أدوات تحليل زيارات. لو أضفنا أداة تحليل لاحقاً سنحدّث هذه الصفحة قبل تفعيلها.</p>
+<h2>الخطوط والملفات</h2>
+<p>خطوط الموقع مستضافة عندنا ولا تُحمَّل من خوادم خارجية، فلا يُرسل عنوان IP الخاص بك إلى جهة أخرى أثناء تحميل الخطوط.</p>
+<h2>الروابط الخارجية</h2>
+<p>كل وظيفة تحتوي رابطاً لموقع الشركة أو منصة التوظيف. عند الضغط عليه تنتقل إلى موقع خارجي له سياسة خصوصية مستقلة، ولا نتحكم في محتواه أو بياناته.</p>
+<h2>حقوقك</h2>
+<p>لو راسلتنا بالبريد نحتفظ بالرسالة للرد فقط، ويمكنك طلب حذفها في أي وقت. لو كنت في الاتحاد الأوروبي أو المملكة المتحدة، يمكنك الاعتراض على الإعلانات المخصصة من روابط الإيقاف أعلاه.</p>
+<h2>التغييرات</h2>
+<p>قد نحدّث هذه الصفحة، ويسري التحديث من تاريخ نشره عليها.</p>`;
+
+const termsHtml = `
+<p>باستخدامك ${esc(site.name)} فإنك توافق على الشروط التالية.</p>
+<h2>طبيعة الموقع</h2>
+<p>الموقع ينشر إعلانات وظائف عن بعد جمعناها من مصادر عامة، ويكتب لها ملخصاً بالعربي. لسنا طرفاً في عملية التوظيف ولا وكيلاً عن أي شركة، ولا نتحمل مسؤولية قرارات الشركات أو ردها أو عدم ردها.</p>
+<h2>دقة المعلومات</h2>
+<p>نتأكد أن الإعلان مفتوح وأن الرابط يعمل وقت المراجعة المذكورة في الصفحة، لكن الإعلانات تتغير. المرجع الرسمي دائماً هو الإعلان الأصلي على موقع الشركة، ويجب قراءته كاملاً قبل التقديم.</p>
+<h2>محتوى الملخصات</h2>
+<p>الملخصات والمتطلبات المكتوبة بالعربي من إعداد الموقع، وهي شرح وليست ترجمة رسمية للإعلان. النصوص الأصلية وشعارات الشركات مملوكة لأصحابها، وتُستخدم هنا للتعريف فقط.</p>
+<h2>ما لا نضمنه</h2>
+<ul>
+  <li>لا نضمن القبول في أي وظيفة.</li>
+  <li>لا نضمن استمرار أي إعلان مفتوحاً.</li>
+  <li>لا نتحمل مسؤولية أي خسارة ناتجة عن الاعتماد على معلومات الموقع بدل الإعلان الأصلي.</li>
+</ul>
+<h2>الاستخدام المسموح</h2>
+<p>يمكنك تصفح الموقع ومشاركة روابط الصفحات. لا يجوز نسخ محتوى الموقع العربي أو إعادة نشره كما هو، ولا استخدام أدوات آلية لسحب بيانات الموقع بشكل مكثف.</p>
+<h2>الإعلانات</h2>
+<p>قد يعرض الموقع إعلانات من شبكات خارجية. لا علاقة لنا بمحتوى الإعلانات أو بالمنتجات المعلن عنها، وتفاصيل ملفات تعريف الارتباط في <a href="/privacy/">سياسة الخصوصية</a>.</p>
+<h2>الملكية</h2>
+<p>تصميم الموقع ونصوصه العربية مملوكة لـ ${esc(site.name)}. أسماء الشركات وشعاراتها مملوكة لأصحابها.</p>
+<h2>تعديل الشروط</h2>
+<p>قد نحدّث هذه الشروط، ويسري التحديث من تاريخ نشره على هذه الصفحة.</p>`;
+
+/* ---------------- feed / sitemap / robots ---------------- */
+function feed() {
+  const items = open.slice(0, 25).map((j) => `<item>
+  <title>${esc(j.titleAr)} — ${esc(j.company)}</title>
+  <link>${url(`/jobs/${j.slug}/`)}</link>
+  <guid isPermaLink="true">${url(`/jobs/${j.slug}/`)}</guid>
+  <pubDate>${new Date(j.datePosted + 'T09:00:00Z').toUTCString()}</pubDate>
+  <description>${esc(j.summary)}</description>
+</item>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>${esc(site.name)}</title>
+<link>${site.baseUrl}/</link>
+<description>${esc(site.description)}</description>
+<language>ar</language>
+<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items}
+</channel></rss>`;
+}
+
+function sitemap() {
+  const urls = [
+    ['/', TODAY, '1.0'], ['/jobs/', TODAY, '0.9'], ['/categories/', TODAY, '0.7'], ['/countries/', TODAY, '0.7'],
+    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/categories/${c.slug}/`, TODAY, '0.7']),
+    ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, TODAY, '0.6']),
+    ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, TODAY, '0.6']),
+    ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ['/about/', TODAY, '0.4'], ['/trust/', TODAY, '0.5'], ['/contact/', TODAY, '0.3'],
+    ['/privacy/', TODAY, '0.2'], ['/terms/', TODAY, '0.2'],
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([p, lm, pr]) => `  <url><loc>${url(p)}</loc><lastmod>${lm}</lastmod><priority>${pr}</priority></url>`).join('\n')}
+</urlset>`;
+}
+
+/* ---------------- build ---------------- */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+
+const write = (rel, html) => {
+  const p = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+};
+
+write('index.html', homePage());
+write('jobs/index.html', jobsIndexPage());
+for (const j of jobs) write(`jobs/${j.slug}/index.html`, jobPage(j));
+write('categories/index.html', categoriesPage());
+for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
+write('countries/index.html', countriesPage());
+for (const c of countries.filter((x) => x.built)) write(`countries/${c.slug}/index.html`, countryPage(c));
+for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`levels/${l.slug}/index.html`, levelPage(l));
+write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`من يكتب ${site.name}، وكيف نختار الوظائف ونكتبها بالعربي، وسياسة التصحيح.`, html: aboutHtml, active:'about' }));
+write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'ما نفحصه قبل نشر أي وظيفة، وما لا نضمنه، وكيف تبلغ عن إعلان مشبوه.', html: trustHtml }));
+write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل ${site.name} لإرسال وظيفة عن بعد أو للإبلاغ عن إعلان لا يعمل.`, html: contactHtml }));
+write('privacy/index.html', docPage({ slug:'privacy', title:'سياسة الخصوصية', description:'البيانات التي يتعامل معها الموقع، وملفات تعريف الارتباط، وسياسة إعلانات Google.', html: privacyHtml }));
+write('terms/index.html', docPage({ slug:'terms', title:'شروط الاستخدام', description:`شروط استخدام ${site.name} وحدود مسؤوليتنا.`, html: termsHtml }));
+write('404.html', layout({
+  title: `الصفحة غير موجودة | ${site.name}`,
+  description: 'الصفحة التي تبحث عنها غير موجودة.',
+  canonical: url('/404.html'), noindex: true,
+  content: `<div class="wrap"><div class="doc"><h1>الصفحة غير موجودة</h1><p>يمكن الرابط قديم أو الوظيفة اتشالت. جرّب من هنا:</p><p><a href="/jobs/">كل الوظائف</a> · <a href="/categories/">الأقسام</a> · <a href="/">الرئيسية</a></p></div></div>`,
+}));
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
+fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());
+if (site.adsense && site.adsense.publisherId) {
+  fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${site.adsense.publisherId.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
+}
+const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length;
+console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);

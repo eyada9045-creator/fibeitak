@@ -1,0 +1,125 @@
+/* مقصد — progressive enhancement: menu + job filters */
+(function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var mobile = document.getElementById('mobileNav');
+  if (toggle && mobile) {
+    toggle.addEventListener('click', function () {
+      var open = mobile.getAttribute('data-open') === 'true';
+      mobile.setAttribute('data-open', open ? 'false' : 'true');
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  }
+
+  var grid = document.getElementById('jobGrid');
+  if (!grid) return;
+  var form = document.getElementById('filterForm');
+  var countLine = document.getElementById('countLine');
+  var empty = document.getElementById('emptyState');
+  var items = Array.prototype.slice.call(grid.querySelectorAll('.job-item'));
+  var total = items.length;
+  var params = new URLSearchParams(location.search);
+  var state = {
+    q: params.get('q') || '',
+    cat: params.get('cat') || '',
+    country: params.get('country') || '',
+    level: params.get('level') || '',
+    type: params.get('type') || '',
+    salary: params.get('salary') === '1',
+    fresh: params.get('fresh') === '1'
+  };
+
+  var norm = function (s) {
+    return (s || '').toString().toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+  };
+  var freshCutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+
+  function apply() {
+    var terms = norm(state.q).split(/\s+/).filter(Boolean);
+    var shown = 0;
+    items.forEach(function (el) {
+      var ok = true;
+      if (state.cat && el.dataset.cat !== state.cat) ok = false;
+      if (ok && state.level && el.dataset.level !== state.level) ok = false;
+      if (ok && state.type && el.dataset.type !== state.type) ok = false;
+      if (ok && state.salary && el.dataset.salary !== '1') ok = false;
+      if (ok && state.fresh && el.dataset.date < freshCutoff) ok = false;
+      if (ok && state.country) {
+        var list = (el.dataset.country || '').split(' ');
+        if (state.country === 'worldwide') { if (list.indexOf('worldwide') === -1) ok = false; }
+        else if (list.indexOf(state.country) === -1 && list.indexOf('worldwide') === -1) ok = false;
+      }
+      if (ok && terms.length) {
+        var hay = norm(el.dataset.search);
+        ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      }
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (countLine) countLine.textContent = shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة';
+    if (empty) empty.hidden = shown !== 0;
+    grid.hidden = shown === 0;
+    syncUrl();
+    syncControls();
+  }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    ['cat', 'country', 'level', 'type'].forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+    if (state.salary) p.set('salary', '1');
+    if (state.fresh) p.set('fresh', '1');
+    var qs = p.toString();
+    history.replaceState(null, '', qs ? '/jobs/?' + qs : '/jobs/');
+  }
+
+  function syncControls() {
+    if (!form) return;
+    var map = { cat: 'f-cat', country: 'f-country', level: 'f-level', type: 'f-type' };
+    Object.keys(map).forEach(function (k) {
+      var el = document.getElementById(map[k]);
+      if (el) el.value = state[k];
+    });
+    var qEl = document.getElementById('f-q');
+    if (qEl && qEl.value !== state.q) qEl.value = state.q;
+    Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) {
+      btn.setAttribute('aria-pressed', state[btn.dataset.toggle] ? 'true' : 'false');
+    });
+  }
+
+  var filtersToggle = document.getElementById('filtersToggle');
+  var filterFields = document.getElementById('filterFields');
+  if (filtersToggle && filterFields) {
+    filtersToggle.addEventListener('click', function () {
+      var open = filterFields.getAttribute('data-open') === 'true';
+      filterFields.setAttribute('data-open', open ? 'false' : 'true');
+      filtersToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    if (state.cat || state.country || state.level || state.type || state.salary || state.fresh) {
+      filterFields.setAttribute('data-open', 'true');
+      filtersToggle.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.id === 'f-q') state.q = t.value;
+      else if (t.name && t.name in state) state[t.name] = t.value;
+      apply();
+    });
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name && t.name in state) { state[t.name] = t.value; apply(); }
+    });
+    Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) {
+      btn.addEventListener('click', function () {
+        state[btn.dataset.toggle] = !state[btn.dataset.toggle];
+        apply();
+      });
+    });
+  }
+  apply();
+})();

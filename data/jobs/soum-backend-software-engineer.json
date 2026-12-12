@@ -1,0 +1,60 @@
+{
+  "slug": "soum-backend-software-engineer",
+  "titleAr": "مهندس برمجيات Backend",
+  "titleEn": "Backend Software Engineer",
+  "company": "Soum",
+  "companyUrl": "https://soum.sa",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "مصر — عن بعد",
+  "countries": [
+    "Egypt"
+  ],
+  "datePosted": "2026-10-26",
+  "validThrough": null,
+  "salary": null,
+  "benefits": [
+    "عمل عن بعد بدوام كامل"
+  ],
+  "applyUrl": "https://jobs.lever.co/soum/8421b799-704a-4c9f-8c24-2c63ca4f6f65",
+  "sourceName": "Soum on Lever",
+  "sourceUrl": "https://jobs.lever.co/soum",
+  "verifiedOn": "2026-12-12",
+  "status": "open",
+  "addedOn": "2026-12-12",
+  "lastReviewed": "2026-12-12",
+  "featured": false,
+  "level": "mid",
+  "levelText": "خبرة عملية في بناء خدمات خلفية بلغة واحدة على الأقل",
+  "skills": [
+    "لغة خلفية (Node/Python/PHP أو ما يعادلها)",
+    "تصميم APIs",
+    "قواعد بيانات",
+    "عمل مع فريق منتج"
+  ],
+  "summary": "بناء وتطوير خدمات السوق الإلكتروني خلف الكواليس: واجهات برمجية، تكامل مع أنظمة الدفع والشحن، وأداء يتحمل نمو عدد المستخدمين في السوق السعودي والخليجي.",
+  "responsibilities": [
+    "تطوير خدمات وواجهات برمجية تخدم تطبيق السوق.",
+    "تصميم قواعد بيانات وتحسين أداء الاستعلامات.",
+    "مراجعة الكود والعمل مع فريق المنتج على المتطلبات.",
+    "متابعة الأخطاء في بيئة الإنتاج وإصلاحها."
+  ],
+  "requirements": [
+    "خبرة عملية في تطوير خدمات خلفية بلغة إنتاجية.",
+    "فهم لتصميم APIs وقواعد البيانات العلائقية.",
+    "قدرة على العمل بتوقيت السعودية من الأحد للخميس.",
+    "إنجليزية كافية للعمل مع فريق تقني."
+  ],
+  "niceToHave": [
+    "خبرة في أسواق إلكترونية أو أنظمة دفع."
+  ],
+  "suits": "مناسبة لمطور لديه خبرة سنة إلى ثلاث سنوات ويريد العمل في منتج حقيقي بسرعة نمو عالية. الشركة سعودية والفريق موزع، والمواعيد بتوقيت السعودية.",
+  "tags": [
+    "مصر",
+    "برمجة",
+    "دوام كامل"
+  ],
+  "companySlug": null,
+  "scope": "country"
+}

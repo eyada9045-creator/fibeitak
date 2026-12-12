@@ -1,0 +1,86 @@
+{
+  "slug": "fluence-full-stack-developer",
+  "titleAr": "مطور Full-Stack",
+  "titleEn": "Full-Stack Developer",
+  "company": "Fluence International",
+  "companyUrl": "https://www.fluenceinternational.com",
+  "category": "development",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "locationAr": "عن بعد — من أي مكان في العالم",
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco",
+    "Algeria",
+    "Tunisia",
+    "Qatar",
+    "Kuwait",
+    "Oman",
+    "Bahrain",
+    "Lebanon",
+    "Iraq",
+    "Libya",
+    "Sudan",
+    "Yemen",
+    "Palestine",
+    "Syria"
+  ],
+  "datePosted": "2026-11-29",
+  "validThrough": null,
+  "salaryAr": null,
+  "applyUrl": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+  "sourceName": "Remotive",
+  "sourceUrl": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+  "verifiedOn": "2026-12-12",
+  "summary": "بناء وصيانة تطبيقات ويب لمنتجات B2B تُستخدم في الصحة النفسية والعلاج: واجهات React وNext.js وباك إند على AWS، مع تركيز واضح على الأمان والخصوصية وتوثيق الكود.",
+  "responsibilities": [
+    "بناء تطبيقات ويب كاملة بـ React وNext.js.",
+    "تصميم APIs وبنية خلفية على AWS.",
+    "تنفيذ مصادقة وصلاحيات دقيقة للمستخدمين.",
+    "كتابة كود موثق وتصميم نماذج بيانات تحفظ الخصوصية."
+  ],
+  "requirements": [
+    "خبرة عملية في React وNext.js.",
+    "خبرة في بناء APIs وقواعد بيانات.",
+    "معرفة بخدمات AWS.",
+    "وعي بأمن التطبيقات والصلاحيات."
+  ],
+  "niceToHave": [
+    "خبرة في AWS Bedrock أو CloudTrail.",
+    "عمل سابق على بيانات صحية حساسة."
+  ],
+  "suits": "مناسبة لمطور لديه مشاريع حقيقية في React وNext.js ويريد عقداً عن بعد مع فريق صغير. فريق تقني صغير يعني مسؤولية أوسع وتعلماً أسرع.",
+  "tags": [
+    "برمجة",
+    "عالمي",
+    "React"
+  ],
+  "level": "mid",
+  "levelText": "خبرة عملية في React وNext.js وبناء APIs",
+  "featured": false,
+  "skills": [
+    "React وNext.js",
+    "APIs وقواعد بيانات",
+    "AWS",
+    "أمن التطبيقات والصلاحيات"
+  ],
+  "benefits": [
+    "راتب معلن في الإعلان",
+    "فريق صغير ومسؤولية أوسع"
+  ],
+  "salary": {
+    "min": 3500,
+    "max": 5000,
+    "currency": "USD",
+    "period": "MONTH",
+    "text": "3,500 – 5,000 دولار شهرياً"
+  },
+  "status": "open",
+  "addedOn": "2026-12-12",
+  "lastReviewed": "2026-12-12",
+  "companySlug": null,
+  "scope": "worldwide"
+}
