@@ -1,5 +1,40 @@
-/* مقصد — progressive enhancement: menu + job filters */
 (function () {
+  /* ---------- theme ---------- */
+  var KEY = 'fibeitak-theme';
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function stored() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch (e) { return null; }
+  }
+  function paint(theme, persist) {
+    root.setAttribute('data-theme', theme);
+    if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C1216' : '#0A6B54');
+    if (btn) {
+      var label = theme === 'dark' ? 'تبديل إلى الوضع النهاري' : 'تبديل إلى الوضع الليلي';
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+  }
+  paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  if (btn) {
+    btn.addEventListener('click', function () {
+      paint(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+  if (mq) {
+    var onSystem = function (e) { if (!stored()) paint(e.matches ? 'dark' : 'light', false); };
+    if (mq.addEventListener) mq.addEventListener('change', onSystem);
+    else if (mq.addListener) mq.addListener(onSystem);
+  }
+
   var toggle = document.querySelector('.menu-toggle');
   var mobile = document.getElementById('mobileNav');
   if (toggle && mobile) {

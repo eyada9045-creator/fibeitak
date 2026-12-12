@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * أداة إدارة مقصد (محلية، بدون سيرفر وبدون كلمات مرور)
+ * أداة إدارة في بيتك (محلية، بدون سيرفر وبدون كلمات مرور)
  * الاستخدام:
  *   node admin/admin.mjs list [--all]
  *   node admin/admin.mjs new --slug my-job
@@ -125,7 +125,7 @@ switch (cmd) {
     process.exit(problems.length ? 1 : 0);
   }
   default:
-    console.log(`أداة إدارة مقصد
+    console.log(`أداة إدارة في بيتك
 
   list [--all]                 قائمة الوظائف وحالة كل واحدة
   new --slug <slug>            إنشاء مسودة جديدة من القالب

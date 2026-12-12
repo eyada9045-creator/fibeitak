@@ -1,5 +1,8 @@
-/* شغل ريموت — stylesheet */
+/* في بيتك — stylesheet */
+/* Theme tokens. Light is the base palette; dark is applied either by [data-theme="dark"]
+   (set by the inline script in <head>) or, with JS off, by the system preference. */
 :root{
+  color-scheme:light;
   --bg:#FAFAF7;
   --surface:#FFFFFF;
   --surface-2:#F3F4F0;
@@ -13,17 +16,27 @@
   --accent-soft:#E8F3EE;
   --gold:#9A6B12;
   --gold-soft:#FBF0D9;
+  --on-accent:#FFFFFF;
   --radius:16px;
   --radius-sm:10px;
   --shadow:0 1px 2px rgba(16,26,34,.04),0 8px 24px -16px rgba(16,26,34,.18);
   --wrap:1120px;
   --font:'Plex Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
 }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0C1216;--surface:#121A20;--surface-2:#18222A;--ink:#EEF2F4;--ink-2:#DCE4E8;
+  --muted:#9AA7B1;--line:#243038;--line-strong:#31404A;--accent:#3ECFA8;--accent-ink:#7BE3C6;
+  --accent-soft:#123029;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#06231C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.8);
+}
+/* keep in sync with the block above: no-JS fallback */
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme]){
+    color-scheme:dark;
     --bg:#0C1216;--surface:#121A20;--surface-2:#18222A;--ink:#EEF2F4;--ink-2:#DCE4E8;
     --muted:#9AA7B1;--line:#243038;--line-strong:#31404A;--accent:#3ECFA8;--accent-ink:#7BE3C6;
-    --accent-soft:#123029;--gold:#E2B563;--gold-soft:#2A2415;
+    --accent-soft:#123029;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#06231C;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.8);
   }
 }
@@ -51,7 +64,7 @@ button{font:inherit;cursor:pointer}
 .header-inner{display:flex;align-items:center;gap:14px;min-height:66px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
-.brand-mark svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark svg{width:19px;height:19px;stroke:var(--on-accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1.2;margin-top:-2px}
 .nav{display:none;gap:4px;margin-inline-start:auto;align-items:center}
 .nav a{padding:8px 12px;border-radius:9px;font-size:15px;color:var(--ink-2);font-weight:500}
@@ -65,6 +78,15 @@ button{font:inherit;cursor:pointer}
 .menu-toggle{margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;place-items:center}
 .menu-toggle svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round}
 @media (min-width:860px){.menu-toggle{display:none}}
+.header-tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:0 0 auto}
+.header-tools .menu-toggle{margin-inline-start:0}
+@media (min-width:860px){.header-tools{margin-inline-start:14px}}
+.theme-toggle{background:none;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
+.theme-toggle:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.theme-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .ic-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .ic-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .ic-sun{display:block}
 .mobile-nav{display:none;border-bottom:1px solid var(--line);background:var(--surface)}
 .mobile-nav[data-open="true"]{display:block}
 .mobile-nav a{display:block;padding:12px 20px;border-bottom:1px solid var(--line);font-weight:500}
@@ -73,7 +95,7 @@ button{font:inherit;cursor:pointer}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:11px 18px;font-weight:600;font-size:15px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
 .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn-primary{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
 .btn-primary:hover{background:var(--accent-ink);transform:translateY(-1px)}
 .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -122,6 +144,9 @@ button{font:inherit;cursor:pointer}
 .logo[data-tone="2"]{background:var(--gold-soft);color:var(--gold)}
 .logo[data-tone="3"]{background:#FDEDE8;color:#A4442A}
 .logo[data-tone="4"]{background:#E9F1FA;color:#2A5C8F}
+:root[data-theme="dark"] .logo[data-tone="1"]{background:#1E2440;color:#AFBBF0}
+:root[data-theme="dark"] .logo[data-tone="3"]{background:#3A2019;color:#F2A992}
+:root[data-theme="dark"] .logo[data-tone="4"]{background:#12283C;color:#9AC4EC}
 .job-card h3{font-size:16.5px;line-height:1.6;font-weight:600;margin-top:2px}
 .job-card h3 a{position:absolute;inset:0;border-radius:var(--radius)}
 .job-card h3 a:focus-visible{outline-offset:-2px}
@@ -191,7 +216,7 @@ button{font:inherit;cursor:pointer}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .filter{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2)}
 .filter:hover{border-color:var(--accent)}
-.filter.is-active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.filter.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .count-line{font-size:13.5px;color:var(--muted);margin:18px 0 14px}
 .empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:32px;text-align:center;color:var(--muted)}
 
@@ -253,7 +278,7 @@ button{font:inherit;cursor:pointer}
 .toggles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
 .toggle{font-size:13px;padding:8px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-2);font-weight:500}
 .toggle:hover{border-color:var(--accent)}
-.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .toggle-reset{background:none;border-style:dashed;color:var(--muted)}
 
 /* job page v2 */

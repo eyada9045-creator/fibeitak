@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * مقصد — static site builder
+ * في بيتك — static site builder
  * إضافة وظيفة: ملف JSON في data/jobs ثم: node build/build.mjs
  * تغيير اسم الموقع: data/site.json فقط.
  */
@@ -90,8 +90,10 @@ const ICONS = {
   flag:'<path d="M5 21V4M5 4h9l-1 3 1 3H5"/><path d="M5 10h8"/>',
   pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>',
+  moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
 };
-const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const icon = (k, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
 /* ---------------- layout ---------------- */
 function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website' }) {
@@ -122,6 +124,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url('/feed.xml')}">
 <link rel="preload" href="/assets/fonts/plex-ar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>html{background:#FAFAF7}html[data-theme="dark"]{background:#0C1216}</style>
+<script>(function(){var d=document.documentElement,s=null,m=false;try{s=localStorage.getItem('fibeitak-theme')}catch(e){}try{m=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:(m?'dark':'light'))})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
 ${ads}
@@ -137,7 +141,10 @@ ${ld}
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">${navHtml}</nav>
     <a class="btn btn-primary header-cta" href="/jobs/">تصفح الوظائف</a>
-    <button class="menu-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="تبديل إلى الوضع الليلي" title="تبديل إلى الوضع الليلي" aria-pressed="false">${icon('sun', 'ic-sun')}${icon('moon', 'ic-moon')}</button>
+      <button class="menu-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
+    </div>
   </div>
   <div class="mobile-nav" id="mobileNav">${navHtml}<a href="/contact/">تواصل معنا</a></div>
 </header>
