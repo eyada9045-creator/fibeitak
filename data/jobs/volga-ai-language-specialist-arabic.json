@@ -42,8 +42,8 @@
     "عمل حر",
     "لغات"
   ],
-  "level": "none",
-  "levelText": "لا تشترط خبرة، المطلوب لغة دقيقة ومرونة",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب 4 سنوات خبرة عملية على الأقل",
   "featured": false,
   "skills": [
     "نسخ صوتي",
@@ -57,5 +57,6 @@
   "addedOn": "2026-12-12",
   "lastReviewed": "2026-12-12",
   "companySlug": null,
-  "scope": "countries"
+  "scope": "countries",
+  "eligibilityNote": "الإعلان بيقبل متعاقدين من خارج أمريكا (نموذج W-8BEN) وما بيحددش دولة إقامة."
 }

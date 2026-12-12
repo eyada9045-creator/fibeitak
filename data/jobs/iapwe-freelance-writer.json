@@ -42,7 +42,7 @@
   "sourceName": "Remotive",
   "sourceUrl": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
   "verifiedOn": "2026-12-12",
-  "status": "open",
+  "status": "closed",
   "addedOn": "2026-12-12",
   "lastReviewed": "2026-12-12",
   "featured": false,
@@ -75,5 +75,6 @@
     "عمل حر"
   ],
   "companySlug": null,
-  "scope": "worldwide"
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان متاح من أي مكان في العالم، لكن مصدر الإعلان بينبّه إن الوصول لبعض المهام ممكن يتطلب دفعاً، فاتقفل."
 }

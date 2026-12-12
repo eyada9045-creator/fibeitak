@@ -1,5 +1,5 @@
 /** قواعد التحقق المشتركة بين البناء وأداة الإدارة */
-export const REQUIRED = ['slug','titleAr','titleEn','company','category','employmentType','typeAr','locationAr','countries','scope','datePosted','addedOn','lastReviewed','status','level','levelText','applyUrl','sourceName','sourceUrl','verifiedOn','summary','responsibilities','requirements','skills','suits','tags'];
+export const REQUIRED = ['slug','titleAr','titleEn','company','category','employmentType','typeAr','locationAr','countries','scope','datePosted','addedOn','lastReviewed','status','level','levelText','applyUrl','sourceName','sourceUrl','verifiedOn','summary','responsibilities','requirements','skills','suits','tags','eligibilityNote'];
 export const TYPES = ['FULL_TIME','PART_TIME','CONTRACTOR','TEMPORARY','INTERN','VOLUNTEER','PER_DIEM','OTHER'];
 export const STATUSES = ['draft','open','closed'];
 export const SCOPES = ['country','countries','region','worldwide'];
@@ -27,6 +27,8 @@ export function validateJobs(jobs, { categories = [], companies = {}, levels = [
     for (const k of ['responsibilities','requirements','skills','tags']) if (j[k] && (!Array.isArray(j[k]) || j[k].length === 0)) problems.push(`${where}: ${k} must be a non-empty array`);
     if (j.company && companies && Object.keys(companies).length && !companies[j.company]) problems.push(`${where}: company "${j.company}" is missing from data/companies.json`);
     if (typeof j.featured !== 'boolean') problems.push(`${where}: featured must be true or false`);
+    if (j.eligibilityNote && j.eligibilityNote.trim().length < 15) problems.push(`${where}: eligibilityNote must say which country or region the posting names`);
+    if (j.eligibilityNote && j.status === 'open' && /أوكرانيا|Ukraine|US only|United States only/i.test(j.eligibilityNote)) problems.push(`${where}: eligibilityNote says the posting is not open to Egypt or the Gulf, so it cannot be open`);
   }
   return problems;
 }

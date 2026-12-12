@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "مشروع حر قصير",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "تحتاج خلفية تقنية أو ترجمة تقنية",
@@ -20,7 +22,7 @@
   "addedOn": "2026-12-12",
   "lastReviewed": "2026-12-12",
   "verifiedOn": "2026-12-12",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "applyUrl": "https://jobs.lever.co/weloglobal/ce88bfaf-f0d4-4f41-a2b4-351920f841b7",
   "sourceName": "Welo Data Careers",
@@ -48,5 +50,12 @@
     "خبرة عملية في البرمجة"
   ],
   "suits": "مناسبة لمترجم عنده خلفية تقنية أو مطور عايز شغل إضافي قصير المدة. المشروع مكتوب لمصر ومدفوع، بس مدته محدودة فمش مصدر دخل ثابت، والإعلان ما بيذكرش سعر الساعة.",
-  "tags": ["ترجمة", "برمجة", "ذكاء اصطناعي", "عربي", "مشروع قصير"]
+  "tags": [
+    "ترجمة",
+    "برمجة",
+    "ذكاء اصطناعي",
+    "عربي",
+    "مشروع قصير"
+  ],
+  "eligibilityNote": "الإعلان مكتوب لمصر، لكن المشروع محدد له أسبوع بدأ في نص نوفمبر، فاتقفل."
 }
