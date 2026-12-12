@@ -90,6 +90,7 @@ const ICONS = {
   flag:'<path d="M5 21V4M5 4h9l-1 3 1 3H5"/><path d="M5 10h8"/>',
   pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  search:'<circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8l4.7 4.7"/>',
   sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>',
   moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
 };
@@ -427,6 +428,7 @@ function jobsIndexPage() {
     ${open.map(jobItem).join('\n')}
   </div>
   <div class="empty" id="emptyState" hidden>
+    <span class="empty-icon">${icon('search')}</span>
     <b>لا توجد وظيفة مطابقة لهذه الفلاتر.</b>
     <p>جرّب توسيع البحث: احذف الدولة أو مستوى الخبرة، أو <a href="/jobs/">اعرض كل الوظائف</a>.</p>
   </div>
@@ -621,7 +623,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
   </div>
   <p class="count-line">${list.length ? `${list.length} ${list.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
-    : `<div class="empty"><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
+    : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
   ${c.body && c.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>عن وظائف ${esc(c.name)} عن بعد</h2></div></div>
