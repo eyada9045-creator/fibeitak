@@ -1,8 +1,8 @@
 {
-  "name": "maqsad",
+  "name": "fibeitak",
   "version": "1.0.0",
   "private": true,
-  "description": "مقصد — موقع وظائف عمل عن بعد بالعربي (static, Cloudflare Pages)",
+  "description": "في بيتك — موقع وظائف عمل عن بعد بالعربي (static, Cloudflare Pages)",
   "scripts": {
     "build": "node build/build.mjs",
     "check": "node build/build.mjs --check",
