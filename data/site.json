@@ -1,18 +1,19 @@
 {
-  "name": "مقصد",
-  "nameEn": "Maqsad",
+  "name": "في بيتك",
+  "nameEn": "Fi Beitak",
   "tagline": "وظائف عن بعد بالعربي، مكتوبة بالعربي",
   "titlePattern": "مقصد | وظائف عن بعد",
-  "description": "مقصد موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
-  "baseUrl": "https://maqsad.pages.dev",
-  "contactEmail": null,
-  "ownerName": "فريق مقصد",
+  "description": "في بيتك موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
+  "baseUrl": "https://fibeitak.pages.dev",
+  "contactEmail": "qr.generator.contact@gmail.com",
+  "ownerName": "Eyad",
   "defaultOgAlt": "مقصد — وظائف عن بعد بالعربي",
-  "authorName": "فريق مقصد",
-  "authorBio": "نكتب صفحات الوظائف على الموقع: نقرأ الإعلان الأصلي، نتحقق من رابط التقديم، ونكتب الملخص والمتطلبات بالعربي بدل نسخ النص الإنجليزي.",
+  "authorName": "Eyad",
+  "authorBio": "أكتب صفحات الوظائف على في بيتك: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي بدل نسخ النص الإنجليزي.",
   "adsense": {
     "enabled": false,
     "publisherId": null
   },
-  "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء."
+  "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
+  "handle": "fibeitak"
 }

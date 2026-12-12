@@ -561,6 +561,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
     canonical: url(`/categories/${c.slug}/`),
     content: body,
     active: 'categories',
+    noindex: list.length === 0,
     jsonLd: [
       { '@context':'https://schema.org', '@type':'CollectionPage', name: `وظائف ${c.name} عن بعد`, url: url(`/categories/${c.slug}/`), inLanguage:'ar',
         mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },

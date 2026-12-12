@@ -1,9 +1,9 @@
-# مقصد (Maqsad)
+# في بيتك (Fi Beitak)
 
 موقع وظائف عمل عن بعد، عربي بالكامل (RTL)، ثابت بدون قاعدة بيانات، يتولد من ملفات JSON.
 
-- **الاسم الحالي:** مقصد — الاسم قابل للتغيير من `data/site.json` فقط.
-- **النطاق المؤقت:** https://maqsad.pages.dev
+- **الاسم الحالي:** في بيتك — الاسم قابل للتغيير من `data/site.json` فقط.
+- **النطاق المؤقت:** https://fibeitak.pages.dev
 - **الاستضافة:** Cloudflare Pages
 - **الكود:** HTML/CSS/JS بدون مكتبات خارجية، والخطوط مستضافة محلياً (لا طلبات لجهات خارجية).
 
@@ -65,7 +65,7 @@ dist/                   الناتج (لا يُرفع إلى git)
 
 ## النشر على Cloudflare Pages
 
-1. مستودع GitHub باسم `maqsad` (بدون `dist/`).
+1. مستودع GitHub باسم `fibeitak` (بدون `dist/`).
 2. Cloudflare Pages → Connect to Git → اختر المستودع.
 3. Build command: `node build/build.mjs` — Output directory: `dist`
 4. بعد أول نشر: Search Console → أضف الموقع → أرسل `/sitemap.xml`.
@@ -75,7 +75,8 @@ dist/                   الناتج (لا يُرفع إلى git)
 - صفحة الخصوصية تحتوي إفصاحات إعلانات Google وملفات تعريف الارتباط وخيارات الإيقاف.
 - صفحة «عن الموقع» بها كاتب ومحتوى أصلي، وصفحة «كيف نتحقق» تشرح المنهجية.
 - عند القبول: ضع `adsense.publisherId` في `data/site.json` واضبط `enabled: true` — البناء يضيف سكربت AdSense وملف `ads.txt` تلقائياً.
-- **مطلوب قبل الإطلاق:** بريد تواصل حقيقي في `contactEmail` (صفحة التواصل وAdSense يشترطانه).
+- بريد التواصل مضبوط: `qr.generator.contact@gmail.com`.
+- **قبل الإطلاق:** ضع `adsense.publisherId` فقط بعد قبول الموقع في AdSense.
 
 ## ما لم يُنفَّذ (يحتاج باكند)
 
