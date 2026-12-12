@@ -71,16 +71,16 @@ button{font:inherit;cursor:pointer}
 .nav a:hover{background:var(--surface-2)}
 .nav a.is-active{color:var(--accent-ink);background:var(--accent-soft)}
 .header-cta{margin-inline-start:auto;display:none}
-@media (min-width:860px){
+@media (min-width:980px){
   .nav{display:flex;margin-inline-start:20px}
   .header-cta{display:inline-flex;margin-inline-start:auto}
 }
 .menu-toggle{margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;place-items:center}
 .menu-toggle svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round}
-@media (min-width:860px){.menu-toggle{display:none}}
+@media (min-width:980px){.menu-toggle{display:none}}
 .header-tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:0 0 auto}
 .header-tools .menu-toggle{margin-inline-start:0}
-@media (min-width:860px){.header-tools{margin-inline-start:14px}}
+@media (min-width:980px){.header-tools{margin-inline-start:14px}}
 .theme-toggle{background:none;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
 .theme-toggle:hover{border-color:var(--line-strong);background:var(--surface-2)}
 .theme-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -224,6 +224,9 @@ button{font:inherit;cursor:pointer}
 .doc{padding:36px 0 56px;max-width:70ch}
 .doc h1{font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:14px}
 .doc h2{font-size:1.15rem;margin:28px 0 8px}
+.doc h3{font-size:1rem;margin:22px 0 6px}
+.doc .steps{margin:18px 0 8px}
+.doc .callout{margin:18px 0}
 .doc p,.doc li{color:var(--ink-2)}
 .doc ul{display:grid;gap:8px;margin:8px 0}
 .doc ul li{position:relative;padding-inline-start:18px}
