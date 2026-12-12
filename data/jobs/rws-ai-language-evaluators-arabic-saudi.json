@@ -1,0 +1,51 @@
+{
+  "slug": "rws-ai-language-evaluators-arabic-saudi",
+  "titleAr": "مقيّم لغة — عربي (مهمة قصيرة مدفوعة)",
+  "titleEn": "AI Language Evaluators - Arabic (Saudi Arabia)",
+  "company": "RWS",
+  "companyUrl": "https://www.rws.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عمل حر",
+  "locationAr": "السعودية — من البيت",
+  "countries": ["Saudi Arabia"],
+  "scope": "country",
+  "level": "none",
+  "levelText": "مافيش شرط خبرة، المطلوب إنك من السعودية وبتستخدم العربي",
+  "salary": {
+    "text": "16 دولاراً في الساعة (كما يذكر الإعلان)",
+    "currency": "USD",
+    "period": "HOUR"
+  },
+  "salaryAr": "16 دولاراً في الساعة",
+  "validThrough": "2026-12-31",
+  "benefits": [],
+  "datePosted": "2026-12-08",
+  "addedOn": "2026-12-13",
+  "lastReviewed": "2026-12-13",
+  "verifiedOn": "2026-12-13",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://jobs.lever.co/rws/906ae20d-b146-477a-a8ed-1eb5b3d7ce55",
+  "sourceName": "RWS Careers",
+  "sourceUrl": "https://jobs.lever.co/rws",
+  "summary": "RWS بتدور على متحدثين عربي من السعودية يشاركوا في مهمة تقييم قصيرة: ترد على استبيان عن طريقة استخدام الناس للمساعدات الذكية بالعربي وتفضيلاتهم الإقليمية، والمهمة كلها حوالي ساعة ونصف وبتتعمل من البيت على نماذج جوجل.",
+  "responsibilities": [
+    "تعبئة استبيان تقييم عن أسلوب المساعدات الذكية في العربي",
+    "تقييم مدى ملاءمة المحتوى المولّد للاستخدام المحلي في السعودية",
+    "إكمال المهمة في حدود ساعة ونصف تقريباً"
+  ],
+  "requirements": [
+    "من السعودية وبتستخدم العربي في حياتك اليومية",
+    "جهاز وإنترنت",
+    "الالتزام بإنهاء الاستبيان"
+  ],
+  "skills": [
+    "عربي",
+    "تقييم محتوى"
+  ],
+  "niceToHave": [],
+  "suits": "مهمة قصيرة جداً بتناسب حد عايز يجرب شغل تقييم الذكاء الاصطناعي لأول مرة: ساعة ونصف تقريباً بأجر 16 دولاراً في الساعة، من البيت، ومفيش شرط خبرة. الإعلان مكتوب للسعودية، والمشروع بينتهي آخر ديسمبر فالمهمة مؤقتة.",
+  "tags": ["تقييم", "عربي", "السعودية", "مهمة قصيرة"],
+  "eligibilityNote": "الإعلان مكتوب «Arabic (Saudi Arabia)» والعمل من البيت داخل السعودية."
+}

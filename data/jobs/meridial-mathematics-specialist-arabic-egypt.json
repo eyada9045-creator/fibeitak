@@ -1,0 +1,59 @@
+{
+  "slug": "meridial-mathematics-specialist-arabic-egypt",
+  "titleAr": "أخصائي رياضيات — يتحدث العربية (مدرب ذكاء اصطناعي)",
+  "titleEn": "Mathematics Specialist (Fluent in Arabic) - Freelance AI Trainer Project",
+  "company": "Meridial",
+  "companyUrl": "https://meridial.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "locationAr": "مصر — عن بعد",
+  "countries": ["Egypt"],
+  "scope": "country",
+  "level": "mid",
+  "levelText": "الإعلان يطلب مستوى متوسط إلى خبير في الرياضيات",
+  "salary": {
+    "text": "من 6 إلى 65 دولاراً في الساعة، والسعر النهائي بيتحدد بعد تقييم خبرتك ومكان إقامتك (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR"
+  },
+  "salaryAr": "من 6 إلى 65 دولاراً في الساعة بحسب الخبرة",
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2025-06-13",
+  "addedOn": "2026-12-13",
+  "lastReviewed": "2026-12-13",
+  "verifiedOn": "2026-12-13",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4606936101",
+  "sourceName": "Meridial Careers",
+  "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
+  "summary": "Meridial بتوظف حد قوي في الرياضيات بيتكلم عربي، يختبر النماذج اللغوية في مسائل رياضية ويقيّم دقة الحلول والبراهين، ويشوف هل الشرح بالعربي سليم ومفهوم. الشغل حر وعن بعد، والأجر بالساعة بيتحدد بعد التقييم.",
+  "responsibilities": [
+    "طرح مسائل رياضية على النموذج في مواضيع زي الجبر والتفاضل والإحصاء والبراهين",
+    "التحقق من صحة الحل والمنطق وتوثيق الأخطاء",
+    "تقييم جودة الشرح العربي للمسألة",
+    "اقتراح تحسينات على معايير التقييم"
+  ],
+  "requirements": [
+    "معرفة رياضية قوية على مستوى جامعي",
+    "عربي وإنجليزي بطلاقة",
+    "قدرة على شرح خطوات الحل كتابةً",
+    "كمبيوتر آمن وإنترنت سريع على حسابك"
+  ],
+  "skills": [
+    "رياضيات",
+    "تحليل وبراهين",
+    "تقييم مخرجات النماذج",
+    "شرح بالعربي"
+  ],
+  "niceToHave": [
+    "دراسات عليا في الرياضيات أو مجال كمي قريب",
+    "خبرة تدريس",
+    "بحث منشور"
+  ],
+  "suits": "مناسبة لطالب دراسات عليا أو مدرّس رياضيات أو حد شغال في مجال كمي وعايز دخل إضافي عن بعد. الإعلان بيقول النطاق من 6 لـ65 دولاراً في الساعة وبيتحدد بعد التقييم، والشغل بمشاريع مش راتب ثابت.",
+  "tags": ["رياضيات", "ذكاء اصطناعي", "عربي", "مصر", "مستقل"],
+  "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote."
+}

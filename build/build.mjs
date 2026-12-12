@@ -559,6 +559,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
           <div class="row"><dt>مستوى الخبرة</dt><dd>${esc(lv.name)}</dd></div>
           <div class="row"><dt>المكان</dt><dd>${esc(scopeLabel(j))}</dd></div>
           <div class="row"><dt>الدول المؤهلة</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : countryLinks(j)}</dd></div>
+          <div class="row"><dt>الأهلية</dt><dd>${esc(j.eligibilityNote)}</dd></div>
           <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}</dd></div>
           <div class="row"><dt>أُضيف للموقع</dt><dd>${fmtDate(j.addedOn)}</dd></div>
           <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
