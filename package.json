@@ -5,6 +5,11 @@
   "description": "شغل ريموت — موقع وظائف عمل عن بعد بالعربي (static)",
   "scripts": {
     "build": "node build/build.mjs",
-    "check": "node build/build.mjs --check"
+    "check": "node build/build.mjs --check",
+    "links": "node build/verify-links.mjs",
+    "admin": "node admin/admin.mjs"
+  },
+  "engines": {
+    "node": ">20.11"
   }
 }

@@ -848,6 +848,18 @@ write('404.html', layout({
   content: `<div class="wrap"><div class="doc"><h1>الصفحة غير موجودة</h1><p>يمكن الرابط قديم أو الوظيفة اتشالت. جرّب من هنا:</p><p><a href="/jobs/">كل الوظائف</a> · <a href="/categories/">الأقسام</a> · <a href="/">الرئيسية</a></p></div></div>`,
 }));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
+fs.writeFileSync(path.join(OUT, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=604800
+`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
 fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());
 if (site.adsense && site.adsense.publisherId) {
