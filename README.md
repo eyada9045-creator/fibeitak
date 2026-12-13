@@ -53,7 +53,7 @@ dist/                   الناتج (لا يُرفع إلى git)
 
 ## الصفحات
 
-`/` · `/jobs/` (فلاتر: مجال، دولة، خبرة، نوع عمل، راتب معلن، حديث) · `/jobs/<slug>/` · `/categories/` + 11 قسم · `/countries/` + 7 صفحات دول · `/levels/<مستوى>/` · `/guides/` + 5 أدلة · `/about/` · `/trust/` · `/contact/` · `/privacy/` · `/terms/` · `404` · `sitemap.xml` · `robots.txt` · `feed.xml`
+`/` · `/jobs/` (فلاتر: مجال، دولة، خبرة، نوع عمل، راتب معلن، حديث) · `/jobs/<slug>/` · `/categories/` + 11 قسم · `/countries/` + 7 صفحات دول · `/levels/<مستوى>/` · `/guides/` + 7 أدلة · `/about/` · `/trust/` · `/contact/` · `/privacy/` · `/terms/` · `404` · `sitemap.xml` · `robots.txt` · `feed.xml`
 
 ## قواعد الجودة (لا تكسرها)
 
