@@ -1,0 +1,59 @@
+{
+  "slug": "soum-devops-engineer",
+  "titleAr": "مهندس DevOps",
+  "titleEn": "DevOps Engineer",
+  "company": "Soum",
+  "companyUrl": "https://soum.sa",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "مصر — عن بعد",
+  "countries": ["Egypt"],
+  "scope": "country",
+  "level": "mid",
+  "levelText": "الإعلان يطلب سنتين خبرة في DevOps وسنة في Terraform",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2026-10-26",
+  "addedOn": "2026-12-14",
+  "lastReviewed": "2026-12-14",
+  "verifiedOn": "2026-12-14",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://jobs.lever.co/soum/6830c8bf-4c09-4f8a-96cc-75d32eb76a64",
+  "sourceName": "Soum Careers",
+  "sourceUrl": "https://jobs.lever.co/soum",
+  "summary": "سوم بتدور على مهندس DevOps يمسك استقرار وسرعة البنية التحتية لأنظمة حساسة: تحسين خطوط النشر على GitHub Actions، إدارة Kubernetes بـ Helm، وبناء البنية التحتية بالكود، ومراقبة الأنظمة بـ New Relic وPrometheus وGrafana.",
+  "responsibilities": [
+    "المسؤولية عن استقرار وتوفر الأنظمة الحساسة",
+    "تطوير خطوط CI/CD على GitHub Actions",
+    "إدارة ملفات Helm على Kubernetes",
+    "صيانة البنية التحتية بالكود (Terraform)",
+    "إعداد المراقبة وتتبع الأعطال والاختناقات"
+  ],
+  "requirements": [
+    "سنتان خبرة على الأقل في DevOps على تطبيقات إنتاج",
+    "سنة خبرة في Terraform",
+    "سنة خبرة في أدوات مراقبة البنية التحتية",
+    "معرفة قوية بـ AWS وGCP",
+    "خبرة في Kubernetes وDocker وEKS",
+    "معرفة بـ GitOps وأدوات زي ArgoCD"
+  ],
+  "skills": [
+    "DevOps",
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "GitHub Actions",
+    "مراقبة الأنظمة"
+  ],
+  "niceToHave": [
+    "شهادات AWS",
+    "خبرة في شركة ناشئة سريعة النمو"
+  ],
+  "suits": "مناسبة لمهندس عنده سنتين خبرة حقيقية في DevOps وعايز يشتغل عن بعد مع فريق سعودي من مصر. الإعلان مكتوب لمصر وبدوام كامل، والراتب ما بيذكرش رقم، والمقابلات غالباً هتكون تقنية وعملية.",
+  "tags": ["DevOps", "مصر", "عن بعد", "AWS"],
+  "eligibilityNote": "الإعلان مكتوب لمصر (Egypt) صراحةً على منصة سوم."
+}

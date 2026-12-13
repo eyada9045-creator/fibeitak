@@ -610,6 +610,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         <li><a href="/categories/${c.slug}/">كل وظائف ${esc(c.name)} المفتوحة</a></li>
         <li><a href="/levels/${lv.slug}/">وظائف ${esc(lv.name)} عن بعد</a></li>
         ${countrySlugsOf(j).filter((s) => s !== 'worldwide').map((s) => { const cc = countries.find((x) => x.slug === s); return (cc && cc.built) ? `<li><a href="/countries/${s}/">وظائف عن بعد تقبل التقديم من ${esc(cc.name)}</a></li>` : ''; }).join('')}
+        ${(j.level === 'none' || j.level === 'junior') ? '<li><a href="/guides/online-jobs-students-egypt/">شغل أونلاين للطلاب: اللي ينفع مع الدراسة</a></li>' : ''}
         <li><a href="/guides/spot-fake-remote-jobs/">كيف تعرف أن إعلان الوظيفة حقيقي</a></li>
         <li><a href="/guides/remote-cv-guide/">كيف تكتب سيرة ذاتية للعمل عن بعد</a></li>
       </ul>
