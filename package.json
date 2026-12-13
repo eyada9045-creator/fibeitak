@@ -5,7 +5,7 @@
   "description": "في بيتك — موقع وظائف عمل عن بعد بالعربي (static, Cloudflare Pages)",
   "scripts": {
     "build": "node build/build.mjs",
-    "check": "node build/build.mjs --check",
+    "check": "node build/build.mjs --check && node build/build.mjs",
     "links": "node build/verify-links.mjs",
     "admin": "node admin/admin.mjs",
     "audit": "node build/build.mjs --audit"
