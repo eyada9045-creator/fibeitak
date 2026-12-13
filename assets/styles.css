@@ -399,3 +399,7 @@ button{font:inherit;cursor:pointer}
   .job-card{padding:16px}
   .doc{padding:30px 0 44px}
 }
+
+/* guides: related-category links in the side box */
+.side-cats{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.side-cats .inline-link{font-size:13.5px}

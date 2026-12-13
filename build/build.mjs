@@ -148,6 +148,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url('/feed.xml')}">
 <link rel="preload" href="/assets/fonts/plex-ar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#FAFAF7}html[data-theme="dark"]{background:#0C1216}</style>
 <script>(function(){var d=document.documentElement,s=null,m=false;try{s=localStorage.getItem('fibeitak-theme')}catch(e){}try{m=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:(m?'dark':'light'))})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -789,7 +791,15 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
     <div class="callout"><b>تصفح الوظائف المفتوحة</b><p>كل وظيفة على الموقع مراجعة يدوياً ولها رابط تقديم أصلي وتاريخ آخر مراجعة. <a href="/jobs/">ابدأ من هنا</a>.</p></div>
   </article>
   <aside class="side">
-    <div class="side-box"><b>أحدث الوظائف</b>${open.slice(0, 5).map(miniJob).join('')}<a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a></div>
+    ${(() => {
+      const rel = (g.relatedCategories || []).filter((slug) => open.some((j) => j.category === slug));
+      const picked = rel.length
+        ? open.filter((j) => rel.includes(j.category)).slice(0, 5)
+        : open.slice(0, 5);
+      const label = rel.length ? 'وظائف قريبة من الموضوع' : 'أحدث الوظائف';
+      const relCats = rel.map((slug) => categories.find((c) => c.slug === slug)).filter(Boolean);
+      return `<div class="side-box"><b>${label}</b>${picked.map(miniJob).join('')}${relCats.length ? `<div class="side-cats">${relCats.map((c) => `<a class="inline-link" href="/categories/${c.slug}/">كل وظائف ${esc(c.name)}</a>`).join('')}</div>` : ''}<a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a></div>`;
+    })()}
     <div class="side-box"><b>أدلة أخرى</b>${others.map((o) => `<a class="mini-job" href="/guides/${o.slug}/"><b>${esc(o.title)}</b></a>`).join('')}</div>
   </aside>
 </div></div>`;
@@ -1001,16 +1011,25 @@ ${items}
 </channel></rss>`;
 }
 
+/* lastmod should mean "this page's content changed", not "we built today".
+   Listing pages take the newest review date among the jobs they show;
+   written pages carry the date their text was last edited. */
+const newest = (list) => list.reduce((a, j) => (j.lastReviewed > a ? j.lastReviewed : a), '2026-12-01');
+const JOBS_NEWEST = newest(open);
+const STATIC_UPDATED = {
+  about: '2026-12-12', trust: '2026-12-12', companies: '2026-12-12',
+  contact: '2026-12-12', privacy: '2026-12-13', terms: '2026-12-12',
+};
 function sitemap() {
   const urls = [
-    ['/', TODAY, '1.0'], ['/jobs/', TODAY, '0.9'], ['/categories/', TODAY, '0.7'], ['/countries/', TODAY, '0.7'],
-    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/categories/${c.slug}/`, TODAY, '0.7']),
-    ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, TODAY, '0.6']),
-    ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, TODAY, '0.6']),
+    ['/', JOBS_NEWEST, '1.0'], ['/jobs/', JOBS_NEWEST, '0.9'], ['/categories/', JOBS_NEWEST, '0.7'], ['/countries/', JOBS_NEWEST, '0.7'],
+    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.7']),
+    ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
+    ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
-    ...(guides.length ? [['/guides/', TODAY, '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
-    ['/about/', TODAY, '0.4'], ['/trust/', TODAY, '0.5'], ['/companies/', TODAY, '0.5'], ['/contact/', TODAY, '0.3'],
-    ['/privacy/', TODAY, '0.2'], ['/terms/', TODAY, '0.2'],
+    ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
+    ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
+    ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
