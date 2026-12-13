@@ -11,6 +11,7 @@ import { validateJobs } from './lib/schema.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const CHECK_ONLY = process.argv.includes('--check');
+const AUDIT_ONLY = process.argv.includes('--audit');
 const PREVIEW = process.argv.includes('--preview');
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -27,6 +28,73 @@ const guides = fs.existsSync(guidesDir)
 const jobsDir = path.join(ROOT, 'data/jobs');
 const allJobs = fs.readdirSync(jobsDir).filter((f) => f.endsWith('.json'))
   .map((f) => readJSON(path.join(jobsDir, f)));
+
+/* ---------------- sitemap audit ----------------
+   The sitemap must match what actually ships. Every page that is indexable in
+   dist must be listed, and every listed URL must be an indexable page that
+   exists. A page Google can only find through the sitemap is invisible if the
+   sitemap forgets it, and a listed noindex page teaches Google to distrust the
+   file. This runs at the end of every build and fails it on a mismatch. */
+function auditSitemap() {
+  const files = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  const indexable = new Map();
+  for (const f of files) {
+    const html = fs.readFileSync(path.join(OUT, f), 'utf8');
+    const m = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
+    if (m && /noindex/i.test(m[1])) continue;
+    const rel = '/' + f.split(path.sep).join('/').replace(/index\.html$/, '');
+    indexable.set(rel, m ? m[1] : '');
+  }
+  const smPath = path.join(OUT, 'sitemap.xml');
+  if (!fs.existsSync(smPath)) return { missing: [...indexable.keys()], extra: [], listed: 0, pages: indexable.size, nofile: true };
+  const listed = new Set([...fs.readFileSync(smPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => m[1].replace(/^https?:\/\/[^/]+/, '')));
+  const missing = [...indexable.keys()].filter((p) => !listed.has(p)).sort();
+  const extra = [...listed].filter((p) => !indexable.has(p)).sort();
+  return { missing, extra, listed: listed.size, pages: indexable.size, nofile: false };
+}
+function reportSitemapAudit(a) {
+  if (!a.missing.length && !a.extra.length) {
+    console.log(`✓ sitemap matches the build: ${a.listed} URLs, every indexable page listed`);
+    return true;
+  }
+  console.error('\n✗ SITEMAP MISMATCH - the sitemap does not match what ships:');
+  if (a.missing.length) console.error(`  indexable but missing from sitemap (${a.missing.length}):\n` + a.missing.map((p) => '    - ' + p).join('\n'));
+  if (a.extra.length) console.error(`  in sitemap but not an indexable page (${a.extra.length}):\n` + a.extra.map((p) => '    - ' + p).join('\n'));
+  console.error(`  (${a.pages} indexable pages on disk, ${a.listed} URLs in sitemap.xml)`);
+  return false;
+}
+/* Every count of open jobs on the site comes from open.length. This check reads
+   the rendered HTML back and fails the build if any page shows a different
+   number, so a hardcoded count can never ship. */
+function auditCounts(expected) {
+  const pages = ['index.html', 'jobs/index.html', 'about/index.html', 'companies/index.html'];
+  const seen = [];
+  for (const rel of pages) {
+    const f = path.join(OUT, rel);
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/(?:<b>|· |count-line">|hero-stat[^>]*>)(\d+)\s+وظيفة مفتوحة/g)) {
+      seen.push({ rel, n: Number(m[1]) });
+    }
+  }
+  const bad = seen.filter((x) => x.n !== expected);
+  if (bad.length) {
+    console.error(`\n✗ JOB COUNT MISMATCH - the site says ${expected} open jobs (open.length), but:`);
+    for (const b of bad) console.error(`    - ${b.rel} shows ${b.n}`);
+    return false;
+  }
+  console.log(`✓ open-job count is ${expected} on every page that states it (${seen.length} spots)`);
+  return true;
+}
+
+if (AUDIT_ONLY) {
+  const a = auditSitemap();
+  if (a.nofile) { console.error('✗ dist/sitemap.xml not found - build first'); process.exit(1); }
+  const smOk = reportSitemapAudit(a);
+  const countOk = auditCounts(allJobs.filter((j) => j.status === 'open').length);
+  process.exit(smOk && countOk ? 0 : 1);
+}
 
 /* ---------------- validation ---------------- */
 const problems = validateJobs(allJobs, { categories, companies, levels });
@@ -1073,6 +1141,7 @@ write('404.html', layout({
   content: `<div class="wrap"><div class="doc"><h1>الصفحة غير موجودة</h1><p>يمكن الرابط قديم أو الوظيفة اتشالت. جرّب من هنا:</p><p><a href="/jobs/">كل الوظائف</a> · <a href="/categories/">الأقسام</a> · <a href="/">الرئيسية</a></p></div></div>`,
 }));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
+const sitemapAudit = auditSitemap();
 fs.writeFileSync(path.join(OUT, '_headers'), `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -1092,3 +1161,6 @@ if (site.adsense && site.adsense.publisherId) {
 }
 const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length;
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
+const sitemapOk = reportSitemapAudit(sitemapAudit);
+const countsOk = auditCounts(open.length);
+if (!sitemapOk || !countsOk) process.exit(1);
