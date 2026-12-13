@@ -382,7 +382,7 @@ ${featured.length ? `<section class="section"><div class="wrap">
 
 ${guides.length ? `<section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>أدلة عملية</h2><p>أدلة قصيرة تجيب على الأسئلة التي تتكرر قبل التقديم على أول وظيفة عن بعد.</p></div><a class="link-more" href="/guides/">كل الأدلة ${icon('arrow')}</a></div>
-  <div class="guide-cards">${guides.slice(0, 3).map((g) => `<a class="guide-card" href="/guides/${g.slug}/"><b>${esc(g.title)}</b><p>${esc(g.description)}</p><span class="link-more">اقرأ الدليل ${icon('arrow')}</span></a>`).join('\n')}</div>
+  <div class="guide-cards">${[...guides].sort((a, b) => (a.updated < b.updated ? 1 : -1)).slice(0, 3).map((g) => `<a class="guide-card" href="/guides/${g.slug}/"><b>${esc(g.title)}</b><p>${esc(g.description)}</p><span class="link-more">اقرأ الدليل ${icon('arrow')}</span></a>`).join('\n')}</div>
 </div></section>` : ''}
 
 <section class="section"><div class="wrap">
