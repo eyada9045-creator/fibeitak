@@ -621,6 +621,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       : `<div class="apply-card">
         <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">قدّم من موقع الشركة ${icon('external')}</a>
         <p class="note">يفتح في تبويب جديد — التقديم على موقع الشركة</p>
+        <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
       <div class="verified">${icon('check')} راجعنا الإعلان وفتحنا رابط التقديم في ${fmtDate(j.lastReviewed)}</div>
       <div class="facts">

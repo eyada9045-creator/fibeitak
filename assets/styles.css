@@ -201,6 +201,8 @@ button{font:inherit;cursor:pointer}
 @media (min-width:900px){.side{position:sticky;top:86px}}
 .apply-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .apply-card .note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.apply-card .share-wa{display:block;margin-top:12px;text-align:center;font-size:13px;font-weight:600;color:var(--accent-ink);text-decoration:none;border-top:1px solid var(--border);padding-top:10px}
+.apply-card .share-wa:hover{text-decoration:underline}
 .facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
 .facts dl{margin:0;display:grid}
 .facts .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
