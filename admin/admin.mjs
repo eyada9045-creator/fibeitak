@@ -21,7 +21,7 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const categories = readJSON(path.join(ROOT, 'data/categories.json'));
 const levels = readJSON(path.join(ROOT, 'data/levels.json'));
 const companies = readJSON(path.join(ROOT, 'data/companies.json'));
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const all = () => fs.readdirSync(JOBS).filter((f) => f.endsWith('.json')).map((f) => ({ file: path.join(JOBS, f), data: readJSON(path.join(JOBS, f)) }));
 const find = (slug) => all().find((x) => x.data.slug === slug);
 const save = (x) => fs.writeFileSync(x.file, JSON.stringify(x.data, null, 2));

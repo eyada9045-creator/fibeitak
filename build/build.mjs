@@ -121,7 +121,7 @@ const rich = (s = '') => esc(s).replace(/\[([^\]<]+)\]\(([^)\s]+)\)/g,
   (m, label, href) => (/^(https:\/\/|\/)/.test(href) ? `<a href="${href}" class="inline-link">${label}</a>` : m));
 
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
 const isNew = (j) => daysAgo(j.datePosted) <= 21;
 const url = (p) => site.baseUrl + p;
@@ -701,7 +701,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
       ${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter${x.slug === c.slug ? ' is-active' : ''}" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length ? `${list.length} ${list.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
+  <p class="count-line">${list.length ? `${list.length} ${list.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
@@ -768,7 +768,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
       ${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان</p>
+  <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان · آخر تحديث ${fmtDate(TODAY)}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(c.name)}</h2></div></div>
     <div class="filters">${categories.filter((x) => list.some((j) => j.category === x.slug)).map((x) => `<a class="filter" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>
@@ -802,7 +802,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
       ${levels.filter((x) => jobsForLevel(x.key).length > 0).map((x) => `<a class="filter${x.key === l.key ? ' is-active' : ''}" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'}</p>
+  <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'} · آخر تحديث ${fmtDate(TODAY)}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${l.body && l.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">مستوى الخبرة</div><h2>عن وظائف ${esc(l.name)} عن بعد</h2></div></div>
