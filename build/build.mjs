@@ -114,6 +114,12 @@ const featured = open.filter((j) => j.featured).slice(0, 4);
 
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* Inline links in guide prose: [label](/path) or [label](https://...). Everything is
+   escaped first, then only those two href shapes are turned into anchors, so data files
+   can never inject markup or a javascript: URL. */
+const rich = (s = '') => esc(s).replace(/\[([^\]<]+)\]\(([^)\s]+)\)/g,
+  (m, label, href) => (/^(https:\/\/|\/)/.test(href) ? `<a href="${href}" class="inline-link">${label}</a>` : m));
+
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const TODAY = new Date().toISOString().slice(0, 10);
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
@@ -271,6 +277,7 @@ ${content}
         <a href="/terms/">شروط الاستخدام</a>
       </div>
     </div>
+    <p class="muted-note footer-outbound">أداة من اختيارنا: <a href="https://finlycalc.pages.dev/">حاسبات مالية شخصية (بالإنجليزية)</a> — موقع منفصل عن ${esc(site.name)}.</p>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — جميع الحقوق محفوظة.</span>
       <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة${ga ? ' · <button type="button" class="link-btn" id="cookieSettings">إعدادات ملفات تعريف الارتباط</button>' : ''}</span>
@@ -856,7 +863,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
     <p class="updated">آخر تحديث: ${fmtDate(g.updated)} · بقلم ${esc(site.authorName)}</p>
     <p class="lede">${esc(g.intro)}</p>
     <nav class="toc" aria-label="محتويات الدليل"><b>محتويات الدليل</b><ol>${toc}</ol></nav>
-    ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+    ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${rich(p)}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
     <div class="guide-links"><b>اقرأ أيضاً</b><ul>${(g.links || []).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></div>
     <div class="callout"><b>تصفح الوظائف المفتوحة</b><p>كل وظيفة على الموقع مراجعة يدوياً ولها رابط تقديم أصلي وتاريخ آخر مراجعة. <a href="/jobs/">ابدأ من هنا</a>.</p></div>
   </article>
