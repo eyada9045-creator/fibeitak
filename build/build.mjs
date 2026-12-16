@@ -501,6 +501,7 @@ function jobsIndexPage() {
   </div>
   ${filterBar()}
   <p class="count-line" id="countLine" aria-live="polite">${open.length} وظيفة</p>
+  <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden>مسح الفلاتر وعرض كل الوظائف</button></p>
   <div class="job-grid" id="jobGrid">
     ${open.map(jobItem).join('\n')}
   </div>

@@ -70,6 +70,7 @@
   var form = document.getElementById('filterForm');
   var countLine = document.getElementById('countLine');
   var empty = document.getElementById('emptyState');
+  var clearBtn = document.getElementById('clearFilters');
   var items = Array.prototype.slice.call(grid.querySelectorAll('.job-item'));
   var total = items.length;
   var params = new URLSearchParams(location.search);
@@ -113,6 +114,8 @@
       if (ok) shown++;
     });
     if (countLine) countLine.textContent = shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة';
+    var active = !!(state.q || state.cat || state.country || state.level || state.type || state.salary || state.fresh);
+    if (clearBtn) clearBtn.hidden = !active;
     if (empty) empty.hidden = shown !== 0;
     grid.hidden = shown === 0;
     syncUrl();
@@ -174,6 +177,21 @@
         state[btn.dataset.toggle] = !state[btn.dataset.toggle];
         apply();
       });
+    });
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      Object.keys(state).forEach(function (k) { state[k] = (k === 'salary' || k === 'fresh') ? false : ''; });
+      if (form) {
+        Array.prototype.forEach.call(form.querySelectorAll('input, select'), function (el) {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+          else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+          else el.value = '';
+        });
+        Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) { btn.setAttribute('aria-pressed', 'false'); btn.classList.remove('is-on'); });
+      }
+      if (location.search) history.replaceState(null, '', location.pathname);
+      apply();
     });
   }
   apply();
