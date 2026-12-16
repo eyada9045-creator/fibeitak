@@ -169,8 +169,8 @@ const ICONS = {
   moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
 };
 const renderIntroBody = (blocks) => blocks.map((b) => (typeof b === 'string'
-  ? `<p>${b}</p>`
-  : `<h3>${b.h}</h3><ul>${b.items.map((i) => `<li>${i}</li>`).join('')}</ul>`)).join('\n');
+  ? `<p>${rich(b)}</p>`
+  : `<h3>${rich(b.h)}</h3><ul>${b.items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul>`)).join('\n');
 const icon = (k, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
 /* ---------------- layout ---------------- */
@@ -770,6 +770,10 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
   </div>
   <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان · آخر تحديث ${fmtDate(TODAY)}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${c.body && c.body.length ? `<div class="section">
+    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(c.name)}: اللي لازم تعرفه</h2></div></div>
+    <div class="intro-body">${renderIntroBody(c.body)}</div>
+  </div>` : ''}
   <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(c.name)}</h2></div></div>
     <div class="filters">${categories.filter((x) => list.some((j) => j.category === x.slug)).map((x) => `<a class="filter" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>
     <p class="muted-note" style="margin-top:14px">لو لم تجد ما يناسبك: <a href="/guides/start-remote-work-from-egypt/" class="inline-link">دليل البدء بدون خبرة</a> · <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a></p>
