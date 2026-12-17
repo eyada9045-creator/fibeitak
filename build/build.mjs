@@ -120,6 +120,12 @@ const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const rich = (s = '') => esc(s).replace(/\[([^\]<]+)\]\(([^)\s]+)\)/g,
   (m, label, href) => (/^(https:\/\/|\/)/.test(href) ? `<a href="${href}" class="inline-link">${label}</a>` : m));
 
+const isFreshAdd = (j) => {
+  if (!j.addedOn) return false;
+  const diff = (Date.parse(TODAY) - Date.parse(j.addedOn)) / 86400000;
+  return diff >= 0 && diff <= 3;
+};
+
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
@@ -299,6 +305,7 @@ function jobCard(j) {
     <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
     <span class="company">${esc(j.company)}</span>
     ${j.featured ? '<span class="chip chip-featured">مميزة</span>' : ''}
+    ${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}
   </div>
   <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
   <div class="tags">
