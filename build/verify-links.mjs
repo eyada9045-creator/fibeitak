@@ -5,10 +5,15 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const dir = path.join(ROOT, 'data/jobs');
-const jobs = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+const allJobs = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+// الوظائف المغلقة لم تعد معروضة للزوار، فلا داعي لفحص رابطها
+const jobs = allJobs.filter((j) => j.status !== 'closed');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
+// بعض مواقع التوظيف تحجب الفحص الآلي (403/429) وهي تعمل في المتصفح — لا نحسبها ميتة
+const BLOCKED = new Set([401, 403, 405, 429]);
 let dead = 0;
+const blockedList = [];
 for (const j of jobs) {
   let status = 0;
   let body = '';
@@ -20,7 +25,9 @@ for (const j of jobs) {
     status = 0;
   }
   const ok = status >= 200 && status < 400;
-  if (!ok) dead++;
+  const blocked = BLOCKED.has(status);
+  if (!ok && !blocked) dead++;
+  if (blocked) blockedList.push(j.slug);
   // صفحة قد ترجع 200 وهي معروضة كإعلان مغلق: نتحقق أن عنوان الإعلان موجود في الصفحة
   let suspicious = false;
   if (ok && body) {
@@ -28,7 +35,12 @@ for (const j of jobs) {
     const low = body.toLowerCase();
     suspicious = words.length >= 2 && !words.some((w) => low.includes(w));
   }
-  console.log(`${ok ? (suspicious ? '⚠' : '✓') : '✗'} ${status}  ${j.slug}${suspicious ? '  (راجع يدوياً: عنوان الإعلان غير موجود في الصفحة)' : ''}`);
+  const mark = ok ? (suspicious ? '⚠' : '✓') : blocked ? '⚠' : '✗';
+  const note = ok
+    ? suspicious ? '  (راجع يدوياً: عنوان الإعلان غير موجود في الصفحة)' : ''
+    : blocked ? '  (محجوب أمام الفحص الآلي — افتحه في المتصفح وتأكد أنه ما زال مفتوحاً)' : '';
+  console.log(`${mark} ${status}  ${j.slug}${note}`);
 }
+if (blockedList.length) console.log(`\n${blockedList.length} رابط محجوب أمام الفحص الآلي (403/429) — تحقق منه يدوياً قبل النشر:\n  ${blockedList.join('\n  ')}`);
 console.log(dead ? `\n${dead} رابط لا يعمل — احذف الوظيفة أو حدّثها قبل النشر.` : '\nكل الروابط تعمل.');
 process.exit(dead ? 1 : 0);
