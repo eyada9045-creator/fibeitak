@@ -134,6 +134,9 @@ const url = (p) => site.baseUrl + p;
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
+/* صيغة عدد الوظائف بالعربي: ١ وظيفة، ٢ وظيفتان، ٣-١٠ وظائف، ١١ فأكثر وظيفة */
+const jobsCountAr = (n) => n === 0 ? 'لا توجد وظائف مفتوحة' : n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتان مفتوحتان' : n <= 10 ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
+
 const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
 const initial = (name) => name.trim()[0];
 const countrySlugsOf = (j) => j.scope === 'worldwide' ? ['worldwide'] : j.countries.map((en) => (countries.find((c) => c.en === en) || {}).slug).filter(Boolean);
@@ -339,7 +342,7 @@ function catCard(c) {
   return `<a class="cat-card" href="/categories/${c.slug}/">
   <span class="cat-icon">${icon(c.icon)}</span>
   <b>${esc(c.name)}</b>
-  <span>${n ? `${n} ${n === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا توجد وظائف مفتوحة الآن'}</span>
+  <span>${jobsCountAr(n)}</span>
 </a>`;
 }
 
@@ -709,7 +712,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
       ${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter${x.slug === c.slug ? ' is-active' : ''}" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length ? `${list.length} ${list.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
+  <p class="count-line">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
