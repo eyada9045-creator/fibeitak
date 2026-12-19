@@ -128,6 +128,8 @@ const isFreshAdd = (j) => {
   return diff >= 0 && diff <= 3;
 };
 
+/* Arabic counted noun: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة. */
+const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيفتان' : (n >= 3 && n <= 10) ? `${n} وظائف` : `${n} وظيفة`;
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
@@ -528,7 +530,7 @@ function jobsIndexPage() {
   </div>
 </div>`;
   return layout({
-    title: `وظائف عن بعد مفتوحة الآن (${open.length} وظيفة) | ${site.name}`,
+    title: `وظائف عن بعد مفتوحة الآن | ${site.name}`,
     description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${categories.length} مجالات: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
     content: body,
@@ -802,8 +804,8 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
   </div>
 </div>`;
   return layout({
-    title: `وظائف عن بعد من ${c.name} (${list.length} وظيفة) | ${site.name}`,
-    description: `${c.intro}`.slice(0, 158),
+    title: `وظائف عن بعد من ${c.name} — محدَّثة يومياً | ${site.name}`,
+    description: `${c.slug === 'worldwide' ? 'وظائف عن بعد مفتوحة للتقديم من أي مكان في العالم' : `وظائف عن بعد تقبل التقديم من ${c.name} أو من أي مكان`}، محدَّثة يومياً: عقود ومهام ووظائف بدوام كامل وجزئي، بملخص عربي لكل وظيفة. العدد الحالي: ${arJobNoun(list.length)}.`,
     canonical: url(`/countries/${c.slug}/`),
     content: body,
     active: 'countries',
