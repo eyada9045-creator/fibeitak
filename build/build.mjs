@@ -16,6 +16,8 @@ const PREVIEW = process.argv.includes('--preview');
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const site = readJSON(path.join(ROOT, 'data/site.json'));
+// تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
+const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
 const categories = readJSON(path.join(ROOT, 'data/categories.json'));
 const countries = readJSON(path.join(ROOT, 'data/countries.json'));
 const levels = readJSON(path.join(ROOT, 'data/levels.json'));
@@ -639,6 +641,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       : `<div class="apply-card">
         <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">قدّم من موقع الشركة ${icon('external')}</a>
         <p class="note">يفتح في تبويب جديد — التقديم على موقع الشركة</p>
+        ${linkcheck && linkcheck.checkedOn ? `<p class="note">آخر فحص لكل روابط التقديم على الموقع: ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
       <div class="verified">${icon('check')} راجعنا الإعلان وفتحنا رابط التقديم في ${fmtDate(j.lastReviewed)}</div>

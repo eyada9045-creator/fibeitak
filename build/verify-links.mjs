@@ -41,6 +41,13 @@ for (const j of jobs) {
     : blocked ? '  (محجوب أمام الفحص الآلي — افتحه في المتصفح وتأكد أنه ما زال مفتوحاً)' : '';
   console.log(`${mark} ${status}  ${j.slug}${note}`);
 }
+// نسجّل تاريخ آخر فحص فعلي لروابط التقديم، والبناء بيعرضه للزائر
+try {
+  const cairo = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  fs.writeFileSync(path.join(ROOT, 'data/linkcheck.json'), JSON.stringify({ checkedOn: cairo, openJobs: jobs.length, blocked: blockedList }, null, 2) + '\n');
+} catch (e) {
+  console.error('تعذر تحديث data/linkcheck.json:', e.message);
+}
 if (blockedList.length) console.log(`\n${blockedList.length} رابط محجوب أمام الفحص الآلي (403/429) — تحقق منه يدوياً قبل النشر:\n  ${blockedList.join('\n  ')}`);
 console.log(dead ? `\n${dead} رابط لا يعمل — احذف الوظيفة أو حدّثها قبل النشر.` : '\nكل الروابط تعمل.');
 process.exit(dead ? 1 : 0);
