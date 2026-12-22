@@ -644,7 +644,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         ${linkcheck && linkcheck.checkedOn ? `<p class="note">آخر فحص لكل روابط التقديم على الموقع: ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
-      <div class="verified">${icon('check')} راجعنا الإعلان وفتحنا رابط التقديم في ${fmtDate(j.lastReviewed)}</div>
+      <div class="verified">${icon('check')} راجعنا الإعلان في ${fmtDate(j.lastReviewed)}${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` · فحصنا رابط التقديم في ${fmtDate(linkcheck.checkedOn)}` : ''}</div>
       <div class="facts">
         <dl>
           <div class="row"><dt>الشركة</dt><dd>${esc(j.company)}</dd></div>

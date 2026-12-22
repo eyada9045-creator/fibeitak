@@ -1,7 +1,8 @@
 {
-  "checkedOn": "2026-12-22",
-  "openJobs": 49,
+  "checkedOn": "2026-12-23",
+  "openJobs": 51,
   "blocked": [
+    "perle-expert-audio-transcriber-egyptian-arabic",
     "perle-expert-audio-transcriber-emirati-arabic"
   ]
 }
