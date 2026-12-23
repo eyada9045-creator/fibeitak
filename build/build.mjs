@@ -547,7 +547,10 @@ function jobPage(j) {
   const lv = levelOf(j.level);
   const co = companies[j.company] || {};
   const isClosed = j.status === 'closed';
-  const related = open.filter((x) => x.category === j.category && x.slug !== j.slug).slice(0, 3);
+  // وظائف تانية من نفس الشركة: بتفيد الزائر اللي عاجبته الشركة نفسها
+  const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
+  const sameSlugs = new Set(sameCompany.map((x) => x.slug));
+  const related = open.filter((x) => x.category === j.category && x.slug !== j.slug && !sameSlugs.has(x.slug)).slice(0, 3);
   const primaryCountry = (() => {
     const slugs = countrySlugsOf(j).filter((s) => s !== 'worldwide');
     if (!slugs.length) return null;
@@ -555,7 +558,7 @@ function jobPage(j) {
     return cc && cc.built ? cc : null;
   })();
   const nearby = primaryCountry
-    ? open.filter((x) => x.slug !== j.slug && !related.includes(x) && countrySlugsOf(x).includes(primaryCountry.slug)).slice(0, 3)
+    ? open.filter((x) => x.slug !== j.slug && !related.includes(x) && !sameCompany.some((s) => s.slug === x.slug) && countrySlugsOf(x).includes(primaryCountry.slug)).slice(0, 3)
     : [];
   const descHtml = [
     `<p>${esc(j.summary)}</p>`,
@@ -663,6 +666,10 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
     </aside>
   </div>
 </div>
+${sameCompany.length ? `<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">${esc(j.company)}</div><h2>وظائف تانية من نفس الشركة</h2></div></div>
+  <div class="job-grid">${sameCompany.map(jobCard).join('\n')}</div>
+</div></section>` : ''}
 ${related.length ? `<section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">${esc(c.name)}</div><h2>وظائف أخرى في نفس القسم</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
   <div class="job-grid">${related.map(jobCard).join('\n')}</div>
