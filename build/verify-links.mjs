@@ -17,15 +17,21 @@ const blockedList = [];
 for (const j of jobs) {
   let status = 0;
   let body = '';
-  try {
-    const res = await fetch(j.applyUrl, { headers: { 'user-agent': UA }, redirect: 'follow' });
-    status = res.status;
-    body = (await res.text()).slice(0, 400000);
-  } catch (e) {
-    status = 0;
+  // خطأ شبكة أو 5xx غالباً عطل مؤقت في السيرفر، مش إعلان اتشال: بنعيد المحاولة مرة قبل الحكم
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(j.applyUrl, { headers: { 'user-agent': UA }, redirect: 'follow' });
+      status = res.status;
+      body = (await res.text()).slice(0, 400000);
+    } catch (e) {
+      status = 0;
+    }
+    const transient = status === 0 || status >= 500;
+    if (!transient || attempt === 2) break;
+    await new Promise((r) => setTimeout(r, 3000));
   }
   const ok = status >= 200 && status < 400;
-  const blocked = BLOCKED.has(status);
+  const blocked = BLOCKED.has(status) || status >= 500;
   if (!ok && !blocked) dead++;
   if (blocked) blockedList.push(j.slug);
   // صفحة قد ترجع 200 وهي معروضة كإعلان مغلق: نتحقق أن عنوان الإعلان موجود في الصفحة
@@ -38,7 +44,7 @@ for (const j of jobs) {
   const mark = ok ? (suspicious ? '⚠' : '✓') : blocked ? '⚠' : '✗';
   const note = ok
     ? suspicious ? '  (راجع يدوياً: عنوان الإعلان غير موجود في الصفحة)' : ''
-    : blocked ? '  (محجوب أمام الفحص الآلي — افتحه في المتصفح وتأكد أنه ما زال مفتوحاً)' : '';
+    : blocked ? '  (محجوب أو خطأ سيرفر مؤقت — افتحه في المتصفح وتأكد أنه ما زال مفتوحاً)' : '';
   console.log(`${mark} ${status}  ${j.slug}${note}`);
 }
 // نسجّل تاريخ آخر فحص فعلي لروابط التقديم، والبناء بيعرضه للزائر
