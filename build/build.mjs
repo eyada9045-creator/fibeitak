@@ -141,6 +141,8 @@ const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—'
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
 /* صيغة عدد الوظائف بالعربي: ١ وظيفة، ٢ وظيفتان، ٣-١٠ وظائف، ١١ فأكثر وظيفة */
+/* صيغة عدد المجالات بالعربي: مجال واحد، مجالين، ٣-١٠ مجالات، ١١ فأكثر مجالاً */
+const arFieldNoun = (n) => n === 1 ? 'مجال واحد' : n === 2 ? 'مجالين' : n <= 10 ? `${n} مجالات` : `${n} مجالاً`;
 const jobsCountAr = (n) => n === 0 ? 'لا توجد وظائف مفتوحة' : n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتان مفتوحتان' : n <= 10 ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
 
 const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
@@ -495,7 +497,7 @@ ${guides.length ? `<section class="section"><div class="wrap">
 </div></section>`;
   return layout({
     title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
-    description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${visibleCats.length} مجالات.`,
+    description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
     canonical: url('/'),
     content: body,
     jsonLd: [
@@ -533,7 +535,7 @@ function jobsIndexPage() {
 </div>`;
   return layout({
     title: `وظائف عن بعد مفتوحة الآن | ${site.name}`,
-    description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${categories.length} مجالات: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
+    description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
     content: body,
     active: 'jobs',
