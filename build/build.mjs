@@ -129,6 +129,8 @@ const isFreshAdd = (j) => {
 };
 
 /* Arabic counted noun: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة. */
+/* 'worldwide' is a phrase, not a country name: pasting it after a preposition produced 'من من أي مكان'. */
+const countryFrom = (c) => (c.slug === 'worldwide' ? 'أي مكان في العالم' : c.name);
 const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيفتان' : (n >= 3 && n <= 10) ? `${n} وظائف` : `${n} وظيفة`;
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -766,7 +768,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, 'الدول']])}
 <div class="wrap">
   <div class="page-head"><h1>وظائف عن بعد حسب الدولة</h1><p>كل دولة لها ظروفها: بعض الشركات تقبل التقديم من أي مكان، وبعضها يشترط الإقامة أو حساباً بنكياً محلياً. اختر دولتك لترى الوظائف التي تقبل التقديم منها.</p></div>
   <div class="section"><div class="cat-grid">
-    ${built.map((c) => `<a class="cat-card" href="/countries/${c.slug}/"><span class="cat-icon">${icon('pin')}</span><b>${esc(c.name)}</b><span>${jobsForCountry(c.slug).length} وظيفة تقبل التقديم</span></a>`).join('\n')}
+    ${built.map((c) => `<a class="cat-card" href="/countries/${c.slug}/"><span class="cat-icon">${icon('pin')}</span><b>${esc(c.name)}</b><span>${arJobNoun(jobsForCountry(c.slug).length)} تقبل التقديم</span></a>`).join('\n')}
   </div></div>
 </div>`;
   return layout({
@@ -785,32 +787,32 @@ function countryPage(c) {
 ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, c.name]])}
 <div class="wrap">
   <div class="page-head">
-    <h1>وظائف عن بعد تقبل التقديم من ${esc(c.name)}</h1>
+    <h1>وظائف عن بعد تقبل التقديم من ${esc(countryFrom(c))}</h1>
     <p>${esc(c.intro)}</p>
     <div class="filters">
       <a class="filter is-active" href="/countries/${c.slug}/">${esc(c.name)}</a>
       ${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length} وظيفة تقبل التقديم من ${esc(c.name)} أو من أي مكان · آخر تحديث ${fmtDate(TODAY)}</p>
+  <p class="count-line">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${c.body && c.body.length ? `<div class="section">
-    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(c.name)}: اللي لازم تعرفه</h2></div></div>
+    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: اللي لازم تعرفه</h2></div></div>
     <div class="intro-body">${renderIntroBody(c.body)}</div>
   </div>` : ''}
-  <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(c.name)}</h2></div></div>
+  <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(countryFrom(c))}</h2></div></div>
     <div class="filters">${categories.filter((x) => list.some((j) => j.category === x.slug)).map((x) => `<a class="filter" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>
     <p class="muted-note" style="margin-top:14px">لو لم تجد ما يناسبك: <a href="/guides/start-remote-work-from-egypt/" class="inline-link">دليل البدء بدون خبرة</a> · <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a></p>
   </div>
 </div>`;
   return layout({
-    title: `وظائف عن بعد من ${c.name} — محدَّثة يومياً | ${site.name}`,
+    title: `وظائف عن بعد من ${countryFrom(c)} — محدَّثة يومياً | ${site.name}`,
     description: `${c.slug === 'worldwide' ? 'وظائف عن بعد مفتوحة للتقديم من أي مكان في العالم' : `وظائف عن بعد تقبل التقديم من ${c.name} أو من أي مكان`}، محدَّثة يومياً: عقود ومهام ووظائف بدوام كامل وجزئي، بملخص عربي لكل وظيفة. العدد الحالي: ${arJobNoun(list.length)}.`,
     canonical: url(`/countries/${c.slug}/`),
     content: body,
     active: 'countries',
     jsonLd: [
-      { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد تقبل التقديم من ${c.name}`, url: url(`/countries/${c.slug}/`), inLanguage:'ar',
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد تقبل التقديم من ${countryFrom(c)}`, url: url(`/countries/${c.slug}/`), inLanguage:'ar',
         mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
       breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول'], [`/countries/${c.slug}/`, c.name]]),
     ],
