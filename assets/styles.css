@@ -501,3 +501,34 @@ button{font:inherit;cursor:pointer}
 .apply-steps{list-style:decimal;padding-inline-start:24px;display:grid;gap:8px;margin:6px 0 4px}
 .apply-steps li{padding-inline-start:4px;color:var(--ink-2)}
 .apply-steps li::marker{color:var(--accent);font-weight:700}
+
+/* ===== mobile card fixes (27 Dec, from Eyad's review) ===== */
+/* 1. titles must never climb over the card edge or under the logo */
+.job-card{overflow:hidden}
+.job-card-top{display:flex;align-items:flex-start;gap:10px;min-width:0;overflow:visible}
+.job-card-top h3{flex:1 1 auto;min-width:0;margin:0;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.job-card-top h3 a{position:absolute;inset:0;border-radius:var(--radius)}
+.job-card-top .logo{flex:0 0 auto;width:32px;height:32px;font-size:14px;border-radius:9px}
+/* company line + badges pinned to one place on every card */
+.job-card-sub{display:flex;align-items:center;gap:8px;min-width:0}
+.job-card-sub .company{min-width:0;flex:1 1 auto;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-card-sub .badges{flex:0 0 auto;display:flex;gap:6px;margin-inline-start:auto}
+.job-card-sub .chip{font-size:11px;padding:2px 8px}
+/* 4. decision tools in the foot: place, salary, age, save */
+.job-card .foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.job-card .foot-loc{display:inline-flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-card .foot-salary{font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.job-card .foot-date{flex:0 0 auto;white-space:nowrap}
+.save-btn{position:relative;z-index:2;flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--muted);padding:0}
+.save-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.save-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.save-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent-ink)}
+.save-btn[aria-pressed="true"] svg{fill:currentColor}
+/* 3. one section-header pattern: text block grows, action link sits on the same baseline */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-bottom:16px}
+.section-head>div{flex:1 1 300px;min-width:0}
+.section-head .link-more{flex:0 0 auto;margin-inline-start:auto;white-space:nowrap}
+@media (max-width:560px){
+  .section-head{align-items:flex-start}
+  .section-head .link-more{margin-inline-start:0}
+}

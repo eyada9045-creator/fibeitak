@@ -35,7 +35,7 @@
     root.setAttribute('data-theme', theme);
     if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C1216' : '#0A6B54');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1115' : '#F6FAF8');
     if (btn) {
       var label = theme === 'dark' ? 'تبديل إلى الوضع النهاري' : 'تبديل إلى الوضع الليلي';
       btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
@@ -195,4 +195,32 @@
     });
   }
   apply();
+
+  /* ---------- saved jobs (localStorage only) ---------- */
+  var SKEY = 'remotik-saved';
+  function savedList() {
+    try { var v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function storeSaved(a) { try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (e) {} }
+  function paintSave(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-label', on ? 'إزالة من المحفوظة' : 'حفظ الوظيفة');
+    btn.setAttribute('title', on ? 'إزالة من المحفوظة' : 'حفظ الوظيفة');
+  }
+  var saveBtns = document.querySelectorAll('[data-save]');
+  if (saveBtns.length) {
+    var initial = savedList();
+    Array.prototype.forEach.call(saveBtns, function (b) { paintSave(b, initial.indexOf(b.dataset.save) > -1); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-save]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var slug = b.dataset.save, list = savedList(), i = list.indexOf(slug);
+    if (i > -1) list.splice(i, 1); else list.push(slug);
+    storeSaved(list);
+    paintSave(b, i === -1);
+  });
 })();

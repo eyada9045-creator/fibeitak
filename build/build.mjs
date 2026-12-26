@@ -192,6 +192,7 @@ const ICONS = {
   search:'<circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8l4.7 4.7"/>',
   sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>',
   moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
+  bookmark:'<path d="M6.5 4h11a1 1 0 011 1v15.5l-6.5-4.4L5.5 20.5V5a1 1 0 011-1z"/>',
 };
 const renderIntroBody = (blocks) => blocks.map((b) => (typeof b === 'string'
   ? `<p>${rich(b)}</p>`
@@ -319,23 +320,26 @@ ${consentBanner}
 function jobCard(j) {
   const c = catOf(j.category);
   const sal = salaryLine(j);
+  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}`;
   return `<article class="job-card">
   <div class="job-card-top">
+    <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
     <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
-    <span class="company">${esc(j.company)}</span>
-    ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
-    ${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}
   </div>
-  <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
+  <div class="job-card-sub">
+    <span class="company">${esc(j.company)}</span>
+    ${badges ? `<span class="badges">${badges}</span>` : ''}
+  </div>
   <div class="tags">
     <span class="chip chip-accent">${esc(c.name)}</span>
     <span class="chip">${esc(j.typeAr)}</span>
     <span class="chip">${esc(levelOf(j.level).name)}</span>
   </div>
-  ${sal ? `<p class="salary">${esc(sal)}</p>` : ''}
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
+    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : ''}
     <span class="foot-date">${dateLabel(j.datePosted)}</span>
+    <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="حفظ الوظيفة" title="حفظ الوظيفة">${icon('bookmark')}</button>
   </div>
 </article>`;
 }
