@@ -407,3 +407,47 @@ button{font:inherit;cursor:pointer}
 /* guides: related-category links in the side box */
 .side-cats{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
 .side-cats .inline-link{font-size:13.5px}
+
+/* ===== design pass 27 Dec 2026 ===== */
+/* tighter vertical rhythm: less dead space between and inside sections */
+.hero{padding:30px 0 12px}
+.section{padding:26px 0}
+.section-head{margin-bottom:16px}
+.site-footer{margin-top:6px;padding:28px 0 22px}
+.job-grid{gap:12px}
+.cat-grid{gap:10px}
+.job-card{padding:16px;gap:9px}
+.job-card .foot{padding-top:9px}
+.job-body{padding:22px 0 34px;gap:22px}
+.steps{gap:12px}
+
+/* one button style everywhere: same box, same radius, same weight */
+.btn,.search .btn,.cookie-actions .btn,.head-apply,.link-more{min-height:44px;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:600}
+.btn-ghost{border-color:var(--line-strong)}
+.search .btn{min-height:46px;padding-inline:22px}
+.cookie-actions .btn{min-height:40px;font-size:14px;padding:9px 18px}
+.link-more{display:inline-flex;align-items:center;gap:6px;padding-inline:14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px}
+.link-more:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* job page: company line above the title, salary visible in the meta row */
+.job-co{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.job-co .logo{width:34px;height:34px;font-size:15px}
+.job-co-name{font-size:14px;font-weight:600;color:var(--muted)}
+.job-head .job-meta{margin-top:12px}
+.chip-salary{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent;font-weight:600}
+
+/* print: no blank first page, no chrome, readable black on white */
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  .site-header,.cookie-banner,.ad-slot,.search,.quickfilters,.site-footer,.head-apply,.skip-link,.no-print,.mobile-nav{display:none!important}
+  .site-header{position:static!important;backdrop-filter:none!important}
+  .hero{padding:0!important}
+  .hero::before{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .section{padding:10px 0}
+  .job-body{display:block!important}
+  .job-card,.facts,.apply-card,.job-facts,.chip{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .job-card:hover{transform:none;box-shadow:none}
+  a{color:#000;text-decoration:none}
+  @page{margin:14mm}
+}

@@ -559,6 +559,7 @@ function jobPage(j) {
   const c = catOf(j.category);
   const lv = levelOf(j.level);
   const co = companies[j.company] || {};
+  const sal = salaryLine(j);
   const isClosed = j.status === 'closed';
   // وظائف تانية من نفس الشركة: بتفيد الزائر اللي عاجبته الشركة نفسها
   const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
@@ -603,6 +604,11 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
 <div class="wrap">
   ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
   <div class="job-head">
+    <div class="job-co">
+      <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${initial(j.company)}</span>
+      <span class="job-co-name">${esc(j.company)}</span>
+      ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
+    </div>
     <h1>${esc(j.titleAr)}</h1>
     <p class="orig">${esc(j.titleEn)}</p>
     <div class="job-meta">
@@ -610,6 +616,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <span class="chip">${esc(j.typeAr)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
+      ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
       ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
     </div>
