@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان بيفضّل ماجستير في اللغويات أو دراسات الشرق الأوسط أو الترجمة، أو خبرة عملية في التدريس أو الترجمة أو توثيق اللغة",
@@ -63,6 +65,13 @@
     "خبرة في توثيق اللهجات"
   ],
   "suits": "مناسبة لخريج لغويات أو ترجمة أو مدرّس عربي عنده حس لغوي قوي وعايز شغل عن بعد بأجر بالساعة معلن. الأجر بيبدأ من ٨ دولار في الساعة وممكن يوصل ٦٥ حسب الخبرة والموقع، بس الرقم النهائي بيتحدد بعد التقييم، فما تعتبره ضماناً.",
-  "tags": ["لغة عربية", "عربي مصري", "ذكاء اصطناعي", "عن بعد", "عقد حر"],
-  "eligibilityNote": "موقع الوظيفة في الإعلان «Egypt» صراحةً، والعمل عن بعد بعقد حر."
+  "tags": [
+    "لغة عربية",
+    "عربي مصري",
+    "ذكاء اصطناعي",
+    "عن بعد",
+    "عقد حر"
+  ],
+  "eligibilityNote": "موقع الوظيفة في الإعلان «Egypt» صراحةً، والعمل عن بعد بعقد حر.",
+  "summaryEn": "Meridial is hiring an Egyptian Arabic expert to work with AI models: conversing with the model in Egyptian Arabic across topics, checking language accuracy and cultural context, recording errors in a repeatable way and proposing improvements. The work is remote on a freelance contract, and the ad states pay from 8 to 65 USD per hour, set after assessing experience and location, preferring a master's in linguistics or translation or equivalent practical experience."
 }

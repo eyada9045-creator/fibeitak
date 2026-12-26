@@ -8,7 +8,9 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "junior",
   "levelText": "الإعلان يقبل خبرة حتى سنة واحدة في التجارة الإلكترونية",
@@ -52,6 +54,12 @@
     "خبرة في تطبيق تجارة إلكترونية"
   ],
   "suits": "مناسبة لحد عنده سنة خبرة أو أقل في التجارة الإلكترونية أو التسويق وعايز يبدأ في إدارة واجهة متجر كامل. الإعلان مكتوب لمصر وبدوام كامل، والراتب ما بيذكرش رقم، والشغل فيه جزء تحليلي محتاج إكسل كويس.",
-  "tags": ["تجارة إلكترونية", "تسويق", "مصر", "مبتدئ"],
-  "eligibilityNote": "الإعلان مكتوب لمصر (Egypt) صراحةً على منصة سوم."
+  "tags": [
+    "تجارة إلكترونية",
+    "تسويق",
+    "مصر",
+    "مبتدئ"
+  ],
+  "eligibilityNote": "الإعلان مكتوب لمصر (Egypt) صراحةً على منصة سوم.",
+  "summaryEn": "Soum, a Saudi marketplace for used devices and cars, is hiring a junior specialist to run the home page, sections, banners and offers in the app. The work is mostly execution: preparing campaigns, selecting products, coordinating with design and marketing, and tracking results in numbers. The ad asks for up to a year of e-commerce experience, confidence in Excel or Google Sheets, the ability to turn numbers into a clear recommendation, good written and spoken English, and follow-through until problems are solved."
 }

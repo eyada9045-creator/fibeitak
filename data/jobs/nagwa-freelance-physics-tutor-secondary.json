@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان يطلب من 2 إلى 4 سنوات خبرة في التدريس",
@@ -49,6 +51,13 @@
     "خبرة سابقة في التدريس أونلاين"
   ],
   "suits": "مناسبة لمدرس فيزياء عنده خبرة سنتين على الأقل وعايز يشتغل من البيت بجلسات أونلاين. الإعلان مكتوب Remote وعقد حر، والراتب ما بيذكرش رقم، والشركة مصرية فالمقابلات والمواعيد بتوقيت مصر.",
-  "tags": ["تدريس", "فيزياء", "تعليم", "مصر", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Remote — Contracted» على منصة نجوى التعليمية المصرية وبمنهج الوزارة المصرية."
+  "tags": [
+    "تدريس",
+    "فيزياء",
+    "تعليم",
+    "مصر",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote — Contracted» على منصة نجوى التعليمية المصرية وبمنهج الوزارة المصرية.",
+  "summaryEn": "Nagwa, an Egyptian education platform, is hiring a physics tutor to teach secondary students online through the Nagwa Classes app, following the ministry curriculum. The work is freelance: live sessions with students, homework follow-up, and feedback that helps each student understand and prepare for the exam. The ad asks for a relevant bachelor's degree, two to four years of teaching experience, good Arabic with intermediate English, a laptop or desktop, and the ability to work with students at different levels."
 }

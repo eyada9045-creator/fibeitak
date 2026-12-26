@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "السعودية — من البيت",
-  "countries": ["Saudi Arabia"],
+  "countries": [
+    "Saudi Arabia"
+  ],
   "scope": "country",
   "level": "none",
   "levelText": "مافيش شرط خبرة، المطلوب إنك من السعودية وبتستخدم العربي",
@@ -46,6 +48,12 @@
   ],
   "niceToHave": [],
   "suits": "مهمة قصيرة جداً بتناسب حد عايز يجرب شغل تقييم الذكاء الاصطناعي لأول مرة: ساعة ونصف تقريباً بأجر 16 دولاراً في الساعة، من البيت، ومفيش شرط خبرة. الإعلان مكتوب للسعودية، والمشروع بينتهي آخر ديسمبر فالمهمة مؤقتة.",
-  "tags": ["تقييم", "عربي", "السعودية", "مهمة قصيرة"],
-  "eligibilityNote": "الإعلان مكتوب «Arabic (Saudi Arabia)» والعمل من البيت داخل السعودية."
+  "tags": [
+    "تقييم",
+    "عربي",
+    "السعودية",
+    "مهمة قصيرة"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Arabic (Saudi Arabia)» والعمل من البيت داخل السعودية.",
+  "summaryEn": "RWS is looking for Arabic speakers based in Saudi Arabia for a short evaluation task: answering a survey about how people use smart assistants in Arabic and what they prefer in their region. The whole task takes about an hour and a half, is done from home on Google Forms, and the ad states pay of 16 USD per hour."
 }

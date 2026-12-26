@@ -83,5 +83,6 @@
   "lastReviewed": "2026-12-12",
   "companySlug": null,
   "scope": "worldwide",
-  "eligibilityNote": "مصدر الإعلان يصنّفه متاحاً من أي مكان في العالم، والإعلان ما بيذكرش شرط إقامة."
+  "eligibilityNote": "مصدر الإعلان يصنّفه متاحاً من أي مكان في العالم، والإعلان ما بيذكرش شرط إقامة.",
+  "summaryEn": "Building and maintaining web applications for B2B products used in mental health and therapy: React and Next.js front ends with an AWS back end, with a clear focus on security, privacy and documented code. The ad states 3,500 to 5,000 USD a month and asks for hands-on React and Next.js experience, API and database work, AWS services, and awareness of application security and permissions."
 }

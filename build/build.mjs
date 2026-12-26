@@ -1063,6 +1063,7 @@ function salaryShortEn(j) {
   if (!v) return null;
   return v
     .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/(\d)(\d{3})(?!\d)/g, '$1,$2')
     .replace('/ساعة', '/hour').replace('/يوم', '/day').replace('/أسبوع', '/week')
     .replace('/شهر', '/month').replace('/سنة', '/year').replace('/قطعة', '/piece').replace('/مشروع', '/project')
     .replace('ج.م', 'EGP').replace('ر.س', 'SAR').replace('د.إ', 'AED').replace('ر.ق', 'QAR').replace('د.ك', 'KWD');
@@ -1286,7 +1287,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     ${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}
   </div>
   <h1>${esc(enTitle(j))}</h1>
-  <p class="orig">${esc(j.titleAr)}</p>
+  <p class="orig"><span class="muted-note">Original title:</span> ${esc(j.titleAr)}</p>
   <div class="job-meta">
     <span class="chip chip-accent">${esc(c.name)}</span>
     <span class="chip">${esc(enType(j))}</span>
