@@ -16,6 +16,8 @@ const PREVIEW = process.argv.includes('--preview');
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const site = readJSON(path.join(ROOT, 'data/site.json'));
+const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
+const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
 const categories = readJSON(path.join(ROOT, 'data/categories.json'));
@@ -216,9 +218,61 @@ const renderIntroBody = (blocks) => blocks.map((b) => (typeof b === 'string'
   : `<h3>${rich(b.h)}</h3><ul>${b.items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul>`)).join('\n');
 const icon = (k, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
+
+/* ---------------- language chrome ---------------- */
+const CHROME = {
+  ar: {
+    lang: 'ar', dir: 'rtl', ogLocale: 'ar_AR',
+    skip: 'تجاوز إلى المحتوى',
+    brandSmall: 'وظائف عن بعد بالعربي',
+    navAria: 'التنقل الرئيسي',
+    cta: 'تصفح الوظائف', ctaHref: '/jobs/',
+    nav: [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/guides/', 'أدلة', 'guides'], ['/trust/', 'كيف نتحقق', 'trust'], ['/companies/', 'للشركات', 'companies'], ['/about/', 'عن الموقع', 'about']],
+    theme: 'تبديل إلى الوضع الليلي', menu: 'القائمة', contact: 'تواصل معنا',
+    footer: {
+      browse: 'تصفح', info: 'معلومات',
+      allJobs: 'كل الوظائف', categories: 'الأقسام', countries: 'الدول', fresh: 'أُضيفت هذا الشهر',
+      guides: 'أدلة العمل عن بعد', about: 'عن الموقع', employers: 'للشركات: انشر وظيفة',
+      trust: 'كيف نتحقق من الوظائف', editorial: 'سياسة التحرير', contact: 'تواصل معنا',
+      privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام',
+      rights: 'جميع الحقوق محفوظة.', updated: 'آخر تحديث للوظائف', openJobs: 'وظيفة مفتوحة',
+      cookieSettings: 'إعدادات ملفات تعريف الارتباط'
+    },
+    consent: {
+      aria: 'ملفات تعريف الارتباط', title: 'ملفات تعريف الارتباط',
+      body: 'بنستخدم Google Analytics عشان نعرف الصفحات اللي بتتزار أكتر ونحسّن المحتوى. تقدر توافق أو ترفض، والموقع بيشتغل عادي في الحالتين.',
+      details: 'التفاصيل', detailsHref: '/privacy/', accept: 'موافق', decline: 'رفض'
+    },
+    switchHref: '/en/', switchLabel: 'English'
+  },
+  en: {
+    lang: 'en', dir: 'ltr', ogLocale: 'en_US',
+    skip: 'Skip to content',
+    brandSmall: 'Remote jobs in Arabic',
+    navAria: 'Main navigation',
+    cta: 'Browse jobs', ctaHref: '/en/jobs/',
+    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
+    theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
+    footer: {
+      browse: 'Browse', info: 'Information',
+      allJobs: 'All jobs', fresh: 'Added this month',
+      about: 'About', trust: 'How we verify jobs', editorial: 'Editorial policy', contact: 'Contact',
+      rights: 'All rights reserved.', updated: 'Jobs last updated', openJobs: 'open jobs',
+      cookieSettings: 'Cookie settings'
+    },
+    consent: {
+      aria: 'Cookies', title: 'Cookies',
+      body: 'We use Google Analytics to see which pages get read and to improve the content. You can accept or decline; the site works either way.',
+      details: 'Details', detailsHref: '/en/about/', accept: 'Accept', decline: 'Decline'
+    },
+    switchHref: '/', switchLabel: 'العربية'
+  }
+};
+
 /* ---------------- layout ---------------- */
-function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website' }) {
-  const nav = [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/guides/', 'أدلة', 'guides'], ['/trust/', 'كيف نتحقق', 'trust'], ['/companies/', 'للشركات', 'companies'], ['/about/', 'عن الموقع', 'about']];
+function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null }) {
+  const t = CHROME[lang];
+  const nav = t.nav;
   const navHtml = nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="is-active"' : ''}>${label}</a>`).join('');
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
@@ -227,15 +281,15 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <script>(function(){window.__fbGa=function(){var m=document.querySelector('meta[name="ga4-id"]');if(!m||window.__fbGaLoaded)return;var id=m.content;if(!/^G-[A-Z0-9]+$/i.test(id))return;window.__fbGaLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)};try{if(localStorage.getItem('remotik-consent')==='granted')window.__fbGa()}catch(e){}})();</script>`
     : '';
   const consentBanner = ga
-    ? `<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="ملفات تعريف الارتباط" hidden>
+    ? `<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="${t.consent.aria}" hidden>
   <div class="wrap cookie-inner">
     <div class="cookie-text">
-      <b>ملفات تعريف الارتباط</b>
-      <p>بنستخدم Google Analytics عشان نعرف الصفحات اللي بتتزار أكتر ونحسّن المحتوى. تقدر توافق أو ترفض، والموقع بيشتغل عادي في الحالتين. <a href="/privacy/">التفاصيل</a></p>
+      <b>${t.consent.title}</b>
+      <p>${t.consent.body} <a href="${t.consent.detailsHref}">${t.consent.details}</a></p>
     </div>
     <div class="cookie-actions">
-      <button type="button" class="btn btn-primary" data-consent="granted">موافق</button>
-      <button type="button" class="btn btn-ghost" data-consent="denied">رفض</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">${t.consent.accept}</button>
+      <button type="button" class="btn btn-ghost" data-consent="denied">${t.consent.decline}</button>
     </div>
   </div>
 </div>`
@@ -244,19 +298,22 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsense.publisherId)}" crossorigin="anonymous"></script>`
     : '';
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="${t.lang}" dir="${t.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+${alt ? `<link rel="alternate" hreflang="${t.lang}" href="${esc(canonical)}">
+<link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${esc(alt)}">
+<link rel="alternate" hreflang="x-default" href="${esc(lang === 'ar' ? canonical : alt)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk">
 <meta name="theme-color" content="#0B1115">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:locale" content="ar_AR">
+<meta property="og:locale" content="${t.ogLocale}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -276,21 +333,22 @@ ${ga}
 ${ld}
 </head>
 <body>
-<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<a class="skip" href="#main">${t.skip}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href="${lang === 'ar' ? '/' : '/en/'}">
       <span class="brand-mark">${icon('briefcase')}</span>
-      <span>${esc(site.name)}<small>وظائف عن بعد بالعربي</small></span>
+      <span>${esc(site.name)}<small>${t.brandSmall}</small></span>
     </a>
-    <nav class="nav" aria-label="التنقل الرئيسي">${navHtml}</nav>
-    <a class="btn btn-primary header-cta" href="/jobs/">تصفح الوظائف</a>
+    <nav class="nav" aria-label="${t.navAria}">${navHtml}</nav>
+    <a class="btn btn-primary header-cta" href="${t.ctaHref}">${t.cta}</a>
     <div class="header-tools">
-      <button class="theme-toggle" type="button" aria-label="تبديل إلى الوضع الليلي" title="تبديل إلى الوضع الليلي" aria-pressed="false">${icon('sun', 'ic-sun')}${icon('moon', 'ic-moon')}</button>
-      <button class="menu-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
+      <a class="lang-switch" href="${t.switchHref}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" lang="${lang === 'ar' ? 'en' : 'ar'}">${t.switchLabel}</a>
+      <button class="theme-toggle" type="button" aria-label="${t.theme}" title="${t.theme}" aria-pressed="false">${icon('sun', 'ic-sun')}${icon('moon', 'ic-moon')}</button>
+      <button class="menu-toggle" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
     </div>
   </div>
-  <div class="mobile-nav" id="mobileNav">${navHtml}<a href="/contact/">تواصل معنا</a></div>
+  <div class="mobile-nav" id="mobileNav">${navHtml}<a href="${lang === 'ar' ? '/contact/' : '/en/contact/'}">${t.contact}</a></div>
 </header>
 <main id="main">
 ${content}
@@ -299,31 +357,31 @@ ${content}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="/"><span class="brand-mark">${icon('briefcase')}</span><span>${esc(site.name)}<small>وظائف عن بعد بالعربي</small></span></a>
-        <p style="margin-top:12px">${esc(site.description)}</p>
+        <a class="brand" href="${lang === 'ar' ? '/' : '/en/'}"><span class="brand-mark">${icon('briefcase')}</span><span>${esc(site.name)}<small>${t.brandSmall}</small></span></a>
+        <p style="margin-top:12px">${esc(lang === 'ar' ? site.description : en.home.description)}</p>
       </div>
       <div class="footer-col">
-        <b>تصفح</b>
-        <a href="/jobs/">كل الوظائف</a>
-        <a href="/categories/">الأقسام</a>
-        <a href="/countries/">الدول</a>
-        <a href="/jobs/?fresh=1">أُضيفت هذا الشهر</a>
+        <b>${t.footer.browse}</b>
+        <a href="${t.ctaHref}">${t.footer.allJobs}</a>
+        ${lang === 'ar' ? `<a href="/categories/">${t.footer.categories}</a>
+        <a href="/countries/">${t.footer.countries}</a>` : ''}
+        <a href="${lang === 'ar' ? '/jobs/?fresh=1' : '/en/jobs/?fresh=1'}">${t.footer.fresh}</a>
       </div>
       <div class="footer-col">
-        <b>معلومات</b>
-        <a href="/guides/">أدلة العمل عن بعد</a>
-        <a href="/about/">عن الموقع</a>
-        <a href="/companies/">للشركات: انشر وظيفة</a>
-        <a href="/trust/">كيف نتحقق من الوظائف</a>
-        <a href="/editorial/">سياسة التحرير</a>
-        <a href="/contact/">تواصل معنا</a>
-        <a href="/privacy/">سياسة الخصوصية</a>
-        <a href="/terms/">شروط الاستخدام</a>
+        <b>${t.footer.info}</b>
+        ${lang === 'ar' ? `<a href="/guides/">${t.footer.guides}</a>` : ''}
+        <a href="${lang === 'ar' ? '/about/' : '/en/about/'}">${t.footer.about}</a>
+        ${lang === 'ar' ? `<a href="/companies/">${t.footer.employers}</a>` : ''}
+        <a href="${lang === 'ar' ? '/trust/' : '/en/trust/'}">${t.footer.trust}</a>
+        <a href="${lang === 'ar' ? '/editorial/' : '/en/editorial/'}">${t.footer.editorial}</a>
+        <a href="${lang === 'ar' ? '/contact/' : '/en/contact/'}">${t.footer.contact}</a>
+        ${lang === 'ar' ? `<a href="/privacy/">${t.footer.privacy}</a>
+        <a href="/terms/">${t.footer.terms}</a>` : ''}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${esc(site.name)} — جميع الحقوق محفوظة.</span>
-      <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة${ga ? ' · <button type="button" class="link-btn" id="cookieSettings">إعدادات ملفات تعريف الارتباط</button>' : ''}</span>
+      <span>© ${new Date().getFullYear()} ${esc(site.name)} — ${t.footer.rights}</span>
+      <span>${t.footer.updated}: ${fmtDate(TODAY)} · ${open.length} ${t.footer.openJobs}${ga ? ` · <button type="button" class="link-btn" id="cookieSettings">${t.footer.cookieSettings}</button>` : ''}</span>
     </div>
   </div>
 </footer>
@@ -543,6 +601,7 @@ ${guides.length ? `<section class="section"><div class="wrap">
     title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
     description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
     canonical: url('/'),
+    alt: url('/en/'),
     content: body,
     jsonLd: [
       { '@context':'https://schema.org', '@type':'WebSite', name: site.name, url: site.baseUrl, inLanguage: 'ar', description: site.description,
@@ -581,6 +640,7 @@ function jobsIndexPage() {
     title: `وظائف عن بعد مفتوحة الآن | ${site.name}`,
     description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
+    alt: url('/en/jobs/'),
     content: body,
     active: 'jobs',
     jsonLd: [
@@ -993,8 +1053,236 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
   });
 }
 
+
+/* ---------------- English (under /en) ---------------- */
+
+const EN_TYPE = { FULL_TIME: 'Full time', PART_TIME: 'Part time', CONTRACTOR: 'Contract', TEMPORARY: 'Temporary', INTERN: 'Internship' };
+const enType = (j) => EN_TYPE[j.employmentType] || j.typeAr;
+function salaryShortEn(j) {
+  const v = salaryShort(j);
+  if (!v) return null;
+  return v.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+
+const enCat = (slug) => (en.categories[slug] || { name: slug, desc: '' });
+const enLevel = (key) => (en.levels[key] || { name: key, desc: '' });
+const enCountry = (j) => (j.scope === 'worldwide' ? en.countries.worldwide : (en.countries[countrySlugsOf(j)[0]] || j.locationAr));
+const enTitle = (j) => j.titleEn || j.titleAr;
+const enNote = 'Job details are in Arabic for now; the original ad is in the employer\'s language.';
+
+function enJobCard(j) {
+  const c = enCat(j.category);
+  const lv = enLevel(j.level);
+  const sal = salaryShortEn(j);
+  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">New</span>' : ''}`;
+  return `<article class="job-card">
+  <div class="job-card-top">
+    <h3><a href="/jobs/${j.slug}/">${esc(enTitle(j))}</a></h3>
+    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+  </div>
+  <div class="job-card-sub">
+    <span class="company">${esc(j.company)}</span>
+    ${badges ? `<span class="badges">${badges}</span>` : ''}
+  </div>
+  <div class="tags">
+    <span class="chip chip-accent">${esc(c.name)}</span>
+    <span class="chip">${esc(enType(j))}</span>
+    <span class="chip">${esc(lv.name)}</span>
+  </div>
+  <div class="foot">
+    <span class="foot-loc">${icon('pin')} ${esc(enCountry(j))}</span>
+    ${sal ? `<span class="foot-salary" title="${esc(salaryLine(j) || '')}">${esc(sal)}</span>` : ''}
+    <span class="foot-date">${esc(enDateLabel(j.datePosted))}</span>
+  </div>
+</article>`;
+}
+
+const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function enFmtDate(iso) {
+  const d = new Date(iso + 'T00:00:00Z');
+  return `${d.getUTCDate()} ${enMonths[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+function enDateLabel(iso) {
+  const n = daysAgo(iso);
+  if (n <= 0) return 'Posted today';
+  if (n === 1) return 'Posted yesterday';
+  if (n <= 30) return `${n} days ago`;
+  return `Posted ${enFmtDate(iso)}`;
+}
+
+function enFilterBar() {
+  const built = countries.filter((c) => c.built);
+  return `<form class="filterbar" id="filterForm" role="search" aria-label="Filter jobs">
+  <div class="field field-wide">
+    <label for="f-q">Search</label>
+    <input id="f-q" name="q" type="search" placeholder="Job title or company" autocomplete="off">
+  </div>
+  <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filterFields">
+    <span>Filters: category, country and level</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="filter-fields" id="filterFields">
+  <div class="field">
+    <label for="f-cat">Category</label>
+    <select id="f-cat" name="cat"><option value="">All categories</option>
+      ${categories.map((c) => `<option value="${c.slug}">${esc(enCat(c.slug).name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-country">Country</label>
+    <select id="f-country" name="country"><option value="">All countries</option>
+      ${built.map((c) => `<option value="${c.slug}">${esc(en.countries[c.slug] || c.name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-level">Experience</label>
+    <select id="f-level" name="level"><option value="">All levels</option>
+      ${levels.map((l) => `<option value="${l.key}">${esc(enLevel(l.key).name)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-type">Job type</label>
+    <select id="f-type" name="type"><option value="">All types</option>
+      ${Object.entries(EN_TYPE).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
+    </select>
+  </div>
+  <div class="toggles">
+    <button type="button" class="toggle" data-toggle="salary" aria-pressed="false">Salary listed</button>
+    <button type="button" class="toggle" data-toggle="fresh" aria-pressed="false">Added this month</button>
+    <a class="toggle toggle-reset" href="/en/jobs/">Clear filters</a>
+  </div>
+  </div>
+</form>`;
+}
+
+function enHomePage() {
+  const h = en.home;
+  const newest = open.slice(0, 6);
+  const feat = featured.slice(0, 4);
+  const body = `
+<section class="hero"><div class="wrap hero-inner">
+  <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${open.length} ${h.openJobsLabel || 'open jobs'}</span>
+  <h1>${esc(h.h1)}</h1>
+  <p class="lead">${esc(h.lead)}</p>
+  <form class="search" action="/en/jobs/" method="get" role="search">
+    <label for="q" class="visually-hidden">Search jobs</label>
+    <input id="q" name="q" type="search" placeholder="${esc(en.ui.search.placeholder)}" autocomplete="off">
+    <button class="btn btn-primary" type="submit">${esc(en.ui.search.submit)}</button>
+  </form>
+  <div class="quickfilters">
+    <a class="qf" href="/en/jobs/?level=none">No experience needed</a>
+    <a class="qf" href="/en/jobs/?country=worldwide">Anywhere in the world</a>
+    <a class="qf" href="/en/jobs/?salary=1">Salary listed</a>
+    <a class="qf" href="/en/jobs/?fresh=1">Added recently</a>
+  </div>
+  <div class="stats">
+    <span><b>${open.length}</b> open jobs</span>
+    <span><b>${new Set(open.map((j) => j.company)).size}</b> companies</span>
+    <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
+  </div>
+</div></section>
+
+${feat.length ? `<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">${esc(h.featuredLabel)}</div><h2>${esc(h.featuredTitle)}</h2><p>${esc(h.featuredNote)}</p></div>
+    <a class="link-more" href="/en/jobs/">${esc(h.allJobs)} ${icon('arrow')}</a>
+  </div>
+  <div class="job-grid">${feat.map(enJobCard).join('\n')}</div>
+</div></section>` : ''}
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">${esc(h.latestLabel)}</div><h2>${esc(h.latestTitle)}</h2></div>
+    <a class="link-more" href="/en/jobs/">${esc(h.allJobs)} ${icon('arrow')}</a>
+  </div>
+  <div class="job-grid">${newest.map(enJobCard).join('\n')}</div>
+  <div style="margin-top:22px"><a class="btn btn-ghost" href="/en/jobs/">${esc(h.browseAllJobs)} (${open.length})</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">Before you apply</div><h2>How we choose jobs</h2><p>Three steps before any listing appears on the site.</p></div><a class="link-more" href="/en/trust/">Details ${icon('arrow')}</a></div>
+  <div class="steps">
+    ${h.steps.map((st, i) => `<div class="step"><div class="num">${i + 1}</div><b>${esc(st.title)}</b><p>${esc(st.body)}</p></div>`).join('\n')}
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="trustband">
+    ${h.trustItems.map((it) => `<div class="trust-item">${icon('check')}<b>${esc(it.title)}</b><span>${esc(it.body)}</span></div>`).join('\n')}
+  </div>
+</div></section>`;
+  return layout({
+    lang: 'en',
+    alt: url('/'),
+    title: h.title,
+    description: h.description,
+    canonical: url('/en/'),
+    content: body,
+    active: 'home',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: url('/en/'), inLanguage: 'en', description: h.description },
+      { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.baseUrl, description: h.description },
+    ],
+  });
+}
+
+function enJobsIndexPage() {
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Open remote jobs</h1>
+    <p>${open.length} remote jobs open now, newest first. Use the filters to narrow the list.</p>
+    <p class="muted-note" style="margin-top:10px">${esc(enNote)} Each listing keeps its original application link, its posting date and its last review date, and closed ads are marked instead of disappearing.</p>
+  </div>
+  ${enFilterBar()}
+  <p class="count-line" id="countLine" aria-live="polite">${open.length} jobs</p>
+  <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden>Clear filters and show every job</button></p>
+  <div class="job-grid" id="jobGrid">
+    ${open.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleAr, j.titleEn, j.company, j.locationAr, catOf(j.category).name, levelOf(j.level).name].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
+  </div>
+  <div class="empty" id="emptyState" hidden>
+    <span class="empty-icon">${icon('search')}</span>
+    <b>No job matches these filters.</b>
+    <p>Try widening the search: drop the country or the experience level, or <a href="/en/jobs/">show every job</a>.</p>
+  </div>
+</div>`;
+  return layout({
+    lang: 'en',
+    alt: url('/jobs/'),
+    title: `Open remote jobs | ${site.name}`,
+    description: `${open.length} remote jobs open now for Arabic speakers: support, translation, design, development, marketing, sales and HR, with filters by country and experience level.`,
+    canonical: url('/en/jobs/'),
+    content: body,
+    active: 'jobs',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All jobs', url: url('/en/jobs/'), inLanguage: 'en',
+        mainEntity: { '@type': 'ItemList', numberOfItems: open.length, itemListElement: open.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: enTitle(j) })) } },
+    ],
+  });
+}
+
+function enDocPage(slug) {
+  const d = en.pages[slug];
+  const body = `
+<div class="wrap"><div class="doc">
+  <h1>${esc(d.title)}</h1>
+  <p class="updated">Last updated: ${enFmtDate(TODAY)}</p>
+  ${d.body.map((para, i) => i === 1 && slug === 'contact' ? `<p><a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>` : `<p>${esc(para)}</p>`).join('\n  ')}
+</div></div>`;
+  return layout({
+    lang: 'en',
+    alt: url(`/${slug}/`),
+    title: `${d.title} | ${site.name}`,
+    description: d.description,
+    canonical: url(`/en/${slug}/`),
+    content: body,
+    active: slug,
+  });
+}
+
 /* ---------------- static pages ---------------- */
 function docPage({ slug, title, description, html, active = '' }) {
+  const EN_TWINS = new Set(['about', 'contact', 'trust', 'editorial']);
   const body = `
 ${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
 <div class="wrap"><div class="doc">
@@ -1006,6 +1294,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
     title: `${title} | ${site.name}`,
     description,
     canonical: url(`/${slug}/`),
+    alt: EN_TWINS.has(slug) ? url(`/en/${slug}/`) : null,
     content: body,
     active,
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], [`/${slug}/`, title]])],
@@ -1199,6 +1488,9 @@ function sitemap() {
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
+    ['/en/', JOBS_NEWEST, '0.7'], ['/en/jobs/', JOBS_NEWEST, '0.6'],
+    ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
+    ['/en/editorial/', STATIC_UPDATED.trust, '0.3'], ['/en/contact/', STATIC_UPDATED.contact, '0.2'],
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
@@ -1251,6 +1543,9 @@ if (guides.length) {
   write('guides/index.html', guidesIndex());
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
 }
+write('en/index.html', enHomePage());
+write('en/jobs/index.html', enJobsIndexPage());
+for (const slug of ['about', 'contact', 'trust', 'editorial']) write(`en/${slug}/index.html`, enDocPage(slug));
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',

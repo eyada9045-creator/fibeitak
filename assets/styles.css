@@ -536,3 +536,8 @@ button{font:inherit;cursor:pointer}
 /* salary and chips on cards: one line, never wider than the card */
 .job-card .foot-salary{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .job-card .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+
+/* language switch in the header */
+.lang-switch{display:inline-flex;align-items:center;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.lang-switch:hover{border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:520px){.lang-switch{height:32px;padding:0 8px;font-size:12px}}

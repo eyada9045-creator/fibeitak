@@ -115,7 +115,10 @@
       el.hidden = !ok;
       if (ok) shown++;
     });
-    if (countLine) countLine.textContent = shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة';
+    var isEn = (document.documentElement.lang || 'ar').indexOf('en') === 0;
+    if (countLine) countLine.textContent = isEn
+      ? (shown === total ? shown + ' jobs' : shown + ' of ' + total + ' jobs')
+      : (shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة');
     var active = !!(state.q || state.cat || state.country || state.level || state.type || state.salary || state.fresh || state.saved);
     if (clearBtn) clearBtn.hidden = !active;
     if (empty) empty.hidden = shown !== 0;
