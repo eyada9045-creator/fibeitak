@@ -577,6 +577,7 @@ function jobPage(j) {
     title: j.titleAr, description: descHtml,
     identifier: { '@type':'PropertyValue', name: j.company, value: j.slug },
     datePosted: j.datePosted,
+    dateModified: j.lastReviewed,
     employmentType: j.employmentType,
     hiringOrganization: { '@type':'Organization', name: j.company },
     jobLocationType: 'TELECOMMUTE',
