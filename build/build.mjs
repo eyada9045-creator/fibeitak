@@ -297,6 +297,7 @@ ${content}
         <a href="/about/">عن الموقع</a>
         <a href="/companies/">للشركات: انشر وظيفة</a>
         <a href="/trust/">كيف نتحقق من الوظائف</a>
+        <a href="/editorial/">سياسة التحرير</a>
         <a href="/contact/">تواصل معنا</a>
         <a href="/privacy/">سياسة الخصوصية</a>
         <a href="/terms/">شروط الاستخدام</a>
@@ -695,6 +696,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
           <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
           ${j.validThrough ? `<div class="row"><dt>ينتهي التقديم</dt><dd>${fmtDate(j.validThrough)}</dd></div>` : ''}
           <div class="row"><dt>المصدر</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
+          <div class="row"><dt>طريقة التقديم</dt><dd>من صفحة الشركة أو المنصة الأصلية، من الزر أعلى الصفحة</dd></div>
           <div class="row"><dt>وجدت مشكلة؟</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('بلاغ عن إعلان: ' + j.titleAr)}&amp;body=${encodeURIComponent(`رابط صفحة الوظيفة: ${url(`/jobs/${j.slug}/`)}\nرابط الإعلان الأصلي: ${j.applyUrl}\n\nالمشكلة (الرابط لا يعمل / الإعلان مغلق / طلب رسوم / معلومات غلط): `)}">بلّغ عن رابط لا يعمل أو معلومات غلط</a></dd></div>
         </dl>
       </div>
@@ -1167,7 +1169,7 @@ function sitemap() {
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
-    ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
+    ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1194,11 +1196,25 @@ for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPag
 write('countries/index.html', countriesPage());
 for (const c of countries.filter((x) => x.built)) write(`countries/${c.slug}/index.html`, countryPage(c));
 for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`levels/${l.slug}/index.html`, levelPage(l));
+const editorialHtml = `
+<p>الصفحة دي بتوضح مين بيكتب المحتوى على ${site.name}، وإيه اللي بنكتبه بنفسنا وإيه اللي جاي من صاحب الوظيفة، وإزاي بنتحقق قبل النشر، وإزاي بنصحّح لو غلطنا.</p>
+<h2>مين بيكتب</h2>
+<p>المحتوى بيكتبه فريق تحرير ${site.name}، ومش بنستخدم نصوص مولّدة آلياً بدل قراءة الإعلان الأصلي. كل صفحة وظيفة ليها تاريخ نشر وتاريخ آخر مراجعة، ومكتوب فيها مصدر الإعلان الأصلي.</p>
+<h2>إيه اللي بنكتبه وإيه اللي جاي من الشركة</h2>
+<p>الملخص، والمهام، والمتطلبات، ومستوى الخبرة، والدول المؤهلة: دي كتابتنا بالعربي بعد قراءة الإعلان الأصلي. أما اسم الشركة، والراتب، وأي أرقام أو شروط رسمية، فبتنقل زي ما وردت في الإعلان بالظبط. لو الإعلان ما ذكرش راتب، بنكتب إنه غير معلن وما بنقدّرش رقم من عندنا.</p>
+<h2>إزاي بنتحقق</h2>
+<p>بنفتح رابط التقديم ونتأكد أن الإعلان لسه موجود على صفحة توظيف الشركة أو منصة معروفة. الإعلانات المغلقة بتتشال من قوايم الوظائف المفتوحة، ولو لسه ليها صفحة بتفضل مكتوب عليها إنها مغلقة. بنعيد فحص الروابط دورياً، وبنذكر تاريخ آخر فحص على الصفحة.</p>
+<h2>التصحيح</h2>
+<p>لو لقيت معلومة غلط أو رابط لا يعمل، فيه زر إبلاغ في كل صفحة وظيفة. بنراجع البلاغ، وبنصحّح أو بنشيل الإعلان لو ثبت خطؤه، وبنحدّث تاريخ المراجعة. التصحيح بيظهر على نفس الصفحة، مش في مكان تاني.</p>
+<h2>الإعلانات المميزة</h2>
+<p>الإعلان المميز بيظهر في مكان أوضح على الصفحة الرئيسية، وده بيخص الترتيب بس: مش وعد بالقبول، ومش توسط في التوظيف، وما بنبيعش ترتيب نتائج البحث. التقديم دايماً بيتم على موقع الشركة نفسها.</p>`;
+
 write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`من يكتب ${site.name}، وكيف نختار الوظائف ونكتبها بالعربي، وسياسة التصحيح.`, html: aboutHtml, active:'about' }));
 write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'ما نفحصه قبل نشر أي وظيفة، وما لا نضمنه، وكيف تبلغ عن إعلان مشبوه.', html: trustHtml }));
 write('companies/index.html', docPage({ slug:'companies', title:'للشركات', description:`انشر وظيفة عن بعد على ${site.name}: اللي محتاجينه من الشركة، الإعلان المميز، والأسعار. التقديم للباحثين عن عمل مجاني.`, html: companiesHtml, active:'companies' }));
 write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل ${site.name} لإرسال وظيفة عن بعد أو للإبلاغ عن إعلان لا يعمل.`, html: contactHtml }));
 write('privacy/index.html', docPage({ slug:'privacy', title:'سياسة الخصوصية', description:'البيانات التي يتعامل معها الموقع، وملفات تعريف الارتباط، وسياسة إعلانات Google.', html: privacyHtml }));
+write('editorial/index.html', docPage({ slug:'editorial', title:'سياسة التحرير', description:`إزاي بيكتب فريق ${site.name} صفحات الوظائف، وإيه اللي جاي من الشركة، وإزاي بنتحقق وبنصحّح.`, html: editorialHtml }));
 write('terms/index.html', docPage({ slug:'terms', title:'شروط الاستخدام', description:`شروط استخدام ${site.name} وحدود مسؤوليتنا.`, html: termsHtml }));
 if (guides.length) {
   write('guides/index.html', guidesIndex());
