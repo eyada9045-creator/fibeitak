@@ -496,3 +496,8 @@ button{font:inherit;cursor:pointer}
 .job-body{padding:20px 0 32px}
 .apply-card{border-radius:14px;padding:16px}
 .facts{border-radius:14px}
+
+/* numbered how-to-apply list */
+.apply-steps{list-style:decimal;padding-inline-start:24px;display:grid;gap:8px;margin:6px 0 4px}
+.apply-steps li{padding-inline-start:4px;color:var(--ink-2)}
+.apply-steps li::marker{color:var(--accent);font-weight:700}

@@ -651,6 +651,13 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       ${j.salary ? `<p class="salary-big">${esc(j.salary.text)}</p>` : `<p class="muted-note">الإعلان لا يذكر راتباً. لا نضع تقديرات من عندنا.</p>`}
       ${(j.benefits && j.benefits.length) ? `<ul>${j.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       <div class="callout"><b>مناسبة لمين؟</b><p>${esc(j.suits)}</p></div>
+      <h2>طريقة التقديم</h2>
+      <ol class="apply-steps">
+        <li>افتح الإعلان الأصلي من زر «قدّم من موقع الشركة» في أعلى الصفحة، وتأكد إن الرابط بيوصل لصفحة الشركة أو المنصة نفسها.</li>
+        <li>قدّم من صفحة الشركة مباشرة. ${esc(site.name)} ما بيستقبلش السيرة الذاتية وما بيوسطش في التوظيف، وكل مراسلاتك بتبقى مع الشركة.</li>
+        <li>اقرأ شروط الأجر ونوع التعاقد في الإعلان قبل التقديم، خصوصاً لو الوظيفة بعقد أو بالساعة.</li>
+        <li>لو الرابط لا يعمل أو الإعلان اتقفل، استخدم رابط البلاغ في نهاية الصفحة وهنراجعه ونشيل الإعلان لو ثبت خطؤه.</li>
+      </ol>
       <h2>عن الشركة</h2>
       <div class="company-box">
         <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
@@ -704,15 +711,15 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
   </div>
 </div>
 ${sameCompany.length ? `<section class="section"><div class="wrap">
-  <div class="section-head"><div><div class="label">${esc(j.company)}</div><h2>وظائف تانية من نفس الشركة</h2></div></div>
+  <div class="section-head"><div><div class="label">وظائف مشابهة</div><h2>وظائف تانية من نفس الشركة</h2></div></div>
   <div class="job-grid">${sameCompany.map(jobCard).join('\n')}</div>
 </div></section>` : ''}
 ${related.length ? `<section class="section"><div class="wrap">
-  <div class="section-head"><div><div class="label">${esc(c.name)}</div><h2>وظائف أخرى في نفس القسم</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
+  <div class="section-head"><div><div class="label">وظائف مشابهة</div><h2>وظائف أخرى في نفس القسم</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
   <div class="job-grid">${related.map(jobCard).join('\n')}</div>
 </div></section>` : ''}
 ${nearby.length ? `<section class="section"><div class="wrap">
-  <div class="section-head"><div><div class="label">${esc(primaryCountry.name)}</div><h2>وظائف أخرى تقبل التقديم من ${esc(primaryCountry.name)}</h2></div><a class="link-more" href="/countries/${primaryCountry.slug}/">كل وظائف ${esc(primaryCountry.name)} ${icon('arrow')}</a></div>
+  <div class="section-head"><div><div class="label">وظائف مشابهة</div><h2>وظائف أخرى تقبل التقديم من ${esc(primaryCountry.name)}</h2></div><a class="link-more" href="/countries/${primaryCountry.slug}/">كل وظائف ${esc(primaryCountry.name)} ${icon('arrow')}</a></div>
   <div class="job-grid">${nearby.map(jobCard).join('\n')}</div>
 </div></section>` : ''}`;
   return layout({
