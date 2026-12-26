@@ -1061,7 +1061,11 @@ const enType = (j) => EN_TYPE[j.employmentType] || j.typeAr;
 function salaryShortEn(j) {
   const v = salaryShort(j);
   if (!v) return null;
-  return v.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  return v
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace('/ساعة', '/hour').replace('/يوم', '/day').replace('/أسبوع', '/week')
+    .replace('/شهر', '/month').replace('/سنة', '/year').replace('/قطعة', '/piece').replace('/مشروع', '/project')
+    .replace('ج.م', 'EGP').replace('ر.س', 'SAR').replace('د.إ', 'AED').replace('ر.ق', 'QAR').replace('د.ك', 'KWD');
 }
 
 const enCat = (slug) => (en.categories[slug] || { name: slug, desc: '' });
