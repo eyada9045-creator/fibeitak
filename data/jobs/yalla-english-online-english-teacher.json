@@ -8,7 +8,18 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "عن بعد بالكامل — طلاب من السعودية والخليج",
-  "countries": ["Egypt", "Saudi Arabia", "Jordan", "Iraq", "Morocco", "Algeria", "Tunisia", "Sudan", "Syria", "Yemen"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "Jordan",
+    "Iraq",
+    "Morocco",
+    "Algeria",
+    "Tunisia",
+    "Sudan",
+    "Syria",
+    "Yemen"
+  ],
   "scope": "worldwide",
   "level": "mid",
   "levelText": "الإعلان بيطلب شهادة TEFL أو TESOL أو CELTA أو خبرة تدريس قوية مثبتة",
@@ -61,6 +72,13 @@
     "شهادة CELTA"
   ],
   "suits": "مناسبة لمدرّس إنجليزي عنده شهادة تدريس أو خبرة مثبتة وعايز شغل أونلاين بساعات مرنة مع طلاب خليجيين. الأجر المعلن ٣.٥ دولار للساعة، فهو أقل من أسعار التدريس الخاص في الخليج، والمناسب له حد عايز دخل إضافي أو خبرة تدريس أونلاين منظمة أكتر من حد بيدوّر على دخل أساسي.",
-  "tags": ["تدريس", "إنجليزي", "أونلاين", "الخليج", "عمل حر"],
-  "eligibilityNote": "الإعلان مكتوب فيه «درّس من أي مكان، بدون تنقل» ونموذج التقديم بيقبل أرقام مصر (+20) والسعودية (+966) ودول عربية تانية، وما بيطلبش إقامة في بلد معين."
+  "tags": [
+    "تدريس",
+    "إنجليزي",
+    "أونلاين",
+    "الخليج",
+    "عمل حر"
+  ],
+  "eligibilityNote": "الإعلان مكتوب فيه «درّس من أي مكان، بدون تنقل» ونموذج التقديم بيقبل أرقام مصر (+20) والسعودية (+966) ودول عربية تانية، وما بيطلبش إقامة في بلد معين.",
+  "summaryEn": "Yalla English, a Saudi platform that teaches English to Arabic-speaking students through teachers who speak Arabic, is expanding its teaching team. The role is fully remote with flexible hours, at least four hours a day, students come from Saudi Arabia and the Gulf, and the ad states pay of 3.5 USD per hour. The main requirement is a TEFL, TESOL or CELTA certificate or proven teaching experience, plus strong English and Arabic so you can explain the language to an Arabic-speaking learner."
 }

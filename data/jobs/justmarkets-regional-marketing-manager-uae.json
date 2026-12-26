@@ -8,7 +8,9 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "الإمارات — عن بعد",
-  "countries": ["United Arab Emirates"],
+  "countries": [
+    "United Arab Emirates"
+  ],
   "scope": "country",
   "level": "senior",
   "levelText": "وظيفة إدارة تسويق تحتاج خبرة في إدارة فرق وميزانيات",
@@ -54,6 +56,12 @@
     "تجربة مع وكالات تسويق"
   ],
   "suits": "مناسبة لمدير تسويق عنده خبرة في إدارة فريق وميزانية وعايز يشتغل على سوق الإمارات عن بعد. الإعلان مكتوب «Remote» وعنوانه موجّه للإمارات، والراتب ما بيذكرش رقم، وفيه تعامل مع وكالات ومؤشرات أداء واضحة.",
-  "tags": ["تسويق", "الإمارات", "عن بعد", "إدارة"],
-  "eligibilityNote": "الإعلان مكتوب «Remote» وموجّه لسوق الإمارات (Regional Marketing Manager - UAE)."
+  "tags": [
+    "تسويق",
+    "الإمارات",
+    "عن بعد",
+    "إدارة"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote» وموجّه لسوق الإمارات (Regional Marketing Manager - UAE).",
+  "summaryEn": "JustMarkets, a global trading broker, is looking for a regional marketing manager to lead its digital marketing and social media team in the UAE market: building the customer acquisition strategy across channels, managing budgets and forecasts, and tracking results against clear metrics."
 }

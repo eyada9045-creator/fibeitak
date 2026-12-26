@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "مصر — أونلاين من البيت (بتوقيت القاهرة)",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان بيقبل الخريجين والمدرّسين، والأهم إتقان المادة والمنهج اللي هتدرّسه",
@@ -64,6 +66,13 @@
     "خبرة في مناهج IGCSE أو الدبلومة الأمريكية"
   ],
   "suits": "مناسبة لخريج أو مدرّس مقيم في مصر متقن لمادة معينة وعايز دخل إضافي بدوام جزئي من البيت، سواء بيدرّس ثانوية عامة أو مناهج دولية أو لغة أو قرآن. الإعلان بيقول إن المدرّس هو اللي بيحدد جدوله على ساعة القاهرة، وبيذكر أتعاباً صريحة، فده يفيد اللي عايز يعرف الرقم قبل ما يقدم.",
-  "tags": ["تدريس", "دروس خصوصية", "أونلاين", "دوام جزئي", "مصر"],
-  "eligibilityNote": "الإعلان مكتوب فيه صريحاً «متاحة للمدرّسين المقيمين في مصر» و«إقامة في مصر»، والعمل أونلاين من البيت."
+  "tags": [
+    "تدريس",
+    "دروس خصوصية",
+    "أونلاين",
+    "دوام جزئي",
+    "مصر"
+  ],
+  "eligibilityNote": "الإعلان مكتوب فيه صريحاً «متاحة للمدرّسين المقيمين في مصر» و«إقامة في مصر»، والعمل أونلاين من البيت.",
+  "summaryEn": "Eduremo, an Egyptian online tutoring platform, is opening part-time tutoring to teachers resident in Egypt as independent contractors. Lessons are one-to-one video sessions with a single learner, following the curriculum that learner studies: Thanaweya Amma, the Egyptian Baccalaureate, IGCSE, the American Diploma, languages or Quran, with some Egyptian students abroad. The ad states fees from 100 to 640 EGP per hour, with income reaching 26,000 EGP a month, and was last updated on 12 December 2026."
 }

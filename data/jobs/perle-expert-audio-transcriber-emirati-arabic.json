@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "الإمارات — عن بعد",
-  "countries": ["United Arab Emirates"],
+  "countries": [
+    "United Arab Emirates"
+  ],
   "scope": "country",
   "level": "senior",
   "levelText": "الإعلان يطلب سنتين خبرة على الأقل في النسخ أو الترجمة أو الترميز اللغوي",
@@ -53,6 +55,13 @@
     "معرفة بلهجات خليجية أخرى"
   ],
   "suits": "مناسبة لناسخ أو مترجم عنده خبرة سنتين على الأقل ويعيش في الإمارات أو تربّى على اللهجة الإماراتية، وعايز شغل مشاريع مع مختبرات ذكاء اصطناعي كبيرة. الإعلان مكتوب للإمارات عن بعد، والأجر ما بيذكرش رقم.",
-  "tags": ["نسخ صوتي", "الإمارات", "لهجة إماراتية", "ذكاء اصطناعي", "مستقل"],
-  "eligibilityNote": "الإعلان بيطلب إجادة العربي الإماراتي مع إقامة أو انغماس طويل في الإمارات، والعمل عن بعد."
+  "tags": [
+    "نسخ صوتي",
+    "الإمارات",
+    "لهجة إماراتية",
+    "ذكاء اصطناعي",
+    "مستقل"
+  ],
+  "eligibilityNote": "الإعلان بيطلب إجادة العربي الإماراتي مع إقامة أو انغماس طويل في الإمارات، والعمل عن بعد.",
+  "summaryEn": "Perle, an AI infrastructure company that collects training and evaluation data for large labs, is looking for expert transcribers of Emirati Arabic to turn recordings into precise transcripts that follow the project's style guide. This is not routine data entry: it involves spelling decisions, speaker identification, overlapping speech and loanwords. Applicants need native-level Emirati Arabic with long residence or immersion in the UAE, solid Modern Standard Arabic, knowledge of Gulf dialect differences, at least two years of transcription, translation or linguistic coding, and a committed weekly volume during projects."
 }

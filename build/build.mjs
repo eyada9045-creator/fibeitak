@@ -1077,7 +1077,7 @@ function enJobCard(j) {
   const badges = `${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">New</span>' : ''}`;
   return `<article class="job-card">
   <div class="job-card-top">
-    <h3><a href="/jobs/${j.slug}/">${esc(enTitle(j))}</a></h3>
+    <h3><a href="${j.summaryEn ? `/en/jobs/${j.slug}/` : `/jobs/${j.slug}/`}">${esc(enTitle(j))}</a></h3>
     <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
   </div>
   <div class="job-card-sub">
@@ -1257,6 +1257,104 @@ function enJobsIndexPage() {
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All jobs', url: url('/en/jobs/'), inLanguage: 'en',
         mainEntity: { '@type': 'ItemList', numberOfItems: open.length, itemListElement: open.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: enTitle(j) })) } },
+    ],
+  });
+}
+
+
+function enJobPage(j) {
+  const c = enCat(j.category);
+  const lv = enLevel(j.level);
+  const co = companies[j.company] || {};
+  const isClosed = j.status === 'closed';
+  const sal = salaryShortEn(j);
+  const countryTxt = j.scope === 'worldwide' ? 'Anywhere in the world' : (j.countries || []).map((n) => n).join(', ');
+  const enUrl = `/en/jobs/${j.slug}/`;
+  const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug && x.summaryEn).slice(0, 3);
+  const related = open.filter((x) => x.category === j.category && x.slug !== j.slug && x.summaryEn && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])}
+<div class="wrap">
+<div class="job-head">
+  <div class="job-co">
+    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+    <span class="job-co-name">${esc(j.company)}</span>
+    ${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}
+  </div>
+  <h1>${esc(enTitle(j))}</h1>
+  <p class="orig">${esc(j.titleAr)}</p>
+  <div class="job-meta">
+    <span class="chip chip-accent">${esc(c.name)}</span>
+    <span class="chip">${esc(enType(j))}</span>
+    <span class="chip">${esc(lv.name)}</span>
+    <span class="chip">${esc(enCountry(j))}</span>
+    ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
+    ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
+  </div>
+  ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the company site ${icon('external')}</a>`}
+</div>
+<div class="job-body">
+  <div class="prose">
+    <p class="lede">${esc(j.summaryEn)}</p>
+    ${(j.responsibilitiesEn && j.responsibilitiesEn.length) ? `<h2>What you will do</h2><ul>${j.responsibilitiesEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${(j.requirementsEn && j.requirementsEn.length) ? `<h2>Requirements</h2><ul>${j.requirementsEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <h2>Experience</h2>
+    <p>${esc(lv.name)} <span class="muted-note">(our estimate from the requirements stated in the ad)</span></p>
+    <h2>Pay and benefits</h2>
+    ${sal ? `<p class="salary-big">${esc(sal)}</p><p class="muted-note">Short form of the pay stated in the ad; the exact wording is in the original ad and on the Arabic page.</p>` : '<p class="muted-note">The ad does not state a salary. We do not estimate one.</p>'}
+    <div class="callout"><b>Full details</b><p>The employer's ad is in its original language. Our full breakdown of this role - tasks, requirements and eligible countries - is on the <a class="inline-link" href="/jobs/${j.slug}/">Arabic page for this job</a>.</p></div>
+    <h2>How to apply</h2>
+    <ol class="apply-steps">
+      <li>Open the original ad with the apply button at the top of this page, and check the link reaches the company's own site or a recognised platform.</li>
+      <li>Apply on the company's page. ${esc(site.nameEn || site.name)} does not collect CVs and does not broker hiring, so all correspondence stays between you and the employer.</li>
+      <li>Read the pay terms and the contract type in the ad before you apply, especially for contract or hourly roles.</li>
+      <li>If the link is dead or the ad has closed, write to <a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> and we will review it and remove the listing.</li>
+    </ol>
+    ${j.companyUrl ? `<h2>About ${esc(j.company)}</h2><div class="company-box"><span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span><div><b>${esc(j.company)}</b><p><a href="${esc(j.companyUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">Company website ${icon('external')}</a></p></div></div>` : ''}
+  </div>
+  <aside class="side">
+    ${isClosed ? `<div class="apply-card"><p class="closed-note">This listing has closed.</p><a class="btn btn-ghost btn-block" href="/en/jobs/">Open jobs</a></div>`
+      : `<div class="apply-card">
+      <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the company site ${icon('external')}</a>
+      <p class="note">Opens in a new tab - the application is on the employer's site</p>
+    </div>`}
+    <div class="verified">${icon('check')} Reviewed ${enFmtDate(j.lastReviewed)}</div>
+    <div class="facts">
+      <dl>
+        <div class="row"><dt>Company</dt><dd>${esc(j.company)}</dd></div>
+        <div class="row"><dt>Contract type</dt><dd>${esc(enType(j))}</dd></div>
+        <div class="row"><dt>Experience level</dt><dd>${esc(lv.name)}</dd></div>
+        <div class="row"><dt>Location</dt><dd>${esc(enCountry(j))}</dd></div>
+        <div class="row"><dt>Eligible countries</dt><dd>${esc(countryTxt)}</dd></div>
+        <div class="row"><dt>Posted</dt><dd>${enFmtDate(j.datePosted)}</dd></div>
+        <div class="row"><dt>Added</dt><dd>${enFmtDate(j.addedOn)}</dd></div>
+        <div class="row"><dt>Last reviewed</dt><dd>${enFmtDate(j.lastReviewed)}</dd></div>
+        ${j.validThrough ? `<div class="row"><dt>Applications close</dt><dd>${enFmtDate(j.validThrough)}</dd></div>` : ''}
+        <div class="row"><dt>Source</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
+        <div class="row"><dt>Found a problem?</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('Job report: ' + enTitle(j))}&amp;body=${encodeURIComponent(`Job page: ${url(enUrl)}\nOriginal ad: ${j.applyUrl}\n\nProblem (dead link / closed ad / asks for money / wrong information): `)}">Report a dead link or wrong information</a></dd></div>
+      </dl>
+    </div>
+  </aside>
+</div>
+${sameCompany.length ? `<section class="section"><div class="wrap"><div class="section-head"><div><div class="label">Similar jobs</div><h2>More jobs at the same company</h2></div></div><div class="job-grid">${sameCompany.map(enJobCard).join('\n')}</div></div></section>` : ''}
+${related.length ? `<section class="section"><div class="wrap"><div class="section-head"><div><div class="label">Similar jobs</div><h2>More jobs in the same category</h2></div><a class="link-more" href="/en/jobs/">All jobs ${icon('arrow')}</a></div><div class="job-grid">${related.map(enJobCard).join('\n')}</div></div></section>` : ''}
+</div>`;
+  return layout({
+    lang: 'en',
+    alt: url(`/jobs/${j.slug}/`),
+    title: `${enTitle(j)} - ${j.company} | ${site.nameEn || site.name}`,
+    description: `${j.summaryEn}`.slice(0, 158),
+    canonical: url(enUrl),
+    content: body,
+    ogType: 'article',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'JobPosting', title: enTitle(j), description: j.summaryEn,
+        datePosted: j.datePosted, dateModified: j.lastReviewed, employmentType: j.employmentType,
+        hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.companyUrl ? { sameAs: j.companyUrl } : {}) },
+        jobLocationType: 'TELECOMMUTE',
+        applicantLocationRequirements: (j.countries || []).map((n) => ({ '@type': 'Country', name: n })),
+        directApply: false, url: url(enUrl) },
+      breadcrumbLd([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [enUrl, enTitle(j)]]),
     ],
   });
 }
@@ -1487,6 +1585,7 @@ function sitemap() {
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...open.filter((j) => j.summaryEn).map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.6']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/', JOBS_NEWEST, '0.7'], ['/en/jobs/', JOBS_NEWEST, '0.6'],
     ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
@@ -1514,6 +1613,7 @@ const write = (rel, html) => {
 write('index.html', homePage());
 write('jobs/index.html', jobsIndexPage());
 for (const j of jobs) write(`jobs/${j.slug}/index.html`, jobPage(j));
+for (const j of jobs) if (j.summaryEn) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
 write('categories/index.html', categoriesPage());
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
 write('countries/index.html', countriesPage());

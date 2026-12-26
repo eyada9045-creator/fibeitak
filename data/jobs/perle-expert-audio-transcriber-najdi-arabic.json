@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "السعودية — عن بعد",
-  "countries": ["Saudi Arabia"],
+  "countries": [
+    "Saudi Arabia"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان بيطلب سنتين خبرة على الأقل في النسخ أو الترجمة أو التعليق اللغوي",
@@ -59,6 +61,13 @@
     "معرفة بأنظمة الكتابة الصوتية زي IPA"
   ],
   "suits": "مناسبة لحد مقيم في وسط أو شمال السعودية وبيتكلم نجدي بشكل أصلي، وعنده خبرة سنتين على الأقل في النسخ أو الترجمة أو التعليق اللغوي. الشغل عن بعد ومرن، والأجر مش مذكور كرقم: الشركة بتقول إنه لكل مهمة أو لكل دقيقة صوت حسب صعوبة الصوت، وفيه مهمة تجريبية مدفوعة قبل الانضمام.",
-  "tags": ["نسخ صوتي", "عربي نجدي", "عن بعد", "عقد حر", "السعودية"],
-  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Saudi Arabia - Remote»، والشرط «Native fluency in Najdi Arabic with lifelong residence or deep immersion in central or northern Saudi Arabia»."
+  "tags": [
+    "نسخ صوتي",
+    "عربي نجدي",
+    "عن بعد",
+    "عقد حر",
+    "السعودية"
+  ],
+  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Saudi Arabia - Remote»، والشرط «Native fluency in Najdi Arabic with lifelong residence or deep immersion in central or northern Saudi Arabia».",
+  "summaryEn": "Perle is hiring expert transcribers of Najdi Arabic, the dialect of central and northern Saudi Arabia including Riyadh speech, to turn audio recordings into accurate, time-stamped transcripts. The audio contains native Najdi speech, with older Bedouin features alongside urban Riyadh speech, and the work is fully remote. The company asks for long residence or genuine immersion in central or northern Saudi Arabia, solid Modern Standard Arabic for spelling decisions, and at least two years of transcription, captioning or linguistic annotation experience."
 }

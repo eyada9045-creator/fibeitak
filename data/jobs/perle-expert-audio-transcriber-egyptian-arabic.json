@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان بيطلب سنتين خبرة على الأقل في النسخ أو الترجمة أو التعليق اللغوي",
@@ -60,6 +62,13 @@
     "معرفة بأنظمة الكتابة الصوتية زي IPA أو Arabizi"
   ],
   "suits": "مناسبة لحد مصري بيعرف يكتب بالعربي المصري بدقة عالية وعنده خبرة سنتين على الأقل في النسخ أو الترجمة أو التعليق اللغوي، وعايز شغل عن بعد بمواعيد مرنة. الأجر مش مذكور كرقم في الإعلان: الشركة بتقول إنه لكل مهمة أو لكل دقيقة صوت وبيتحدد حسب صعوبة الصوت، وفيه مهمة تجريبية مدفوعة قبل الانضمام.",
-  "tags": ["نسخ صوتي", "عربي مصري", "عن بعد", "عقد حر", "ذكاء اصطناعي"],
-  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Egypt - Remote»، والشرط «Native fluency in Egyptian Arabic with lifelong residence or deep immersion in Egypt»، والعمل عن بعد."
+  "tags": [
+    "نسخ صوتي",
+    "عربي مصري",
+    "عن بعد",
+    "عقد حر",
+    "ذكاء اصطناعي"
+  ],
+  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Egypt - Remote»، والشرط «Native fluency in Egyptian Arabic with lifelong residence or deep immersion in Egypt»، والعمل عن بعد.",
+  "summaryEn": "Perle, which builds training data for AI, is hiring expert transcribers of Egyptian Arabic to turn natural speech recordings into accurate, time-stamped transcripts. The audio includes Cairene speech, Delta dialects and natural switching between Arabic and English, and the work is remote with flexible hours. The company says plainly that this is expert linguistic judgement rather than routine data entry, and asks for at least two years of transcription, translation or linguistic annotation experience."
 }

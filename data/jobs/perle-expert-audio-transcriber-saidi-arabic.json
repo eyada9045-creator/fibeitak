@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان بيطلب سنتين خبرة على الأقل في النسخ أو الترجمة أو التعليق اللغوي",
@@ -59,6 +61,13 @@
     "معرفة بالقاهري عشان الصوت المختلط"
   ],
   "suits": "مناسبة لحد من الصعيد بيعرف لهجته الأصلية كويس وبيقدر يفرّقها عن القاهري، وعنده خبرة سنتين على الأقل في النسخ أو الترجمة أو التعليق اللغوي. الشغل عن بعد ومرن، والأجر مش مذكور كرقم: الشركة بتقول إنه لكل مهمة أو لكل دقيقة صوت حسب صعوبة الصوت، وفيه مهمة تجريبية مدفوعة قبل الانضمام.",
-  "tags": ["نسخ صوتي", "عربي صعيدي", "عن بعد", "عقد حر", "مصر"],
-  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Egypt - Remote»، والشرط «Native fluency in Sa'idi Arabic with lifelong residence or deep immersion in Upper Egypt»."
+  "tags": [
+    "نسخ صوتي",
+    "عربي صعيدي",
+    "عن بعد",
+    "عقد حر",
+    "مصر"
+  ],
+  "eligibilityNote": "صفحة الإعلان مكتوب فيها «Egypt - Remote»، والشرط «Native fluency in Sa'idi Arabic with lifelong residence or deep immersion in Upper Egypt».",
+  "summaryEn": "Perle is hiring expert transcribers of Sa'idi Arabic, the Upper Egyptian dialect that differs from Cairene in pronunciation, vocabulary and grammar, to produce accurate, time-stamped transcripts. The audio mixes rural and urban Upper Egyptian speech, and the work is remote. Applicants need long residence or genuine immersion in Upper Egypt, the ability to tell Sa'idi from Cairene speech, knowledge of dialect differences between governorates, and at least two years of transcription, captioning or linguistic annotation experience."
 }
