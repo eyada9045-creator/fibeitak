@@ -112,7 +112,6 @@ if (CHECK_ONLY) {
 /* ---------------- derived ---------------- */
 const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
 const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
-const featured = open.filter((j) => j.featured).slice(0, 4);
 
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -136,6 +135,15 @@ const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `$
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
 const isNew = (j) => daysAgo(j.datePosted) <= 21;
+/* Featured slots are for listings that are actually current. A job first published
+   more than four months ago drops out of the featured row even if it is still open;
+   it stays listed with its real publication date. */
+const FEATURED_MAX_AGE_DAYS = 120;
+const isFeatured = (j) => Boolean(j.featured) && daysAgo(j.datePosted) <= FEATURED_MAX_AGE_DAYS;
+const featured = open.filter(isFeatured).slice(0, 4);
+/* Publication date as a reader says it: relative while it is recent, explicit after that. */
+const arDaysAgo = (n) => n === 1 ? 'منذ يوم' : n === 2 ? 'منذ يومين' : (n >= 3 && n <= 10) ? `منذ ${n} أيام` : `منذ ${n} يوماً`;
+const dateLabel = (iso) => { const n = daysAgo(iso); if (n <= 0) return 'نُشرت اليوم'; if (n === 1) return 'نُشرت أمس'; if (n <= 30) return arDaysAgo(n); return `نُشرت في ${fmtDate(iso)}`; };
 const url = (p) => site.baseUrl + p;
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
@@ -294,7 +302,6 @@ ${content}
         <a href="/terms/">شروط الاستخدام</a>
       </div>
     </div>
-    <p class="muted-note footer-outbound">أداة من اختيارنا: <a href="https://finlycalc.pages.dev/">حاسبات مالية شخصية (بالإنجليزية)</a> — موقع منفصل عن ${esc(site.name)}.</p>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — جميع الحقوق محفوظة.</span>
       <span>آخر تحديث للوظائف: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة${ga ? ' · <button type="button" class="link-btn" id="cookieSettings">إعدادات ملفات تعريف الارتباط</button>' : ''}</span>
@@ -315,7 +322,7 @@ function jobCard(j) {
   <div class="job-card-top">
     <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
     <span class="company">${esc(j.company)}</span>
-    ${j.featured ? '<span class="chip chip-featured">مميزة</span>' : ''}
+    ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
     ${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}
   </div>
   <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
@@ -327,7 +334,7 @@ function jobCard(j) {
   ${sal ? `<p class="salary">${esc(sal)}</p>` : ''}
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
-    <span class="foot-date">${fmtDate(j.datePosted)}</span>
+    <span class="foot-date">${dateLabel(j.datePosted)}</span>
   </div>
 </article>`;
 }
@@ -603,7 +610,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <span class="chip">${esc(j.typeAr)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
-      ${j.featured ? '<span class="chip chip-featured">مميزة</span>' : ''}
+      ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
       ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
     </div>
     ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">قدّم من موقع الشركة ${icon('external')}</a>`}
@@ -655,6 +662,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
       <div class="verified">${icon('check')} راجعنا الإعلان في ${fmtDate(j.lastReviewed)}${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` · فحصنا رابط التقديم في ${fmtDate(linkcheck.checkedOn)}` : ''}</div>
+      ${daysAgo(j.datePosted) > 180 ? `<p class="muted-note">نُشر الإعلان في ${fmtDate(j.datePosted)}، وكان لسه متاحاً على موقع الشركة وقت آخر مراجعة. راجع الإعلان الأصلي قبل ما تبعت، لأن الإعلانات القديمة بتتقفل من غير إشعار.</p>` : ''}
       <div class="facts">
         <dl>
           <div class="row"><dt>الشركة</dt><dd>${esc(j.company)}</dd></div>
@@ -663,7 +671,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
           <div class="row"><dt>المكان</dt><dd>${esc(scopeLabel(j))}</dd></div>
           <div class="row"><dt>الدول المؤهلة</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : countryLinks(j)}</dd></div>
           <div class="row"><dt>الأهلية</dt><dd>${esc(j.eligibilityNote)}</dd></div>
-          <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}</dd></div>
+          <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}${daysAgo(j.datePosted) <= 30 ? ` (${dateLabel(j.datePosted)})` : ''}</dd></div>
           <div class="row"><dt>أُضيف للموقع</dt><dd>${fmtDate(j.addedOn)}</dd></div>
           <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
           <div class="row"><dt>المصدر</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
