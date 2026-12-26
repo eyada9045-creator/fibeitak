@@ -1,6 +1,6 @@
 (function () {
   /* ---------- cookie consent ---------- */
-  var CKEY = 'fibeitak-consent';
+  var CKEY = 'remotik-consent';
   var banner = document.getElementById('cookieBanner');
   function consentValue() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
   if (banner) {
@@ -20,7 +20,7 @@
   }
 
   /* ---------- theme ---------- */
-  var KEY = 'fibeitak-theme';
+  var KEY = 'remotik-theme';
   var root = document.documentElement;
   var btn = document.querySelector('.theme-toggle');
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;

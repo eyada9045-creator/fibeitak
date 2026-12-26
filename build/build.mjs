@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * في بيتك — static site builder
+ * ريموتيك — static site builder
  * إضافة وظيفة: ملف JSON في data/jobs ثم: node build/build.mjs
  * تغيير اسم الموقع: data/site.json فقط.
  */
@@ -206,7 +206,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
   const ga = /^G-[A-Z0-9]+$/i.test(gaId)
     ? `<meta name="ga4-id" content="${esc(gaId)}">
-<script>(function(){window.__fbGa=function(){var m=document.querySelector('meta[name="ga4-id"]');if(!m||window.__fbGaLoaded)return;var id=m.content;if(!/^G-[A-Z0-9]+$/i.test(id))return;window.__fbGaLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)};try{if(localStorage.getItem('fibeitak-consent')==='granted')window.__fbGa()}catch(e){}})();</script>`
+<script>(function(){window.__fbGa=function(){var m=document.querySelector('meta[name="ga4-id"]');if(!m||window.__fbGaLoaded)return;var id=m.content;if(!/^G-[A-Z0-9]+$/i.test(id))return;window.__fbGaLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)};try{if(localStorage.getItem('remotik-consent')==='granted')window.__fbGa()}catch(e){}})();</script>`
     : '';
   const consentBanner = ga
     ? `<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="ملفات تعريف الارتباط" hidden>
@@ -250,7 +250,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="preload" href="/assets/fonts/plex-ar-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#FAFAF7}html[data-theme="dark"]{background:#0C1216}</style>
-<script>(function(){var d=document.documentElement,s=null,m=false;try{s=localStorage.getItem('fibeitak-theme')}catch(e){}try{m=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:(m?'dark':'light'))})();</script>
+<script>(function(){var d=document.documentElement,s=null,m=false;try{s=localStorage.getItem('remotik-theme')}catch(e){}try{m=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:(m?'dark':'light'))})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
 ${ads}
