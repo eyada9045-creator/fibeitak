@@ -235,7 +235,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <link rel="canonical" href="${esc(canonical)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk">
-<meta name="theme-color" content="#0A6B54">
+<meta name="theme-color" content="#0B1115">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="ar_AR">
@@ -249,8 +249,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<style>html{background:#FAFAF7}html[data-theme="dark"]{background:#0C1216}</style>
-<script>(function(){var d=document.documentElement,s=null,m=false;try{s=localStorage.getItem('remotik-theme')}catch(e){}try{m=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:(m?'dark':'light'))})();</script>
+<style>html{background:#0B1115}html[data-theme="light"]{background:#F6FAF8}</style>
+<script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('remotik-theme')}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:'dark')})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
 ${ads}
@@ -433,11 +433,14 @@ function homePage() {
   const body = `
 <section class="hero"><div class="wrap hero-inner">
   <span class="eyebrow"><span class="dot"></span>آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
-  <h1>وظائف عن بعد حقيقية، مكتوبة بالعربي</h1>
-  <p class="lead">نجمع الوظائف التي تقبل التقديم من مصر والخليج وباقي الدول العربية، ونكتب لكل واحدة ملخصاً بالعربي: المهام، المتطلبات، مستوى الخبرة، والدول المؤهلة. <strong>لا إعلانات منتهية ولا نسخ ولصق.</strong></p>
-  <form class="search" action="/jobs/" method="get" role="search">
+  <h1>اعثر على وظيفتك عن بُعد</h1>
+  <p class="lead">ريموتيك ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
+  <form class="search search-adv" action="/jobs/" method="get" role="search">
     <label for="q" class="visually-hidden">ابحث في الوظائف</label>
     <input id="q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">
+    <select name="cat" aria-label="المجال"><option value="">كل المجالات</option>${categories.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</select>
+    <select name="country" aria-label="الدولة"><option value="">كل الدول</option>${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</select>
+    <select name="type" aria-label="نوع العمل"><option value="">كل الأنواع</option>${TYPE_LABELS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
     <button class="btn btn-primary" type="submit">ابحث</button>
   </form>
   <div class="quickfilters">
@@ -478,6 +481,15 @@ ${featured.length ? `<section class="section"><div class="wrap">
     <a class="link-more" href="/categories/">كل الأقسام ${icon('arrow')}</a>
   </div>
   <div class="cat-grid">${visibleCats.map(catCard).join('\n')}</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><div class="label">ابحث حسب الدولة</div><h2>وظائف عن بعد حسب الدولة</h2>
+    <p>الوظائف مقسمة حسب الدولة التي تقبل التقديم منها، مع تنبيه واضح للوظائف التي تقبل من أي مكان في العالم.</p></div>
+    <a class="link-more" href="/countries/">كل الدول ${icon('arrow')}</a>
+  </div>
+  <div class="country-grid">${countries.filter((c) => c.built).map((c) => `<a class="country-card" href="/countries/${c.slug}/"><b>${esc(c.name)}</b><span>${jobsCountAr(jobsForCountry(c.slug).length)}</span></a>`).join('\n')}</div>
 </div></section>
 
 ${guides.length ? `<section class="section"><div class="wrap">
@@ -681,6 +693,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
           <div class="row"><dt>تاريخ النشر</dt><dd>${fmtDate(j.datePosted)}${daysAgo(j.datePosted) <= 30 ? ` (${dateLabel(j.datePosted)})` : ''}</dd></div>
           <div class="row"><dt>أُضيف للموقع</dt><dd>${fmtDate(j.addedOn)}</dd></div>
           <div class="row"><dt>آخر مراجعة</dt><dd>${fmtDate(j.lastReviewed)}</dd></div>
+          ${j.validThrough ? `<div class="row"><dt>ينتهي التقديم</dt><dd>${fmtDate(j.validThrough)}</dd></div>` : ''}
           <div class="row"><dt>المصدر</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
           <div class="row"><dt>وجدت مشكلة؟</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('بلاغ عن إعلان: ' + j.titleAr)}&amp;body=${encodeURIComponent(`رابط صفحة الوظيفة: ${url(`/jobs/${j.slug}/`)}\nرابط الإعلان الأصلي: ${j.applyUrl}\n\nالمشكلة (الرابط لا يعمل / الإعلان مغلق / طلب رسوم / معلومات غلط): `)}">بلّغ عن رابط لا يعمل أو معلومات غلط</a></dd></div>
         </dl>

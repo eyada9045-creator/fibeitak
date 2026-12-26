@@ -3,41 +3,42 @@
    (set by the inline script in <head>) or, with JS off, by the system preference. */
 :root{
   color-scheme:light;
-  --bg:#FAFAF7;
+  --bg:#F6FAF8;
   --surface:#FFFFFF;
-  --surface-2:#F3F4F0;
-  --ink:#0F1A22;
-  --ink-2:#1D2B36;
-  --muted:#5B6773;
-  --line:#E5E4DC;
-  --line-strong:#D5D3C9;
-  --accent:#0A6B54;
-  --accent-ink:#075142;
-  --accent-soft:#E8F3EE;
+  --surface-2:#EDF4F1;
+  --ink:#0B1115;
+  --ink-2:#16232A;
+  --muted:#5B6B72;
+  --line:#E1EAE6;
+  --line-strong:#CFDAD5;
+  --accent:#0E9C7C;
+  --accent-ink:#0A7A60;
+  --accent-soft:#E2F5EE;
   --gold:#8F6210;
   --gold-soft:#FBF0D9;
   --on-accent:#FFFFFF;
   --radius:16px;
   --radius-sm:10px;
-  --shadow:0 1px 2px rgba(16,26,34,.04),0 8px 24px -16px rgba(16,26,34,.18);
+  --shadow:0 1px 2px rgba(11,17,21,.04),0 10px 28px -18px rgba(11,17,21,.22);
   --wrap:1120px;
   --font:'Plex Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-head:'Alexandria','Plex Arabic',system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0C1216;--surface:#121A20;--surface-2:#18222A;--ink:#EEF2F4;--ink-2:#DCE4E8;
-  --muted:#9AA7B1;--line:#243038;--line-strong:#31404A;--accent:#3ECFA8;--accent-ink:#7BE3C6;
-  --accent-soft:#123029;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#06231C;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.8);
+  --bg:#0B1115;--surface:#111B20;--surface-2:#16232A;--ink:#EAF2F1;--ink-2:#D6E3E1;
+  --muted:#9AA9B1;--line:#1E2C33;--line-strong:#2A3A42;--accent:#24C9A0;--accent-ink:#5FE0BF;
+  --accent-soft:#0F2C26;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#04211A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px -20px rgba(0,0,0,.9);
 }
 /* keep in sync with the block above: no-JS fallback */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]){
     color-scheme:dark;
-    --bg:#0C1216;--surface:#121A20;--surface-2:#18222A;--ink:#EEF2F4;--ink-2:#DCE4E8;
-    --muted:#9AA7B1;--line:#243038;--line-strong:#31404A;--accent:#3ECFA8;--accent-ink:#7BE3C6;
-    --accent-soft:#123029;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#06231C;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.8);
+    --bg:#0B1115;--surface:#111B20;--surface-2:#16232A;--ink:#EAF2F1;--ink-2:#D6E3E1;
+    --muted:#9AA9B1;--line:#1E2C33;--line-strong:#2A3A42;--accent:#24C9A0;--accent-ink:#5FE0BF;
+    --accent-soft:#0F2C26;--gold:#E2B563;--gold-soft:#2A2415;--on-accent:#04211A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px -20px rgba(0,0,0,.9);
   }
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -49,7 +50,7 @@ body{
 }
 img,svg{max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{margin:0;line-height:1.45;font-weight:700;letter-spacing:0}
+h1,h2,h3,h4{margin:0;line-height:1.4;font-weight:700;letter-spacing:0;font-family:var(--font-head)}
 h1,h2,h3{text-wrap:balance}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
@@ -451,3 +452,47 @@ button{font:inherit;cursor:pointer}
   a{color:#000;text-decoration:none}
   @page{margin:14mm}
 }
+
+/* ===== redesign pass: premium dark-first job board ===== */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--font-head);font-weight:700;letter-spacing:-.01em;font-size:clamp(2rem,6vw,3.1rem);line-height:1.25;max-width:18ch}
+.hero .lead{max-width:56ch;color:var(--muted)}
+.eyebrow{border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.hero .dot{background:var(--accent)}
+
+/* advanced search: keyword + category + country + type */
+.search-adv{display:grid;gap:8px;grid-template-columns:1fr;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:8px;box-shadow:var(--shadow)}
+.search-adv input,.search-adv select{min-height:46px;border:1px solid transparent;background:var(--surface-2);border-radius:12px;padding:0 14px;color:var(--ink);font:inherit;font-size:14.5px}
+.search-adv input:focus,.search-adv select:focus{outline:2px solid var(--accent);outline-offset:1px}
+@media (min-width:760px){
+  .search-adv{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;align-items:center}
+}
+
+/* country browse */
+.country-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (min-width:720px){.country-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1040px){.country-grid{grid-template-columns:repeat(4,1fr)}}
+.country-card{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;transition:border-color .15s ease,transform .15s ease}
+.country-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
+.country-card b{font-family:var(--font-head);font-size:15.5px}
+.country-card span{font-size:12.5px;color:var(--muted)}
+
+/* compact, information-dense cards */
+.job-card{padding:14px 15px;gap:7px;border-radius:14px;background:var(--surface);box-shadow:none}
+.job-card:hover{transform:translateY(-1px)}
+.job-card-top{gap:8px}
+.job-card .logo{width:30px;height:30px;font-size:13px;border-radius:9px}
+.job-card h3{font-size:15.5px;line-height:1.5;margin-top:0}
+.job-card .company{font-size:12.5px}
+.job-card .tags{gap:5px}
+.job-card .chip{font-size:11.5px;padding:3px 9px}
+.job-card .salary{font-size:12px;padding:4px 10px}
+.job-card .foot{font-size:12px;padding-top:8px;gap:8px}
+.job-grid{gap:10px}
+
+/* job page polish */
+.job-head{padding:14px 0 18px}
+.job-head h1{font-family:var(--font-head);line-height:1.35}
+.job-body{padding:20px 0 32px}
+.apply-card{border-radius:14px;padding:16px}
+.facts{border-radius:14px}
