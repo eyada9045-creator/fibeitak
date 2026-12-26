@@ -149,15 +149,36 @@
     "trustTitle": "How we choose jobs",
     "trustNote": "Three steps before any listing appears on the site.",
     "steps": [
-      { "title": "We check the link", "body": "We open the application link and confirm the ad still exists on the company's careers page or a recognised platform, not a deleted posting." },
-      { "title": "We write it in Arabic", "body": "We read the original ad and write the summary, requirements and experience level in our own words instead of copying the English text." },
-      { "title": "We review regularly", "body": "We re-check links, remove listings that close, and show the last review date on every page." }
+      {
+        "title": "We check the link",
+        "body": "We open the application link and confirm the ad still exists on the company's careers page or a recognised platform, not a deleted posting."
+      },
+      {
+        "title": "We write it in Arabic",
+        "body": "We read the original ad and write the summary, requirements and experience level in our own words instead of copying the English text."
+      },
+      {
+        "title": "We review regularly",
+        "body": "We re-check links, remove listings that close, and show the last review date on every page."
+      }
     ],
     "trustItems": [
-      { "title": "Source shown", "body": "Every listing names where it came from, and the original ad link is on the page." },
-      { "title": "Review date", "body": "Posting date and last review date are both shown, with no invented verification claims." },
-      { "title": "Free for job seekers", "body": "We never charge job seekers and we do not broker hiring." },
-      { "title": "Easy reporting", "body": "A report link on every job page; we review reports and remove the listing if it is wrong." }
+      {
+        "title": "Source shown",
+        "body": "Every listing names where it came from, and the original ad link is on the page."
+      },
+      {
+        "title": "Review date",
+        "body": "Posting date and last review date are both shown, with no invented verification claims."
+      },
+      {
+        "title": "Free for job seekers",
+        "body": "We never charge job seekers and we do not broker hiring."
+      },
+      {
+        "title": "Easy reporting",
+        "body": "A report link on every job page; we review reports and remove the listing if it is wrong."
+      }
     ],
     "allJobs": "All jobs",
     "browseAllJobs": "Browse all jobs",
@@ -168,23 +189,68 @@
     "details": "Details"
   },
   "categories": {
-    "development": { "name": "Software development", "desc": "Web and app development, engineering roles" },
-    "design": { "name": "Design and graphics", "desc": "Product design, visual identity, visual content" },
-    "marketing": { "name": "Digital marketing", "desc": "Marketing, content, ads and social media" },
-    "support": { "name": "Customer support", "desc": "Customer support, technical support, order follow-up" },
-    "writing-translation": { "name": "Writing and translation", "desc": "Translation, editing, interpreting, content writing" },
-    "sales": { "name": "Sales", "desc": "Sales, business development, account management" },
-    "business-ops": { "name": "Business operations", "desc": "Operations, analysis, project and process management" },
-    "data-entry": { "name": "Data entry", "desc": "Data entry, review and verification" },
-    "hr": { "name": "Human resources", "desc": "Recruiting, interview coordination, candidate management" },
-    "education": { "name": "Teaching and training", "desc": "Teaching, training and educational content, remote" },
-    "ai-training": { "name": "AI training", "desc": "Model output evaluation, data annotation, transcription" }
+    "development": {
+      "name": "Software development",
+      "desc": "Web and app development, engineering roles"
+    },
+    "design": {
+      "name": "Design and graphics",
+      "desc": "Product design, visual identity, visual content"
+    },
+    "marketing": {
+      "name": "Digital marketing",
+      "desc": "Marketing, content, ads and social media"
+    },
+    "support": {
+      "name": "Customer support",
+      "desc": "Customer support, technical support, order follow-up"
+    },
+    "writing-translation": {
+      "name": "Writing and translation",
+      "desc": "Translation, editing, interpreting, content writing"
+    },
+    "sales": {
+      "name": "Sales",
+      "desc": "Sales, business development, account management"
+    },
+    "business-ops": {
+      "name": "Business operations",
+      "desc": "Operations, analysis, project and process management"
+    },
+    "data-entry": {
+      "name": "Data entry",
+      "desc": "Data entry, review and verification"
+    },
+    "hr": {
+      "name": "Human resources",
+      "desc": "Recruiting, interview coordination, candidate management"
+    },
+    "education": {
+      "name": "Teaching and training",
+      "desc": "Teaching, training and educational content, remote"
+    },
+    "ai-training": {
+      "name": "AI training",
+      "desc": "Model output evaluation, data annotation, transcription"
+    }
   },
   "levels": {
-    "none": { "name": "No experience", "desc": "Roles that do not require previous experience" },
-    "junior": { "name": "Junior", "desc": "Roles for people with some experience or prior training" },
-    "mid": { "name": "Mid level", "desc": "Roles needing one to several years of hands-on work" },
-    "senior": { "name": "Senior", "desc": "Roles leading teams or requiring long experience" }
+    "none": {
+      "name": "No experience",
+      "desc": "Roles that do not require previous experience"
+    },
+    "junior": {
+      "name": "Junior",
+      "desc": "Roles for people with some experience or prior training"
+    },
+    "mid": {
+      "name": "Mid level",
+      "desc": "Roles needing one to several years of hands-on work"
+    },
+    "senior": {
+      "name": "Senior",
+      "desc": "Roles leading teams or requiring long experience"
+    }
   },
   "countries": {
     "worldwide": "Worldwide",
@@ -209,5 +275,48 @@
     "south-africa": "South Africa",
     "kenya": "Kenya",
     "nigeria": "Nigeria"
+  },
+  "pages": {
+    "about": {
+      "title": "About Remotik",
+      "description": "Who writes Remotik, how jobs are chosen and written, and how corrections work.",
+      "body": [
+        "Remotik is an Arabic-language job board for remote work. It collects remote openings that accept applicants from Egypt, the Gulf and the wider Arab region, and writes each one in Arabic: the tasks, the requirements, the experience level and the countries the employer accepts applications from.",
+        "The point is not to copy English job ads. Every listing is read first, the application link is opened and checked, and the summary is written in our own words. Where an ad does not state a salary, the page says so instead of estimating one.",
+        "Jobs are grouped by field and by country so a reader can start from the kind of work they want rather than from a search box. Each listing keeps its original source link, its posting date and its last review date, and closes are marked instead of quietly disappearing.",
+        "Remotik is free for job seekers and does not broker hiring: applications always go to the employer."
+      ]
+    },
+    "contact": {
+      "title": "Contact Remotik",
+      "description": "Write to Remotik to send a remote job, report a broken listing, or ask a question.",
+      "body": [
+        "One address for everything: jobs@remotik.us.ci",
+        "Use it to send a remote job for review, to report a listing that has closed, asks for money, or points to the wrong page, or to ask a question about how the site works.",
+        "Every job page also has a report link that opens an email with the page URL and the original ad link already filled in, so a report takes one click.",
+        "Employers: write to the same address with the role, the countries you accept applicants from, and the contract type. We read every message and reply before anything is published."
+      ]
+    },
+    "trust": {
+      "title": "How we verify jobs",
+      "description": "What we check before publishing a listing, what we do not guarantee, and how to report a suspicious ad.",
+      "body": [
+        "Before a listing appears, the application link is opened and checked against the employer's own careers page or a recognised job platform. Ads that have been deleted, that lead to a data-collection form, or that ask the applicant for money are not published.",
+        "What we check: that the ad exists, that the employer name matches, that the countries and the contract type are stated, and that the pay is either stated or clearly marked as not disclosed.",
+        "What we do not guarantee: we do not interview employers, we do not verify company finances, and we cannot promise a reply to an application. Treat any request for payment, equipment purchases or personal bank details as a warning sign and report it.",
+        "Listings are re-checked periodically. Each page shows when the link was last verified and when the ad was last reviewed, and closed listings are marked as closed rather than removed silently."
+      ]
+    },
+    "editorial": {
+      "title": "Editorial policy",
+      "description": "How Remotik writes job pages, what comes from the employer, and how we correct mistakes.",
+      "body": [
+        "This page explains who writes the content on Remotik, what we write ourselves and what comes from the employer, how we verify a listing, and how we correct errors.",
+        "Who writes: the Remotik editorial team writes the pages by reading the original ad. We do not use machine-generated text in place of that reading, and every job page shows a posting date and a last review date.",
+        "What is ours and what is the employer's: the summary, tasks, requirements, experience level and eligible countries are our Arabic write-up. The company name, the salary and any official figures or terms are copied from the original ad exactly. If the ad states no salary, the page says it is not disclosed and we do not estimate one.",
+        "Verification: we open the application link and confirm the ad is still live on the employer's careers page or a recognised platform. Closed ads leave the open listings, and a page that remains keeps a clear closed label.",
+        "Corrections: every job page has a report link. We review the report and either fix the page or remove the listing, and the review date is updated. Featured placement only changes ordering: it is not a promise of acceptance and we do not sell search ranking."
+      ]
+    }
   }
 }
