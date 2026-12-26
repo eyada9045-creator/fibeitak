@@ -163,6 +163,23 @@ const jobsForLevel = (key) => open.filter((j) => j.level === key);
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
 const salaryLine = (j) => j.salary ? j.salary.text : null;
+
+/* Short salary for cards: a value plus its period, one line. The full wording stays on the job page. */
+const SAL_CUR = { USD: '$', EGP: 'ج.م', SAR: 'ر.س', AED: 'د.إ', QAR: 'ر.ق', KWD: 'د.ك', EUR: '€', GBP: '£' };
+const SAL_PER = { HOUR: '/ساعة', DAY: '/يوم', WEEK: '/أسبوع', MONTH: '/شهر', YEAR: '/سنة', PIECE: '/قطعة', PROJECT: '/مشروع' };
+const arNum = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+function salaryShort(j) {
+  const s = j.salary;
+  if (!s) return null;
+  const sym = SAL_CUR[String(s.currency || '').toUpperCase()] || '';
+  const per = SAL_PER[String(s.period || '').toUpperCase()] || '';
+  const unit = (sym ? ' ' + sym : '') + per;
+  if (s.min && s.max && s.min !== s.max) return `${arNum(s.min)}–${arNum(s.max)}${unit}`;
+  if (s.min || s.max) return `${arNum(s.min || s.max)}${unit}`;
+  const t = String(s.text || '').trim();
+  return t.length > 20 ? t.slice(0, 20).replace(/[\s،,]+$/, '') + '…' : t;
+}
+
 const countryLinks = (j) => countrySlugsOf(j).map((slug) => {
   const c = countries.find((x) => x.slug === slug);
   if (!c) return '';
@@ -319,7 +336,8 @@ ${consentBanner}
 /* ---------------- components ---------------- */
 function jobCard(j) {
   const c = catOf(j.category);
-  const sal = salaryLine(j);
+  const sal = salaryShort(j);
+  const salFull = salaryLine(j) || '';
   const badges = `${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}`;
   return `<article class="job-card">
   <div class="job-card-top">
@@ -337,7 +355,7 @@ function jobCard(j) {
   </div>
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
-    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : ''}
+    ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : ''}
     <span class="foot-date">${dateLabel(j.datePosted)}</span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="حفظ الوظيفة" title="حفظ الوظيفة">${icon('bookmark')}</button>
   </div>
@@ -346,6 +364,7 @@ function jobCard(j) {
 
 function jobItem(j) {
   const attrs = [
+    `data-slug="${esc(j.slug)}"`,
     `data-cat="${esc(j.category)}"`,
     `data-country="${esc(countrySlugsOf(j).join(' '))}"`,
     `data-level="${esc(j.level)}"`,
@@ -425,6 +444,7 @@ function filterBar() {
   <div class="toggles">
     <button type="button" class="toggle" data-toggle="salary" aria-pressed="false">معلنة الراتب</button>
     <button type="button" class="toggle" data-toggle="fresh" aria-pressed="false">أُضيفت هذا الشهر</button>
+    <a class="toggle" href="/jobs/?saved=1">الوظائف المحفوظة</a>
     <a class="toggle toggle-reset" href="/jobs/">مسح الفلاتر</a>
   </div>
   </div>

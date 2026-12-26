@@ -81,7 +81,8 @@
     level: params.get('level') || '',
     type: params.get('type') || '',
     salary: params.get('salary') === '1',
-    fresh: params.get('fresh') === '1'
+    fresh: params.get('fresh') === '1',
+    saved: params.get('saved') === '1'
   };
 
   var norm = function (s) {
@@ -101,6 +102,7 @@
       if (ok && state.type && el.dataset.type !== state.type) ok = false;
       if (ok && state.salary && el.dataset.salary !== '1') ok = false;
       if (ok && state.fresh && el.dataset.date < freshCutoff) ok = false;
+      if (ok && state.saved && savedList().indexOf(el.dataset.slug) === -1) ok = false;
       if (ok && state.country) {
         var list = (el.dataset.country || '').split(' ');
         if (state.country === 'worldwide') { if (list.indexOf('worldwide') === -1) ok = false; }
@@ -114,7 +116,7 @@
       if (ok) shown++;
     });
     if (countLine) countLine.textContent = shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة';
-    var active = !!(state.q || state.cat || state.country || state.level || state.type || state.salary || state.fresh);
+    var active = !!(state.q || state.cat || state.country || state.level || state.type || state.salary || state.fresh || state.saved);
     if (clearBtn) clearBtn.hidden = !active;
     if (empty) empty.hidden = shown !== 0;
     grid.hidden = shown === 0;
@@ -128,6 +130,7 @@
     ['cat', 'country', 'level', 'type'].forEach(function (k) { if (state[k]) p.set(k, state[k]); });
     if (state.salary) p.set('salary', '1');
     if (state.fresh) p.set('fresh', '1');
+    if (state.saved) p.set('saved', '1');
     var qs = p.toString();
     history.replaceState(null, '', qs ? '/jobs/?' + qs : '/jobs/');
   }
