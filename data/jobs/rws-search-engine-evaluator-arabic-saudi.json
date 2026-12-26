@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "السعودية — من البيت",
-  "countries": ["Saudi Arabia"],
+  "countries": [
+    "Saudi Arabia"
+  ],
   "scope": "country",
   "level": "none",
   "levelText": "الإعلان ما بيطلبش سنوات خبرة، بيطلب إقامة في السعودية وقدرة على البحث أونلاين والالتزام بمواعيد",
@@ -62,6 +64,13 @@
     "معرفة بمجالات البحث في السوق السعودي"
   ],
   "suits": "مناسبة لحد مقيم في السعودية وعايز دخل إضافي من البيت بساعات مرنة، وعنده حس قوي في البحث على الإنترنت. الأجر معلن بس بصيغة «حتى ١١ دولار في الساعة»، يعني الرقم النهائي ممكن يقل، والدفع PayPal أو بنك. لازم تعدي تدريب واختبار من العميل قبل الشغل الفعلي.",
-  "tags": ["تقييم", "محركات بحث", "عربي", "من البيت", "السعودية"],
-  "eligibilityNote": "الإعلان مكتوب فيه «Location: Saudi Arabia (Work from Home)» و«Currently reside in Saudi Arabia»، والعمل من البيت."
+  "tags": [
+    "تقييم",
+    "محركات بحث",
+    "عربي",
+    "من البيت",
+    "السعودية"
+  ],
+  "eligibilityNote": "الإعلان مكتوب فيه «Location: Saudi Arabia (Work from Home)» و«Currently reside in Saudi Arabia»، والعمل من البيت.",
+  "summaryEn": "RWS is hiring Arabic search engine evaluators to work from home, for residents of Saudi Arabia. The job is to try search results and judge them: is this result useful and appropriate for the person searching? Work is on varied tasks with quality standards and deadlines. The ad states pay up to 11 USD per hour, five to twenty hours a week, paid by PayPal or bank transfer, and asks for current residence in Saudi Arabia, Arabic and English, strong online research skills, familiarity with Saudi popular culture, a computer, phone, stable internet and antivirus, age 18 or over, a signed confidentiality agreement, and only one person per household in the role."
 }

@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر بدوام كامل أو جزئي",
   "locationAr": "السعودية — عن بعد",
-  "countries": ["Saudi Arabia"],
+  "countries": [
+    "Saudi Arabia"
+  ],
   "scope": "country",
   "level": "none",
   "levelText": "مافيش شرط خبرة، الخبرة السابقة ميزة إضافية",
@@ -49,6 +51,12 @@
     "خبرة سابقة في النسخ أو التدقيق أو مراجعة الجودة"
   ],
   "suits": "مناسبة لحد عايز شغل بيانات من غير خبرة سابقة: الشغل مراجعة نصوص مش كتابة إبداعية، والمطلوب تركيز ودقة أكتر من سرعة. الإعلان مكتوب للسعودية، والراتب ما بيذكرش رقم، وفيه تدريب قبل بداية المشروع.",
-  "tags": ["مراجعة بيانات", "عربي", "السعودية", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Remote in Saudi Arabia» صراحةً."
+  "tags": [
+    "مراجعة بيانات",
+    "عربي",
+    "السعودية",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote in Saudi Arabia» صراحةً.",
+  "summaryEn": "TSMG is looking for quality reviewers on an Arabic transcription project: checking transcripts against the guidelines for punctuation, numbers, dates and abbreviations, and correcting errors before delivery. The work is remote, full time or part time, and asks for strong Arabic writing with punctuation rules, high attention to detail, a computer and stable internet, and the ability to follow detailed instructions and meet quality targets."
 }

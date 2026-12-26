@@ -8,7 +8,9 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان يطلب سنتين خبرة في DevOps وسنة في Terraform",
@@ -54,6 +56,12 @@
     "خبرة في شركة ناشئة سريعة النمو"
   ],
   "suits": "مناسبة لمهندس عنده سنتين خبرة حقيقية في DevOps وعايز يشتغل عن بعد مع فريق سعودي من مصر. الإعلان مكتوب لمصر وبدوام كامل، والراتب ما بيذكرش رقم، والمقابلات غالباً هتكون تقنية وعملية.",
-  "tags": ["DevOps", "مصر", "عن بعد", "AWS"],
-  "eligibilityNote": "الإعلان مكتوب لمصر (Egypt) صراحةً على منصة سوم."
+  "tags": [
+    "DevOps",
+    "مصر",
+    "عن بعد",
+    "AWS"
+  ],
+  "eligibilityNote": "الإعلان مكتوب لمصر (Egypt) صراحةً على منصة سوم.",
+  "summaryEn": "Soum is looking for a DevOps engineer to own the stability and speed of the infrastructure behind sensitive systems: improving deployment pipelines on GitHub Actions, managing Kubernetes with Helm, building infrastructure as code, and monitoring with New Relic, Prometheus and Grafana. The ad asks for at least two years of DevOps on production applications, a year with Terraform, a year with infrastructure monitoring tools, strong AWS and GCP knowledge, Kubernetes, Docker and EKS, and GitOps tooling such as ArgoCD."
 }

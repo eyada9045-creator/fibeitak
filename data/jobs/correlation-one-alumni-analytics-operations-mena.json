@@ -8,7 +8,13 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "الشرق الأوسط وشمال أفريقيا — عن بعد",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Jordan", "Morocco"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco"
+  ],
   "scope": "region",
   "level": "mid",
   "levelText": "وظيفة إدارة تحتاج خبرة في العمليات والتحليل",
@@ -52,6 +58,12 @@
     "معرفة بأدوات الأتمتة و Apps Script"
   ],
   "suits": "مناسبة لحد عنده خبرة عملية في العمليات أو التحليل وعايز يشتغل عن بعد مع منظمة تعليمية عالمية من المنطقة. الإعلان مكتوب «Remote: MENA» وده بيشمل مصر، والراتب ما بيذكرش رقم.",
-  "tags": ["عمليات", "تحليل", "الشرق الأوسط", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Remote: MENA» — منطقة الشرق الأوسط وشمال أفريقيا، ومصر داخلة فيها."
+  "tags": [
+    "عمليات",
+    "تحليل",
+    "الشرق الأوسط",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote: MENA» — منطقة الشرق الأوسط وشمال أفريقيا، ومصر داخلة فيها.",
+  "summaryEn": "Correlation One trains thousands of learners in data and AI, and is looking for a manager to run its alumni community operations: outreach campaigns, tutor allocation, and dashboards that track alumni outcomes. The role is half analysis and half building systems and communicating, and the ad is marked \"Remote: MENA\". It asks for hands-on experience in operations, analysis or programme management, clear written communication and campaign organisation, comfort with data, spreadsheets and reports, excellent English, and working with distributed teams."
 }

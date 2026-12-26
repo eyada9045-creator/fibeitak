@@ -57,5 +57,6 @@
   ],
   "companySlug": null,
   "scope": "country",
-  "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد)."
+  "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد).",
+  "summaryEn": "Building and maintaining the marketplace's back-end services: APIs, integration with payment and shipping systems, and performance that holds up as users grow in the Saudi and Gulf market. The ad asks for hands-on back-end development in a production language, understanding of API design and relational databases, availability on Saudi time from Sunday to Thursday, and enough English to work with a technical team."
 }

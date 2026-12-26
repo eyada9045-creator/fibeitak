@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر",
   "locationAr": "السعودية — عن بعد",
-  "countries": ["Saudi Arabia"],
+  "countries": [
+    "Saudi Arabia"
+  ],
   "scope": "country",
   "level": "none",
   "levelText": "مافيش شرط خبرة، المطلوب إجادة العربية والإنجليزي",
@@ -51,6 +53,12 @@
     "معرفة بأدوات الذكاء الاصطناعي"
   ],
   "suits": "مناسبة لحد عايز يبدأ في شغل بيانات الذكاء الاصطناعي من غير خبرة سابقة: المطلوب لغة كويسة وتركيز، والشغل مرن عن بعد. الإعلان مكتوب للسعودية، والراتب ما بيذكرش رقم، والأجر غالباً بيتحدد حسب المهمة.",
-  "tags": ["نسخ صوتي", "عربي", "السعودية", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Remote in Saudi Arabia» صراحةً."
+  "tags": [
+    "نسخ صوتي",
+    "عربي",
+    "السعودية",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote in Saudi Arabia» صراحةً.",
+  "summaryEn": "TSMG is recruiting participants for an audio transcription project supporting speech recognition and voice assistants: listening to conversation recordings and writing them up following the project guidelines, then checking errors before delivery. The work is remote and flexible, and suits someone with good listening and typing skills. The ad asks for B2 English and B2 Arabic, a computer and stable internet, and accuracy and punctuality."
 }
