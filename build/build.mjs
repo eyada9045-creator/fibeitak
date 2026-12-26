@@ -1249,7 +1249,7 @@ function enJobsIndexPage() {
   return layout({
     lang: 'en',
     alt: url('/jobs/'),
-    title: `Open remote jobs | ${site.name}`,
+    title: `Open remote jobs | ${site.nameEn || site.name}`,
     description: `${open.length} remote jobs open now for Arabic speakers: support, translation, design, development, marketing, sales and HR, with filters by country and experience level.`,
     canonical: url('/en/jobs/'),
     content: body,
@@ -1272,7 +1272,7 @@ function enDocPage(slug) {
   return layout({
     lang: 'en',
     alt: url(`/${slug}/`),
-    title: `${d.title} | ${site.name}`,
+    title: `${d.title} | ${site.nameEn || site.name}`,
     description: d.description,
     canonical: url(`/en/${slug}/`),
     content: body,
@@ -1291,7 +1291,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
   ${html}
 </div></div>`;
   return layout({
-    title: `${title} | ${site.name}`,
+    title: `${title} | ${site.nameEn || site.name}`,
     description,
     canonical: url(`/${slug}/`),
     alt: EN_TWINS.has(slug) ? url(`/en/${slug}/`) : null,
