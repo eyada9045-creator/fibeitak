@@ -1,0 +1,75 @@
+{
+  "titleAr": "باحث تصميم أول — علوم المستخدم",
+  "titleEn": "Senior Design Researcher - User Science",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "design",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مستوى Senior في بحث المستخدم وبناء عمليات البحث",
+  "datePosted": "2026-01-11",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7528950",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف باحث تصميم أول يجمع رؤى المستخدمين ويعرضها بوضوح على فرق المنتج والهندسة، ويبني بنية تحتية للبحث تخلي المنهجيات قابلة للتكرار. الوظيفة عن بعد لدول منطقة EMEA، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "إجراء بحث المستخدم وتطوير رؤى بصيغ مختلفة",
+    "عرض النتائج بوضوح ودعم الفرق بتقارير ووثائق مناسبة",
+    "دمج بحث المستخدم في مسارات اتخاذ القرار",
+    "بناء بنية تحتية للبحث والمنهجيات وتوسيعها",
+    "نشر ثقافة التعلم والتدريب على المنهجيات"
+  ],
+  "requirements": [
+    "خبرة في بحث المستخدم أو علوم المستخدم بمستوى Senior",
+    "إجادة مناهج البحث الكمية والنوعية",
+    "قدرة على عرض النتائج لفرق مختلفة",
+    "إتقان الإنجليزية",
+    "خبرة في بناء عمليات بحث أو Research Ops"
+  ],
+  "skills": [
+    "بحث المستخدم",
+    "مناهج نوعية",
+    "مناهج كمية",
+    "Research Ops",
+    "توثيق"
+  ],
+  "suits": "مناسبة لباحث تجربة مستخدم عنده خبرة في المناهج المختلفة وبيحب بناء الأنظمة مش الدراسات الفردية بس. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "تصميم",
+    "بحث مستخدم",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Canonical is hiring a senior design researcher to develop user insights and share them clearly with product and engineering teams, and to own research operations infrastructure that makes methodologies repeatable. The posting is home based in EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Conduct user research and develop insights in different formats",
+    "Present findings clearly and support teams with documentation",
+    "Integrate user research into decision-making flows",
+    "Own research ops infrastructure and scale methodologies",
+    "Promote a learning culture through training and resources"
+  ],
+  "requirementsEn": [
+    "Senior-level user research experience",
+    "Command of qualitative and quantitative methods",
+    "Ability to present findings to different teams",
+    "Fluent English",
+    "Experience building research operations"
+  ],
+  "slug": "canonical-senior-design-researcher-user-science",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

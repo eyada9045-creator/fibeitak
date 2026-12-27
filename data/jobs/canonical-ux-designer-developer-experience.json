@@ -1,0 +1,76 @@
+{
+  "titleAr": "مصمم تجربة مستخدم — تجربة المطورين",
+  "titleEn": "UX Designer - Developer experience",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "design",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب درجة جامعية في تجربة المستخدم أو التصميم أو تخصص علمي وخبرة في تصميم أدوات",
+  "datePosted": "2025-07-04",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7043026",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مصمم تجربة مستخدم لتجربة المطورين، يبني أدوات تخلي أي حد يقدر يبني ويحزم ويصون برمجياته، بتركيز على المصادر المفتوحة. الشغل بيشمل التعاون مع مديري المنتج والمهندسين وتطوير أنظمة التصميم. الوظيفة عن بعد لدول منطقة EMEA، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "تصميم وبناء أدوات تمكن المطورين من بناء وحزم وصيانة برمجياتهم",
+    "التعاون مع مديري المنتج والمهندسين على تشكيل تجربة المطورين",
+    "دعم منتجات معقدة بعمليات تصميم ومبادئ UX واضحة",
+    "تطوير أنظمة التصميم ونشر استخدامها",
+    "المشاركة في مجموعة عمل داخلية لدعم جهود التصميم الأفقية"
+  ],
+  "requirements": [
+    "درجة جامعية في تجربة المستخدم أو التصميم أو تخصص علمي مشابه",
+    "سجل أكاديمي قوي",
+    "خبرة في تصميم منتجات أو أدوات للمطورين",
+    "إجادة الإنجليزية",
+    "قدرة على العمل مع فرق موزعة"
+  ],
+  "skills": [
+    "تصميم UX",
+    "أنظمة تصميم",
+    "أدوات مطورين",
+    "بحث المستخدم",
+    "Figma"
+  ],
+  "suits": "مناسبة لمصمم UX مهتم بأدوات المطورين والمصادر المفتوحة. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "تصميم",
+    "UX",
+    "أدوات مطورين",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Canonical is hiring a UX designer for developer experience, designing tools that let anyone build, package and maintain their own software, with a focus on open source, alongside product managers and engineers. The posting is home based in EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Design tools that let developers build, package and maintain software",
+    "Work with product managers and engineers on developer experience",
+    "Support complex products with design process and UX heuristics",
+    "Evolve design systems and promote their use",
+    "Support a Canonical design working group"
+  ],
+  "requirementsEn": [
+    "A degree in user experience, design or a STEM subject",
+    "An exceptional academic record",
+    "Experience designing products or developer tools",
+    "Fluent English",
+    "Ability to work with distributed teams"
+  ],
+  "slug": "canonical-ux-designer-developer-experience",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}
