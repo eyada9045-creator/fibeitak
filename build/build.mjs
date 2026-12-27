@@ -1436,7 +1436,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/guides/', 'Guides'], [null, t.title]])}
   <h1>${esc(t.title)}</h1>
   <p class="updated">Last updated: ${enFmtDate(g.updated)}</p>
   <p class="lede">${esc(t.intro)}</p>
-  ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('\n')}`).join('\n')}
+  ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((para) => `<p>${rich(para)}</p>`).join('\n')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}`).join('\n')}
   <div class="callout"><b>Looking for work now?</b><p><a class="inline-link" href="/en/jobs/">Browse the open remote jobs</a> - every listing has an English summary and the original application link.</p></div>
 </div></div>`;
   return layout({

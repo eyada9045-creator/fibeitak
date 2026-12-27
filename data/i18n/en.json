@@ -500,7 +500,7 @@
         {
           "h2": "Which one to choose first",
           "paragraphs": [
-            "If you are starting out, a full-time role or a fixed-term contract gives you documented experience and the stability to learn. If you already have a skill and a portfolio, freelance work pays more in exchange for more responsibility. Do not start freelancing without savings covering at least two months."
+            "If you are starting out, a full-time role or a fixed-term contract gives you documented experience and the stability to learn. If you already have a skill and a portfolio, freelance work pays more in exchange for more responsibility. Do not start freelancing without savings covering at least two months; if you want to work that number out instead of guessing, there is a [guide and calculator for an emergency fund](https://finlycalc.pages.dev/articles/emergency-fund-basics) in English."
           ]
         }
       ]
@@ -543,7 +543,265 @@
         {
           "h2": "The thirty-day plan",
           "paragraphs": [
-            "Split the month into four stages and do not jump between them. The goal in the first month is not the perfect job but the first real experience you can put on a CV. And as soon as income starts, set aside a small share on payday before you spend; if you would rather start from a number than a guess, work out how much you can save each month."
+            "Split the month into four stages and do not jump between them. The goal in the first month is not the perfect job but the first real experience you can put on a CV. And as soon as income starts, set aside a small share on payday before you spend; if you would rather start from a number than a guess, work out [how much you can save each month](https://finlycalc.pages.dev/articles/how-much-to-save-each-month)."
+          ]
+        }
+      ]
+    },
+    "online-jobs-students-egypt": {
+      "title": "Online work for students in Egypt: what fits around study, and how to start",
+      "description": "A practical guide for a student looking for online work in Egypt: which kind of work fits around study, what to check before applying, and the scams that target students.",
+      "intro": "A student looking for online work has a different problem from everyone else: time is fragmented and limited, and the income has to come without losing the term. Most writing on the subject offers \"job ideas\"; this page is about something else: which kind of work actually fits around study, and what you must check before your first application.",
+      "sections": [
+        {
+          "h2": "Online work is not one thing, and the difference decides whether it fits you",
+          "paragraphs": [
+            "The same phrase covers three different shapes of work, and each needs a different commitment:",
+            "First: task work. You take a batch of tasks (evaluating AI model answers, annotating data, transcribing a recording), finish them when it suits you, and get paid for what you complete. This is the closest fit for a student because it does not tie you to a shift, but income varies from week to week.",
+            "Second: project freelance work. You agree a specific deliverable with a client at a specific price. It suits you if you have a skill (design, editing, writing) and time to deal with the client, which takes longer than the task itself in the first few projects.",
+            "Third: a contract job. Fixed hours, meetings, and a manager to report to. This is what most people dream of and what most ads ask for, and it fits study the least, unless it is genuinely part-time."
+          ]
+        },
+        {
+          "h2": "The kinds of work that actually fit around study",
+          "paragraphs": [
+            "These are the kinds you see most in the Arab remote market, ordered here by how well they fit a student's time:"
+          ],
+          "list": [
+            "AI model evaluation and training: you read the model's answer or a text and decide whether it is right or wrong, or write a better answer in Arabic. You work by task, so you choose your hours. It asks for strong Arabic, reading-level English, and accuracy in following written instructions.",
+            "Data entry and review: short tasks with clear repetition. The least demanding in experience and the most demanding in sustained concentration without mistakes.",
+            "Online teaching: if you have a strong subject (maths, physics, chemistry, a language), teaching younger students brings money faster than anything else because the client is local and the payment route is known. It needs patience and keeping to appointments.",
+            "Design, editing and writing: you work project by project, and the start is slow until you have work clients can see, after which it becomes the stronger income.",
+            "Customer support by chat: only workable if the shift really falls in your free time. Support roles on US time mean working in the middle of your night, which usually fails alongside study."
+          ]
+        },
+        {
+          "h2": "Kinds that do not fit mid-term",
+          "paragraphs": [
+            "Some jobs say \"remote\" and you assume they fit, when in practice you will not last a month:"
+          ],
+          "list": [
+            "A full-time role with daily morning meetings. If the ad says full-time, do not apply while you are in term and planning to work few hours.",
+            "Commission-only sales with a monthly target. The pressure is constant and the money arrives after results, and students are the first to fall into this one.",
+            "Work that asks for full availability or \"8 hours a day of commitment\" without saying so in the title.",
+            "Shifts on a country's time zone more than five hours away from Egypt."
+          ]
+        },
+        {
+          "h2": "Four things to check before you apply",
+          "paragraphs": [
+            "These matter more than the CV itself, and each needs a clear answer before you apply:"
+          ],
+          "list": [
+            "Age: most foreign companies and platforms require you to be at least 18 to sign a contract or receive money into an account in your name. If you are younger, local work that your family knows about is the safer route, and never register with an age that is not yours.",
+            "Residence: the job must accept applicants from Egypt explicitly. An ad that asks for residence in another country, or a work permit there, is not for you, even if the work is from home.",
+            "Language: even in Arabic work, project instructions and correspondence are often in English. A good reading level is not a luxury.",
+            "How you get paid: the most important question on this page, and one to ask before the first task, not after it."
+          ]
+        },
+        {
+          "h2": "Your money: ask how you will be paid before you start",
+          "paragraphs": [
+            "Most students are surprised at the end that they finished the work and cannot receive the money. Common routes in Egypt: a bank transfer, an e-wallet, or transfer services such as Payoneer, Wise and PayPal. Each has its conditions, some require a minimum age or an account in your name, and some companies pay 30 or 60 days after delivery. So before you agree, know: by which route you will be paid, after how long, and the minimum transfer if there is one.",
+            "One rule protects you from most scams: real work does not ask you to pay money in order to work. Any \"registration fee\", \"deposit\", \"mandatory paid training before work\" or \"package\" you pay first is a sale, not a job.",
+            "Also: anyone asking you to receive money in your account and transfer it to someone else is not offering work. It puts your account at risk of being frozen and puts you in legal trouble, whatever reason they give. Refuse."
+          ]
+        },
+        {
+          "h2": "How to organise your time around study",
+          "paragraphs": [
+            "The student's problem is not finding work, it is starting with enthusiasm and stopping after two weeks. What works:"
+          ],
+          "list": [
+            "Set a realistic daily ceiling, one or two hours on study days and three or four on days off. The number matters less than keeping to it.",
+            "Put fixed work slots in your timetable and treat them like a lecture. Work you will \"do when you are free\" does not get done.",
+            "Tell the client or supervisor early that you have exams in a given period, and agree how the work is distributed around them. Surprises at the end are what cancel work.",
+            "In exam week take fewer tasks or stop for a week. Task work gives you that freedom; use it.",
+            "Keep a simple record of hours, tasks and money. Without it you will not know whether the work is taking more of your time than it pays for."
+          ]
+        },
+        {
+          "h2": "First income: set some aside before you spend",
+          "paragraphs": [
+            "The first money that comes in is gone in the first week if there is no rule. Whoever fixes a small share, ten or fifteen percent, and moves it to another account on the day the money arrives, sees a clear difference after three months. The amount is not what matters at the start; the habit is.",
+            "If you want to work out how much you need to save each month to reach a given amount, there is a [savings goal calculator](https://finlycalc.pages.dev/savings-goal) in English on a separate site."
+          ]
+        },
+        {
+          "h2": "The scams that target students specifically",
+          "paragraphs": [
+            "Some ads are written for students and designed to exploit the fact that they are looking for a first income and do not know the market's rules:"
+          ],
+          "list": [
+            "\"A guaranteed course that gets you a job\": the course may be useful, but nobody can guarantee you work after it, and if the job is what pays, the course is the product.",
+            "\"Guaranteed work with a fixed salary for students\": an ad promising a fixed monthly salary for a very simple task with no requirements at all. If the offer is far better than the market with no requirements, the problem is the offer.",
+            "Paid job lists on Telegram or WhatsApp: real jobs are advertised publicly and for free. Whoever charges you to send you a link to ads is charging for something that is already free.",
+            "Work that asks you to buy materials or equipment from them: that is selling a product, not a job.",
+            "A salary paid in top-up cards or crypto with no contract and no known company: getting your money back is very hard, and often there was no company to begin with.",
+            "\"Very simple work, big money\" on social media from a personal account: a company that really hires has a name, a page, an email, accepts questions, and does not rush your decision."
+          ]
+        },
+        {
+          "h2": "A first-week plan",
+          "paragraphs": [
+            "This plan needs no course and no certificate, only execution:"
+          ],
+          "list": [
+            "Choose only two of the kinds above, based on your real skills, not on what you heard earns more.",
+            "Write a one-page CV in Arabic with what you can do, with examples. If you have no previous work, write study projects, volunteering, or skills you can demonstrate.",
+            "Apply to 10 ads a week, all of them stating they accept Egypt, preferably the ones with no experience requirement.",
+            "Record every application in a file: the job, the date, the reply. Without that record you will apply to the same job twice.",
+            "Expect most applications to get no reply. That is normal, and the rate improves when the ad really matches your level."
+          ]
+        },
+        {
+          "h2": "Frequently asked",
+          "paragraphs": [
+            "Can I work from my phone? In a few fields, but most work needs a computer and stable internet, especially AI tasks and data entry.",
+            "Do I need experience? There are jobs with no experience requirement, mostly in AI training, data entry and support. Experience changes the pay and the choice, not whether you can start.",
+            "Will work affect my study? It will if you take on more than you can carry. Two hours a day consistently beats eight hours in one day followed by a lost week of study.",
+            "I am under 18, what do I do? Check the platform's or company's terms first; most ask for 18. The closest route is local work your family knows about, or helping someone you know with their work, until you reach the age.",
+            "Is the salary in dollars? It depends on the company, not on the kind of work. Some jobs pay in Egyptian pounds and some in foreign currency, and the ad usually says. Ask about the payment route and timing before you start."
+          ]
+        }
+      ]
+    },
+    "remote-interview-questions": {
+      "title": "Remote interview questions: how to answer them",
+      "description": "The most common questions in remote interviews, a practical frame for answering each one, the questions to ask yourself, and what to do after the interview.",
+      "intro": "A remote interview is not easier than one in person, but it is different: the first impression is made by your voice, your screen and how organised your answers are more than anything else. Good preparation narrows the gap between someone who memorised an answer and someone who understood it.",
+      "sections": [
+        {
+          "h2": "The day before",
+          "paragraphs": [
+            "Test the connection, camera and sound, choose a quiet place with light in front of you rather than behind, and have a copy of the ad and your CV in front of you on screen. Join five minutes early, not twenty."
+          ]
+        },
+        {
+          "h2": "\"Tell me about yourself\"",
+          "paragraphs": [
+            "This is not a question about your life, it is about your fit. A forty-second frame: what you do now, the two achievements most relevant to the job, and why you are applying for this job in particular. Do not start from school if your experience is the more important thing."
+          ]
+        },
+        {
+          "h2": "\"Why do you want to work remotely?\"",
+          "paragraphs": [
+            "The weak answer is \"because I like being at home\". The strong answer talks about the work itself: a better focus environment, previous experience with distributed teams, and commitment to clear schedules. Mention too how you will keep communication with the team."
+          ]
+        },
+        {
+          "h2": "\"How do you organise your time without supervision?\"",
+          "paragraphs": [
+            "Answer practically, not with slogans. For example: I start the day by reviewing tasks, pick three core ones, keep a short daily note, and tell the team early if something slips. Remote work is measured by output and clarity, so say how you produce both."
+          ]
+        },
+        {
+          "h2": "\"Tell me about a difficult situation\"",
+          "paragraphs": [
+            "Use a four-step frame: the situation, what was required of you, what you did, and the result. Pick a real situation and end with what you learned. A general answer about being \"calm\" does not convince."
+          ]
+        },
+        {
+          "h2": "Questions about technical skills",
+          "paragraphs": [
+            "Many remote roles add a short task or test. Take the time you are allowed, read the instructions in full, and deliver what you can deliver well rather than delivering volume. If you do not know something, say you will learn it and say how."
+          ]
+        },
+        {
+          "h2": "Questions to ask yourself",
+          "paragraphs": [
+            "An interview runs both ways. Good questions: how is success measured in the first three months? What is the biggest problem the team faces right now? How does the team communicate day to day? How and by whom are salaries paid? The last one is practical and legitimate."
+          ]
+        },
+        {
+          "h2": "After the interview",
+          "paragraphs": [
+            "Send a short message within a day: thank them for the time, one sentence on what you understood about the role, and your readiness for the next step. Do not chase a reply daily, and ask about the timeline only once."
+          ]
+        }
+      ]
+    },
+    "work-from-home-egypt": {
+      "title": "Working from home in Egypt: what actually works, and what is a scam",
+      "description": "Work from home in Egypt: the kinds that really work, such as AI model evaluation, customer support and translation, what you need before you start, and how to recognise a scam ad.",
+      "intro": "In Egypt the phrase \"work from home\" now covers everything: a real job under contract with a foreign company, a two-week task paid by the hour, and an ad asking you to pay for materials up front. All three are written in almost the same words, and the difference is not in the wording but in the details this page sets out.",
+      "sections": [
+        {
+          "h2": "\"Work from home\" is not one thing",
+          "paragraphs": [
+            "When you search for work from home you will find the same phrase used for three completely different things. The first is a job with a company: a monthly salary, working hours, a manager to report to. The second is intermittent tasks a company or platform buys from you: evaluating AI model answers, labelling images, reviewing text, transcribing audio. The third is project freelance work, where you agree the deliverable and the price with each client separately.",
+            "Confusing the three is the most common reason people lose months: someone looking for a contract job applies to intermittent tasks, or someone looking for quick income applies to a role that demands full availability. Before applying to anything, decide which one you want, and read the ad knowing what you are looking for."
+          ]
+        },
+        {
+          "h2": "The kinds that really work for Egyptians",
+          "paragraphs": [
+            "In the Egyptian market more than elsewhere, real demand for remote work is concentrated in known fields. These are the most common, with what they actually ask for:"
+          ],
+          "list": [
+            "AI model evaluation and data annotation: you read the model's answer or a text and decide whether it is right or wrong, or write a better answer in Arabic. It asks for strong Arabic, the ability to read English instructions, and attention to detail. Most work is by task or by hour, and it is the largest field of demand for Arabic today.",
+            "Customer support by chat or email: replying to a foreign company's customers. It asks for sound Arabic writing, acceptable English in most roles, and commitment to a specific shift on the company's time zone.",
+            "Translation and editing: translating into and out of Arabic, or reviewing translated text. It asks for mastery of both languages and a specialism (medical, legal, technical) for the pay to rise.",
+            "Data entry and review: moving data or checking its accuracy. The field that asks least for a qualification or experience, and most for concentration and precision.",
+            "Design and development: project-by-project or contract work. It asks for previous work the company can see, not a certificate.",
+            "Inside sales and business development: calls or messages to prospective customers. Pay is often a small salary plus commission, so read the commission terms before agreeing."
+          ]
+        },
+        {
+          "h2": "What is not work: assembly, packaging and paying first",
+          "paragraphs": [
+            "The most common search in Egypt is \"work from home, assembly and packaging\". The truth that has to be said: real work does not ask you to pay money before you work. If the ad asks for the price of materials, a deposit, a \"registration fee\", or buying a machine or tools from them, that is not a job, it is a sale.",
+            "The same rule applies to any ad promising quick earnings from a phone: a large daily income for a very simple task, or \"guaranteed\" work with no experience or language requirement at all. If the offer is far better than the market with no requirements, the problem is the offer, not you.",
+            "Some ads target women and students specifically with phrases like \"work from home for women with a fixed salary\" or \"suitable for students with no experience\", and then ask for payment. A company that really hires puts its name to the ad, accepts questions, and does not rush your decision."
+          ]
+        },
+        {
+          "h2": "What you actually need before you start",
+          "paragraphs": [
+            "Before you look for work, have these ready, because they are the difference between an application that gets read and one that gets thrown away:"
+          ],
+          "list": [
+            "A working laptop or computer. A phone is enough in a few fields, but most work needs a computer.",
+            "Stable internet at home, with a backup plan if it drops during your work (a mobile data package, or somewhere nearby with a connection).",
+            "A quiet place where you can talk if the job has meetings, and concentrate for continuous hours.",
+            "An email address in your real name, and a one-page CV in Arabic and English.",
+            "At least a reading level of English, because instructions and first interviews are often in English.",
+            "A way to receive your money: every company pays its own way, so ask about the payment method and its timing before you start work, not after."
+          ]
+        },
+        {
+          "h2": "How to start in a week",
+          "paragraphs": [
+            "Starting needs no course and no new certificate. It needs a decision and execution:"
+          ],
+          "list": [
+            "Choose only two fields from the list above, based on your real skills, not on what you heard earns more.",
+            "Write a one-page CV with what you can do, with examples, not a general description of your personality.",
+            "Apply to at least 10 ads a week, all of them explicitly accepting applicants from Egypt. An ad that does not state the country, or that asks for residence elsewhere, is not for you.",
+            "Record every application in a simple file: the job, the date, the reply. Without it you will apply to the same job twice and forget who answered.",
+            "Expect most applications to get no reply. That is normal and not a judgement on you; the rate improves when the ad matches your level."
+          ]
+        },
+        {
+          "h2": "Mistakes that waste your time",
+          "paragraphs": [
+            "The most repeated mistakes among people starting remote work:"
+          ],
+          "list": [
+            "Applying to global ads without checking that they accept Egypt, which comes down to the country condition in the ad.",
+            "Paying for a course or certificate before knowing that the field really has demand for your skill.",
+            "Sending one generic message to every company, without naming the job or why you are applying.",
+            "Ignoring time zones: a shift on US time can be the middle of your night, and that often collapses after the first month.",
+            "Relying on machine translation for your application or replies, which shows quickly in translation and support roles."
+          ]
+        },
+        {
+          "h2": "Frequently asked",
+          "paragraphs": [
+            "Do I need experience to work from home? Some fields accept beginners, such as data entry and some model-evaluation tasks, and some need previous work, such as design and development. The field decides, not remote work itself.",
+            "Is the salary in dollars? It depends on the company, not the kind of work. Some jobs pay in Egyptian pounds and some in foreign currency, and the ad usually says. Ask about the payment route and timing before you start.",
+            "Is working from home legal in Egypt? The work itself is not prohibited, but taxes and social insurance on the income depend on your situation, and that is a question for an accountant, not a job board.",
+            "Do I need English? There are fully Arabic jobs, but most foreign companies write instructions and the first interview in English, so a good reading level makes a real difference to being accepted."
           ]
         }
       ]
