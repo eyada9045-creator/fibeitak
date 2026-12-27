@@ -381,7 +381,7 @@ ${content}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — ${t.footer.rights}</span>
-      <span>${t.footer.updated}: ${fmtDate(TODAY)} · ${open.length} ${t.footer.openJobs}${ga ? ` · <button type="button" class="link-btn" id="cookieSettings">${t.footer.cookieSettings}</button>` : ''}</span>
+      <span>${t.footer.updated}: ${lang === 'en' ? enFmtDate(TODAY) : fmtDate(TODAY)} · ${open.length} ${t.footer.openJobs}${ga ? ` · <button type="button" class="link-btn" id="cookieSettings">${t.footer.cookieSettings}</button>` : ''}</span>
     </div>
   </div>
 </footer>
@@ -1065,16 +1065,21 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
 const EN_TYPE = { FULL_TIME: 'Full time', PART_TIME: 'Part time', CONTRACTOR: 'Contract', TEMPORARY: 'Temporary', INTERN: 'Internship' };
 const enType = (j) => EN_TYPE[j.employmentType] || j.typeAr;
 function salaryShortEn(j) {
-  const v = salaryShort(j);
-  if (!v) return null;
-  return v
-    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-    .replace(/(\d)(\d{3})(?!\d)/g, '$1,$2')
-    .replace('/ساعة', '/hour').replace('/يوم', '/day').replace('/أسبوع', '/week')
-    .replace('/شهر', '/month').replace('/سنة', '/year').replace('/قطعة', '/piece').replace('/مشروع', '/project')
-    .replace('ج.م', 'EGP').replace('ر.س', 'SAR').replace('د.إ', 'AED').replace('ر.ق', 'QAR').replace('د.ك', 'KWD');
+  const s = j.salary;
+  if (!s) return null;
+  const cur = String(s.currency || '').toUpperCase();
+  const sym = /^[A-Z]{3}$/.test(cur) ? cur : '';
+  const per = SAL_PER_EN[String(s.period || '').toUpperCase()] || '';
+  const unit = (sym ? ' ' + sym : '') + per;
+  const n = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (s.min && s.max && Number(s.min) !== Number(s.max)) return `${n(s.min)}–${n(s.max)}${unit}`;
+  if (s.min || s.max) return `${n(s.min || s.max)}${unit}`;
+  return null;
 }
 
+const SAL_PER_EN = { HOUR: '/hour', DAY: '/day', WEEK: '/week', MONTH: '/month', YEAR: '/year', PIECE: '/piece', PROJECT: '/project' };
+
+const enJobsCount = (n) => n === 0 ? 'No open jobs' : n === 1 ? '1 open job' : `${n} open jobs`;
 const enCat = (slug) => (en.categories[slug] || { name: slug, desc: '' });
 const enLevel = (key) => (en.levels[key] || { name: key, desc: '' });
 const enCountry = (j) => (j.scope === 'worldwide' ? en.countries.worldwide : (en.countries[countrySlugsOf(j)[0]] || j.locationAr));
@@ -1102,7 +1107,7 @@ function enJobCard(j) {
   </div>
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(enCountry(j))}</span>
-    ${sal ? `<span class="foot-salary" title="${esc(salaryLine(j) || '')}">${esc(sal)}</span>` : ''}
+    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : ''}
     <span class="foot-date">${esc(enDateLabel(j.datePosted))}</span>
   </div>
 </article>`;
@@ -1282,7 +1287,7 @@ function enCategoriesPage() {
     <h1>Browse remote jobs by category</h1>
     <p>Every open remote job on Remotik, grouped by the kind of work, so you can start from your field instead of a search box.</p>
   </div>
-  <div class="cat-grid">${visible.map((c) => `<a class="cat-card" href="/en/categories/${c.slug}/"><span class="cat-icon">${icon(c.icon)}</span><b>${esc(enCat(c.slug).name)}</b><span>${jobsCountAr(countIn(c.slug)).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}</span></a>`).join('\n')}</div>
+  <div class="cat-grid">${visible.map((c) => `<a class="cat-card" href="/en/categories/${c.slug}/"><span class="cat-icon">${icon(c.icon)}</span><b>${esc(enCat(c.slug).name)}</b><span>${enJobsCount(countIn(c.slug))}</span></a>`).join('\n')}</div>
 </div>`;
   return layout({
     lang: 'en', alt: url('/categories/'),
@@ -1493,7 +1498,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <h2>Experience</h2>
     <p>${esc(lv.name)} <span class="muted-note">(our estimate from the requirements stated in the ad)</span></p>
     <h2>Pay and benefits</h2>
-    ${sal ? `<p class="salary-big">${esc(sal)}</p><p class="muted-note">Short form of the pay stated in the ad; the exact wording is in the original ad and on the Arabic page.</p>` : '<p class="muted-note">The ad does not state a salary. We do not estimate one.</p>'}
+    ${sal ? `<p class="salary-big">${esc(sal)}</p><p class="muted-note">Short form of the pay stated in the ad; the exact wording is in the original ad and on the Arabic page.</p>` : (j.salary && j.salary.text ? `<p class="muted-note">The ad states the pay in words rather than a fixed range, so we quote it as written:</p><p class="salary-big" dir="auto">${esc(j.salary.text)}</p><p class="muted-note">This is the ad's own wording, in Arabic; the original ad is the reference.</p>` : '<p class="muted-note">The ad does not state a salary. We do not estimate one.</p>')}
     <div class="callout"><b>Full details</b><p>The employer's ad is in its original language. Our full breakdown of this role - tasks, requirements and eligible countries - is on the <a class="inline-link" href="/jobs/${j.slug}/">Arabic page for this job</a>.</p></div>
     <h2>How to apply</h2>
     <ol class="apply-steps">
