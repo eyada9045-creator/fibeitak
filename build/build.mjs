@@ -134,10 +134,17 @@ const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const rich = (s = '') => esc(s).replace(/\[([^\]<]+)\]\(([^)\s]+)\)/g,
   (m, label, href) => (/^(https:\/\/|\/)/.test(href) ? `<a href="${href}" class="inline-link">${label}</a>` : m));
 
+/* "New" means recently published, not recently imported: an ad posted in 2020 that we
+   added yesterday is not new to a reader. */
 const isFreshAdd = (j) => {
-  if (!j.addedOn) return false;
-  const diff = (Date.parse(TODAY) - Date.parse(j.addedOn)) / 86400000;
-  return diff >= 0 && diff <= 3;
+  const n = daysAgo(j.datePosted);
+  return Number.isFinite(n) && n >= 0 && n <= 7;
+};
+/* Long-open listings get their own label instead of pretending to be new. */
+const LONG_OPEN_DAYS = 120;
+const isLongOpen = (j) => {
+  const n = daysAgo(j.datePosted);
+  return Number.isFinite(n) && n > LONG_OPEN_DAYS;
 };
 
 /* Arabic counted noun: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة. */
@@ -177,12 +184,13 @@ const jobsForCountry = (slug) => slug === 'worldwide'
 const jobsForLevel = (key) => open.filter((j) => j.level === key);
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
-const salaryLine = (j) => j.salary ? j.salary.text : null;
+const salaryLine = (j) => j.salary && j.salary.text ? toLatin(j.salary.text) : null;
 
 /* Short salary for cards: a value plus its period, one line. The full wording stays on the job page. */
 const SAL_CUR = { USD: '$', EGP: 'ج.م', SAR: 'ر.س', AED: 'د.إ', QAR: 'ر.ق', KWD: 'د.ك', EUR: '€', GBP: '£' };
 const SAL_PER = { HOUR: '/ساعة', DAY: '/يوم', WEEK: '/أسبوع', MONTH: '/شهر', YEAR: '/سنة', PIECE: '/قطعة', PROJECT: '/مشروع' };
-const arNum = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const arNum = (n) => String(n); // Latin digits throughout, the convention used across the site
+const toLatin = (str = '') => String(str).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 function salaryShort(j) {
   const s = j.salary;
   if (!s) return null;
@@ -191,8 +199,7 @@ function salaryShort(j) {
   const unit = (sym ? ' ' + sym : '') + per;
   if (s.min && s.max && s.min !== s.max) return `${arNum(s.min)}–${arNum(s.max)}${unit}`;
   if (s.min || s.max) return `${arNum(s.min || s.max)}${unit}`;
-  const t = String(s.text || '').trim();
-  return t.length > 20 ? t.slice(0, 20).replace(/[\s،,]+$/, '') + '…' : t;
+  return toLatin(String(s.text || '').trim());
 }
 
 const countryLinks = (j) => countrySlugsOf(j).map((slug) => {
@@ -410,7 +417,7 @@ function jobCard(j) {
   const c = catOf(j.category);
   const sal = salaryShort(j);
   const salFull = salaryLine(j) || '';
-  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : ''}`;
+  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">جديدة</span>' : (isLongOpen(j) ? '<span class="chip chip-long">مفتوح منذ فترة</span>' : '')}`;
   return `<article class="job-card">
   <div class="job-card-top">
     <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
@@ -1153,7 +1160,7 @@ function enJobCard(j) {
   const c = enCat(j.category);
   const lv = enLevel(j.level);
   const sal = salaryShortEn(j);
-  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">New</span>' : ''}`;
+  const badges = `${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}${isFreshAdd(j) ? '<span class="chip chip-new">New</span>' : (isLongOpen(j) ? '<span class="chip chip-long">Open for a while</span>' : '')}`;
   return `<article class="job-card">
   <div class="job-card-top">
     <h3><a href="${j.summaryEn ? `/en/jobs/${j.slug}/` : `/jobs/${j.slug}/`}">${esc(enTitle(j))}</a></h3>
