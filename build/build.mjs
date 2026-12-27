@@ -787,7 +787,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <span class="chip">${esc(j.typeAr)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
-      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">${icon('check')} آخر تحقق: ${fmtDate(j.lastReviewed)}</span>`}
+      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر تحقق: ${fmtDate(j.lastReviewed)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
       ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
@@ -1582,7 +1582,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <span class="chip">${esc(enType(j))}</span>
     <span class="chip">${esc(lv.name)}</span>
     <span class="chip">${esc(enCountry(j))}</span>
-    ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">${icon('check')} Last checked ${enFmtDate(j.lastReviewed)}</span>`}
+    ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">Last checked ${enFmtDate(j.lastReviewed)}</span>`}
     ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
     ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
   </div>
