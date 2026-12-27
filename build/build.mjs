@@ -521,6 +521,26 @@ function filterBar() {
 </form>`;
 }
 
+
+/* compact country + category entry points for the homepage */
+function browseStrip(lang) {
+  const ar = lang === 'ar';
+  const built = countries.filter((c) => c.built);
+  const cats = categories.filter((c) => countIn(c.slug) > 0);
+  const cItem = (c) => `<a class="strip-chip" href="${ar ? '' : '/en'}/countries/${c.slug}/"><span class="strip-flag" aria-hidden="true">${c.flag || '🌍'}</span><span>${esc(ar ? c.name : (en.countries[c.slug] || c.name))}</span><b>${jobsForCountry(c.slug).length}</b></a>`;
+  const kItem = (c) => `<a class="strip-chip" href="${ar ? '' : '/en'}/categories/${c.slug}/"><span class="strip-ic">${icon(c.icon)}</span><span>${esc(ar ? c.name : enCat(c.slug).name)}</span><b>${countIn(c.slug)}</b></a>`;
+  return `<section class="browse-strip"><div class="wrap">
+  <div class="strip-group">
+    <span class="strip-label">${ar ? 'تصفح حسب الدولة' : 'Browse by country'}</span>
+    <div class="strip-items">${built.map(cItem).join('')}</div>
+  </div>
+  <div class="strip-group">
+    <span class="strip-label">${ar ? 'تصفح حسب المجال' : 'Browse by category'}</span>
+    <div class="strip-items">${cats.map(kItem).join('')}</div>
+  </div>
+</div></section>`;
+}
+
 /* ---------------- home ---------------- */
 function homePage() {
   const newest = open.slice(0, 6);
@@ -551,6 +571,7 @@ function homePage() {
     <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> من أي مكان</span>
   </div>
 </div></section>
+${browseStrip('ar')}
 
 ${featured.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
@@ -640,8 +661,15 @@ function jobsIndexPage() {
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
-    <b>لا توجد وظيفة مطابقة لهذه الفلاتر.</b>
-    <p>جرّب توسيع البحث: احذف الدولة أو مستوى الخبرة، أو <a href="/jobs/">اعرض كل الوظائف</a>.</p>
+    <b>No job matches these filters</b>
+    <p>Try widening the search: drop the country or the experience level, or start from one of these.</p>
+    <div class="empty-sugg">
+      <a class="strip-chip" href="/en/jobs/">All jobs</a>
+      <a class="strip-chip" href="/en/jobs/?country=worldwide">Anywhere in the world</a>
+      <a class="strip-chip" href="/en/jobs/?level=none">No experience needed</a>
+      <a class="strip-chip" href="/en/categories/">Browse by category</a>
+    </div>
+  </div>
   </div>
   <div class="section">
     <div class="section-head"><div><div class="label">اختصارات</div><h2>تصفح حسب المستوى</h2></div></div>
@@ -1210,6 +1238,7 @@ function enHomePage() {
   </div>
 </div></section>
 
+${browseStrip('en')}
 ${feat.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
     <div><div class="label">${esc(h.featuredLabel)}</div><h2>${esc(h.featuredTitle)}</h2><p>${esc(h.featuredNote)}</p></div>
@@ -1884,11 +1913,30 @@ write('en/levels/index.html', enLevelsPage());
 for (const l of levels) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
 write('en/guides/index.html', enGuidesIndex());
 for (const g of guides.filter((x) => en.guides && en.guides[x.slug])) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
+const notFoundHtml = `
+<section class="nf"><div class="wrap nf-inner">
+  <div class="nf-code" aria-hidden="true">404</div>
+  <h1>الصفحة غير موجودة</h1>
+  <p class="nf-lead">يمكن الرابط قديم، أو الوظيفة اتشالت لأن الإعلان اتقفل. جرّب البحث أو ابدأ من الأقسام.</p>
+  <form class="search" action="/jobs/" method="get" role="search">
+    <label for="nf-q" class="visually-hidden">ابحث في الوظائف</label>
+    <input id="nf-q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">
+    <button class="btn btn-primary" type="submit">ابحث</button>
+  </form>
+  <div class="nf-links">
+    <a class="strip-chip" href="/jobs/"><span class="strip-ic">${icon('briefcase')}</span><span>كل الوظائف (${open.length})</span></a>
+    <a class="strip-chip" href="/categories/"><span class="strip-ic">${icon('code')}</span><span>الأقسام</span></a>
+    <a class="strip-chip" href="/countries/"><span class="strip-flag" aria-hidden="true">🌍</span><span>حسب الدولة</span></a>
+    <a class="strip-chip" href="/guides/"><span class="strip-ic">${icon('translate')}</span><span>الأدلة</span></a>
+  </div>
+  ${open.length ? `<div class="nf-jobs"><div class="section-head"><div><div class="label">أحدث الوظائف</div><h2>وظائف مفتوحة الآن</h2></div><a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a></div>
+  <div class="job-grid">${open.slice(0, 3).map(jobCard).join('')}</div></div>` : ''}
+</div></section>`;
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',
   canonical: url('/404.html'), noindex: true,
-  content: `<div class="wrap"><div class="doc"><h1>الصفحة غير موجودة</h1><p>يمكن الرابط قديم أو الوظيفة اتشالت. جرّب من هنا:</p><p><a href="/jobs/">كل الوظائف</a> · <a href="/categories/">الأقسام</a> · <a href="/">الرئيسية</a></p></div></div>`,
+  content: notFoundHtml,
 }));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
 const sitemapAudit = auditSitemap();
