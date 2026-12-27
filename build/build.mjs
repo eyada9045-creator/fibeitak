@@ -1893,6 +1893,10 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 /assets/*
   Cache-Control: public, max-age=604800
 `);
+// The git-connected Pages project also builds this dist on a pages.dev hostname that is not
+// the site's address. It redirects everything to the real domain; the direct-upload deploy for
+// the real domain strips this file so the canonical host never redirects to itself.
+fs.writeFileSync(path.join(OUT, '_redirects'), `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
 fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());
 if (site.adsense && site.adsense.publisherId) {
