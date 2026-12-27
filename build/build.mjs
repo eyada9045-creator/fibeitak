@@ -375,8 +375,8 @@ ${content}
         <a href="${lang === 'ar' ? '/trust/' : '/en/trust/'}">${t.footer.trust}</a>
         <a href="${lang === 'ar' ? '/editorial/' : '/en/editorial/'}">${t.footer.editorial}</a>
         <a href="${lang === 'ar' ? '/contact/' : '/en/contact/'}">${t.footer.contact}</a>
-        ${lang === 'ar' ? `<a href="/privacy/">${t.footer.privacy}</a>
-        <a href="/terms/">${t.footer.terms}</a>` : ''}
+        <a href="${lang === 'ar' ? '/privacy/' : '/en/privacy/'}">${t.footer.privacy}</a>
+        <a href="${lang === 'ar' ? '/terms/' : '/en/terms/'}">${t.footer.terms}</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1557,7 +1557,7 @@ function enDocPage(slug) {
 <div class="wrap"><div class="doc">
   <h1>${esc(d.title)}</h1>
   <p class="updated">Last updated: ${enFmtDate(TODAY)}</p>
-  ${d.body.map((para, i) => i === 1 && slug === 'contact' ? `<p><a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>` : `<p>${esc(para)}</p>`).join('\n  ')}
+  ${d.html ? d.html : d.body.map((para, i) => i === 1 && slug === 'contact' ? `<p><a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>` : `<p>${esc(para)}</p>`).join('\n  ')}
 </div></div>`;
   return layout({
     lang: 'en',
@@ -1572,7 +1572,7 @@ function enDocPage(slug) {
 
 /* ---------------- static pages ---------------- */
 function docPage({ slug, title, description, html, active = '' }) {
-  const EN_TWINS = new Set(['about', 'contact', 'trust', 'editorial']);
+  const EN_TWINS = new Set(['about', 'contact', 'trust', 'editorial', 'privacy', 'terms']);
   const body = `
 ${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
 <div class="wrap"><div class="doc">
@@ -1790,6 +1790,7 @@ function sitemap() {
     ['/en/', JOBS_NEWEST, '0.7'], ['/en/jobs/', JOBS_NEWEST, '0.6'],
     ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
     ['/en/editorial/', STATIC_UPDATED.trust, '0.3'], ['/en/contact/', STATIC_UPDATED.contact, '0.2'],
+    ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
@@ -1845,7 +1846,7 @@ if (guides.length) {
 }
 write('en/index.html', enHomePage());
 write('en/jobs/index.html', enJobsIndexPage());
-for (const slug of ['about', 'contact', 'trust', 'editorial']) write(`en/${slug}/index.html`, enDocPage(slug));
+for (const slug of ['about', 'contact', 'trust', 'editorial', 'privacy', 'terms']) write(`en/${slug}/index.html`, enDocPage(slug));
 write('en/categories/index.html', enCategoriesPage());
 for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('en/countries/index.html', enCountriesPage());
