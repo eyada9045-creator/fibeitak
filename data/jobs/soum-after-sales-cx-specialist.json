@@ -1,62 +1,65 @@
 {
-  "slug": "soum-after-sales-cx-specialist",
-  "titleAr": "أخصائي تجربة عملاء بعد البيع",
-  "titleEn": "After-Sales CX Specialist",
-  "company": "Soum",
-  "companyUrl": "https://soum.sa",
-  "category": "support",
-  "employmentType": "FULL_TIME",
-  "typeAr": "دوام كامل",
-  "locationAr": "مصر — عن بعد",
-  "countries": [
-    "Egypt"
-  ],
-  "datePosted": "2026-10-29",
-  "validThrough": null,
-  "salary": null,
-  "benefits": [
-    "عمل عن بعد بدوام كامل"
-  ],
-  "applyUrl": "https://jobs.lever.co/soum/cc290250-18c1-444d-858e-f9cb65eeb236",
-  "sourceName": "Soum on Lever",
-  "sourceUrl": "https://jobs.lever.co/soum",
-  "verifiedOn": "2026-12-12",
-  "status": "open",
-  "addedOn": "2026-12-12",
-  "lastReviewed": "2026-12-12",
-  "featured": true,
-  "level": "junior",
-  "levelText": "مناسبة لمن لديه خبرة بسيطة في خدمة العملاء أو بدونها مع لغة جيدة",
-  "skills": [
-    "عربية وإنجليزية كتابة ومحادثة",
-    "إدارة محادثات العملاء",
-    "متابعة حتى الحل",
-    "تنظيم المواعيد والورديات"
-  ],
-  "summary": "مسؤولية كاملة عن رحلة العميل بعد البيع في معرض سيارات تابع لسوم: كل محادثة ومتابعة وطلب حتى يُحل، والتنسيق بين الأقسام عندما يظهر اعتراض تقني أو شكوى.",
-  "responsibilities": [
-    "إدارة كل تواصل مع العميل بعد إتمام البيع: استفسارات، متابعات، وشكاوى حتى الإغلاق.",
-    "تنسيق الحل مع فرق التشغيل والصيانة والمالية داخل الشركة.",
-    "توثيق الحالات والقرارات في أنظمة الشركة.",
-    "العمل ضمن جدول يشمل فترات مسائية وعطلات حسب التوزيع."
-  ],
-  "requirements": [
-    "عربية بطلاقة وإنجليزية بمستوى عملي، كتابة ومحادثة.",
-    "قدرة على التعامل مع عميل غير راضٍ بهدوء ووضوح.",
-    "التزام بمواعيد الورديات بما فيها المسائية والعطلات.",
-    "تنظيم ومتابعة تفاصيل كثيرة في وقت واحد."
-  ],
-  "niceToHave": [
-    "خبرة سابقة في خدمة العملاء أو مراكز الاتصال."
-  ],
-  "suits": "مناسبة لمن يريد وظيفة ثابتة بدوام كامل من البيت ويتحمل التعامل مع شكاوى العملاء. الوظيفة مرتبطة بجدول معرض سيارات، فتحقق من الورديات المسائية والعطلات قبل التقديم.",
-  "tags": [
-    "مصر",
-    "دوام كامل",
-    "خدمة عملاء"
-  ],
-  "companySlug": null,
-  "scope": "country",
-  "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد).",
-  "summaryEn": "Full ownership of the after-sales customer journey at a Soum car showroom: every conversation, follow-up and request until it is resolved, and coordination between departments when a technical objection or complaint comes up. The ad asks for fluent Arabic and practical English in writing and speech, calm and clear handling of unhappy customers, availability for shifts including evenings and holidays, and organisation across many details at once."
+ "slug": "soum-after-sales-cx-specialist",
+ "titleAr": "أخصائي تجربة عملاء بعد البيع",
+ "titleEn": "After-Sales CX Specialist",
+ "company": "Soum",
+ "companyUrl": "https://soum.sa",
+ "category": "support",
+ "employmentType": "FULL_TIME",
+ "typeAr": "دوام كامل",
+ "locationAr": "مصر — عن بعد",
+ "countries": [
+  "Egypt"
+ ],
+ "datePosted": "2026-10-29",
+ "validThrough": null,
+ "salary": null,
+ "benefits": [
+  "عمل عن بعد بدوام كامل"
+ ],
+ "applyUrl": "https://jobs.lever.co/soum/cc290250-18c1-444d-858e-f9cb65eeb236",
+ "sourceName": "Soum on Lever",
+ "sourceUrl": "https://jobs.lever.co/soum",
+ "verifiedOn": "2026-12-12",
+ "status": "open",
+ "addedOn": "2026-12-12",
+ "lastReviewed": "2026-12-12",
+ "featured": true,
+ "level": "junior",
+ "levelText": "مناسبة لمن لديه خبرة بسيطة في خدمة العملاء أو بدونها مع لغة جيدة",
+ "skills": [
+  "عربية وإنجليزية كتابة ومحادثة",
+  "إدارة محادثات العملاء",
+  "متابعة حتى الحل",
+  "تنظيم المواعيد والورديات"
+ ],
+ "summary": "سوم بتوظف أخصائي تجربة عملاء بعد البيع في قسم معرض العربيات: هو نقطة التواصل الوحيدة مع العميل بعد توقيع البيع، من متابعة نقل الملكية عبر أبشر والمرور وإصدار التأمين، لمتابعة التمويل والأقساط، وتسجيل طلبات الضمان والشكاوى لحد ما تتقفل. الشغل عن بعد بدوام كامل، والجدول فيه شيفتات مسائية ونهاية الأسبوع.",
+ "responsibilities": [
+  "متابعة نقل ملكية السيارة عبر أبشر والمرور مع الأطراف المعنية",
+  "متابعة إصدار التأمين والتمويل والأقساط مع جهات التمويل",
+  "إبلاغ العميل بكل مرحلة من نقل الملكية والتأمين والتمويل بدون ما يحتاج يسأل",
+  "تسجيل طلبات الضمان والشكاوى ومتابعتها لحد الإغلاق",
+  "فتح الحالة الفنية مع أخصائي فحص المركبات لما يكون فيه اعتراض فني على العربية",
+  "استكمال العقود والفواتير وأرشفتها في النظام"
+ ],
+ "requirements": [
+  "عربي بطلاقة وإنجليزي بمستوى يسمح بالكتابة والكلام",
+  "خبرة في خدمة العملاء أو متابعة ما بعد البيع",
+  "استعداد لشيفتات مسائية ونهاية الأسبوع حسب الجدول",
+  "دقة في المستندات ومتابعة الإجراءات الرسمية",
+  "معرفة بإجراءات أبشر والمرور والتأمين ميزة"
+ ],
+ "niceToHave": [
+  "خبرة سابقة في خدمة العملاء أو مراكز الاتصال."
+ ],
+ "suits": "مناسبة لحد عنده خبرة في خدمة العملاء وبيحب متابعة الإجراءات الرسمية خطوة بخطوة، ومستعد لشيفتات مسائية. الدور في قسم معرض العربيات، والعميل المفروض ما يحتاجش يتابع حد تاني غيرك.",
+ "tags": [
+  "مصر",
+  "دوام كامل",
+  "خدمة عملاء"
+ ],
+ "companySlug": null,
+ "scope": "country",
+ "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد).",
+ "summaryEn": "Full ownership of the after-sales customer journey at a Soum car showroom: every conversation, follow-up and request until it is resolved, and coordination between departments when a technical objection or complaint comes up. The ad asks for fluent Arabic and practical English in writing and speech, calm and clear handling of unhappy customers, availability for shifts including evenings and holidays, and organisation across many details at once."
 }

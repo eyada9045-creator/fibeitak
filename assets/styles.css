@@ -597,6 +597,7 @@ button{font:inherit;cursor:pointer}
 /* salary and chips on cards: one line, never wider than the card */
 .job-card .foot-salary{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .job-card .foot-salary-text{font-weight:500;color:var(--muted,#6b7280)}
+.chip-verified{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#0f9d6e;font-weight:600}
 .job-card .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 
 /* language switch in the header */

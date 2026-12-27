@@ -396,7 +396,7 @@ ${content}
         <b>${t.footer.info}</b>
         <a href="${lang === 'ar' ? '/guides/' : '/en/guides/'}">${t.footer.guides}</a>
         <a href="${lang === 'ar' ? '/about/' : '/en/about/'}">${t.footer.about}</a>
-        ${lang === 'ar' ? `<a href="/companies/">${t.footer.employers}</a>` : ''}
+        <a href="${lang === 'ar' ? '/companies/' : '/en/companies/'}">${t.footer.employers}</a>
         <a href="${lang === 'ar' ? '/trust/' : '/en/trust/'}">${t.footer.trust}</a>
         <a href="${lang === 'ar' ? '/editorial/' : '/en/editorial/'}">${t.footer.editorial}</a>
         <a href="${lang === 'ar' ? '/contact/' : '/en/contact/'}">${t.footer.contact}</a>
@@ -787,6 +787,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <span class="chip">${esc(j.typeAr)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
+      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">${icon('check')} آخر تحقق: ${fmtDate(j.lastReviewed)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
       ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
@@ -846,7 +847,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         ${linkcheck && linkcheck.checkedOn ? `<p class="note">آخر فحص لكل روابط التقديم على الموقع: ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
-      <div class="verified">${icon('check')} راجعنا الإعلان في ${fmtDate(j.lastReviewed)}${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` · فحصنا رابط التقديم في ${fmtDate(linkcheck.checkedOn)}` : ''}</div>
+      <div class="verified">${icon('check')} <b>آخر مراجعة للإعلان: ${fmtDate(j.lastReviewed)}</b> — فتحنا الإعلان الأصلي على موقع الشركة وتأكدنا إنه لسه معروض.${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` · فحصنا رابط التقديم في ${fmtDate(linkcheck.checkedOn)}` : ''}</div>
       ${daysAgo(j.datePosted) > 180 ? `<p class="muted-note">نُشر الإعلان في ${fmtDate(j.datePosted)}، وكان لسه متاحاً على موقع الشركة وقت آخر مراجعة. راجع الإعلان الأصلي قبل ما تبعت، لأن الإعلانات القديمة بتتقفل من غير إشعار.</p>` : ''}
       <div class="facts">
         <dl>
@@ -884,6 +885,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
     title: `${j.titleAr} — ${j.company} | ${site.name}`,
     description: `${j.summary}`.slice(0, 158),
     canonical: url(`/jobs/${j.slug}/`),
+    alt: j.summaryEn ? url(`/en/jobs/${j.slug}/`) : null,
     content: body,
     active: 'jobs',
     noindex: isClosed,
@@ -1580,6 +1582,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <span class="chip">${esc(enType(j))}</span>
     <span class="chip">${esc(lv.name)}</span>
     <span class="chip">${esc(enCountry(j))}</span>
+    ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">${icon('check')} Last checked ${enFmtDate(j.lastReviewed)}</span>`}
     ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
     ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
   </div>
@@ -1610,7 +1613,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
       <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the company site ${icon('external')}</a>
       <p class="note">Opens in a new tab - the application is on the employer's site</p>
     </div>`}
-    <div class="verified">${icon('check')} Reviewed ${enFmtDate(j.lastReviewed)}</div>
+    <div class="verified">${icon('check')} <b>Ad last reviewed ${enFmtDate(j.lastReviewed)}</b> - we opened the original ad on the company's site and confirmed it is still live.</div>
     <div class="facts">
       <dl>
         <div class="row"><dt>Company</dt><dd>${esc(j.company)}</dd></div>
@@ -1641,6 +1644,7 @@ ${related.length ? `<section class="section"><div class="wrap"><div class="secti
     ogType: 'article',
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'JobPosting', title: enTitle(j), description: j.summaryEn,
+        identifier: { '@type': 'PropertyValue', name: j.company, value: j.slug },
         datePosted: j.datePosted, dateModified: j.lastReviewed, employmentType: j.employmentType,
         hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.companyUrl ? { sameAs: j.companyUrl } : {}) },
         jobLocationType: 'TELECOMMUTE',
@@ -1891,7 +1895,7 @@ function sitemap() {
     ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
     ['/en/editorial/', STATIC_UPDATED.trust, '0.3'], ['/en/contact/', STATIC_UPDATED.contact, '0.2'],
     ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
-    ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
+    ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'], ['/en/companies/', STATIC_UPDATED.companies, '0.4'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -1946,7 +1950,7 @@ if (guides.length) {
 }
 write('en/index.html', enHomePage());
 write('en/jobs/index.html', enJobsIndexPage());
-for (const slug of ['about', 'contact', 'trust', 'editorial', 'privacy', 'terms']) write(`en/${slug}/index.html`, enDocPage(slug));
+for (const slug of ['about', 'contact', 'trust', 'editorial', 'privacy', 'terms', 'companies']) write(`en/${slug}/index.html`, enDocPage(slug));
 write('en/categories/index.html', enCategoriesPage());
 for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('en/countries/index.html', enCountriesPage());

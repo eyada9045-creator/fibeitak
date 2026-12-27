@@ -1,76 +1,76 @@
 {
-  "titleAr": "محرر تحرير أسواق — السياسة",
-  "titleEn": "Market Curation Editor (Politics)",
-  "company": "Meridial",
-  "companyUrl": "https://meridial.com",
-  "category": "writing-translation",
-  "employmentType": "CONTRACTOR",
-  "typeAr": "عقد مؤقت",
-  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
-  "level": "mid",
-  "levelText": "الإعلان بيطلب متابعة يومية للسياسة الأمريكية وفهم عميق لأحداثها",
-  "datePosted": "2026-10-01",
-  "addedOn": "2026-12-27",
-  "lastReviewed": "2026-12-27",
-  "verifiedOn": "2026-12-27",
-  "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4995882101",
-  "sourceName": "Meridial (Greenhouse)",
-  "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
-  "summary": "Meridial بتوظف محرر يشتغل على فريق عمليات بيانات المنتج لتطبيق تنبؤات اجتماعية في مرحلة بيتا. خط آلي بيقترح أسواق تنبؤ كل ليلة، والمحرر هو طبقة الحكم البشري: بيقرر اللي ينشر ويصلّح اللي قريب من الصح ويكتشف اللي الخط فاته. الشغل عن بعد من أي مكان في العالم وبيحتاج متابعة يومية للسياسة الأمريكية. الراتب مش مذكور في الإعلان.",
-  "responsibilities": [
-    "مراجعة طابور يومي من الأسواق المولّدة آلياً قبل موعد تسليم ثابت",
-    "تقييم كل سوق من حيث الدقة والصياغة ووضوح معايير الحسم",
-    "تعديل الأسواق اللي محتاجة تصحيح بدل رفضها كلها",
-    "اكتشاف الأسواق اللي فاتت الخط الآلي واقتراحها",
-    "الالتزام بمعايير الجودة والمواعيد اليومية"
-  ],
-  "requirements": [
-    "معرفة عميقة وحالية بالسياسة الأمريكية وأحداثها الأسبوعية",
-    "إنجليزية ممتازة كتابةً وتحريراً",
-    "دقة عالية في التحقق من الحقائق",
-    "قدرة على الالتزام بمواعيد تسليم يومية",
-    "انتباه للتفاصيل وسرعة في القرار"
-  ],
-  "skills": [
-    "تحرير",
-    "تحقق من الحقائق",
-    "كتابة إنجليزية",
-    "سياسة",
-    "تحليل محتوى"
-  ],
-  "suits": "مناسبة لحد متابع للسياسة الأمريكية يومياً وبيكتب إنجليزي بسرعة ودقة، ويقدر يلتزم بشغل يومي بمواعيد. الشغل عن بعد من أي مكان في العالم، والراتب مش مذكور.",
-  "tags": [
-    "تحرير",
-    "سياسة",
-    "محتوى",
-    "عن بعد",
-    "عالمي"
-  ],
-  "eligibilityNote": "الإعلان مكتوب «World Wide - Remote» أي عن بعد من أي مكان في العالم.",
-  "summaryEn": "Meridial is hiring an editor for the product data operations team of a social-predictions app in beta. An automated pipeline drafts candidate prediction markets every night and the editor is the human judgment layer: deciding what goes live, sharpening what is nearly right and catching what the pipeline missed. Remote and open worldwide; needs current fluency in US politics. Pay is not stated.",
-  "responsibilitiesEn": [
-    "Review a daily queue of system-generated markets against a fixed deadline",
-    "Assess each candidate for factual accuracy, clarity and resolution criteria",
-    "Sharpen markets that need correcting rather than rejecting them",
-    "Catch markets the pipeline missed and propose them",
-    "Keep to the quality bar and daily deadlines"
-  ],
-  "requirementsEn": [
-    "Deep, current knowledge of US politics and the week's events",
-    "Excellent written and edited English",
-    "High accuracy in fact-checking",
-    "Ability to meet daily deadlines",
-    "Attention to detail and fast judgment"
-  ],
-  "slug": "meridial-market-curation-editor-politics",
-  "status": "open",
-  "featured": false,
-  "salary": null,
-  "salaryAr": null,
-  "validThrough": null,
-  "benefits": []
+ "titleAr": "محرر تحرير أسواق — السياسة",
+ "titleEn": "Market Curation Editor (Politics)",
+ "company": "Meridial",
+ "companyUrl": "https://meridial.com",
+ "category": "writing-translation",
+ "employmentType": "CONTRACTOR",
+ "typeAr": "عقد مؤقت",
+ "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+ "countries": [
+  "Worldwide"
+ ],
+ "scope": "worldwide",
+ "level": "mid",
+ "levelText": "الإعلان بيطلب متابعة يومية للسياسة الأمريكية وفهم عميق لأحداثها",
+ "datePosted": "2026-10-01",
+ "addedOn": "2026-12-27",
+ "lastReviewed": "2026-12-27",
+ "verifiedOn": "2026-12-27",
+ "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4995882101",
+ "sourceName": "Meridial (Greenhouse)",
+ "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
+ "summary": "ميريديال بتوظف محرر أسواق سياسية في فريق عمليات بيانات المنتج لتطبيق تنبؤات اجتماعية في مرحلة بيتا: يراجع الأسواق المولّدة آلياً عن السياسة والانتخابات الأمريكية، ويتحقق من معيار الحسم ومصدره الرسمي (زي AP أو مجالس الانتخابات أو النتائج المعتمدة) ومن توقيت الفتح والإغلاق مع التأجيلات وإعادة الفرز. التسليم يومي بموعد ثابت.",
+ "responsibilities": [
+  "مراجعة طابور يومي من الأسواق المولّدة آلياً قبل موعد تسليم ثابت",
+  "تقييم كل سوق من حيث الدقة والصياغة ووضوح معايير الحسم",
+  "تعديل الأسواق اللي محتاجة تصحيح بدل رفضها كلها",
+  "اكتشاف الأسواق اللي فاتت الخط الآلي واقتراحها",
+  "الالتزام بمعايير الجودة والمواعيد اليومية"
+ ],
+ "requirements": [
+  "معرفة عميقة وحالية بالسياسة الأمريكية وأحداثها الأسبوعية",
+  "إنجليزية ممتازة كتابةً وتحريراً",
+  "دقة عالية في التحقق من الحقائق",
+  "قدرة على الالتزام بمواعيد تسليم يومية",
+  "انتباه للتفاصيل وسرعة في القرار"
+ ],
+ "skills": [
+  "تحرير",
+  "تحقق من الحقائق",
+  "كتابة إنجليزية",
+  "سياسة",
+  "تحليل محتوى"
+ ],
+ "suits": "مناسبة لحد متابع للسياسة الأمريكية يومياً وبيكتب إنجليزي بسرعة ودقة، ويقدر يلتزم بشغل يومي بمواعيد. الشغل عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+ "tags": [
+  "تحرير",
+  "سياسة",
+  "محتوى",
+  "عن بعد",
+  "عالمي"
+ ],
+ "eligibilityNote": "الإعلان مكتوب «World Wide - Remote» أي عن بعد من أي مكان في العالم.",
+ "summaryEn": "Meridial is hiring a politics market curation editor for a social-predictions app in beta. You review machine-drafted political markets, check that resolution criteria can be adjudicated against a named authoritative source (AP, state election boards, certified results) and that open and close timing is right, including runoffs, recounts and certification delays. Fixed daily deadline.",
+ "responsibilitiesEn": [
+  "Review a daily queue of system-generated markets against a fixed deadline",
+  "Assess each candidate for factual accuracy, clarity and resolution criteria",
+  "Sharpen markets that need correcting rather than rejecting them",
+  "Catch markets the pipeline missed and propose them",
+  "Keep to the quality bar and daily deadlines"
+ ],
+ "requirementsEn": [
+  "Deep, current knowledge of US politics and the week's events",
+  "Excellent written and edited English",
+  "High accuracy in fact-checking",
+  "Ability to meet daily deadlines",
+  "Attention to detail and fast judgment"
+ ],
+ "slug": "meridial-market-curation-editor-politics",
+ "status": "open",
+ "featured": false,
+ "salary": null,
+ "salaryAr": null,
+ "validThrough": null,
+ "benefits": []
 }
