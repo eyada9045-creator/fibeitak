@@ -1975,6 +1975,11 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 const enRedirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/en-redirects.json'), 'utf8'));
 fs.writeFileSync(path.join(OUT, '_redirects'), [
   ...enRedirects.map(([from, to]) => `${from} ${to} 301`),
+  '/en/jobs/* /jobs/ 301',
+  '/en/categories/* /categories/ 301',
+  '/en/countries/* /countries/ 301',
+  '/en/guides/* /guides/ 301',
+  '/en/levels/* /jobs/ 301',
   '/en/* / 301',
   `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301`,
 ].join('\n') + '\n');
