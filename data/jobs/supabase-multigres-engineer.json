@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس Multigres — قاعدة بيانات موزعة",
+  "titleEn": "Multigres Engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في قواعد البيانات الموزعة والأنظمة على مستوى منخفض",
+  "datePosted": "2025-06-04",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس يشتغل على Multigres، نظام قاعدة بيانات موزّع مفتوح المصدر بيضيف توسّع أفقي لـPostgreSQL. الشغل بيشمل تصميم وتنفيذ بنية تحتية حرجة: التقسيم (Sharding) وبروتوكولات التوافق وأنظمة النسخ، بالتعاون مع فرق Postgres والشبكات والبنية التحتية. الوظيفة عن بعد بالكامل من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "تصميم وتنفيذ منطق توجيه الاستعلامات في قاعدة بيانات مقسّمة",
+    "بناء أنظمة توافق ونسخ تدعم التوسّع الأفقي",
+    "العمل مع فرق Postgres والشبكات والبنية التحتية",
+    "تحسين أداء قاعدة البيانات الموزعة وموثوقيتها",
+    "المساهمة في المشروع مفتوح المصدر"
+  ],
+  "requirements": [
+    "خبرة عملية في قواعد البيانات الموزعة أو أنظمة التخزين",
+    "فهم عميق لبروتوكولات التوافق والنسخ",
+    "خبرة في البرمجة على مستوى الأنظمة (Go أو C أو Rust)",
+    "معرفة بـPostgreSQL",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "PostgreSQL",
+    "قواعد بيانات موزعة",
+    "Go",
+    "بروتوكولات توافق",
+    "أنظمة تخزين"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو قواعد بيانات عنده خبرة في التوزيع والنسخ وبيحب الشغل على مشاكل عميقة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "قواعد بيانات",
+    "PostgreSQL",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring an engineer to work on Multigres, its open-source distributed database system that brings horizontal scaling to Postgres. The work covers architecting and implementing critical distributed infrastructure: sharding, consensus protocols and materialisation systems, in close collaboration with the Postgres, networking and infrastructure teams. Fully remote and open worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Design and implement query routing for a sharded database",
+    "Build consensus and replication systems that support horizontal scale",
+    "Work with the Postgres, networking and infrastructure teams",
+    "Improve the performance and reliability of the distributed database",
+    "Contribute to the open-source project"
+  ],
+  "requirementsEn": [
+    "Hands-on experience with distributed databases or storage systems",
+    "Deep understanding of consensus and replication protocols",
+    "Systems-level programming experience in Go, C or Rust",
+    "Knowledge of PostgreSQL",
+    "Fluent English"
+  ],
+  "slug": "supabase-multigres-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}
