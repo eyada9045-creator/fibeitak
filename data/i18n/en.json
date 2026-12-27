@@ -191,47 +191,58 @@
   "categories": {
     "development": {
       "name": "Software development",
-      "desc": "Web and app development, engineering roles"
+      "desc": "Web and app development, engineering roles",
+      "intro": "Remote development work is the largest category on most job boards and the most competitive. What decides it is real projects you can explain, not the number of certificates. The roles here are front-end, back-end, mobile and systems engineering at companies that hire across borders."
     },
     "design": {
       "name": "Design and graphics",
-      "desc": "Product design, visual identity, visual content"
+      "desc": "Product design, visual identity, visual content",
+      "intro": "Design roles here cover product and interface design, brand and visual identity, and visual content for marketing. Employers usually ask for a portfolio with a short explanation of the problem behind each piece, and for remote designers that written explanation matters as much as the work itself."
     },
     "marketing": {
       "name": "Digital marketing",
-      "desc": "Marketing, content, ads and social media"
+      "desc": "Marketing, content, ads and social media",
+      "intro": "Digital marketing remote roles span performance and paid channels, content and SEO, social media and lifecycle email. Ads in this category usually name the channels and the tools, so read which stack the team actually runs before you apply."
     },
     "support": {
       "name": "Customer support",
-      "desc": "Customer support, technical support, order follow-up"
+      "desc": "Customer support, technical support, order follow-up",
+      "intro": "Customer and technical support is one of the steadiest routes into remote work for Arabic speakers, because companies serving Arab customers need people who speak the language natively. Shifts, time zones and the tools used are the details worth checking in each ad."
     },
     "writing-translation": {
       "name": "Writing and translation",
-      "desc": "Translation, editing, interpreting, content writing"
+      "desc": "Translation, editing, interpreting, content writing",
+      "intro": "Writing and translation work here covers translation, editing, interpreting and content writing in Arabic and English. Rates vary widely and are often per word, per hour or per project, so the ad's own wording on pay is the only figure we publish."
     },
     "sales": {
       "name": "Sales",
-      "desc": "Sales, business development, account management"
+      "desc": "Sales, business development, account management",
+      "intro": "Remote sales roles cover inbound and outbound, account management and business development, usually with a language or regional focus. Many are commission-based or commission-heavy, and the ad states that when it is the case."
     },
     "business-ops": {
       "name": "Business operations",
-      "desc": "Operations, analysis, project and process management"
+      "desc": "Operations, analysis, project and process management",
+      "intro": "Business operations roles cover project and programme management, analysis, process and coordination work. They tend to ask for spreadsheets, clear writing and the ability to keep several workstreams moving without a shared office."
     },
     "data-entry": {
       "name": "Data entry",
-      "desc": "Data entry, review and verification"
+      "desc": "Data entry, review and verification",
+      "intro": "Data entry and data review roles are among the most accessible remote jobs, and also the ones most often imitated by scams. Legitimate listings state the tool, the volume and the pay, and never ask an applicant for a fee."
     },
     "hr": {
       "name": "Human resources",
-      "desc": "Recruiting, interview coordination, candidate management"
+      "desc": "Recruiting, interview coordination, candidate management",
+      "intro": "Human resources roles here are recruiting and coordination: sourcing, screening, scheduling interviews and managing candidates in an applicant tracking system. Most ask for strong written English and comfort with high volumes."
     },
     "education": {
       "name": "Teaching and training",
-      "desc": "Teaching, training and educational content, remote"
+      "desc": "Teaching, training and educational content, remote",
+      "intro": "Teaching and training roles cover online tutoring, language instruction and curriculum work. Most require a degree or a teaching certificate, and the ad usually names the platform, the students' curriculum and whether lessons are one-to-one or group."
     },
     "ai-training": {
       "name": "AI training",
-      "desc": "Model output evaluation, data annotation, transcription"
+      "desc": "Model output evaluation, data annotation, transcription",
+      "intro": "AI training work - transcription, annotation, model evaluation and linguistic review - is the fastest-growing category for Arabic speakers, because labs need native speakers of each dialect. Most of it is project-based, and the ads state the dialect, the experience required and the pay basis."
     }
   },
   "levels": {

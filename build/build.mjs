@@ -251,7 +251,7 @@ const CHROME = {
     brandSmall: 'Remote jobs in Arabic',
     navAria: 'Main navigation',
     cta: 'Browse jobs', ctaHref: '/en/jobs/',
-    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
+    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
     theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
     footer: {
       browse: 'Browse', info: 'Information',
@@ -831,6 +831,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, 'الأقسام']])}
     title: `أقسام وظائف العمل عن بعد | ${site.name}`,
     description: 'أقسام وظائف العمل عن بعد بالعربي: البرمجة، التصميم، التسويق، خدمة العملاء، الكتابة والترجمة، المبيعات، إدارة الأعمال، إدخال البيانات، الموارد البشرية، والتعليم.',
     canonical: url('/categories/'),
+    alt: url('/en/categories/'),
     content: body,
     active: 'categories',
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], ['/categories/', 'الأقسام']])],
@@ -873,6 +874,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
     title: `وظائف ${c.name} عن بعد — تقديم من مصر والخليج | ${site.name}`,
     description: (c.meta || c.intro || '').slice(0, 158),
     canonical: url(`/categories/${c.slug}/`),
+    alt: url(`/en/categories/${c.slug}/`),
     content: body,
     active: 'categories',
     noindex: list.length === 0,
@@ -1267,6 +1269,53 @@ function enJobsIndexPage() {
 }
 
 
+
+function enCategoriesPage() {
+  const visible = categories.filter((c) => countIn(c.slug) > 0);
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Browse remote jobs by category</h1>
+    <p>Every open remote job on Remotik, grouped by the kind of work, so you can start from your field instead of a search box.</p>
+  </div>
+  <div class="cat-grid">${visible.map((c) => `<a class="cat-card" href="/en/categories/${c.slug}/"><span class="cat-icon">${icon(c.icon)}</span><b>${esc(enCat(c.slug).name)}</b><span>${jobsCountAr(countIn(c.slug)).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}</span></a>`).join('\n')}</div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url('/categories/'),
+    title: `Remote jobs by category | ${site.nameEn || site.name}`,
+    description: 'Remote job categories on Remotik: development, design, marketing, support, writing and translation, sales, operations, data entry, HR, education and AI training.',
+    canonical: url('/en/categories/'),
+    content: body,
+  });
+}
+
+function enCategoryPage(c) {
+  const jobs = open.filter((j) => j.category === c.slug);
+  const info = enCat(c.slug);
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Remote ${esc(info.name.toLowerCase())} jobs</h1>
+    <p>${esc(info.intro || info.desc || '')}</p>
+    <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} in this category. ${esc(enNote)}</p>
+  </div>
+  <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+  <div class="section">
+    <div class="section-head"><div><div class="label">More</div><h2>Other categories</h2></div><a class="link-more" href="/en/categories/">All categories ${icon('arrow')}</a></div>
+    <div class="cat-grid">${categories.filter((x) => x.slug !== c.slug && countIn(x.slug) > 0).slice(0, 8).map((x) => `<a class="cat-card" href="/en/categories/${x.slug}/"><span class="cat-icon">${icon(x.icon)}</span><b>${esc(enCat(x.slug).name)}</b><span>${countIn(x.slug)} open</span></a>`).join('')}</div>
+  </div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url(`/categories/${c.slug}/`),
+    title: `Remote ${info.name} jobs | ${site.nameEn || site.name}`,
+    description: `${jobs.length} remote ${info.name.toLowerCase()} jobs open now, with English summaries and the original application link for each.`,
+    canonical: url(`/en/categories/${c.slug}/`),
+    content: body,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Remote ${info.name} jobs`, url: url(`/en/categories/${c.slug}/`), inLanguage: 'en' }],
+  });
+}
+
 function enJobPage(j) {
   const c = enCat(j.category);
   const lv = enLevel(j.level);
@@ -1591,6 +1640,8 @@ function sitemap() {
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...open.filter((j) => j.summaryEn).map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.6']),
+    ['/en/categories/', JOBS_NEWEST, '0.5'],
+    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.5']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/', JOBS_NEWEST, '0.7'], ['/en/jobs/', JOBS_NEWEST, '0.6'],
     ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
@@ -1651,6 +1702,8 @@ if (guides.length) {
 write('en/index.html', enHomePage());
 write('en/jobs/index.html', enJobsIndexPage());
 for (const slug of ['about', 'contact', 'trust', 'editorial']) write(`en/${slug}/index.html`, enDocPage(slug));
+write('en/categories/index.html', enCategoriesPage());
+for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',
