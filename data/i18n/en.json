@@ -805,6 +805,83 @@
           ]
         }
       ]
+    },
+    "ai-training-jobs-arabic": {
+      "title": "Arabic AI training jobs: the real work and how to start",
+      "description": "A practical guide to Arabic AI training work: the four kinds of task (transcription, annotation, evaluation, conversation), how pay is actually calculated, what employers ask for, and how to tell a real project from a scam.",
+      "intro": "AI training is now the largest source of demand for Arabic speakers in remote work, and the most confusing: many ads share the same name, pay is calculated in different ways, and projects end after two weeks. This page breaks down the work itself: which tasks actually pay, what employers ask for, and how to tell a real project from a scam before you hand over your time.",
+      "sections": [
+        {
+          "h2": "Why companies pay for Arabic at all",
+          "paragraphs": [
+            "Language models learn from recorded and written text, and Arabic carries many dialects and local vocabulary that simply do not exist online in the same volume as English. A company building a model that should understand Egyptian, Gulf or Moroccan Arabic needs native speakers to write, review and evaluate, and cannot get that from an automated system.",
+            "That is what makes this work open to fluent Arabic speakers without a technical qualification: the value is in your language and your judgement, not in programming experience."
+          ]
+        },
+        {
+          "h2": "The four kinds of work, and what each asks for",
+          "paragraphs": [
+            "Every project is called \"AI training\", but the tasks differ completely, and choosing between them decides your pay and how tiring the work is:"
+          ],
+          "list": [
+            "Transcription: you listen to a recording and write it out precisely, sometimes with timestamps. It asks for strong listening, fast typing and solid spelling, and pays by the hour or by the length of audio.",
+            "Annotation and labelling: you read a text or an image and assign it a category from a fixed list, or judge whether an answer is appropriate. The simplest kind and usually the lowest paid, and a reasonable entry point.",
+            "Evaluation: you compare two model answers, pick the better one and explain why in two lines. It asks for linguistic and cultural judgement and sits closer to expert work.",
+            "Conversation and deep evaluation: you run a conversation with the model on a specialist subject (finance, law, medicine, code) and document its errors. The highest paid kind, and it requires real background in the subject."
+          ]
+        },
+        {
+          "h2": "How pay is actually calculated",
+          "paragraphs": [
+            "Before accepting any project, find out the unit: by the hour, by the task, by the minute of audio, or by the word. The unit decides whether an offer is good, not the number printed in the ad.",
+            "A practical example: one project pays 8 dollars an hour, another pays 4 dollars per hour of audio. The first is clear; the second may end up higher or lower depending on how fast you transcribe. Always ask: how long does an experienced speaker take on this task?"
+          ]
+        },
+        {
+          "h2": "What employers actually ask for",
+          "paragraphs": [
+            "Most ads ask for a few specific things, not certificates:"
+          ],
+          "list": [
+            "Native-level Arabic in the required dialect, plus residence or genuine immersion in the country that dialect belongs to.",
+            "Strong Modern Standard Arabic for spelling and punctuation decisions over colloquial speech.",
+            "At least reading-level English, because style guides and instructions are written in English.",
+            "One or two years of experience in transcription, translation or proofreading for the roles that pay more.",
+            "Stable internet, a headset and a quiet place, and keeping to delivery deadlines."
+          ]
+        },
+        {
+          "h2": "How to tell a real project from a scam",
+          "paragraphs": [
+            "The field has many genuine projects and also ads that exploit people looking for income in dollars. The difference comes down to things you can check:"
+          ],
+          "list": [
+            "A real project names the company, offers a contract or a confidentiality agreement before you deliver, and states the payment method and timing.",
+            "No real project asks you to pay a \"training fee\", a \"deposit\", or to buy a subscription to a particular tool in order to start.",
+            "No real project asks you to receive money in your account and forward it to someone else.",
+            "An ad promising \"500 dollars a day from your phone\" in transcription is not a generous offer, it is bait."
+          ]
+        },
+        {
+          "h2": "Your first week on your first project",
+          "paragraphs": [
+            "Most people who leave this field leave in the first week, not because the work is hard but because they cannot measure their progress:"
+          ],
+          "list": [
+            "Read the style guide once in full, and mark the rules that repeat: numbers, abbreviations, overlapping speech.",
+            "Do your first ten tasks slowly, and compare your work with the review that comes back.",
+            "Measure your real speed after those ten tasks, and use that number to judge whether the pay works.",
+            "Record how long each kind of task takes, because that is what lets you negotiate a higher rate a month later."
+          ]
+        },
+        {
+          "h2": "Does this work have a future?",
+          "paragraphs": [
+            "Demand for language data shifts as models improve, and some simple tasks have already shrunk. What stays in demand is expert linguistic judgement: assessing accuracy, identifying errors, writing scenarios in the right dialect, and reviewing output in a specialist field.",
+            "Someone who enters the field through a single task stops at the first change of project. Someone who builds expertise in a particular kind - a dialect, a domain, a type of evaluation - finds better-paid and longer projects."
+          ]
+        }
+      ]
     }
   }
 }
