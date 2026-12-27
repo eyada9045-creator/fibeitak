@@ -329,5 +329,224 @@
         "Corrections: every job page has a report link. We review the report and either fix the page or remove the listing, and the review date is updated. Featured placement only changes ordering: it is not a promise of acceptance and we do not sell search ranking."
       ]
     }
+  },
+  "countriesIntro": {
+    "worldwide": "Listings here do not name a single country: the ad says it accepts applicants from anywhere in the world. That does not mean every country works in practice, so check the time zone, the language and how you would be paid, and read the original ad before applying.",
+    "egypt": "Egypt is the largest freelance and remote-work market in the Arab region, and most jobs here accept applicants from Egypt explicitly. Employers hiring from Egypt mostly pay in US dollars or Egyptian pounds depending on the company, and ask for a bank account or a wallet that can receive the payment, so check the payment method in the ad.",
+    "saudi-arabia": "Saudi Arabia is one of the largest remote-work markets in the Gulf, and many Saudi startups build distributed teams that hire from Egypt, Jordan and Morocco. Jobs here are either Saudi roles that accept remote work from inside the kingdom, or global roles that accept applicants from Saudi Arabia; read which one the ad means.",
+    "uae": "The UAE is a hub for technology and e-commerce companies that run distributed teams. Jobs here are either written explicitly for the UAE or global roles that accept applicants from there. Many of these companies prefer candidates with a valid residence visa, or who can work on Gulf time.",
+    "jordan": "Jordan is one of the Arab countries that exports the most remote talent, and localisation and model-training companies hire from it heavily. Jobs here accept applicants from Jordan or from anywhere in the world, so check the country condition in each ad.",
+    "morocco": "Morocco is a strong market for translation, localisation and customer support in French and Arabic, and European companies hire from it because of proximity and similar time zones. Jobs here accept applicants from Morocco or from anywhere, and sometimes require French alongside Arabic or English.",
+    "algeria": "Algeria is one of the markets where remote technical work is growing, and many French and Canadian companies hire developers and support staff from it. Check the country condition in each ad: some accept applicants from anywhere and some name Algeria only."
+  },
+  "guides": {
+    "spot-fake-remote-jobs": {
+      "title": "How to tell a real remote job ad: nine signs",
+      "description": "A practical checklist for telling a real job ad from a fake one: the application link, the sender's email domain, fees, bank details and vague offers.",
+      "intro": "Remote work has plenty of real jobs, and also people who exploit job seekers. What separates the two is not special insight but a short checklist you run before you send any data or pay any money. These are nine signs, and all of them can be checked in minutes.",
+      "sections": [
+        {
+          "h2": "1. The application link is on the company's own site",
+          "paragraphs": [
+            "A real ad leads to a careers page on the company's own domain, or to a recognised hiring platform such as Greenhouse, Lever or Workable. If the application runs through an anonymous form or a strange shortened link, stop and ask."
+          ]
+        },
+        {
+          "h2": "2. The sender's email is on the company's domain",
+          "paragraphs": [
+            "A message from an address like gmail.com using the name of a large company is a warning sign. Companies send from their own domain. Check the part after the @ before you open any attachment."
+          ]
+        },
+        {
+          "h2": "3. You never pay for a job",
+          "paragraphs": [
+            "No registration fee, no training fee, no equipment deposit, no visa fee. Any payment asked of you before you receive a salary is a decisive sign of a scam. A job pays you, not the other way round."
+          ]
+        },
+        {
+          "h2": "4. No bank details before a contract",
+          "paragraphs": [
+            "An account number, a card or a copy of your ID belongs to the formal contracting stage, after you have been accepted, not to the first message. Never send them to a WhatsApp conversation or an anonymous form."
+          ]
+        },
+        {
+          "h2": "5. The ad states clear tasks",
+          "paragraphs": [
+            "A real ad says what you will do: the tasks, the tools, who you report to and how performance is measured. An ad that says \"work from home, big income, contact for details\" says nothing you can assess."
+          ]
+        },
+        {
+          "h2": "6. The pay makes sense for the work",
+          "paragraphs": [
+            "An offer of 500 dollars a day for two hours of work from a phone is not generous, it is bait. Compare the offer with what the market pays for the same task, not with what you hope for."
+          ]
+        },
+        {
+          "h2": "7. The company actually exists",
+          "paragraphs": [
+            "Open the company's website, search for it away from its own site, and check that it has employees and a careers page. A company with no trace except a WhatsApp message is not a company."
+          ]
+        },
+        {
+          "h2": "8. A real interview before the offer",
+          "paragraphs": [
+            "Being asked about your experience and meeting someone from the team is normal. A job handed to you after two messages, or a request to start work before any interview, is a sign that hiring you is not the point."
+          ]
+        },
+        {
+          "h2": "9. Ask a procedural question",
+          "paragraphs": [
+            "A simple question such as \"who is my direct manager?\" or \"what is the first task in week one?\" reveals a lot. A real employer answers in detail; a fake one dodges or repeats generalities."
+          ]
+        },
+        {
+          "h2": "If you suspect an ad on this site",
+          "paragraphs": [
+            "Every job page on Remotik has a report link. We review the report and remove the listing if it is wrong. If you have already paid money, stop contact immediately and keep the evidence before you do anything else."
+          ]
+        }
+      ]
+    },
+    "remote-cv-guide": {
+      "title": "How to write a CV for remote work",
+      "description": "A practical guide to a CV that gets read for remote roles: order, writing achievements, keywords, and the mistakes that sink an application.",
+      "intro": "A CV for remote roles is read faster than most: a recruiter opens dozens of files in one sitting. What separates a file that gets read from one that gets closed is not decoration but how clearly it shows what you are good at and how that fits the advertised job. This is a short guide to writing one that gets read.",
+      "sections": [
+        {
+          "h2": "One page, and a fixed order",
+          "paragraphs": [
+            "One page is enough even with years of experience. The order that works: contact details, a two-line summary, experience or projects, skills, education, languages. Do not bury your experience under a long profile paragraph."
+          ]
+        },
+        {
+          "h2": "A two-line summary that says what you are good at",
+          "paragraphs": [
+            "The summary is not \"an ambitious person who loves learning\". Write plainly what you do and what you want, for example: \"I work in customer support in Arabic and English, one year of written replies and complaint resolution, looking for a full-time remote role.\""
+          ]
+        },
+        {
+          "h2": "Write the result, not the duty",
+          "paragraphs": [
+            "\"Responsible for replying to customers\" says nothing. Write the outcome: \"Answered 60 tickets a day with a 10-minute average reply time, and raised customer satisfaction from 80% to 90% in three months.\" If you have no numbers, state the volume and the kind of work precisely."
+          ]
+        },
+        {
+          "h2": "The skills remote employers look for",
+          "paragraphs": [
+            "In remote work an employer cares that you can work without close supervision and that your writing is clear. Add the skills that actually prove that, not the ones that merely sound good."
+          ]
+        },
+        {
+          "h2": "Two versions: Arabic and English",
+          "paragraphs": [
+            "Send the version the ad asks for. If the ad is in English and the team is international, the English version fits better, with an Arabic version ready for companies that work in Arabic."
+          ]
+        },
+        {
+          "h2": "Make it machine-readable",
+          "paragraphs": [
+            "Many companies use automated screening. Use the words the ad uses, avoid tables, images and complicated columns, and send the file as a PDF with clear fonts."
+          ]
+        },
+        {
+          "h2": "Mistakes that sink an application",
+          "paragraphs": [
+            "The most common: sending the same CV to every job, listing skills you cannot demonstrate in an interview, spelling mistakes in the first line, and an unprofessional email address. Read the file aloud before sending, or ask someone else to read it."
+          ]
+        },
+        {
+          "h2": "Before you send",
+          "paragraphs": [
+            "Open the ad next to your CV and ask: do my first three lines answer what the ad asks for? If the answer is no, reorder them before you send."
+          ]
+        }
+      ]
+    },
+    "freelance-vs-contract-vs-fulltime": {
+      "title": "Freelance, contract or full-time remote job?",
+      "description": "A practical comparison of freelance work, contract work and a full-time remote job: stability, income, rights, and how to tell which one an ad is offering before you apply.",
+      "intro": "Three kinds of work are all advertised as \"remote jobs\", and they are not the same thing: project freelance work, a fixed-term contract, and a full-time job. Each carries different obligations and rights, and reading the ad with that in mind can save you months.",
+      "sections": [
+        {
+          "h2": "Freelance work",
+          "paragraphs": [
+            "You are paid for a task or a project, with no fixed number of hours. The advantage is flexibility and choosing your clients; the drawback is variable income and no employment rights. It suits someone with a clear skill who can market themselves."
+          ]
+        },
+        {
+          "h2": "Contract work",
+          "paragraphs": [
+            "Fixed-term work with clear tasks, usually through an independent contractor agreement or for a set period. It is closer to a job in daily commitment and further from one in rights. Many model-evaluation and data-entry roles are of this kind."
+          ]
+        },
+        {
+          "h2": "Full-time employment",
+          "paragraphs": [
+            "A salary in exchange for full availability, with clear obligations and a career path. The most stable and the least flexible. Companies hiring full-time remote usually ask for full availability and daily contact with the team."
+          ]
+        },
+        {
+          "h2": "How to tell which one the ad offers",
+          "paragraphs": [
+            "Look in the ad for words like full-time, contract or freelance, and for whether it states a salary, an hourly rate or a per-project fee. An ad that does not make the type clear deserves a question before you apply."
+          ]
+        },
+        {
+          "h2": "What to know before you sign",
+          "paragraphs": [
+            "Do not sign anything you have not read in full. If the contract is in English and you do not understand a clause, ask about it in writing before signing. A written conversation protects you more than any verbal promise."
+          ]
+        },
+        {
+          "h2": "Which one to choose first",
+          "paragraphs": [
+            "If you are starting out, a full-time role or a fixed-term contract gives you documented experience and the stability to learn. If you already have a skill and a portfolio, freelance work pays more in exchange for more responsibility. Do not start freelancing without savings covering at least two months."
+          ]
+        }
+      ]
+    },
+    "start-remote-work-from-egypt": {
+      "title": "How to start remote work from Egypt with no experience",
+      "description": "A practical plan for starting remote work from Egypt without experience: the jobs that accept beginners, what you actually need, and how to avoid wasting time.",
+      "intro": "Most people looking for remote work in Egypt start from one question: \"I have no experience, so what do I do?\" The practical answer is to start from the jobs that genuinely accept beginners, prepare the minimum set of tools, and apply carefully to a small number of roles instead of firing off hundreds of applications. This is a plan you can carry out in a month.",
+      "sections": [
+        {
+          "h2": "Start with the jobs that really accept beginners",
+          "paragraphs": [
+            "In the Arab market three categories open their doors to beginners more than others: AI output evaluation, data entry and verification, and Arabic customer support. All of them depend on language, accuracy and discipline more than on certificates, and many provide training before you start."
+          ]
+        },
+        {
+          "h2": "Prepare what you actually need, no more",
+          "paragraphs": [
+            "Many ads ask for nothing more than a working device, stable internet and an email address. Do not buy expensive courses before you know which kind of job you are targeting, and do not believe anyone who says you need costly equipment to begin."
+          ]
+        },
+        {
+          "h2": "Write a short CV that fits the job",
+          "paragraphs": [
+            "A long CV does not help when you have no experience. One page is enough: who you are, what you can do, and what you have actually done - even if it was volunteering, a personal project or small freelance work. Reorder the same CV for each job so the words in the ad appear in it."
+          ]
+        },
+        {
+          "h2": "Apply to a few jobs carefully",
+          "paragraphs": [
+            "Ten carefully written applications beat a hundred copied ones. Read the ad in full, read the job page on the site, then write two lines explaining why this particular job suits you. Companies notice the difference."
+          ]
+        },
+        {
+          "h2": "Watch for fake ads from day one",
+          "paragraphs": [
+            "Any ad that asks you for a registration, training or \"equipment deposit\" fee is not a job. Any party asking for card details before a contract is not a recruiter. Read our guide to the signs of a fake ad before you send your details to anyone."
+          ]
+        },
+        {
+          "h2": "The thirty-day plan",
+          "paragraphs": [
+            "Split the month into four stages and do not jump between them. The goal in the first month is not the perfect job but the first real experience you can put on a CV. And as soon as income starts, set aside a small share on payday before you spend; if you would rather start from a number than a guess, work out how much you can save each month."
+          ]
+        }
+      ]
+    }
   }
 }

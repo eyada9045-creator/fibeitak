@@ -251,7 +251,7 @@ const CHROME = {
     brandSmall: 'Remote jobs in Arabic',
     navAria: 'Main navigation',
     cta: 'Browse jobs', ctaHref: '/en/jobs/',
-    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
+    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
     theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
     footer: {
       browse: 'Browse', info: 'Information',
@@ -363,13 +363,13 @@ ${content}
       <div class="footer-col">
         <b>${t.footer.browse}</b>
         <a href="${t.ctaHref}">${t.footer.allJobs}</a>
-        ${lang === 'ar' ? `<a href="/categories/">${t.footer.categories}</a>
-        <a href="/countries/">${t.footer.countries}</a>` : ''}
+        <a href="${lang === 'ar' ? '/categories/' : '/en/categories/'}">${t.footer.categories}</a>
+        <a href="${lang === 'ar' ? '/countries/' : '/en/countries/'}">${t.footer.countries}</a>
         <a href="${lang === 'ar' ? '/jobs/?fresh=1' : '/en/jobs/?fresh=1'}">${t.footer.fresh}</a>
       </div>
       <div class="footer-col">
         <b>${t.footer.info}</b>
-        ${lang === 'ar' ? `<a href="/guides/">${t.footer.guides}</a>` : ''}
+        <a href="${lang === 'ar' ? '/guides/' : '/en/guides/'}">${t.footer.guides}</a>
         <a href="${lang === 'ar' ? '/about/' : '/en/about/'}">${t.footer.about}</a>
         ${lang === 'ar' ? `<a href="/companies/">${t.footer.employers}</a>` : ''}
         <a href="${lang === 'ar' ? '/trust/' : '/en/trust/'}">${t.footer.trust}</a>
@@ -901,6 +901,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, 'الدول']])}
     title: `وظائف عن بعد حسب الدولة | ${site.name}`,
     description: 'وظائف العمل عن بعد التي تقبل التقديم من مصر والسعودية والإمارات والأردن والمغرب والجزائر، وأي مكان في العالم.',
     canonical: url('/countries/'),
+    alt: url('/en/countries/'),
     content: body,
     active: 'countries',
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول']])],
@@ -935,6 +936,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
     title: `وظائف عن بعد من ${countryFrom(c)} — محدَّثة يومياً | ${site.name}`,
     description: `${c.slug === 'worldwide' ? 'وظائف عن بعد مفتوحة للتقديم من أي مكان في العالم' : `وظائف عن بعد تقبل التقديم من ${c.name} أو من أي مكان`}، محدَّثة يومياً: عقود ومهام ووظائف بدوام كامل وجزئي، بملخص عربي لكل وظيفة. العدد الحالي: ${arJobNoun(list.length)}.`,
     canonical: url(`/countries/${c.slug}/`),
+    alt: url(`/en/countries/${c.slug}/`),
     content: body,
     active: 'countries',
     jsonLd: [
@@ -969,6 +971,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
     title: `وظائف عن بعد ${l.name} — تناسب مستواك | ${site.name}`,
     description: (l.meta || l.desc || '').slice(0, 158),
     canonical: url(`/levels/${l.slug}/`),
+    alt: url(`/en/levels/${l.slug}/`),
     content: body,
     active: 'jobs',
     jsonLd: [
@@ -1040,6 +1043,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
     title: `${g.seoTitle || g.title + ' | ' + site.name}`,
     description: g.description,
     canonical: url(`/guides/${g.slug}/`),
+    alt: (en.guides && en.guides[g.slug]) ? url(`/en/guides/${g.slug}/`) : null,
     content: body,
     active: 'guides',
     ogType: 'article',
@@ -1313,6 +1317,140 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
     canonical: url(`/en/categories/${c.slug}/`),
     content: body,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Remote ${info.name} jobs`, url: url(`/en/categories/${c.slug}/`), inLanguage: 'en' }],
+  });
+}
+
+
+function enCountriesPage() {
+  const built = countries.filter((c) => c.built);
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Remote jobs by country</h1>
+    <p>Listings grouped by the country they accept applicants from, with worldwide roles listed separately.</p>
+  </div>
+  <div class="country-grid">${built.map((c) => `<a class="country-card" href="/en/countries/${c.slug}/"><b>${esc(en.countries[c.slug] || c.name)}</b><span>${jobsForCountry(c.slug).length} open</span></a>`).join('\n')}</div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url('/countries/'),
+    title: `Remote jobs by country | ${site.nameEn || site.name}`,
+    description: 'Remote jobs by country: Egypt, Saudi Arabia, the UAE, Jordan, Morocco, Algeria and roles open worldwide.',
+    canonical: url('/en/countries/'),
+    content: body,
+  });
+}
+
+function enCountryPage(c) {
+  const jobs = jobsForCountry(c.slug);
+  const name = en.countries[c.slug] || c.name;
+  const intro = (en.countriesIntro && en.countriesIntro[c.slug]) || '';
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/countries/', 'Countries'], [null, name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Remote jobs open to applicants in ${esc(name)}</h1>
+    <p>${esc(intro)}</p>
+    <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'}. ${esc(enNote)}</p>
+  </div>
+  <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+  <div class="section">
+    <div class="section-head"><div><div class="label">More</div><h2>Other countries</h2></div><a class="link-more" href="/en/countries/">All countries ${icon('arrow')}</a></div>
+    <div class="country-grid">${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="country-card" href="/en/countries/${x.slug}/"><b>${esc(en.countries[x.slug] || x.name)}</b><span>${jobsForCountry(x.slug).length} open</span></a>`).join('')}</div>
+  </div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url(`/countries/${c.slug}/`),
+    title: `Remote jobs open to applicants in ${name} | ${site.nameEn || site.name}`,
+    description: `${jobs.length} remote jobs open to applicants in ${name}, with English summaries and the original application link for each.`,
+    canonical: url(`/en/countries/${c.slug}/`),
+    content: body,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Remote jobs open to applicants in ${name}`, url: url(`/en/countries/${c.slug}/`), inLanguage: 'en' }],
+  });
+}
+
+function enLevelsPage() {
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Remote jobs by experience level</h1>
+    <p>Choose the level that matches what employers ask for, from roles that need no previous experience to senior roles.</p>
+  </div>
+  <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/en/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(enLevel(l.key).name)}</b><span>${jobsForLevel(l.key).length} open</span></a>`).join('\n')}</div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url('/levels/'),
+    title: `Remote jobs by experience level | ${site.nameEn || site.name}`,
+    description: 'Remote jobs grouped by experience level: no experience, junior, mid level and senior.',
+    canonical: url('/en/levels/'),
+    content: body,
+  });
+}
+
+function enLevelPage(l) {
+  const jobs = jobsForLevel(l.key);
+  const info = enLevel(l.key);
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/levels/', 'Levels'], [null, info.name]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>${esc(info.name)} remote jobs</h1>
+    <p>${esc(info.desc || '')}</p>
+    <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} at this level. The level is our estimate from the requirements stated in each ad. ${esc(enNote)}</p>
+  </div>
+  <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url(`/levels/${l.slug}/`),
+    title: `${info.name} remote jobs | ${site.nameEn || site.name}`,
+    description: `${jobs.length} ${info.name.toLowerCase()} remote jobs open now, with English summaries and the original application link.`,
+    canonical: url(`/en/levels/${l.slug}/`),
+    content: body,
+  });
+}
+
+
+function enGuidesIndex() {
+  const list = guides.filter((g) => en.guides && en.guides[g.slug]);
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Remote work guides</h1>
+    <p>Short guides to the questions that come up before a first remote application: what to check in an ad, how to write the CV, and how to prepare for a remote interview.</p>
+  </div>
+  <div class="guide-cards">${list.map((g) => `<a class="guide-card" href="/en/guides/${g.slug}/"><b>${esc(en.guides[g.slug].title)}</b><p>${esc(en.guides[g.slug].description)}</p><span class="link-more">Read the guide ${icon('arrow')}</span></a>`).join('\n')}</div>
+</div>`;
+  return layout({
+    lang: 'en', alt: url('/guides/'),
+    title: `Remote work guides | ${site.nameEn || site.name}`,
+    description: 'Practical guides to remote work: spotting a fake job ad, writing a CV that gets read, and preparing for a remote interview.',
+    canonical: url('/en/guides/'),
+    content: body,
+  });
+}
+
+function enGuidePage(g) {
+  const t = en.guides[g.slug];
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/guides/', 'Guides'], [null, t.title]])}
+<div class="wrap"><div class="doc">
+  <h1>${esc(t.title)}</h1>
+  <p class="updated">Last updated: ${enFmtDate(g.updated)}</p>
+  <p class="lede">${esc(t.intro)}</p>
+  ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('\n')}`).join('\n')}
+  <div class="callout"><b>Looking for work now?</b><p><a class="inline-link" href="/en/jobs/">Browse the open remote jobs</a> - every listing has an English summary and the original application link.</p></div>
+</div></div>`;
+  return layout({
+    lang: 'en', alt: url(`/guides/${g.slug}/`),
+    title: `${t.title} | ${site.nameEn || site.name}`,
+    description: t.description,
+    canonical: url(`/en/guides/${g.slug}/`),
+    content: body,
+    ogType: 'article',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.description,
+      inLanguage: 'en', datePublished: g.updated, dateModified: g.updated,
+      author: { '@type': 'Organization', name: site.nameEn || site.name },
+      publisher: { '@type': 'Organization', name: site.nameEn || site.name, url: site.baseUrl },
+      mainEntityOfPage: url(`/en/guides/${g.slug}/`) }],
   });
 }
 
@@ -1640,6 +1778,12 @@ function sitemap() {
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...open.filter((j) => j.summaryEn).map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.6']),
+    ['/en/countries/', JOBS_NEWEST, '0.5'],
+    ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.5']),
+    ['/en/levels/', JOBS_NEWEST, '0.4'],
+    ...levels.map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.4']),
+    ...guides.filter((g) => en.guides && en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.5']),
+    ['/en/guides/', JOBS_NEWEST, '0.4'],
     ['/en/categories/', JOBS_NEWEST, '0.5'],
     ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.5']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
@@ -1704,6 +1848,12 @@ write('en/jobs/index.html', enJobsIndexPage());
 for (const slug of ['about', 'contact', 'trust', 'editorial']) write(`en/${slug}/index.html`, enDocPage(slug));
 write('en/categories/index.html', enCategoriesPage());
 for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
+write('en/countries/index.html', enCountriesPage());
+for (const c of countries.filter((x) => x.built)) write(`en/countries/${c.slug}/index.html`, enCountryPage(c));
+write('en/levels/index.html', enLevelsPage());
+for (const l of levels) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
+write('en/guides/index.html', enGuidesIndex());
+for (const g of guides.filter((x) => en.guides && en.guides[x.slug])) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',
