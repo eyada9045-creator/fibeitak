@@ -145,6 +145,7 @@ const isFreshAdd = (j) => {
 const countryFrom = (c) => (c.slug === 'worldwide' ? 'أي مكان في العالم' : c.name);
 const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيفتان' : (n >= 3 && n <= 10) ? `${n} وظائف` : `${n} وظيفة`;
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
+const fmtDayMonth = (iso) => { const [,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]}`; };
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
 const isNew = (j) => daysAgo(j.datePosted) <= 21;
@@ -153,9 +154,10 @@ const isNew = (j) => daysAgo(j.datePosted) <= 21;
    it stays listed with its real publication date. */
 const FEATURED_MAX_AGE_DAYS = 120;
 const isFeatured = (j) => Boolean(j.featured) && daysAgo(j.datePosted) <= FEATURED_MAX_AGE_DAYS;
-const featured = open.filter(isFeatured).slice(0, 4);
+const featured = open.slice(0, 4); // newest listings; the editor pick flag no longer drives the homepage
 /* Publication date as a reader says it: relative while it is recent, explicit after that. */
 const arDaysAgo = (n) => n === 1 ? 'منذ يوم' : n === 2 ? 'منذ يومين' : (n >= 3 && n <= 10) ? `منذ ${n} أيام` : `منذ ${n} يوماً`;
+const enFmtDayMonth = (iso) => { const [y,m,d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m-1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
 const dateLabel = (iso) => { const n = daysAgo(iso); if (n <= 0) return 'نُشرت اليوم'; if (n === 1) return 'نُشرت أمس'; if (n <= 30) return arDaysAgo(n); return `نُشرت في ${fmtDate(iso)}`; };
 const url = (p) => site.baseUrl + p;
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
@@ -251,7 +253,7 @@ const CHROME = {
     },
     consent: {
       aria: 'ملفات تعريف الارتباط', title: 'ملفات تعريف الارتباط',
-      body: 'بنستخدم Google Analytics عشان نعرف الصفحات اللي بتتزار أكتر ونحسّن المحتوى. تقدر توافق أو ترفض، والموقع بيشتغل عادي في الحالتين.',
+      body: 'نستخدم Google Analytics لمعرفة الصفحات الأكثر زيارة وتحسين المحتوى. يمكنك الموافقة أو الرفض، والموقع يعمل في الحالتين.',
       details: 'التفاصيل', detailsHref: '/privacy/', accept: 'موافق', decline: 'رفض'
     },
     switchHref: '/en/', switchLabel: 'English'
@@ -427,6 +429,7 @@ function jobCard(j) {
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
     ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : ''}
     <span class="foot-date">${dateLabel(j.datePosted)}</span>
+    <span class="foot-check" title="آخر مراجعة للإعلان">✓ روجعت ${fmtDayMonth(j.lastReviewed)}</span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="حفظ الوظيفة" title="حفظ الوظيفة">${icon('bookmark')}</button>
   </div>
 </article>`;
@@ -522,6 +525,26 @@ function filterBar() {
 }
 
 
+
+/* Telegram subscribe band: the only honest "come back" hook on a static site */
+const TG_HANDLE = 'FibeitakJobsBot';
+const TG_URL = `https://t.me/${TG_HANDLE}`;
+function subscribeBand(lang) {
+  const ar = lang === 'ar';
+  return `<section class="subscribe"><div class="wrap subscribe-inner">
+  <div class="sub-copy">
+    <b>${ar ? 'وظائف جديدة كل يوم على تليجرام' : 'New jobs every day on Telegram'}</b>
+    <p>${ar
+      ? 'يرسل البوت الوظائف المضافة حديثاً مرة واحدة يومياً، بلا رسائل أخرى. لا حاجة إلى بريد إلكتروني ولا حساب على الموقع.'
+      : 'The bot sends newly added jobs once a day and nothing else. No email address and no account on the site are needed.'}</p>
+  </div>
+  <div class="sub-actions">
+    <a class="btn btn-primary" href="${TG_URL}" target="_blank" rel="noopener">${ar ? 'افتح البوت على تليجرام' : 'Open the bot on Telegram'}</a>
+    <span class="sub-handle" dir="ltr">@${TG_HANDLE}</span>
+  </div>
+</div></section>`;
+}
+
 /* compact country + category entry points for the homepage */
 function browseStrip(lang) {
   const ar = lang === 'ar';
@@ -543,7 +566,7 @@ function browseStrip(lang) {
 
 /* ---------------- home ---------------- */
 function homePage() {
-  const newest = open.slice(0, 6);
+  const newest = open.slice(4, 10);
   const visibleCats = categories.filter((c) => countIn(c.slug) > 0);
   const body = `
 <section class="hero"><div class="wrap hero-inner">
@@ -571,11 +594,12 @@ function homePage() {
     <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> من أي مكان</span>
   </div>
 </div></section>
+${subscribeBand('ar')}
 ${browseStrip('ar')}
 
 ${featured.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
-    <div><div class="label">اختيار المحرر</div><h2>وظائف مميزة</h2><p>وظائف مفتوحة الآن، اخترناها لأنها واضحة الشروط وتقبل التقديم من مصر أو من أي مكان.</p></div>
+    <div><div class="label">أُضيفت حديثاً</div><h2>أحدث الوظائف المضافة</h2><p>أحدث ما نُشر على الموقع، وكل إعلان منها مُراجَع في التاريخ المكتوب على الكارت.</p></div>
     <a class="link-more" href="/jobs/">كل الوظائف ${icon('arrow')}</a>
   </div>
   <div class="job-grid">${featured.map(jobCard).join('\n')}</div>
@@ -1148,6 +1172,7 @@ function enJobCard(j) {
     <span class="foot-loc">${icon('pin')} ${esc(enCountry(j))}</span>
     ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : ''}
     <span class="foot-date">${esc(enDateLabel(j.datePosted))}</span>
+    <span class="foot-check" title="Last review of the ad">✓ checked ${enFmtDayMonth(j.lastReviewed)}</span>
   </div>
 </article>`;
 }
@@ -1212,7 +1237,7 @@ function enFilterBar() {
 
 function enHomePage() {
   const h = en.home;
-  const newest = open.slice(0, 6);
+  const newest = open.slice(4, 10);
   const feat = featured.slice(0, 4);
   const body = `
 <section class="hero"><div class="wrap hero-inner">
@@ -1237,6 +1262,7 @@ function enHomePage() {
   </div>
 </div></section>
 
+${subscribeBand('en')}
 ${browseStrip('en')}
 ${feat.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
@@ -1922,7 +1948,7 @@ const notFoundHtml = `
 <section class="nf"><div class="wrap nf-inner">
   <div class="nf-code" aria-hidden="true">404</div>
   <h1>الصفحة غير موجودة</h1>
-  <p class="nf-lead">يمكن الرابط قديم، أو الوظيفة اتشالت لأن الإعلان اتقفل. جرّب البحث أو ابدأ من الأقسام.</p>
+  <p class="nf-lead">قد يكون الرابط قديماً، أو أُزيلت الوظيفة لأن الإعلان أُغلق. جرّب البحث أو ابدأ من الأقسام.</p>
   <form class="search" action="/jobs/" method="get" role="search">
     <label for="nf-q" class="visually-hidden">ابحث في الوظائف</label>
     <input id="nf-q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">
