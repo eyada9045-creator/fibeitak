@@ -1,0 +1,78 @@
+{
+  "slug": "canonical-junior-ubuntu-software-engineer",
+  "titleAr": "مهندس برمجيات Ubuntu مبتدئ",
+  "titleEn": "Junior Ubuntu Software Engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "junior",
+  "levelText": "وظيفة لمستوى مبتدئ، الإعلان مش بيطلب سنين خبرة طويلة",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2025-11-07",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندس برمجيات مبتدئ يشتغل على Ubuntu: تصميم وبناء برمجيات بـRust وGo وPython وC/C++، وحزم ودمج واختبار برمجيات مفتوحة المصدر ورفعها لمستودعات Ubuntu. الوظيفة مكتوبة «من المنزل — أي مكان في العالم»، والراتب مش مذكور.",
+  "responsibilities": [
+    "تصميم وبناء وتسليم برمجيات بـRust وGo وPython وC/C++",
+    "حزم ودمج واختبار برمجيات مفتوحة المصدر ورفعها لمستودعات Ubuntu",
+    "تشخيص المشاكل وتصميم حلول متينة",
+    "كتابة وتطوير التوثيق التقني",
+    "العمل مع فرق موزعة"
+  ],
+  "requirements": [
+    "أساس برمجي قوي في لغة واحدة على الأقل من لغات الإعلان",
+    "معرفة بأنظمة لينكس",
+    "قدرة على التعلم السريع",
+    "إتقان الإنجليزية",
+    "شهادة جامعية أو خبرة معادلة"
+  ],
+  "skills": [
+    "Rust",
+    "Go",
+    "Python",
+    "C++",
+    "لينكس",
+    "حزم برمجيات"
+  ],
+  "suits": "مناسبة لمهندس في أول طريقه عنده أساس برمجي كويس وبيحب لينكس والمصادر المفتوحة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "مبتدئ",
+    "لينكس",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring a junior Ubuntu software engineer to design, build and ship software in Rust, Go, Python and C/C++, and to package, integrate and test open-source software for the Ubuntu archives. Home based worldwide. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Design, build and ship software in Rust, Go, Python and C/C++",
+    "Package, integrate, test and upload open-source software",
+    "Debug issues and deliver robust fixes",
+    "Write and improve technical documentation",
+    "Work with distributed teams"
+  ],
+  "requirementsEn": [
+    "A solid programming foundation in at least one listed language",
+    "Knowledge of Linux systems",
+    "Fast learner",
+    "Fluent English",
+    "A degree or equivalent experience"
+  ]
+}

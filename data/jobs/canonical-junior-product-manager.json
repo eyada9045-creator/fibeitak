@@ -1,0 +1,75 @@
+{
+  "slug": "canonical-junior-product-manager",
+  "titleAr": "مدير منتج مبتدئ",
+  "titleEn": "Junior Product Manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "business-ops",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "junior",
+  "levelText": "الإعلان بيطلب مستوى مبتدئ في إدارة المنتج",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2025-06-19",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6980706",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مدير منتج مبتدئ يقود دورة تطوير منتجه ويراجع الأولويات مع فرق الهندسة والتصميم والتسويق والمبيعات، ويجري بحث سوق ويجمع ملاحظات العملاء. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
+  "responsibilities": [
+    "قيادة دورة تطوير المنتج ومراجعة الأولويات والأهداف",
+    "التعاون مع فرق الهندسة والتصميم والتسويق والمبيعات",
+    "بحث السوق وتحليل اتجاهات القطاع وجمع ملاحظات العملاء",
+    "توصيل رؤية المنتج وحالته للفرق",
+    "متابعة تنفيذ الأعمال وإبقاء المشاريع في مسارها"
+  ],
+  "requirements": [
+    "درجة جامعية",
+    "فهم للمنتجات التقنية أو البرمجيات مفتوحة المصدر",
+    "مهارات تحليل وتواصل قوية",
+    "إتقان الإنجليزية",
+    "قدرة على العمل مع فرق متعددة"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "بحث سوق",
+    "تحليل",
+    "تواصل",
+    "تخطيط"
+  ],
+  "suits": "مناسبة لحد مبتدئ في إدارة المنتج عنده أساس تحليلي وبيحب التقنية. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "إدارة منتج",
+    "مبتدئ",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Canonical is hiring a junior product manager to lead the product lifecycle, work with engineering, design, marketing and sales, and run market research. Home based in EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Lead the product development lifecycle and review priorities",
+    "Work with engineering, design, marketing and sales",
+    "Research the market and gather customer feedback",
+    "Communicate the product vision and status",
+    "Keep execution on track"
+  ],
+  "requirementsEn": [
+    "A degree",
+    "Understanding of technical products or open source",
+    "Strong analytical and communication skills",
+    "Fluent English",
+    "Ability to work across teams"
+  ]
+}

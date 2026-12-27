@@ -1,0 +1,76 @@
+{
+  "slug": "canonical-graduate-recruitment-analyst",
+  "titleAr": "محلل توظيف حديث التخرج",
+  "titleEn": "Graduate Recruitment Analyst",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "hr",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "none",
+  "levelText": "وظيفة لحديث التخرج في علم النفس التنظيمي أو تخصص قريب",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2025-04-22",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6464146",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف حديث تخرج في فريق التوظيف لتحليل بيانات الناس والتوظيف، واستخراج الأنماط باستخدام SQL وعرضها بصرياً لدعم قرارات التوظيف العلمية. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
+  "responsibilities": [
+    "تحليل بيانات التوظيف والأداء باستخدام SQL",
+    "بناء تقارير ولوحات بصرية توضح الأنماط",
+    "دعم قرارات التوظيف بأدلة من البيانات",
+    "العمل مع فريق التوظيف على تحسين الأدوات",
+    "توثيق المنهجيات والنتائج"
+  ],
+  "requirements": [
+    "حديث تخرج بدرجة في علم النفس التنظيمي أو تخصص مشابه",
+    "معرفة بـSQL وأدوات العرض البصري",
+    "تفكير تحليلي قوي",
+    "إتقان الإنجليزية",
+    "اهتمام ببيانات الناس والتوظيف"
+  ],
+  "skills": [
+    "SQL",
+    "تحليل بيانات",
+    "عرض بصري",
+    "إحصاء",
+    "توظيف"
+  ],
+  "suits": "مناسبة لحديث تخرج في علم النفس التنظيمي أو مجال قريب وعنده أساس في SQL والتحليل. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "موارد بشرية",
+    "تحليل بيانات",
+    "حديث تخرج",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Canonical is hiring a recent graduate to analyse people and hiring data, find patterns with SQL and present them visually to support evidence-based hiring decisions. Home based in EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Analyse hiring and performance data with SQL",
+    "Build reports and dashboards that show patterns",
+    "Support hiring decisions with data",
+    "Work with the recruitment team on its tools",
+    "Document methods and findings"
+  ],
+  "requirementsEn": [
+    "A recent degree in organisational psychology or a related subject",
+    "SQL and data visualisation skills",
+    "Strong analytical thinking",
+    "Fluent English",
+    "Interest in people and hiring data"
+  ]
+}
