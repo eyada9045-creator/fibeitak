@@ -248,7 +248,7 @@ const CHROME = {
   en: {
     lang: 'en', dir: 'ltr', ogLocale: 'en_US',
     skip: 'Skip to content',
-    brandSmall: 'Remote jobs in Arabic',
+    brandSmall: 'Remote jobs',
     navAria: 'Main navigation',
     cta: 'Browse jobs', ctaHref: '/en/jobs/',
     nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
