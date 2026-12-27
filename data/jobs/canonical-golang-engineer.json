@@ -17,9 +17,9 @@
   "addedOn": "2026-12-27",
   "lastReviewed": "2026-12-27",
   "verifiedOn": "2026-12-27",
-  "applyUrl": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs/5146709",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5146709",
   "sourceName": "Canonical Careers",
-  "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/canonical",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
   "summary": "Canonical — الشركة اللي بتطور Ubuntu — بتوظف مهندس Go يشتغل على برمجيات مفتوحة المصدر للأسواق المؤسسية والسحابة والـIoT. الشركة بتشتغل عن بعد بالكامل وملها مكاتب تقريباً، وفيها أكتر من 1200 موظف في أكتر من 80 دولة. الوظيفة مكتوبة «من المنزل — أي مكان في العالم»، والراتب مش مذكور في الإعلان.",
   "responsibilities": [
     "تطوير خدمات وأدوات بـGo لمشاريع مفتوحة المصدر",
