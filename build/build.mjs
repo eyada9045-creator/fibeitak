@@ -250,8 +250,8 @@ const CHROME = {
     skip: 'Skip to content',
     brandSmall: 'Remote jobs',
     navAria: 'Main navigation',
-    cta: 'Browse jobs', ctaHref: '/en/jobs/',
-    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'How we verify', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
+    cta: 'Browse', ctaHref: '/en/jobs/',
+    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'Verification', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
     theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
     footer: {
       browse: 'Browse', info: 'Information',
