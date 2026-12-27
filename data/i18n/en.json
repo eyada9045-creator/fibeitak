@@ -939,6 +939,55 @@
           ]
         }
       ]
+    },
+    "set-your-remote-rate": {
+      "title": "How to set your rate for remote freelance work",
+      "description": "A practical way to work out your rate for remote freelance work: start from the income you need, count the hours you actually bill, allow for platform and transfer fees, and know when to raise it.",
+      "intro": "The hardest question in freelance work is not \"how do I find work\", it is \"how much do I ask for\". Ask for a number you never worked out and you sell yourself short; ask for a high number with no reason behind it and you lose the work. This page is a simple calculation you can do on paper, for any platform and any client.",
+      "sections": [
+        {
+          "h2": "Start from the income you need, not from the market rate",
+          "paragraphs": [
+            "Write down a realistic monthly figure: your expenses, what you save, and the cost of working (internet, electricity, tools you pay for). Keep it monthly because that is easier to work with than a yearly number.",
+            "Then divide it by the hours you actually work, not eight hours a day. Freelance work includes hours spent looking for clients, answering messages, revisions and invoices. Divide by 160 hours a month and you get a rate that does not cover a real month."
+          ]
+        },
+        {
+          "h2": "Count the hours you can bill",
+          "paragraphs": [
+            "Out of every week, some hours are paid and some are not. If you work 40 hours, usually only 25 to 30 of them can be charged to a client. Use the cautious number: budget on your best month and you are living on hope, not a figure.",
+            "A simple example of the method: if you need 15,000 EGP a month and you think you can sell 100 paid hours, your hourly rate starts at 150 EGP before any discount. The numbers are there to show the calculation, not as a market rate or a recommendation."
+          ]
+        },
+        {
+          "h2": "Do not forget what gets taken out of the invoice",
+          "paragraphs": [
+            "Platform commission, transfer fees, the exchange-rate gap and the wait to withdraw. If the platform takes a percentage, add it to your rate up front instead of discovering it at withdrawal.",
+            "When a client pays in another currency, ask what receiving it costs you before you agree the price. The difference between the quoted price and what reaches your account is what decides whether the work is worth it."
+          ]
+        },
+        {
+          "h2": "Hourly or per project?",
+          "paragraphs": [
+            "Per project suits work whose size you know well, and it gives the client one comfortable number. Hourly is safer when the requirements are vague or revisions are open-ended.",
+            "If you price a project, put a fixed number of revision rounds and a delivery date in the offer. A project with \"revisions until you are happy\" is not a fixed-price project, it is open-ended work."
+          ]
+        },
+        {
+          "h2": "When to raise your rate",
+          "paragraphs": [
+            "When you find yourself accepting every offer immediately, that usually means your rate is low. And when clients start coming back to you, that is the natural moment to raise it, starting with new clients.",
+            "Raise it gradually and plainly: tell a new client the new rate without a long apology, and keep existing clients at their rate for an agreed period. Negotiating a price is not rude, but it needs a number you can defend."
+          ]
+        },
+        {
+          "h2": "When the offer is below your work",
+          "paragraphs": [
+            "Some offers start very low and promise \"it goes up after a while\". Ask for the final number in writing before you start, because nobody is held to a verbal promise.",
+            "And if the offer is below the floor you calculated, do not accept it hoping it will grow. Work that does not cover its cost takes the time that paid work needed, and time is the thing that does not come back."
+          ]
+        }
+      ]
     }
   }
 }
