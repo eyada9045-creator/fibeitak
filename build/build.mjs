@@ -661,15 +661,14 @@ function jobsIndexPage() {
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
-    <b>No job matches these filters</b>
-    <p>Try widening the search: drop the country or the experience level, or start from one of these.</p>
+    <b>لا توجد وظيفة مطابقة لهذه الفلاتر</b>
+    <p>جرّب توسيع البحث: احذف الدولة أو مستوى الخبرة، أو ابدأ من أحد هذه الاقتراحات.</p>
     <div class="empty-sugg">
-      <a class="strip-chip" href="/en/jobs/">All jobs</a>
-      <a class="strip-chip" href="/en/jobs/?country=worldwide">Anywhere in the world</a>
-      <a class="strip-chip" href="/en/jobs/?level=none">No experience needed</a>
-      <a class="strip-chip" href="/en/categories/">Browse by category</a>
+      <a class="strip-chip" href="/jobs/">كل الوظائف</a>
+      <a class="strip-chip" href="/jobs/?country=worldwide">من أي مكان في العالم</a>
+      <a class="strip-chip" href="/jobs/?level=none">بدون خبرة سابقة</a>
+      <a class="strip-chip" href="/categories/">تصفح حسب المجال</a>
     </div>
-  </div>
   </div>
   <div class="section">
     <div class="section-head"><div><div class="label">اختصارات</div><h2>تصفح حسب المستوى</h2></div></div>
@@ -1299,8 +1298,14 @@ function enJobsIndexPage() {
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
-    <b>No job matches these filters.</b>
-    <p>Try widening the search: drop the country or the experience level, or <a href="/en/jobs/">show every job</a>.</p>
+    <b>No job matches these filters</b>
+    <p>Try widening the search: drop the country or the experience level, or start from one of these.</p>
+    <div class="empty-sugg">
+      <a class="strip-chip" href="/en/jobs/">All jobs</a>
+      <a class="strip-chip" href="/en/jobs/?country=worldwide">Anywhere in the world</a>
+      <a class="strip-chip" href="/en/jobs/?level=none">No experience needed</a>
+      <a class="strip-chip" href="/en/categories/">Browse by category</a>
+    </div>
   </div>
 </div>`;
   return layout({
