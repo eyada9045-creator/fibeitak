@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس برمجيات حديث التخرج",
+  "titleEn": "Graduate Software Engineer, Open Source and Linux",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "none",
+  "levelText": "الإعلان مخصص لحديثي التخرج وبيسأل عن سجل أكاديمي قوي",
+  "datePosted": "2026-12-18",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندس برمجيات حديث التخرج يشتغل على مشاريع مفتوحة المصدر ولينكس، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الإعلان بيطلب سجل أكاديمي قوي ودرجة في تخصص علمي مع كورسات برمجة، وقدرة على كتابة كود بلغة زي Python أو Rust أو Go أو JavaScript. الراتب مش مذكور.",
+  "responsibilities": [
+    "المساهمة في مشاريع مفتوحة المصدر بتشرف عليها Canonical",
+    "كتابة كود عالي الجودة بلغة من لغات الإعلان",
+    "العمل مع مرشدين وفرق موزعة",
+    "اختبار الكود وتوثيقه",
+    "التعلم السريع على أنظمة لينكس"
+  ],
+  "requirements": [
+    "درجة جامعية في علوم الحاسب أو الرياضيات أو تخصص علمي مشابه مع كورسات برمجة",
+    "سجل أكاديمي قوي من الثانوية والجامعة",
+    "قدرة على كتابة كود بـPython أو Rust أو C++ أو Go أو JavaScript أو Java",
+    "خبرة مع Ubuntu أو توزيعة لينكس",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "Python",
+    "Rust",
+    "Go",
+    "لينكس",
+    "مفتوح المصدر"
+  ],
+  "suits": "مناسبة لحديث تخرج عنده أساس برمجي قوي وبيحب لينكس والمصادر المفتوحة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "مبتدئ",
+    "لينكس",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring a graduate software engineer to work on open-source and Linux projects, home based worldwide. The ad asks for an exceptional academic record, a STEM degree with programming courses, and the confidence to deliver code in Python, Rust, C/C++, Go, JavaScript or Java. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Contribute to open-source projects stewarded by Canonical",
+    "Write high-quality code in one of the listed languages",
+    "Work with mentors and distributed teams",
+    "Test and document code",
+    "Learn Linux systems quickly"
+  ],
+  "requirementsEn": [
+    "A degree in computer science, mathematics or another STEM subject with programming courses",
+    "An exceptional academic record from school and university",
+    "Ability to deliver code in Python, Rust, C/C++, Go, JavaScript or Java",
+    "Experience with Ubuntu or another Linux distribution",
+    "Fluent English"
+  ],
+  "slug": "canonical-graduate-software-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

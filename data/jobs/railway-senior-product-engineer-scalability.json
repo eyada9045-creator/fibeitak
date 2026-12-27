@@ -1,0 +1,76 @@
+{
+  "titleAr": "مهندس منتج أول — قابلية التوسع",
+  "titleEn": "Senior Product Engineer, Scalability",
+  "company": "Railway",
+  "companyUrl": "https://railway.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة هندسية بمستوى Senior في أنظمة على نطاق كبير",
+  "datePosted": "2026-06-11",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/Railway/5f51771e-339f-49f9-8da2-e3c7179c7bad",
+  "sourceName": "https://jobs.ashbyhq.com/Railway",
+  "sourceUrl": "https://jobs.ashbyhq.com/Railway",
+  "summary": "Railway بتوظف مهندس منتج أول في فريق قابلية التوسع، بيشتغل على إعادة بناء أنظمة أساسية زي الفوترة بالثانية وقياس الاستخدام على نطاق المنصة، وبيساهم في مستودعات الشركة مفتوحة المصدر. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "إعادة بناء أنظمة الفوترة وقياس الاستخدام على نطاق المنصة",
+    "المساهمة في المستودعات مفتوحة المصدر زي CLI وSDK",
+    "تحويل الأفكار لمهام محددة وتنفيذها ومتابعة نجاحها",
+    "العمل على التوسع والأداء",
+    "المشاركة في تناوب الاستجابة للحوادث"
+  ],
+  "requirements": [
+    "خبرة هندسية بمستوى Senior في أنظمة إنتاجية",
+    "خبرة في Rust أو استعداد قوي لتعلمها",
+    "فهم لأنظمة الدفع والفوترة أو القياس",
+    "قدرة على العمل باستقلالية عالية",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "Rust",
+    "TypeScript",
+    "أنظمة دفع",
+    "توسع",
+    "أداء"
+  ],
+  "suits": "مناسبة لمهندس منتج أو Backend عنده خبرة في أنظمة كبيرة وبيحب الشغل على مشاكل التوسع. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "Rust",
+    "منتجات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "summaryEn": "Railway is hiring a senior product engineer on the scalability team to re-architect core systems such as per-second usage metering and billing at platform scale, and to contribute to the open-source repositories. Remote from anywhere in the world; pay is not stated.",
+  "responsibilitiesEn": [
+    "Re-architect billing and usage metering at platform scale",
+    "Contribute to open-source repositories such as the CLI and SDK",
+    "Take work from idea to defined tasks to implementation to measuring success",
+    "Work on scale and performance",
+    "Take part in on-call rotation"
+  ],
+  "requirementsEn": [
+    "Senior-level engineering experience on production systems",
+    "Rust experience, or a strong desire to learn it",
+    "Understanding of payments, billing or metering",
+    "High degree of autonomy",
+    "Fluent English"
+  ],
+  "slug": "railway-senior-product-engineer-scalability",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

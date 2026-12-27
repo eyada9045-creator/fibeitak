@@ -1,0 +1,76 @@
+{
+  "titleAr": "مهندس برمجيات — أدوات الذكاء الاصطناعي",
+  "titleEn": "Software Engineer - AI Tooling",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في بناء أدوات للمطورين أو الوكلاء",
+  "datePosted": "2026-11-10",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس يبني ويمتلك أدوات الذكاء الاصطناعي: وكلاء وسيرفر MCP ومهارات الوكلاء ومساعد لوحة التحكم، وكل أداة بتتنشر مع اختبارات ومقاييس تثبت إنها بتحسّن النتيجة. الوظيفة عن بعد بالكامل من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "بناء وامتلاك أدوات الذكاء الاصطناعي: الوكلاء وسيرفر MCP ومهارات الوكلاء",
+    "تطوير مساعد لوحة التحكم",
+    "كتابة تقييمات ومقاييس لكل أداة قبل النشر",
+    "متابعة التقنيات الجديدة وبناء أدوات لها",
+    "العمل مع فرق المنتج والهندسة"
+  ],
+  "requirements": [
+    "خبرة عملية في بناء أدوات للمطورين أو أنظمة وكلاء",
+    "إجادة TypeScript أو لغة مشابهة",
+    "فهم عملي لتقييم مخرجات النماذج (Evals)",
+    "قدرة على الشغل باستقلالية في فريق غير متزامن",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "TypeScript",
+    "وكلاء ذكاء اصطناعي",
+    "MCP",
+    "تقييم نماذج",
+    "أدوات مطورين"
+  ],
+  "suits": "مناسبة لمهندس مهتم بالذكاء الاصطناعي وبيحب يبني أدوات ويقيس أثرها. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "ذكاء اصطناعي",
+    "أدوات مطورين",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring an engineer to build and own its AI tooling: agents, the MCP server, agent skills and the dashboard assistant, all shipped eval-first with metrics. Fully remote and open worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Build and own the AI tooling: agents, the MCP server, agent skills",
+    "Develop the dashboard assistant",
+    "Write evals and metrics for every tool before shipping",
+    "Follow new technologies and build tooling for them",
+    "Work with product and engineering teams"
+  ],
+  "requirementsEn": [
+    "Hands-on experience building developer tools or agent systems",
+    "Proficiency in TypeScript or a similar language",
+    "Practical understanding of model evaluation",
+    "Ability to work independently in an async team",
+    "Fluent English"
+  ],
+  "slug": "supabase-software-engineer-ai-tooling",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

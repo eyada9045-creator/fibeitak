@@ -1,0 +1,78 @@
+{
+  "titleAr": "مهندس منصة — الحوسبة",
+  "titleEn": "Platform Engineer - Compute",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في بناء منصات حوسبة سحابية على نطاق كبير",
+  "datePosted": "2026-10-13",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس منصة حوسبة يشتغل على النواة اللي بتخلي المنصة تتوسع عبر مناطق متعددة وتتعامل مع أحمال كبيرة وتقدم خدمات حوسبة متاحة بزمن استجابة منخفض. الوظيفة عن بعد بالكامل من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "تصميم وبناء وتشغيل أنظمة حوسبة موزعة على مناطق متعددة",
+    "أتمتة توفير المشاريع الجديدة على نطاق كبير",
+    "تحسين استخدام الموارد",
+    "ضمان التوافر العالي وزمن الاستجابة المنخفض",
+    "مراقبة الأنظمة وتحسين موثوقيتها"
+  ],
+  "requirements": [
+    "خبرة عملية في بناء منصات سحابية أو بنية تحتية على نطاق كبير",
+    "معرفة بـKubernetes والحاويات",
+    "إجادة Go أو لغة نظام مشابهة",
+    "فهم للشبكات وتوزيع الأحمال",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "Kubernetes",
+    "Go",
+    "بنية تحتية",
+    "سحابة",
+    "شبكات",
+    "أتمتة"
+  ],
+  "suits": "مناسبة لمهندس بنية تحتية أو منصات عنده خبرة في Kubernetes والتوسع. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "منصات",
+    "Kubernetes",
+    "سحابة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring a compute platform engineer to work on the core that lets the platform scale across regions, handle high-volume workloads and deliver low-latency, highly available compute. Fully remote and open worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Design, build and operate compute systems across regions",
+    "Automate provisioning of new projects at scale",
+    "Optimise resource utilisation",
+    "Keep availability high and latency low",
+    "Monitor and improve reliability"
+  ],
+  "requirementsEn": [
+    "Hands-on cloud platform or large-scale infrastructure experience",
+    "Knowledge of Kubernetes and containers",
+    "Proficiency in Go or a similar systems language",
+    "Understanding of networking and load distribution",
+    "Fluent English"
+  ],
+  "slug": "supabase-platform-engineer-compute",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

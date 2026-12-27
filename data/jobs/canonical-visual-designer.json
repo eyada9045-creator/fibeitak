@@ -1,0 +1,76 @@
+{
+  "titleAr": "مصمم بصري",
+  "titleEn": "Visual Designer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "design",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب مهارة تصميم بصري قوية وملف أعمال",
+  "datePosted": "2023-08-29",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5326986",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مصمم بصري في فريق التصميم المركزي، يشتغل على هوية الشركة والمواد البصرية اللي بتوصل للمهندسين والعملاء في كل منتجات Ubuntu. الوظيفة عن بعد لدول منطقة EMEA. الراتب مش مذكور.",
+  "responsibilities": [
+    "تصميم مواد بصرية للشركة ومنتجاتها",
+    "الالتزام بهوية بصرية موحدة وتطويرها",
+    "العمل مع فرق التسويق والمنتج",
+    "إنتاج أصول بصرية للويب والفعايل",
+    "مراجعة الأعمال وتطوير الجودة"
+  ],
+  "requirements": [
+    "مهارة تصميم بصري قوية وملف أعمال",
+    "إجادة أدوات التصميم زي Figma وAdobe",
+    "فهم للطباعة والألوان وتجربة المستخدم",
+    "إتقان الإنجليزية",
+    "قدرة على العمل مع فريق موزّع"
+  ],
+  "skills": [
+    "تصميم بصري",
+    "هوية بصرية",
+    "Figma",
+    "Adobe",
+    "تصميم ويب"
+  ],
+  "suits": "مناسبة لمصمم عنده ملف أعمال قوي في الهوية والمواد البصرية. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "تصميم",
+    "بصري",
+    "هوية",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Canonical is hiring a visual designer into its central design team to work on the company identity and the visual materials that reach engineers and customers across Ubuntu products. The posting is home based in EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Design visual material for the company and its products",
+    "Keep to and evolve one visual identity",
+    "Work with marketing and product teams",
+    "Produce assets for the web and for events",
+    "Review work and raise quality"
+  ],
+  "requirementsEn": [
+    "Strong visual design skill and a portfolio",
+    "Proficiency with Figma and Adobe tools",
+    "Understanding of typography, colour and user experience",
+    "Fluent English",
+    "Ability to work with a distributed team"
+  ],
+  "slug": "canonical-visual-designer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

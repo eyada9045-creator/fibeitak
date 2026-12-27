@@ -1,0 +1,76 @@
+{
+  "titleAr": "مهندس دعم قواعد بيانات (EMEA)",
+  "titleEn": "Database Support Engineer (EMEA)",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "support",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في دعم مطورين ومشاكل قواعد بيانات معقدة",
+  "datePosted": "2025-12-17",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/3889002e-536e-4046-a330-70e942b0cc96",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس دعم قواعد بيانات يحل مشاكل المطورين المعقدة في Postgres وAuth وRLS وغيرها، ويشتغل مع فريق الهندسة على تحسين جودة المنتج. الإعلان بيطلب الإقامة داخل توقيتات EMEA. الوظيفة عن بعد، والراتب مش مذكور.",
+  "responsibilities": [
+    "التحقيق في مشاكل العملاء المتقدمة وحلها عبر Postgres وAuth وRLS",
+    "تشخيص الأعطال وإعادة إنتاجها وتوثيق الحلول",
+    "العمل مع فرق الهندسة على إصلاحات المنتج",
+    "متابعة الحالات لحد ما تتقفل",
+    "تحسين التوثيق والأدلة"
+  ],
+  "requirements": [
+    "خبرة في دعم مطورين أو عملاء تقنيين",
+    "إجادة SQL وPostgreSQL",
+    "معرفة بلينكس وسطر الأوامر",
+    "إتقان الإنجليزية كتابةً",
+    "الإقامة داخل توقيتات EMEA زي ما الإعلان بيطلب"
+  ],
+  "skills": [
+    "PostgreSQL",
+    "SQL",
+    "لينكس",
+    "دعم تقني",
+    "تشخيص أعطال"
+  ],
+  "suits": "مناسبة لمهندس دعم أو DBA عنده خبرة في Postgres وبيحب حل المشاكل المعقدة. الإعلان بيطلب الإقامة في توقيتات EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "دعم",
+    "PostgreSQL",
+    "SQL",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان بيقول «Required residency/location within EMEA time zones» أي الإقامة داخل توقيتات أوروبا والشرق الأوسط وأفريقيا، ومصر (UTC+2) داخلة في النطاق ده.",
+  "summaryEn": "Supabase is hiring a database support engineer to resolve advanced customer issues across Postgres, Auth and RLS and work with engineering on product quality. The ad requires residency within EMEA time zones. Remote; pay is not stated.",
+  "responsibilitiesEn": [
+    "Investigate and resolve advanced customer issues across Postgres, Auth and RLS",
+    "Reproduce and diagnose faults and document the fix",
+    "Work with engineering on product fixes",
+    "Follow cases through to resolution",
+    "Improve documentation and guides"
+  ],
+  "requirementsEn": [
+    "Developer or technical customer support experience",
+    "Strong SQL and PostgreSQL",
+    "Linux and command-line knowledge",
+    "Fluent written English",
+    "Residency within EMEA time zones, as the ad states"
+  ],
+  "slug": "supabase-database-support-engineer-emea",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

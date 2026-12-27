@@ -1,0 +1,76 @@
+{
+  "titleAr": "منسق عمليات توظيف",
+  "titleEn": "Talent Operations Coordinator",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "hr",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في تنسيق التوظيف أو العمليات",
+  "datePosted": "2026-12-09",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف منسق عمليات توظيف يساند فريق التوظيف في الأنظمة والإجراءات وتجربة المرشحين، ويشتغل على Ashby وNotion وأدوات توظيف تانية في شركة موزعة عن بعد. الإعلان مكتوب لمنطقة EMEA. الراتب مش مذكور.",
+  "responsibilities": [
+    "جدولة المقابلات واللوجستيات عبر مناطق زمنية مختلفة",
+    "متابعة دقة بيانات التوظيف في Ashby وأدوات تانية",
+    "مساندة المرشحين والفرق الداخلية في إجراءات التوظيف",
+    "تحسين إجراءات العمل وتوثيقها",
+    "الحفاظ على تجربة مرشحين جيدة"
+  ],
+  "requirements": [
+    "خبرة في تنسيق توظيف أو عمليات أو إدارة مشاريع",
+    "تنظيم قوي ودقة في البيانات",
+    "إجادة الإنجليزية كتابةً",
+    "قدرة على التعامل مع أدوات زي Ashby وNotion",
+    "استعداد للعمل غير المتزامن"
+  ],
+  "skills": [
+    "تنسيق توظيف",
+    "Ashby",
+    "تنظيم",
+    "تواصل",
+    "عمليات"
+  ],
+  "suits": "مناسبة لحد عنده خبرة تنظيمية في التوظيف أو العمليات وبيحب الشغل المنظم عن بعد. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "موارد بشرية",
+    "توظيف",
+    "تنظيم",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
+  "summaryEn": "Supabase is hiring a talent operations coordinator to support the systems, workflows and candidate experience that keep hiring moving in a distributed, async company, working in Ashby, Notion and other recruiting tools. The posting is EMEA. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Schedule interviews and logistics across time zones",
+    "Keep hiring data accurate in Ashby and other tools",
+    "Support candidates and internal teams through hiring steps",
+    "Improve and document workflows",
+    "Protect a good candidate experience"
+  ],
+  "requirementsEn": [
+    "Experience coordinating recruiting, operations or projects",
+    "Strong organisation and data accuracy",
+    "Fluent written English",
+    "Comfort with tools such as Ashby and Notion",
+    "Readiness for asynchronous work"
+  ],
+  "slug": "supabase-talent-operations-coordinator",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

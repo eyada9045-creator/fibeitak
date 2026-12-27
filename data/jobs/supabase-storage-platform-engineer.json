@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس منصة تخزين",
+  "titleEn": "Storage Platform Engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب 7 سنين خبرة على الأقل في بناء وتشغيل أنظمة تخزين",
+  "datePosted": "2026-11-19",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس منصة تخزين يبني ويشغّل تخزين كتلي (Block Storage) معرّف بالبرمجيات للمنصة، ويتعامل مع NVMe/TCP وNVMe-oF والتبديل عند الأعطال. الوظيفة عن بعد بالكامل من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "بناء وتشغيل تخزين كتلي موزّع أو معرّف بالبرمجيات",
+    "العمل على NVMe/TCP وNVMe-oF من ناحية الأهداف والمبادرات وتعدد المسارات",
+    "فهم أعماق التخزين في لينكس وتحسين الأداء",
+    "التعاون مع فرق البنية التحتية على الموثوقية",
+    "المشاركة في قرارات معمار التخزين"
+  ],
+  "requirements": [
+    "7 سنين خبرة هندسية على الأقل منها وقت كبير في أنظمة تخزين إنتاجية",
+    "خبرة في تخزين كتلي موزّع (Ceph RBD أو LINSTOR/DRBD أو ما شابه)",
+    "خبرة عملية بـNVMe-oF وتعدد المسارات والتبديل عند الأعطال",
+    "فهم عميق لدواخل التخزين في لينكس",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "تخزين",
+    "NVMe",
+    "لينكس",
+    "أنظمة موزعة",
+    "Ceph",
+    "أداء"
+  ],
+  "suits": "مناسبة لمهندس أنظمة عنده خبرة عميقة في التخزين الإنتاجي. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "تخزين",
+    "لينكس",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring a storage platform engineer to build and operate software-defined block storage for the platform, working with NVMe/TCP and NVMe-oF and failover behaviour. Fully remote and open worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Build and operate distributed or software-defined block storage",
+    "Work on NVMe/TCP and NVMe-oF targets, initiators, multipath and failover",
+    "Work on Linux storage internals and performance",
+    "Work with infrastructure teams on reliability",
+    "Take part in storage architecture decisions"
+  ],
+  "requirementsEn": [
+    "7+ years of software engineering, including significant production storage work",
+    "Experience with distributed block storage such as Ceph RBD or LINSTOR/DRBD",
+    "Hands-on NVMe-oF, multipath and failover experience",
+    "Deep understanding of Linux storage internals",
+    "Fluent English"
+  ],
+  "slug": "supabase-storage-platform-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

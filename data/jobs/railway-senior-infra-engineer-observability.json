@@ -1,0 +1,76 @@
+{
+  "titleAr": "مهندس بنية تحتية أول — المراقبة",
+  "titleEn": "Senior Infra Engineer: Observability",
+  "company": "Railway",
+  "companyUrl": "https://railway.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة قوية في الأنظمة الموزعة والمراقبة",
+  "datePosted": "2026-05-01",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/Railway/4856389c-44d8-4635-ba51-5fc1b8a49ca8",
+  "sourceName": "https://jobs.ashbyhq.com/Railway",
+  "sourceUrl": "https://jobs.ashbyhq.com/Railway",
+  "summary": "Railway بتوظف مهندس بنية تحتية أول للمراقبة، يبني الخدمات اللي بتقيس صحة المنصة وتساعد على تشخيص المشاكل قبل ما تتحول لحوادث. الشغل بيشمل بناء خدمات مصغّرة وتوصيلها بواجهة TypeScript وGraphQL. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "بناء أنظمة مراقبة وقياس للمنصة",
+    "تطوير خدمات مصغّرة وكشف واجهاتها",
+    "تحسين القدرة على تشخيص الأعطال بسرعة",
+    "العمل على التوافر العالي والتوسع",
+    "المشاركة في تناوب الاستجابة للحوادث"
+  ],
+  "requirements": [
+    "فهم قوي للأنظمة الموزعة والأنظمة المتحملة للأعطال",
+    "خبرة في المراقبة والمقاييس والتتبع",
+    "إجادة TypeScript أو لغة مشابهة",
+    "خبرة في بناء خدمات على نطاق إنتاجي",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "مراقبة",
+    "أنظمة موزعة",
+    "TypeScript",
+    "GraphQL",
+    "قابلية الملاحظة"
+  ],
+  "suits": "مناسبة لمهندس بنية تحتية أو SRE عنده خبرة في المراقبة والأنظمة الموزعة. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "مراقبة",
+    "بنية تحتية",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "summaryEn": "Railway is hiring a senior infrastructure engineer for observability to build the services that measure platform health and help diagnose problems before they become incidents, including microservices behind a TypeScript and GraphQL edge. Remote from anywhere in the world; pay is not stated.",
+  "responsibilitiesEn": [
+    "Build observability and measurement systems for the platform",
+    "Develop microservices and expose their APIs",
+    "Make faults faster to diagnose",
+    "Work on fault tolerance and scale",
+    "Take part in on-call rotation"
+  ],
+  "requirementsEn": [
+    "Strong understanding of distributed and fault-tolerant systems",
+    "Experience with monitoring, metrics and tracing",
+    "Proficiency in TypeScript or a similar language",
+    "Experience building production services",
+    "Fluent English"
+  ],
+  "slug": "railway-senior-infra-engineer-observability",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}
