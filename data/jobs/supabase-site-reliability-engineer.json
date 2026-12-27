@@ -1,0 +1,78 @@
+{
+  "titleAr": "مهندس موثوقية أنظمة (SRE)",
+  "titleEn": "Site Reliability Engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في الموثوقية وإدارة الحوادث وممارسات التشغيل",
+  "datePosted": "2026-10-15",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتدير ملايين نسخ PostgreSQL وبتجمع جهود الموثوقية في فريق SRE مخصص جوه عمليات الخدمة. الشغل مش إنك تمتلك بنية الفرق التانية، لكن إنك تبني الممارسات والأطر وحلقات التغذية الراجعة اللي تخلي كل فريق قادر يحمي موثوقية نظامه بنفسه. الوظيفة عن بعد بالكامل من أي مكان في العالم.",
+  "responsibilities": [
+    "بناء ممارسات الموثوقية وأطر العمل اللي بتخدم كل فرق الهندسة",
+    "العمل عبر الشركة على معايير المراقبة وإدارة الحوادث والاستجابة",
+    "وضع حلقات تغذية راجعة تخلي الفرق مسؤولة عن موثوقية أنظمتها",
+    "المساهمة في تحسين الإصدارات والمراقبة وإدارة الحوادث",
+    "توثيق الممارسات ومشاركتها مع الفرق"
+  ],
+  "requirements": [
+    "خبرة عملية في هندسة الموثوقية أو تشغيل أنظمة إنتاج على نطاق كبير",
+    "معرفة بإدارة الحوادث والمراقبة والتتبع",
+    "قدرة على العمل مع فرق متعددة دون امتلاك بنيتها",
+    "إتقان الإنجليزية والتواصل الكتابي",
+    "استعداد للعمل غير المتزامن"
+  ],
+  "skills": [
+    "SRE",
+    "مراقبة",
+    "إدارة حوادث",
+    "PostgreSQL",
+    "أتمتة",
+    "توثيق"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو SRE عنده خبرة في الأنظمة الكبيرة وبيحب الشغل التنظيمي والممارسات أكتر من امتلاك السيرفرات. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "tags": [
+    "برمجة",
+    "SRE",
+    "موثوقية",
+    "PostgreSQL",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase runs millions of Postgres instances and is concentrating its reliability work into a dedicated SRE practice inside Service Operations. The job is to make every engineering team more reliable by building the practices, frameworks and feedback loops that let them own reliability themselves, rather than owning their infrastructure for them. The role is fully remote and open worldwide.",
+  "responsibilitiesEn": [
+    "Build the reliability practices and frameworks used across engineering",
+    "Work across the company on observability, incident management and response standards",
+    "Set up feedback loops that keep teams accountable for their own reliability",
+    "Contribute to release engineering and incident practice",
+    "Document the practices and share them with teams"
+  ],
+  "requirementsEn": [
+    "Hands-on reliability engineering or large-scale production operations experience",
+    "Knowledge of incident management, observability and tracing",
+    "Ability to work across teams without owning their infrastructure",
+    "Fluent written English",
+    "Readiness for asynchronous, fully remote work"
+  ],
+  "slug": "supabase-site-reliability-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

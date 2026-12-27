@@ -1,0 +1,78 @@
+{
+  "titleAr": "مهندس برمجيات — خدمة المصادقة (Auth)",
+  "titleEn": "Software Engineer - Auth",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في بناء خدمات على نطاق كبير وفهم عميق لـGo وKubernetes",
+  "datePosted": "2026-04-08",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس يشتغل على خدمة المصادقة Auth، وهي من أشهر منتجات الشركة، مكتوبة بـGo على السيرفر ومعاها مكتبات TypeScript وSSR لأطر مختلفة. الشغل بيشمل تصميم وتنفيذ خصائص مصادقة آمنة وقابلة للتوسع، ومتابعة أداء السيرفر وموثوقيته. الوظيفة عن بعد بالكامل من أي مكان في العالم.",
+  "responsibilities": [
+    "تصميم وتنفيذ خصائص مصادقة آمنة وقابلة للتوسع بـGo وTypeScript",
+    "العمل على السيرفر والمكتبات اللي بيستخدمها المطورين مع أطر زي Next.js",
+    "مسؤولية أداء سيرفر المصادقة وموثوقيته وقدرته على التوسع",
+    "المشاركة في RFCs لأنها جزء أساسي من تغييرات منتج المصادقة",
+    "إدارة ترحيل مخطط قاعدة البيانات بأمان على نطاق كبير"
+  ],
+  "requirements": [
+    "خبرة عملية في بناء وتشغيل خدمات على نطاق كبير",
+    "فهم عميق لمشاكل مستوى النظام في Go: إدارة الذاكرة والتزامن وتحسين الموارد",
+    "خبرة إنتاجية بـKubernetes وAWS أو سحابة مشابهة",
+    "معرفة عملية بالمراقبة: المقاييس والتتبع الموزع والسجلات المهيكلة والتنبيهات (Prometheus وGrafana وOpenTelemetry)",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "Go",
+    "TypeScript",
+    "Kubernetes",
+    "AWS",
+    "قواعد بيانات",
+    "مراقبة أنظمة"
+  ],
+  "suits": "مناسبة لمهندس Backend عنده خبرة حقيقية في Go وبيحب الشغل على خدمات مستخدمة من ملايين المطورين. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "tags": [
+    "برمجة",
+    "Go",
+    "مصادقة",
+    "سحابة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتقول إنها بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring an engineer for Auth, one of the most popular products in its stack, written in Go on the server with TypeScript and SSR client libraries for several frameworks. The work covers designing and shipping secure, scalable authentication features and owning the Auth server's performance, reliability and scalability. The role is fully remote and open worldwide.",
+  "responsibilitiesEn": [
+    "Design and implement secure, scalable authentication features in Go and TypeScript",
+    "Work across the stack, from server-side protocols to client libraries for frameworks such as Next.js",
+    "Own the performance, reliability and scalability of the Auth server",
+    "Take part in RFCs, which the team uses for changes to the Auth product",
+    "Manage database schema migrations safely at scale"
+  ],
+  "requirementsEn": [
+    "Hands-on experience building and operating services at significant scale",
+    "Deep understanding of systems-level concerns in Go: memory management, concurrency and compute optimisation",
+    "Production experience with Kubernetes and AWS or a comparable cloud",
+    "A solid grasp of observability: metrics, distributed tracing, structured logging and alerting",
+    "Fluent English"
+  ],
+  "slug": "supabase-software-engineer-auth",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

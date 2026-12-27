@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس بنية تحتية",
+  "titleEn": "Infrastructure Engineer",
+  "company": "Railway",
+  "companyUrl": "https://railway.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في بناء أنظمة على مستوى النظام (System-level)",
+  "datePosted": "2024-06-03",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/Railway/b8072f95-043f-404d-a313-f0bdf8dd3c81",
+  "sourceName": "Railway Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/Railway",
+  "summary": "Railway بتوظف مهندس بنية تحتية يشتغل على البنية اللي بيشتغل عليها محرك المنصة نفسه، ويبني الأدوات اللي بتسمح للمستخدمين ينشروا تطبيقاتهم بالطريقة اللي يريدوها. الإعلان بيقول إن الوظيفة عن بعد من أي مكان في العالم. الراتب مش مذكور.",
+  "responsibilities": [
+    "بناء برمجيات على مستوى النظام تشغل محرك Railway",
+    "تطوير الأدوات والواجهات اللي بتحكم في البناء والنشر",
+    "توسيع العمليات الداخلية للمنصة",
+    "تحسين أداء وموثوقية البنية التحتية",
+    "العمل مع فريق صغير على مشاكل البنية الأساسية"
+  ],
+  "requirements": [
+    "خبرة عملية في بناء أنظمة منخفضة المستوى أو بنية تحتية",
+    "معرفة بأنظمة التشغيل والشبكات والحاويات",
+    "إجادة لغة نظام زي Go أو Rust أو C",
+    "خبرة في تشغيل أنظمة إنتاج على نطاق متزايد",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "بنية تحتية",
+    "أنظمة موزعة",
+    "Go",
+    "Rust",
+    "شبكات",
+    "حاويات"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو بنية تحتية عنده خبرة في المستوى المنخفض وبيحب المشاكل الصعبة. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "بنية تحتية",
+    "أنظمة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان بيقول حرفياً إن الوظيفة عن بعد ومتاحة في أي مكان في العالم: «This is a remote position available anywhere in the world».",
+  "summaryEn": "Railway is hiring an Infrastructure Engineer to work on the infrastructure that powers the Railway engine itself, building the tools that let users deploy the way they want. The ad states plainly that the role is remote and available anywhere in the world. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Build system-level software that runs the Railway engine",
+    "Develop the tools and interfaces that control builds and deploys",
+    "Scale the platform's internal operations",
+    "Improve the infrastructure's performance and reliability",
+    "Work with a small team on core infrastructure problems"
+  ],
+  "requirementsEn": [
+    "Hands-on experience building low-level systems or infrastructure",
+    "Knowledge of operating systems, networking and containers",
+    "Proficiency in a systems language such as Go, Rust or C",
+    "Experience running production systems at growing scale",
+    "Fluent English"
+  ],
+  "slug": "railway-infrastructure-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

@@ -1,0 +1,76 @@
+{
+  "titleAr": "كاتب توثيق تقني",
+  "titleEn": "Technical Author",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "writing-translation",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان فيه وظائف كتير من مستوى الخريجين لحد Senior Staff",
+  "datePosted": "2022-05-16",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs/3798310",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/canonical",
+  "summary": "Canonical بتوظف كتّاب توثيق تقني لمشاريع ومنتجات مختلفة في الشركة، بمستويات من الخريجين لحد Senior Staff، والتقديم كله من نقطة واحدة. الشغل بيشمل كتابة وصيانة توثيق المنتجات التقنية زي Ubuntu والأدوات السحابية. الشركة بتشتغل عن بعد بالكامل، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "كتابة توثيق تقني دقيق لمنتجات Canonical",
+    "صيانة التوثيق الموجود وتحديثه مع تغيرات المنتج",
+    "العمل مع المهندسين لفهم الميزات وتوثيقها",
+    "تحسين تنظيم المحتوى وقابلية البحث فيه",
+    "مراجعة توثيق الفريق والتزام أسلوب موحد"
+  ],
+  "requirements": [
+    "مهارة كتابة تقنية قوية بالإنجليزية",
+    "قدرة على فهم مواضيع تقنية زي لينكس والسحابة",
+    "خبرة في كتابة توثيق أو محتوى تقني",
+    "اهتمام بالتفاصيل والاتساق",
+    "استعداد للتعلم السريع في مجال جديد"
+  ],
+  "skills": [
+    "كتابة تقنية",
+    "توثيق",
+    "لينكس",
+    "تحرير",
+    "إنجليزية"
+  ],
+  "suits": "مناسبة لحد بيكتب إنجليزي تقني كويس وعنده فضول للتقنية، وممكن يكون خريج جديد لأن الإعلان بيقبل مستويات مختلفة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "كتابة",
+    "توثيق",
+    "تقني",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring technical authors for teams and products across the company, at levels from graduate to senior staff, with all applications through one entry point. The work is writing and maintaining documentation for technical products such as Ubuntu and Canonical's cloud tools. The company works fully remotely and the posting is home based worldwide. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Write accurate technical documentation for Canonical products",
+    "Maintain existing documentation as products change",
+    "Work with engineers to understand and document features",
+    "Improve content structure and how easily it can be found",
+    "Review the team's documentation and keep one consistent style"
+  ],
+  "requirementsEn": [
+    "Strong technical writing in English",
+    "Ability to understand technical subjects such as Linux and cloud",
+    "Experience writing documentation or technical content",
+    "Attention to detail and consistency",
+    "Willingness to learn a new field quickly"
+  ],
+  "slug": "canonical-technical-author",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

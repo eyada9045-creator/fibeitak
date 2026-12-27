@@ -1,0 +1,76 @@
+{
+  "titleAr": "مصمم منتجات أول",
+  "titleEn": "Senior Product Designer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "design",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مستوى Senior ومسؤولية فردية عليا في التصميم",
+  "datePosted": "2026-12-21",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/5fba74d3-460a-49e5-86cf-d566599bc631",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مصمم منتجات أول يشكل طريقة بناء الناس على المنصة، عبر لوحة التحكم وCLI وMCP والتوثيق والأماكن اللي بيلتقي فيها المطورين بالمنتج. الدور فردي بمستوى Senior وبيشتغل جنب مديري المنتج على اكتشاف اللي يستحق البناء. الوظيفة عن بعد بالكامل من أي مكان في العالم.",
+  "responsibilities": [
+    "قيادة الاكتشاف: التحدث مع المستخدمين وتأطير المشكلة وعمل نماذج أولية سريعة",
+    "التصميم عبر لوحة التحكم وواجهة الأوامر والتوثيق والأسطح اللي بيستخدمها المطورون",
+    "العمل مع مديري المنتج ومهندسي التصميم على تسليم الميزات",
+    "اتخاذ قرارات التصميم بناءً على بحث المستخدم",
+    "رفع مستوى التصميم في فريق موزّع عن بعد"
+  ],
+  "requirements": [
+    "خبرة تصميم منتجات بمستوى Senior في منتجات تقنية أو أدوات للمطورين",
+    "ملف أعمال يوضح قرارات تصميم مبنية على بحث المستخدم",
+    "قدرة على عمل نماذج أولية سريعة والتحقق منها",
+    "إتقان الإنجليزية والتواصل الكتابي",
+    "استعداد للعمل غير المتزامن"
+  ],
+  "skills": [
+    "تصميم منتجات",
+    "بحث المستخدم",
+    "نماذج أولية",
+    "Figma",
+    "تصميم أدوات مطورين"
+  ],
+  "suits": "مناسبة لمصمم منتجات عنده خبرة في أدوات المطورين أو المنتجات التقنية وبيحب الاكتشاف والبحث مش التنفيذ بس. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "tags": [
+    "تصميم",
+    "منتجات",
+    "عن بعد",
+    "عالمي",
+    "أدوات مطورين"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring a Senior Product Designer to shape how people build on the platform, across the dashboard, the CLI, MCP, the docs and the other places developers meet the product. It is a senior individual contributor role on the discovery side, working with product managers on what is worth building and with design engineers on delivery. Fully remote and open worldwide.",
+  "responsibilitiesEn": [
+    "Lead discovery: talk to users, frame the problem, prototype fast",
+    "Design across the dashboard, CLI, docs and other developer-facing surfaces",
+    "Work with product managers and design engineers to deliver features",
+    "Make design decisions grounded in user research",
+    "Raise the design bar in a distributed, remote team"
+  ],
+  "requirementsEn": [
+    "Senior-level product design experience on technical products or developer tools",
+    "A portfolio showing design decisions grounded in user research",
+    "Ability to prototype quickly and validate with users",
+    "Fluent English and strong written communication",
+    "Readiness for asynchronous work"
+  ],
+  "slug": "supabase-senior-product-designer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس منصة ذكاء اصطناعي",
+  "titleEn": "AI Platform Engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مهندس يقود المنصة لوحده وياخد القرارات المعمارية بنفسه",
+  "datePosted": "2026-07-31",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase — منصة تطوير على PostgreSQL — بتوظف مهندس يبني طبقة التشغيل اللي بيشتغل عليها الذكاء الاصطناعي جوه الشركة: طابور مهام بيشتغل بالأحداث وبيئة تشغيل للوكلاء، مع حدود واضحة للموافقة البشرية. الوظيفة عن بعد بالكامل، والشركة بتقول إنها بتوظف من أي مكان في العالم.",
+  "responsibilities": [
+    "بناء طابور مهام يعتمد على الأحداث وبيئة تشغيل للوكلاء تصلح للإنتاج",
+    "تحويل قيود السياسة (إن الوكيل ما يكتبش التزام في نظام مشترك) إلى قيود تقنية مستحيلة الاختراق بدل تعليمات مكتوبة",
+    "امتلاك البنية التحتية للمنصة من أولها لآخرها وتشغيلها ومراقبتها",
+    "اتخاذ قرارات المعمار المفتوحة بنفسك لأنك المهندس الوحيد على المنصة",
+    "قياس عائد النظام وتقارير أدائه"
+  ],
+  "requirements": [
+    "خبرة عملية في بناء وتشغيل أنظمة برمجية في بيئة إنتاج",
+    "قدرة على تحمل مسؤولية منصة كاملة والعمل باستقلالية",
+    "فهم عملي لبيئات تشغيل الوكلاء والطوابير والأحداث",
+    "إتقان الإنجليزية للعمل الكتابي مع فريق موزّع",
+    "استعداد للعمل غير المتزامن لأن الشركة بتشتغل عن بعد بالكامل"
+  ],
+  "skills": [
+    "هندسة منصات",
+    "أنظمة موزعة",
+    "طوابير وأحداث",
+    "وكلاء ذكاء اصطناعي",
+    "بنية تحتية",
+    "مراقبة أنظمة"
+  ],
+  "suits": "مناسبة لمهندس عنده خبرة في الأنظمة الموزعة وبيحب يبني منصة من الصفر ويشتغل لوحده على مشكلة مفتوحة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "tags": [
+    "برمجة",
+    "ذكاء اصطناعي",
+    "بنية تحتية",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global»، وشركة Supabase بتقول في صفحة الوظيفة إنها بتوظف من أي مكان في العالم وملها مكاتب.",
+  "summaryEn": "Supabase, the Postgres development platform, is hiring an engineer to build the execution layer for its internal AI systems: an event-triggered queue and a runtime for agents, with clear limits on what requires human approval. The role is fully remote and the company says it hires from anywhere in the world. You would be the only engineer on the platform, own the infrastructure end to end, and make the open architecture decisions yourself.",
+  "responsibilitiesEn": [
+    "Build an event-triggered queue and a production runtime for agents",
+    "Turn policy limits into technical impossibilities rather than written rules",
+    "Own, operate and instrument the platform end to end",
+    "Make the open architecture decisions yourself",
+    "Report the system's own return on investment"
+  ],
+  "requirementsEn": [
+    "Hands-on experience building and operating production software systems",
+    "Comfort owning a whole platform and working independently",
+    "Practical understanding of agent runtimes, queues and events",
+    "Fluent written English for a distributed team",
+    "Readiness for asynchronous, fully remote work"
+  ],
+  "slug": "supabase-ai-platform-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

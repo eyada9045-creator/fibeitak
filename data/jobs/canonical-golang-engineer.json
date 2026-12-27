@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس Go",
+  "titleEn": "Golang Engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان مفتوح لمستويات مختلفة حسب الخبرة",
+  "datePosted": "2023-10-12",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs/5146709",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/canonical",
+  "summary": "Canonical — الشركة اللي بتطور Ubuntu — بتوظف مهندس Go يشتغل على برمجيات مفتوحة المصدر للأسواق المؤسسية والسحابة والـIoT. الشركة بتشتغل عن بعد بالكامل وملها مكاتب تقريباً، وفيها أكتر من 1200 موظف في أكتر من 80 دولة. الوظيفة مكتوبة «من المنزل — أي مكان في العالم»، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "تطوير خدمات وأدوات بـGo لمشاريع مفتوحة المصدر",
+    "العمل مع فرق موزعة على منتجات Canonical",
+    "كتابة كود قابل للاختبار والمراجعة",
+    "المساهمة في تصميم الأنظمة والمراجعات التقنية",
+    "التعاون مع المجتمع مفتوح المصدر"
+  ],
+  "requirements": [
+    "خبرة عملية في Go أو لغة نظام مشابهة",
+    "فهم لأنظمة لينكس",
+    "قدرة على العمل باستقلالية في فريق موزّع",
+    "إتقان الإنجليزية كتابةً",
+    "اهتمام بالبرمجيات مفتوحة المصدر"
+  ],
+  "skills": [
+    "Go",
+    "لينكس",
+    "برمجيات مفتوحة المصدر",
+    "خدمات",
+    "أنظمة موزعة"
+  ],
+  "suits": "مناسبة لمهندس عنده خبرة في Go وبيحب البرمجيات مفتوحة المصدر والشغل مع فريق عالمي. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "Go",
+    "لينكس",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical, the company behind Ubuntu, is hiring a Golang engineer to work on open-source software for enterprise, cloud and IoT markets. The company works fully remotely with almost no offices, and has more than 1,200 colleagues in over 80 countries. The posting is home based worldwide. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Build services and tools in Go for open-source projects",
+    "Work with distributed Canonical teams on products",
+    "Write testable, reviewable code",
+    "Contribute to system design and technical reviews",
+    "Work with the open-source community"
+  ],
+  "requirementsEn": [
+    "Hands-on experience with Go or a similar systems language",
+    "Understanding of Linux systems",
+    "Ability to work independently in a distributed team",
+    "Fluent written English",
+    "Interest in open-source software"
+  ],
+  "slug": "canonical-golang-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

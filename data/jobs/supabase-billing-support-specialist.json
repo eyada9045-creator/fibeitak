@@ -1,0 +1,76 @@
+{
+  "titleAr": "أخصائي دعم الفواتير",
+  "titleEn": "Billing Support Specialist",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "support",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة سابقة في دعم العملاء ويفضّل خلفية تقنية",
+  "datePosted": "2026-11-02",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/8999613e-cbca-4a00-9516-09681a46749e",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف أخصائي دعم فواتير يمسك استفسارات الفواتير من عملاء منطقة EMEA ويشتغل مع فريق هندسة الفواتير على حل المشاكل وتحسين الإجراءات. الشغل عن بعد بالكامل وبيحتاج شخص مرتاح لبيئة سريعة وغير متزامنة. الوظيفة مفتوحة من أي مكان في العالم.",
+  "responsibilities": [
+    "الرد على استفسارات الفواتير من العملاء في منطقة EMEA",
+    "متابعة الحالات مع فريق هندسة الفواتير لحد ما تتحل",
+    "رصد الأنماط المتكررة في الشكاوى وتحسين إجراءات العمل",
+    "المساهمة في تحسينات المنتج اللي بتقلل مشاكل الفواتير",
+    "توثيق الحالات وردود واضحة للعملاء"
+  ],
+  "requirements": [
+    "خبرة في دعم العملاء، ويفضّل دعم منتجات تقنية",
+    "إتقان الإنجليزية كتابةً",
+    "قدرة على التعامل مع أنظمة الفواتير والاشتراكات",
+    "تنظيم جيد ومتابعة للحالات المتزامنة",
+    "استعداد للعمل غير المتزامن"
+  ],
+  "skills": [
+    "دعم عملاء",
+    "فواتير",
+    "تواصل كتابي",
+    "أنظمة اشتراكات",
+    "تنظيم"
+  ],
+  "suits": "مناسبة لحد عنده خبرة في دعم العملاء وبيحب المشاكل التقنية والفوترة، ويقدر يشتغل مع فريق موزّع. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "tags": [
+    "دعم",
+    "فواتير",
+    "عن بعد",
+    "عالمي",
+    "إنجليزي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "summaryEn": "Supabase is hiring a Billing Support Specialist to own customer billing inquiries across EMEA, working directly with customers and with the Billing Engineering team. Beyond resolving cases, the role is to spot patterns, improve workflows and feed product improvements. It is fully remote and open worldwide, and suits someone comfortable in a fast, asynchronous environment.",
+  "responsibilitiesEn": [
+    "Respond to customer billing cases across EMEA",
+    "Follow cases through with the Billing Engineering team until they are resolved",
+    "Spot recurring patterns and improve workflows",
+    "Contribute to product improvements that reduce billing problems",
+    "Document cases and keep customer replies clear"
+  ],
+  "requirementsEn": [
+    "Customer support experience, ideally supporting technical products",
+    "Fluent written English",
+    "Comfort working with billing and subscription systems",
+    "Good organisation and follow-through on concurrent cases",
+    "Readiness for asynchronous work"
+  ],
+  "slug": "supabase-billing-support-specialist",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

@@ -1,0 +1,77 @@
+{
+  "titleAr": "مهندس Full-Stack أول — فريق المنتج",
+  "titleEn": "Senior Full-Stack Engineer - Product",
+  "company": "Railway",
+  "companyUrl": "https://railway.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مستوى Senior في تطوير المنتجات Full-Stack",
+  "datePosted": "2024-02-07",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://jobs.ashbyhq.com/Railway/6ddcfe47-6cce-469b-ba6d-4f0e83440c9d",
+  "sourceName": "Railway Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/Railway",
+  "summary": "Railway منصة لنشر التطبيقات، وبتوظف مهندس Full-Stack أول في فريق المنتج يشتغل على واجهات وأدوات بتخلي المطورين ينشروا أسرع. الشركة مكتوبة في الإعلان صراحةً إن الوظيفة عن بعد من أي مكان في العالم. الراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "بناء ميزات المنتج من الواجهة للـBackend",
+    "تطوير نماذج واجهات بتخلي النشر والتشغيل أسهل للمطورين",
+    "العمل مع فريق المنتج على تحويل الأفكار لمنتج شغال",
+    "المساهمة في تحسين أداء وموثوقية المنصة",
+    "مراجعة الكود ومشاركة المعرفة مع فريق صغير"
+  ],
+  "requirements": [
+    "خبرة عملية كمهندس Full-Stack بمستوى Senior",
+    "إجادة TypeScript أو لغة حديثة مشابهة مع خبرة في الواجهة والـBackend",
+    "خبرة في بناء منتجات موجهة للمطورين أو أدوات مطورين",
+    "قدرة على العمل باستقلالية في فريق صغير",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "TypeScript",
+    "Full-Stack",
+    "واجهات",
+    "Backend",
+    "أدوات مطورين",
+    "منصات نشر"
+  ],
+  "suits": "مناسبة لمهندس عنده خبرة في بناء منتجات للمطورين وبيحب الشغل في فريق صغير بسرعة عالية. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "Full-Stack",
+    "منصات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان بيقول حرفياً إن الوظيفة عن بعد ومتاحة في أي مكان في العالم: «This is a remote position available anywhere in the world».",
+  "summaryEn": "Railway, a platform for deploying applications, is hiring a Senior Full-Stack Engineer on the product team to build interfaces and tools that help developers ship faster. The ad states plainly that the role is remote and available anywhere in the world. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Build product features from the interface through to the backend",
+    "Develop interface patterns that make deploying and operating software easier",
+    "Work with the product team to turn ideas into a working product",
+    "Contribute to the platform's performance and reliability",
+    "Review code and share knowledge in a small team"
+  ],
+  "requirementsEn": [
+    "Hands-on senior full-stack engineering experience",
+    "TypeScript or a similar modern language, with both front-end and back-end work",
+    "Experience building products aimed at developers or developer tools",
+    "Ability to work independently in a small team",
+    "Fluent English"
+  ],
+  "slug": "railway-senior-full-stack-engineer-product",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

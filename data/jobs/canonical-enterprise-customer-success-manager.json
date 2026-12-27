@@ -1,0 +1,77 @@
+{
+  "titleAr": "مدير نجاح عملاء للمؤسسات",
+  "titleEn": "Enterprise Customer Success Manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "support",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في إدارة نجاح عملاء مؤسسيين",
+  "datePosted": "2025-05-02",
+  "addedOn": "2026-12-27",
+  "lastReviewed": "2026-12-27",
+  "verifiedOn": "2026-12-27",
+  "applyUrl": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs/6856788",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/canonical",
+  "summary": "Canonical بتوظف مدير نجاح عملاء للمؤسسات يمسك محفظة عملاء كبار ويشتغل معهم على تبنّي Ubuntu وحلول الشركة وتحقيق القيمة منهم. الشركة بتشتغل عن بعد بالكامل وفرقها في أكتر من 75 دولة، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "إدارة علاقات محفظة عملاء مؤسسيين ومتابعة نتائجهم",
+    "مساعدة العملاء على تبنّي منتجات Canonical وزيادة استخدامها",
+    "متابعة التجديدات وفرص التوسع مع العملاء",
+    "العمل مع فرق المبيعات والدعم والهندسة",
+    "توثيق احتياجات العملاء ونقلها للفرق الداخلية"
+  ],
+  "requirements": [
+    "خبرة في نجاح العملاء أو إدارة حسابات مؤسسية",
+    "فهم للبرمجيات مفتوحة المصدر أو البنية التحتية للسحابة",
+    "مهارات تواصل وتفاوض قوية بالإنجليزية",
+    "قدرة على إدارة حسابات متعددة في نفس الوقت",
+    "استعداد للسفر من وقت لآخر لاجتماعات الفريق"
+  ],
+  "skills": [
+    "نجاح عملاء",
+    "إدارة حسابات",
+    "لينكس",
+    "سحابة",
+    "تواصل",
+    "تفاوض"
+  ],
+  "suits": "مناسبة لحد عنده خبرة في إدارة عملاء مؤسسيين وبيعرف يتكلم تقنياً عن لينكس والسحابة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "دعم",
+    "نجاح عملاء",
+    "مؤسسات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring an Enterprise Customer Success Manager to own a portfolio of large customers and work with them on adopting Ubuntu and Canonical's products and getting value from them. The company works fully remotely with teams in more than 75 countries, and the posting is home based worldwide. Pay is not stated.",
+  "responsibilitiesEn": [
+    "Manage relationships across a portfolio of enterprise customers and track their outcomes",
+    "Help customers adopt Canonical products and deepen their use",
+    "Follow renewals and expansion opportunities",
+    "Work with sales, support and engineering teams",
+    "Document customer needs and pass them to internal teams"
+  ],
+  "requirementsEn": [
+    "Customer success or enterprise account management experience",
+    "Understanding of open-source software or cloud infrastructure",
+    "Strong English communication and negotiation skills",
+    "Ability to manage several accounts at once",
+    "Willingness to travel occasionally for team meetings"
+  ],
+  "slug": "canonical-enterprise-customer-success-manager",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}
