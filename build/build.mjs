@@ -1363,6 +1363,10 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/countries/', 'Countries'], [null, name]])
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'}. ${esc(enNote)}</p>
   </div>
   <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+  ${(en.countriesBody && en.countriesBody[c.slug]) ? `<div class="section">
+    <div class="section-head"><div><div class="label">Before you apply</div><h2>Applying from ${esc(name)}</h2></div></div>
+    <div class="intro-body">${renderIntroBody(en.countriesBody[c.slug])}</div>
+  </div>` : ''}
   <div class="section">
     <div class="section-head"><div><div class="label">More</div><h2>Other countries</h2></div><a class="link-more" href="/en/countries/">All countries ${icon('arrow')}</a></div>
     <div class="country-grid">${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="country-card" href="/en/countries/${x.slug}/"><b>${esc(en.countries[x.slug] || x.name)}</b><span>${jobsForCountry(x.slug).length} open</span></a>`).join('')}</div>
@@ -1408,6 +1412,10 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/levels/', 'Levels'], [null, info.name]])}
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} at this level. The level is our estimate from the requirements stated in each ad. ${esc(enNote)}</p>
   </div>
   <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+  ${info.body && info.body.length ? `<div class="section">
+    <div class="section-head"><div><div class="label">Before you apply</div><h2>Applying at this level</h2></div></div>
+    <div class="intro-body">${renderIntroBody(info.body)}</div>
+  </div>` : ''}
 </div>`;
   return layout({
     lang: 'en', alt: url(`/levels/${l.slug}/`),

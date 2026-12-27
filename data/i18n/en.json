@@ -426,19 +426,75 @@
   "levels": {
     "none": {
       "name": "No experience",
-      "desc": "Roles that do not require previous experience"
+      "desc": "Roles that do not require previous experience",
+      "body": [
+        "The jobs on this page are the ones whose ads set no prior-experience requirement. That does not mean they are easy or that anyone gets them, but it does mean the company is willing to train you in the work itself and is looking at other signals: language, accuracy, reliability, and how quickly you learn.",
+        "Most roles at this level fall in support, data entry, AI training, teaching assistance and some sales work. Many are contracts or per-task rather than a monthly salary, so read the pay section before anything else.",
+        {
+          "h": "How to strengthen an application with no experience",
+          "items": [
+            "Pick one field and do not apply across ten of them in the same week.",
+            "Make a small work sample yourself: a page, a translation, a model rating, an organised sheet.",
+            "Put your English level on the CV, because it is the first thing measured.",
+            "Prepare a short answer to \"what is your experience?\" that says what you have learned and produced."
+          ]
+        },
+        "In the interview, ask about training: is there a paid training period, who runs it, and does someone review your work in the first month? Serious employers answer those clearly, and the ones that dodge are usually looking for cheap work with no commitment."
+      ]
     },
     "junior": {
       "name": "Junior",
-      "desc": "Roles for people with some experience or prior training"
+      "desc": "Roles for people with some experience or prior training",
+      "body": [
+        "This page is for roles asking for a little experience: a few months to two years, a previous internship, or a clear personal project. The difference from no-experience is that the company expects you to have worked on something real before, and if it was not paid work then it was a serious project.",
+        "It is the best level to enter at if you have finished training or built something yourself. Employers here look for someone who can work alone on defined tasks and still needs review, not someone who makes architectural decisions or manages people.",
+        {
+          "h": "What makes the difference",
+          "items": [
+            "One finished project rather than five unfinished ones, with a line about your role in it.",
+            "The ability to explain a decision you made, and which alternative you rejected and why.",
+            "A certificate or training relevant to the role, if you have one, in a line rather than a page.",
+            "Willingness to learn the tools the company works in, stated plainly."
+          ]
+        },
+        "Do not apply to a role asking for three years of experience hoping they might flex. The application closes at the first screening, and the time is better spent on a work sample or a small project that moves you up a level."
+      ]
     },
     "mid": {
       "name": "Mid level",
-      "desc": "Roles needing one to several years of hands-on work"
+      "desc": "Roles needing one to several years of hands-on work",
+      "body": [
+        "The mid level is the largest slice of the market: roles asking for one to five years of experience, expecting you to handle somewhat complex tasks without daily supervision. Here you are responsible for the quality of your work and for organising your own time inside a distributed team.",
+        "Companies at this level ask about specific situations: a project you handled under pressure, a decision you corrected after getting it wrong, or a disagreement with someone on the team. General answers about \"teamwork\" do not work, and a concrete example is what separates candidates.",
+        {
+          "h": "Before you apply",
+          "items": [
+            "Compare the ad's tasks with your experience line by line, and apply if you know about 70 percent of them.",
+            "Prepare two or three numbers about your results: time, cost, quality or growth.",
+            "Know the main tool in the role, and say plainly if you do not and will learn it.",
+            "Check the timezone requirement, because this level usually needs some overlap with the team."
+          ]
+        },
+        "Ask in the interview about progression: what is expected of you in the first 90 days, and who reviews your work? Roles with a clear answer to both give you room to grow, and the ones without an answer usually leave you where you are."
+      ]
     },
     "senior": {
       "name": "Senior",
-      "desc": "Roles leading teams or requiring long experience"
+      "desc": "Roles leading teams or requiring long experience",
+      "body": [
+        "Roles at this level ask for long experience and usually carry responsibility for leading: running a small team, owning a whole area, or making decisions that affect the product or the budget. The ad tends to be less detailed about tasks and more about the impact expected.",
+        "The actual work shifts from doing to directing: reviewing other people's work, making hard calls on incomplete information, and protecting the team from conflicting requests. That means more meetings, less time for direct execution, and many people find that shift uncomfortable if they did not expect it.",
+        {
+          "h": "What the interview measures",
+          "items": [
+            "A significant decision you made and its outcome, including the part that went wrong.",
+            "How you manage someone weaker than you, or someone stronger than you in their specialism.",
+            "Experience working with a team in another timezone, or building a team from scratch.",
+            "How clearly you describe what you expect from the role, especially when the title is \"lead\" with no management authority."
+          ]
+        },
+        "Ask directly about authority: do you manage a budget, do you run performance reviews, or is the responsibility there without the power? Many senior remote roles are \"a lead with no team under them\", and that is very different from what the ad implies."
+      ]
     }
   },
   "countries": {
@@ -1167,5 +1223,73 @@
         }
       ]
     }
+  },
+  "countriesBody": {
+    "egypt": [
+      "Every job on this site accepts applicants from Egypt, but \"remote\" does not mean any company in the world will hire you from Cairo. Most foreign ads name a country or a region, and the difference between an ad open worldwide and one restricted to the US is the difference between an application that arrives and one that is discarded. This section explains how to read the location line in any ad before you send a CV.",
+      {
+        "h": "Reading the location line in a foreign ad",
+        "items": [
+          "Remote - Egypt or Remote in Egypt: clear, apply.",
+          "Remote - EMEA or MENA: Egypt is usually inside the region, but if the ad does not name Egypt, ask before you send.",
+          "Remote - Worldwide or Anywhere: open, but check the timezone requirement and the payment method.",
+          "Remote - US only, EU only or a named country: do not apply, the screening will drop you."
+        ]
+      },
+      "What foreign employers ask an Egyptian applicant: your English level, since even Arabic-language roles correspond in English and the first interview is usually in English; how you receive money, because the company asks before the contract and you need an answer (a bank account or an international transfer service); and your timezone overlap, so state the hours you can work rather than leaving it to be assumed.",
+      {
+        "h": "Practical arrangements before a first remote job",
+        "items": [
+          "A bank account in your name, and an electronic way to receive money if the company pays by international transfer.",
+          "An English version of your CV, even when you are applying to an Arabic-language role.",
+          "An email in your real name, and real numbers in the CV: years of experience, projects, number of clients.",
+          "One file where you log applications and replies, so you know what you sent and when."
+        ]
+      },
+      "Mistakes that cost people the opportunity: applying to an ad restricted to the US or Europe, which is the most common one; an Arabic-only CV with no number in it that shows the size of the work you did; not stating the hours you can work, so the employer assumes you are unavailable; and asking about salary in the first message, or the opposite, accepting the first offer without reading the pay terms.",
+      "If you are starting out, begin with [the guide to starting with no experience](/en/guides/start-remote-work-from-egypt/), and read [how to spot a fake ad](/en/guides/spot-fake-remote-jobs/) before you send anyone your details."
+    ],
+    "saudi-arabia": [
+      "Saudi Arabia is the largest Gulf market for Arabic-language remote work, and a good share of the jobs here come from companies and institutions based in the Kingdom or serving it. Many of these ads are in Arabic and expect a native Arabic speaker, which is an advantage over the international platforms.",
+      "Two things decide most applications from outside the Kingdom: whether the role is open to applicants outside Saudi Arabia, and how you will be paid. Some ads say \"remote\" but require a Saudi residency or a local bank account, and that is not a role you can take from Cairo.",
+      {
+        "h": "Before you apply",
+        "items": [
+          "Check the ad for residency or local-account requirements; if it names them, it is not open to you.",
+          "Read the contract type: full time, fixed term, or per project.",
+          "Confirm the pay currency and the payment route, and whether the employer covers transfer fees.",
+          "Note the working week: Sunday to Thursday in many Saudi organisations, which affects your availability."
+        ]
+      },
+      "The demand is strongest in customer support, teaching and training, content and marketing, and AI training for Arabic. If the ad is in Arabic and asks for a Gulf dialect, be honest about the dialect you speak, because the interview will test it."
+    ],
+    "uae": [
+      "The UAE hosts a large number of regional headquarters and agencies that hire across the Middle East, and a good part of their work is in Arabic or bilingual. Remote roles advertised there are often open to the wider region, but not always.",
+      "The UAE working week is Monday to Friday in most private companies, and the ads are usually in English even when the work itself is in Arabic. Expect the interview to be in English and to include a written exercise.",
+      {
+        "h": "Before you apply",
+        "items": [
+          "Look for the phrase \"open to candidates across MENA\" or a named list of countries; if neither appears, ask.",
+          "Check whether the role requires a UAE visa or residency, which rules out applying from outside.",
+          "Read how the salary is stated: a monthly figure in AED, or a range, or nothing at all.",
+          "Ask about the timezone overlap if the team also sits in Europe or the US."
+        ]
+      },
+      "Roles advertised from the UAE often move quickly: a screening call, a task, and a decision within two weeks. Have your CV in English, a work sample ready, and your availability clear before you apply."
+    ],
+    "worldwide": [
+      "These are the listings whose ads are open to applicants anywhere, with no country named. That is the widest eligibility on the site, and also the most competitive, because you are applying against everyone else in the world.",
+      "Open worldwide does not mean no conditions. Many of these roles still expect overlap with a particular timezone, a payment route that works for you, and a contract you can sign as an individual in Egypt.",
+      {
+        "h": "What to check in a worldwide ad",
+        "items": [
+          "The timezone overlap required, and whether the hours are fixed or flexible.",
+          "The payment method, and whether the platform supports withdrawal to Egypt.",
+          "The contract type and who signs it: the company directly, or an employer-of-record service.",
+          "Whether the ad says \"worldwide\" but lists exceptions in the fine print."
+        ]
+      },
+      "When a worldwide role is genuinely open, the competition is on evidence: a work sample, a clear record of what you have done, and an application that answers the ad's requirements in order rather than a generic cover letter."
+    ]
   }
 }
