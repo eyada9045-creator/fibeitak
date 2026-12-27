@@ -1296,7 +1296,7 @@ function enCategoryPage(c) {
 ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.name]])}
 <div class="wrap">
   <div class="page-head">
-    <h1>Remote ${esc(info.name.toLowerCase())} jobs</h1>
+    <h1>Remote ${esc(info.name)} jobs</h1>
     <p>${esc(info.intro || info.desc || '')}</p>
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} in this category. ${esc(enNote)}</p>
   </div>
@@ -1309,7 +1309,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
   return layout({
     lang: 'en', alt: url(`/categories/${c.slug}/`),
     title: `Remote ${info.name} jobs | ${site.nameEn || site.name}`,
-    description: `${jobs.length} remote ${info.name.toLowerCase()} jobs open now, with English summaries and the original application link for each.`,
+    description: `${jobs.length} remote ${info.name} jobs open now, with English summaries and the original application link for each.`,
     canonical: url(`/en/categories/${c.slug}/`),
     content: body,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Remote ${info.name} jobs`, url: url(`/en/categories/${c.slug}/`), inLanguage: 'en' }],
