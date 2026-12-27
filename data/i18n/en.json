@@ -882,6 +882,53 @@
           ]
         }
       ]
+    },
+    "remote-contract-checklist": {
+      "title": "A remote work contract: what to check before you sign",
+      "description": "A practical checklist for a remote work contract: pay and payment timing, payment method, intellectual property, notice period, working hours, and the clauses to get in writing before signing.",
+      "intro": "Most remote work problems do not come from the work itself but from something agreed verbally that nobody wrote down. A contract is not a formality: it is the only place that protects you when a company pays late or a project changes. This page is a short checklist you can open next to any contract before signing.",
+      "sections": [
+        {
+          "h2": "Pay: the amount, the timing and the route",
+          "paragraphs": [
+            "The first clause you read is the pay, but the number alone is not enough. It must state the amount, the currency, the timing (weekly, monthly, on delivery), the payment route (bank transfer, wallet, transfer service), and who pays the fees.",
+            "If the contract says \"paid after client approval\" with no fixed period, ask: after exactly how long? An open clause like that becomes a problem after the first delivery."
+          ]
+        },
+        {
+          "h2": "Scope: what is in and what is out",
+          "paragraphs": [
+            "The contract has to describe the deliverable: what you will hand over, to what specification, and how many rounds of revision are included. Without that, \"small revisions\" turn into an extra month of unpaid work.",
+            "If the work is task-based, write the number of tasks or expected hours, and what happens if the work turns out bigger than the estimate."
+          ]
+        },
+        {
+          "h2": "Intellectual property and confidentiality",
+          "paragraphs": [
+            "In most freelance contracts ownership transfers to the client after payment is received, not before. Read that clause specifically: does it leave you the right to show the work in your portfolio? Does it stop you working with competitors after the contract, and for how many years?",
+            "A confidentiality agreement is normal in data, translation and development work, but it should be limited in scope and duration, not \"everything, forever\"."
+          ]
+        },
+        {
+          "h2": "Notice and termination",
+          "paragraphs": [
+            "Know how the contract ends from either side: the notice period (a week, a month), and what is paid for work done up to termination. A contract with no clear termination clause leaves you hanging, or ends abruptly with the last period unpaid."
+          ]
+        },
+        {
+          "h2": "Working hours and time zone",
+          "paragraphs": [
+            "Remote does not mean no schedule. The contract should state whether there are mandatory hours in a particular time zone, whether there are weekly meetings, and how quickly a reply is expected.",
+            "If the contract says full-time and the time zone is not written, ask before signing. The gap between Cairo and US time can make a role impractical to sustain."
+          ]
+        },
+        {
+          "h2": "Small things that matter",
+          "paragraphs": [
+            "Keep a signed PDF copy yourself, not only on the company's server. And record any agreement that changes after the contract in an email rather than a call: \"we agreed delivery on the 15th and an extra 200 dollars for the extension\" - one line protects you more than any conversation."
+          ]
+        }
+      ]
     }
   }
 }
