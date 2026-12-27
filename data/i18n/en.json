@@ -113,7 +113,13 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "rights": "All rights reserved",
-      "jobsUpdated": "Jobs last updated"
+      "jobsUpdated": "Jobs last updated",
+      "categories": "Categories",
+      "countries": "Countries",
+      "fresh": "Added this month",
+      "openJobs": "open jobs",
+      "updated": "Jobs last updated",
+      "cookieSettings": "Cookie settings"
     },
     "consent": {
       "title": "Cookies",

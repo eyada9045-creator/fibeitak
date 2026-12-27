@@ -255,8 +255,9 @@ const CHROME = {
     theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
     footer: {
       browse: 'Browse', info: 'Information',
-      allJobs: 'All jobs', fresh: 'Added this month',
-      about: 'About', trust: 'How we verify jobs', editorial: 'Editorial policy', contact: 'Contact',
+      allJobs: 'All jobs', categories: 'Categories', countries: 'Countries', fresh: 'Added this month',
+      guides: 'Remote work guides', about: 'About', trust: 'How we verify jobs', editorial: 'Editorial policy', contact: 'Contact',
+      privacy: 'Privacy policy', terms: 'Terms of use',
       rights: 'All rights reserved.', updated: 'Jobs last updated', openJobs: 'open jobs',
       cookieSettings: 'Cookie settings'
     },
@@ -348,7 +349,7 @@ ${ld}
       <button class="menu-toggle" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
     </div>
   </div>
-  <div class="mobile-nav" id="mobileNav">${navHtml}<a href="${lang === 'ar' ? '/contact/' : '/en/contact/'}">${t.contact}</a></div>
+  <div class="mobile-nav" id="mobileNav">${navHtml}${lang === 'ar' ? `<a href="/contact/">${t.contact}</a>` : ''}</div>
 </header>
 <main id="main">
 ${content}
