@@ -20,29 +20,30 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8200686",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف قائد تسويق منتجات يملك تحديد التموضع والرسائل لمنتج أو محفظة منتجات، ويقود إطلاقتها ويقيس أثرها في السوق. الوظيفة عن بعد لدول منطقة EMEA. الراتب مش مذكور.",
+  "summary": "Canonical بتوظف قائد تسويق منتجات يملك التموضع والرسائل والتسلسل السردي لمنطقة منتجات كاملة، من فرضية السوق لحد المواد اللي بيشتغل عليها فريق المبيعات والحملات، ويقود الإطلاق من أوله لآخره مع تقسيم المستويات والجدول الزمني وتقرير ما بعد الإطلاق. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
   "responsibilities": [
-    "امتلاك التموضع والرسائل لمنتج أو محفظة منتجات",
-    "قيادة إطلاق المنتجات وقياس أثرها",
-    "العمل مع فرق المنتج والمبيعات",
-    "بناء مواد تسويقية ومحتوى للسوق",
-    "تحليل المنافسين والسوق"
+    "امتلاك التموضع والرسائل والتسلسل السردي لمنطقة منتجات والحفاظ على اتساقها من الموقع لحد عرض المبيعات",
+    "قيادة إطلاق المنتجات من أوله لآخره: تقسيم المستويات والجدول الزمني والخطة المشتركة والمواد وتقرير ما بعد الإطلاق",
+    "بناء وتحسين تحليل المنافسين",
+    "تجهيز المواد اللي بتشتغل عليها فرق المبيعات والحملات",
+    "استخدام البيانات لاختبار الرسائل وقرارات التموضع"
   ],
   "requirements": [
+    "إتقان قوي للإنجليزية كتابةً ومحادثة",
+    "سجل أكاديمي قوي من الثانوية والجامعة",
     "خبرة مثبتة في تسويق منتجات B2B أو SaaS أو مفتوح المصدر",
     "سجل في امتلاك التموضع والرسائل مش تنفيذ خطط الآخرين",
-    "إتقان الإنجليزية كتابةً ومحادثة",
-    "قدرة على قيادة إطلاق منتجات",
-    "فهم للسوق التقني"
+    "أدلة على إطلاقات قادها وغيّرت نتيجة عمل زي التبني أو خط المبيعات أو معدل الفوز",
+    "فضول تقني يخليه يتحاور مع مديري المنتج والمهندسين"
   ],
   "skills": [
     "تسويق منتجات",
-    "تموضع",
+    "تموضع ورسائل",
     "إطلاق منتجات",
-    "B2B",
-    "محتوى"
+    "تحليل منافسين",
+    "B2B"
   ],
-  "suits": "مناسبة لحد عنده خبرة في تسويق منتجات تقنية وبيحب يملك القرار مش ينفذه بس. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "suits": "مناسبة لقائد تسويق منتجات عنده سجل حقيقي في الإطلاقات والتموضع، مش مجرد تنفيذ. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
   "tags": [
     "تسويق",
     "منتجات",
@@ -51,20 +52,21 @@
     "EMEA"
   ],
   "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
-  "summaryEn": "Canonical is hiring a product marketing lead to own positioning and messaging for a product or portfolio, lead launches and measure their market impact. The posting is home based in EMEA. Pay is not stated.",
+  "summaryEn": "Canonical is hiring a product marketing lead to own positioning, messaging and narrative hierarchy for a product area, from market thesis to the assets sales and campaigns run on, and to lead launches end to end with tiering, timeline, cross-functional plan and post-launch reporting. Home based in EMEA; pay is not stated.",
   "responsibilitiesEn": [
-    "Own positioning and messaging for a product or portfolio",
-    "Lead product launches and measure their impact",
-    "Work with product and sales teams",
-    "Build market-facing content",
-    "Analyse competitors and the market"
+    "Own positioning, messaging and narrative hierarchy for a product area and keep them consistent from the website to the sales deck",
+    "Lead product launches end to end with tiering, timeline, plan, assets and post-launch reporting",
+    "Build and maintain competitive intelligence",
+    "Produce the assets sales and campaigns run on",
+    "Use data to test messaging and positioning decisions"
   ],
   "requirementsEn": [
+    "Strong written and verbal English",
+    "An exceptional academic record",
     "Proven product marketing experience in B2B software, SaaS or open source",
     "A record of owning positioning rather than executing someone else's",
-    "Fluent written and spoken English",
-    "Ability to lead launches",
-    "Understanding of technical markets"
+    "Evidence of launches that changed adoption, pipeline or win rate",
+    "Technical curiosity to hold your own with product managers and engineers"
   ],
   "slug": "canonical-product-marketing-lead",
   "status": "open",

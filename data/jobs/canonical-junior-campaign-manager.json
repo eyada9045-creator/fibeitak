@@ -27,29 +27,31 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6492597",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف مدير حملات مبتدئ يساند فريق التسويق في إعداد ومتابعة الحملات المدفوعة ومراقبة الأداء والميزانيات، ويشتغل على الأتمتة والذكاء الاصطناعي لتحسين النتائج. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مدير حملات مبتدئ يساند فريق التسويق في إعداد ومتابعة الحملات المدفوعة على Google وLinkedIn وMeta، ويراقب الأداء والميزانيات، ويستخدم اختبارات A/B والقرارات المبنية على البيانات، ويطور أدوات الإعلان الداخلية للشركة. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
   "responsibilities": [
-    "إعداد ومتابعة الحملات المدفوعة مع فريق التسويق",
-    "مراقبة أداء الإعلانات والميزانيات",
-    "استخدام الأتمتة والذكاء الاصطناعي لتحسين الأداء",
-    "تطوير أدوات الإعلان المستخدمة في الشركة",
-    "تحليل النتائج وإعداد التقارير"
+    "إعداد ومتابعة الحملات المدفوعة مع أعضاء فريق التسويق",
+    "مراقبة أداء الإعلانات والميزانيات على مستوى الفريق",
+    "استخدام الأتمتة والذكاء الاصطناعي لتحسين أداء الإعلانات",
+    "تطوير أدوات الإعلان المستخدمة في الشركة لمستوى متقدم",
+    "تشغيل حملات توليد عملاء محتملين واختبارات A/B وتحليل نتائجها"
   ],
   "requirements": [
-    "معرفة بمنصات الإعلان زي Google وLinkedIn وMeta",
+    "معرفة بمنصات الإعلان: Google وLinkedIn وMeta",
     "معرفة بأدوات تتبع الحملات والتحليلات",
-    "مهارات تحليلية جيدة",
-    "إتقان الإنجليزية",
-    "درجة جامعية"
+    "خبرة في تشغيل حملات توليد عملاء محتملين ناجحة",
+    "خبرة في اختبارات A/B والقرار المبني على البيانات",
+    "مهارات تواصل قوية وقدرة على ترتيب الأولويات",
+    "عقلية نمو وعدم الخوف من التجربة"
   ],
   "skills": [
-    "إعلانات مدفوعة",
     "Google Ads",
+    "LinkedIn Ads",
+    "Meta Ads",
     "تحليلات",
-    "ميزانيات",
-    "أتمتة"
+    "اختبار A/B",
+    "توليد عملاء"
   ],
-  "suits": "مناسبة لحد مبتدئ في التسويق الرقمي عنده معرفة بمنصات الإعلان. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "suits": "مناسبة لحد مبتدئ في التسويق الرقمي عنده معرفة عملية بمنصات الإعلان والتحليلات. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
   "tags": [
     "تسويق",
     "إعلانات",
@@ -58,19 +60,20 @@
     "EMEA"
   ],
   "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
-  "summaryEn": "Canonical is hiring a junior campaign manager to support paid campaign setup and monitoring, watch performance and budgets, and use automation and AI to improve results. Home based in EMEA. Pay is not stated.",
+  "summaryEn": "Canonical is hiring a junior campaign manager to support paid campaigns on Google, LinkedIn and Meta, monitor performance and budgets, run A/B tests and data-driven decisions, and develop the company adtech stack. Home based in EMEA; pay is not stated.",
   "responsibilitiesEn": [
-    "Set up and monitor paid campaigns with the marketing team",
-    "Monitor ad performance and budgets",
-    "Use automation and AI to improve performance",
-    "Develop the adtech stack",
-    "Analyse results and report"
+    "Support marketing colleagues in setting up and monitoring paid campaigns",
+    "Monitor paid ads performance and budgets across the team",
+    "Use automation and AI to improve paid ads performance",
+    "Develop Canonical's adtech stack",
+    "Run lead generation campaigns and A/B tests and analyse results"
   ],
   "requirementsEn": [
     "Familiarity with Google, LinkedIn and Meta ad platforms",
-    "Familiarity with campaign tracking and analytics",
-    "Good analytical skills",
-    "Fluent English",
-    "A degree"
+    "Familiarity with campaign tracking and analytics tools",
+    "Experience running successful lead generation campaigns",
+    "Experience with A/B testing and data-driven decisions",
+    "Strong interpersonal skills and prioritisation",
+    "A growth mindset"
   ]
 }

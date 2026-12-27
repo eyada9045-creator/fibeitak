@@ -20,29 +20,29 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7528950",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف باحث تصميم أول يجمع رؤى المستخدمين ويعرضها بوضوح على فرق المنتج والهندسة، ويبني بنية تحتية للبحث تخلي المنهجيات قابلة للتكرار. الوظيفة عن بعد لدول منطقة EMEA، والراتب مش مذكور في الإعلان.",
+  "summary": "Canonical بتوظف باحث تصميم أول يجري بحث مستخدم كمي ونوعي (مقابلات واختبارات قابلية استخدام وA/B واستبيانات وتحليل بيانات)، ويعرض النتائج على فرق المنتج والهندسة بوضوح، ويملك بنية تحتية للبحث تخلي المنهجيات قابلة للتكرار. الوظيفة عن بعد لدول EMEA، والراتب مش مذكور.",
   "responsibilities": [
-    "إجراء بحث المستخدم وتطوير رؤى بصيغ مختلفة",
-    "عرض النتائج بوضوح ودعم الفرق بتقارير ووثائق مناسبة",
-    "دمج بحث المستخدم في مسارات اتخاذ القرار",
-    "بناء بنية تحتية للبحث والمنهجيات وتوسيعها",
-    "نشر ثقافة التعلم والتدريب على المنهجيات"
+    "إجراء بحث المستخدم وتطوير رؤى بصيغ مختلفة وتقديم احتياجات المستخدم عبر مجالات المنتج",
+    "عرض النتائج بإيجاز ومهارة ودعم الفرق بعروض بحث ووثائق مناسبة",
+    "دمج بحث المستخدم في مسارات اتخاذ القرار مع فرق العمليات والمنتج والهندسة",
+    "امتلاك بنية تحتية للبحث وجعل المنهجيات الأساسية متاحة وقابلة للتكرار",
+    "المساهمة في تطوير «علوم المستخدم» عبر التدريب والموارد"
   ],
   "requirements": [
-    "خبرة في بحث المستخدم أو علوم المستخدم بمستوى Senior",
-    "إجادة مناهج البحث الكمية والنوعية",
-    "قدرة على عرض النتائج لفرق مختلفة",
-    "إتقان الإنجليزية",
-    "خبرة في بناء عمليات بحث أو Research Ops"
+    "سجل أكاديمي قوي من الثانوية والجامعة",
+    "درجة في التصميم أو تفاعل الإنسان والحاسوب أو الهندسة أو مجال قريب، أو مسار بديل مقنع",
+    "خبرة عميقة في البحث النوعي والكمي: مقابلات المستخدم واختبارات قابلية الاستخدام واختبارات A/B والاستبيانات وتحليل البيانات، مع تميّز في أحد الجانبين",
+    "فضول تقني واهتمام بثقافة المصادر المفتوحة"
   ],
   "skills": [
     "بحث المستخدم",
     "مناهج نوعية",
     "مناهج كمية",
+    "اختبار A/B",
     "Research Ops",
-    "توثيق"
+    "تحليل بيانات"
   ],
-  "suits": "مناسبة لباحث تجربة مستخدم عنده خبرة في المناهج المختلفة وبيحب بناء الأنظمة مش الدراسات الفردية بس. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "suits": "مناسبة لباحث عنده خبرة عميقة في المناهج الكمية أو النوعية وبيحب بناء أنظمة البحث مش الدراسات الفردية بس. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
   "tags": [
     "تصميم",
     "بحث مستخدم",
@@ -50,20 +50,19 @@
     "EMEA"
   ],
   "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
-  "summaryEn": "Canonical is hiring a senior design researcher to develop user insights and share them clearly with product and engineering teams, and to own research operations infrastructure that makes methodologies repeatable. The posting is home based in EMEA. Pay is not stated.",
+  "summaryEn": "Canonical is hiring a senior design researcher to run qualitative and quantitative research (interviews, usability testing, A/B tests, surveys, data analysis), present findings clearly to product and engineering teams, and own research operations infrastructure. Home based in EMEA; pay is not stated.",
   "responsibilitiesEn": [
-    "Conduct user research and develop insights in different formats",
-    "Present findings clearly and support teams with documentation",
-    "Integrate user research into decision-making flows",
-    "Own research ops infrastructure and scale methodologies",
-    "Promote a learning culture through training and resources"
+    "Conduct user research and champion user needs across product areas",
+    "Share findings concisely with well-matched presentations and documentation",
+    "Integrate user research into decision-making flows with process, product and engineering teams",
+    "Own research ops infrastructure and make core methodologies repeatable",
+    "Contribute to the definition of User Science through training and resources"
   ],
   "requirementsEn": [
-    "Senior-level user research experience",
-    "Command of qualitative and quantitative methods",
-    "Ability to present findings to different teams",
-    "Fluent English",
-    "Experience building research operations"
+    "An exceptional academic record",
+    "A degree in design, human-computer interaction, engineering or similar, or a compelling alternative path",
+    "Deep expertise in qualitative and quantitative methods: interviews, usability testing, A/B testing, surveys and data analysis, with depth in one",
+    "Technical curiosity and interest in open source"
   ],
   "slug": "canonical-senior-design-researcher-user-science",
   "status": "open",

@@ -6,8 +6,8 @@
   "companyUrl": "https://volgapartners.com",
   "category": "ai-training",
   "employmentType": "CONTRACTOR",
-  "typeAr": "عمل حر بنظام الطلب",
-  "locationAr": "مصر — عن بعد",
+  "typeAr": "عقد مستقل بالساعة (On-demand)",
+  "locationAr": "مصر والمغرب والجزائر وتونس — عن بعد",
   "countries": [
     "Egypt",
     "Morocco",
@@ -20,23 +20,36 @@
   "applyUrl": "https://apply.workable.com/j/DD971F99A6",
   "sourceName": "Volga Partners on Workable",
   "sourceUrl": "https://apply.workable.com/volga-partners",
-  "verifiedOn": "2026-12-12",
-  "summary": "عمل مستقل بنظام الطلب لمشاريع بيانات لغوية: نسخ صوتي عالي الدقة، تدقيق نتائج التعرف على الكلام، وسم بيانات، وتقييم مخرجات النماذج اللغوية بالعربية. الشركة أمريكية وتعمل مع عملاء تقنيين كبار، والإعلان منشور لعدة دول عربية منها مصر.",
+  "verifiedOn": "2026-12-27",
+  "summary": [
+    "Volga Partners — شركة أمريكية بتشتغل على حلول ذكاء اصطناعي وتعلم آلة لعملاء تقنيين عالميين — بتوظف متعاقدين مستقلين في مشروع بيانات لغوية بيغطي 26 لغة: نسخ صوتي عالي الدقة وتدقيق نتائج التعرف على الكلام، ووسم بيانات لغوي، وتقييم مخرجات النماذج اللغوية بالعربية. الإعلان منشور لمصر والمغرب والجزائر وتونس، والأجر المعلن 4 – 6 دولار في الساعة للعربية."
+  ],
   "responsibilities": [
-    "نسخ صوتي وتدقيق نتائج التعرف على الكلام.",
-    "وسم بيانات لغوية وتصنيفها وفق إرشادات المشروع.",
-    "تقييم ردود النماذج للطبيعية والدقة والملاءمة الثقافية.",
-    "الحفاظ على مستوى جودة ثابت على مدى المشروع."
+    [
+      "نسخ صوتي متعدد اللغات بدقة عالية وتدقيق نتائج التعرف على الكلام",
+      "تنفيذ مهام وسم بيانات وتصنيف لغوي وفق إرشادات المشروع",
+      "تقييم وتصنيف مخرجات النماذج اللغوية للطبيعية والدقة والملاءمة الثقافية بلغتك الأم",
+      "الحفاظ على مستوى جودة ثابت عبر مشاريع طويلة",
+      "الالتزام بفترات عمل في بيئة هادئة ومن غير مشتتات",
+      "العمل من أجهزة تصدرها الشركة"
+    ]
   ],
   "requirements": [
-    "العربية لغة أم وإنجليزية قوية لقراءة الإرشادات.",
-    "دقة في التفاصيل.",
-    "مرونة في استقبال المهام حسب الطلب."
+    [
+      "متحدث أصلي بواحدة من اللغات الـ26 في المشروع",
+      "فهم قوي للإنجليزية لقراءة إرشادات المشروع والتواصل مع العميل",
+      "خبرة مهنية 4 سنين على الأقل في مجال قريب (لغويات أو وسم بيانات ذكاء اصطناعي أو ترجمة أو نسخ أو تعريب)",
+      "خبرة سابقة عملية في وسم بيانات أو مشاريع بيانات تدريب ذكاء اصطناعي",
+      "بيئة عمل هادئة أثناء فترات المهام",
+      "استعداد لاجتياز اختبارين مرتبطين بالدور بعد الفرز"
+    ]
   ],
   "niceToHave": [
     "خبرة في النسخ الصوتي أو التعليق التوضيحي."
   ],
-  "suits": "مناسبة لمن يريد دخلاً إضافياً بمهام تأتي على دفعات ويستطيع تنظيم وقته. الدخل متغير بحسب حجم المهام، فلا تعتمد عليها كراتب ثابت.",
+  "suits": [
+    "مناسبة لحد عنده خبرة 4 سنين على الأقل في اللغويات أو الوسم أو النسخ، وبيشتغل بالساعة على مهام متغيرة كدخل إضافي. الإعلان معلن لمصر والمغرب والجزائر وتونس، والأجر 4 – 6 دولار في الساعة للعربية."
+  ],
   "tags": [
     "مصر",
     "عمل حر",
@@ -46,18 +59,44 @@
   "levelText": "الإعلان بيطلب 4 سنوات خبرة عملية على الأقل",
   "featured": false,
   "skills": [
-    "نسخ صوتي",
-    "وسم بيانات",
-    "تقييم ردود النماذج",
-    "دقة لغوية"
+    [
+      "نسخ صوتي",
+      "تدقيق ASR",
+      "وسم بيانات",
+      "تقييم نماذج لغوية",
+      "عربية",
+      "إنجليزية"
+    ]
   ],
   "benefits": [],
-  "salary": null,
+  "salary": {
+    "text": "4 – 6 دولار في الساعة للعربية، بحسب مستوى الخبرة وصعوبة المهمة (L1–L2) واللغة",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 4,
+    "max": 6
+  },
   "status": "open",
   "addedOn": "2026-12-12",
-  "lastReviewed": "2026-12-12",
+  "lastReviewed": "2026-12-27",
   "companySlug": null,
   "scope": "countries",
-  "eligibilityNote": "الإعلان بيقبل متعاقدين من خارج أمريكا (نموذج W-8BEN) وما بيحددش دولة إقامة.",
-  "summaryEn": "Freelance, on-demand work on linguistic data projects: high-accuracy transcription, review of speech-recognition output, data annotation, and evaluation of Arabic language-model output. The company is US-based and works with large technology clients, and the ad is open to several Arab countries including Egypt."
+  "eligibilityNote": "الإعلان منشور لأربع دول صراحةً: مصر والمغرب والجزائر وتونس، والعمل عن بعد بعقد مستقل بالساعة.",
+  "summaryEn": "Volga Partners, a US company working on AI and machine learning for global technology clients, is hiring independent contractors for a language data project covering 26 languages: high-accuracy transcription and speech recognition auditing, linguistic data annotation, and evaluating LLM output in Arabic. The ad is posted for Egypt, Morocco, Algeria and Tunisia, and states USD 4-6 per hour for Arabic.",
+  "responsibilitiesEn": [
+    "Perform high-accuracy transcription and speech recognition auditing",
+    "Execute structured AI data annotation and linguistic tagging",
+    "Evaluate and grade LLM outputs for naturalness, accuracy and cultural nuance in your native language",
+    "Maintain consistent quality across long-term workflows",
+    "Work in a quiet, distraction-free environment during active task blocks",
+    "Work from company-issued devices"
+  ],
+  "requirementsEn": [
+    "A primary-language speaker of one of the 26 target languages",
+    "Strong English comprehension for guidelines and client communication",
+    "At least 4 years of relevant professional experience in linguistics, annotation, translation, transcription or localisation",
+    "Prior hands-on experience in AI data annotation or AI training data projects",
+    "A quiet working environment during task blocks",
+    "Willingness to complete two role-related assessments after shortlisting"
+  ]
 }

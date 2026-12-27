@@ -27,29 +27,31 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6103331",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف حديث تخرج في فريق نجاح العملاء، يرد على تذاكر الدعم ويجهز مواد مساعدة ويساند تأهيل العملاء الجدد ويتابع الحملات الرقمية. الوظيفة مكتوبة «من المنزل — أي مكان في العالم»، والراتب مش مذكور في الإعلان.",
+  "summary": "Canonical بتوظف حديث تخرج في فريق نجاح العملاء: بيرد على تذاكر العملاء ويحلها، ويجهز مواد الأسئلة الشائعة والتأهيل، ويأهّل العملاء الجدد على منتجات زي Ubuntu Pro وMAAS وLandscape وOpenStack وCeph وKubernetes وتطبيقات البيانات. الوظيفة «من المنزل — أي مكان في العالم»، والراتب مش مذكور لأن الشركة بتحدده حسب الدولة والخبرة.",
   "responsibilities": [
     "الرد على تذاكر العملاء وإيجاد حلول لمشاكلهم",
-    "إثراء التوثيق بمواد حل المشاكل والأسئلة الشائعة",
-    "تنفيذ حملات رقمية تستهدف مجموعات عملاء",
+    "إثراء التوثيق بمواد حل المشاكل والأسئلة الشائعة ومواد التأهيل",
+    "تنفيذ حملات رقمية تستهدف مجموعات عملاء متعددة",
     "تحديد العملاء الجدد ذوي الإمكانية العالية أو الخطورة العالية",
-    "مساندة تأهيل العملاء الجدد"
+    "تأهيل العملاء الجدد وتعريفهم بمنتجات Ubuntu Pro وMAAS وLandscape وOpenStack وCeph وKubernetes"
   ],
   "requirements": [
-    "حديث تخرج بدرجة جامعية",
-    "مهارات تواصل قوية بالإنجليزية",
-    "قدرة تحليلية على فهم مشاكل العملاء",
-    "اهتمام بالتقنية والبرمجيات مفتوحة المصدر",
-    "تنظيم ومتابعة"
+    "خبرة في التعامل المباشر مع العملاء",
+    "شغف حقيقي بالتقنية والبنية التحتية وUbuntu تحديداً",
+    "مهارات عرض قوية",
+    "تنظيم قوي والقدرة على بناء التوثيق وتحديثه",
+    "العمل مع كل الأقسام الداخلية",
+    "يفضل إتقان لغات إضافية لأن فريق نجاح العملاء بيقدّر تعدد اللغات"
   ],
   "skills": [
     "نجاح عملاء",
-    "دعم",
+    "دعم تقني",
+    "Ubuntu",
+    "Kubernetes",
     "توثيق",
-    "حملات رقمية",
-    "إنجليزية"
+    "عرض تقديمي"
   ],
-  "suits": "مناسبة لحديث تخرج عنده تواصل قوي بالإنجليزية وبيحب التقنية، من غير أي خبرة سابقة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "suits": "مناسبة لحديث تخرج عنده تعامل مع عملاء وشغف بالتقنية، وممكن يكون اللغات الإضافية ميزة له. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
   "tags": [
     "دعم",
     "نجاح عملاء",
@@ -58,19 +60,20 @@
     "عالمي"
   ],
   "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
-  "summaryEn": "Canonical is hiring a recent graduate into customer success to handle support tickets, enrich documentation, run digital campaigns and onboard new customers. Home based worldwide. Pay is not stated.",
+  "summaryEn": "Canonical is hiring a recent graduate into customer success: solving customer tickets, enriching Q&A and onboarding material, and onboarding new customers onto products such as Ubuntu Pro, MAAS, Landscape, OpenStack, Ceph, Kubernetes and data applications. Home based worldwide; pay is not stated because Canonical sets it by location and experience.",
   "responsibilitiesEn": [
     "Solve customer tickets",
-    "Enrich documentation with Q&A and onboarding material",
-    "Run digital campaigns across customer groups",
+    "Enrich documentation with problem-solving material, Q&A and onboarding guides",
+    "Run digital campaigns across groups of customers",
     "Spot high-potential and high-risk customers",
-    "Help onboard new customers"
+    "Onboard new customers onto Ubuntu Pro, MAAS, Landscape, OpenStack, Ceph and Kubernetes"
   ],
   "requirementsEn": [
-    "A recent graduate with a degree",
-    "Strong English communication",
-    "Analytical approach to customer problems",
-    "Interest in technology and open source",
-    "Good organisation"
+    "Customer-facing experience",
+    "Genuine passion for technology, infrastructure and Ubuntu",
+    "Strong presentation skills",
+    "Strong organisation and the ability to build and keep documentation current",
+    "Ability to work with every internal department",
+    "Additional languages are valued by the team"
   ]
 }
