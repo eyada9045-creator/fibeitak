@@ -11,6 +11,12 @@ import { validateJobs } from './lib/schema.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
+const LOGOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/logos.json'), 'utf8')); } catch { return {}; } })();
+function companyMark(name) {
+  const l = LOGOS[name];
+  if (l) return `<span class="logo logo-img ${l.tone}" aria-hidden="true"><img src="${l.src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`;
+  return `<span class="logo" data-tone="${tone(name)}" aria-hidden="true">${esc(initial(name))}</span>`;
+}
 const ASSET_V = (() => {
   const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
   return `${h('assets/styles.css')}-${h('assets/app.js')}`;
@@ -406,7 +412,7 @@ function jobCard(j) {
   return `<article class="job-card">
   <div class="job-card-top">
     <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
-    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+    ${companyMark(j.company)}
   </div>
   <div class="job-card-sub">
     <span class="company">${esc(j.company)}</span>
@@ -708,7 +714,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
   ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
   <div class="job-head">
     <div class="job-co">
-      <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${initial(j.company)}</span>
+      ${companyMark(j.company)}
       <span class="job-co-name">${esc(j.company)}</span>
       ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
     </div>
@@ -750,7 +756,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       </ol>
       <h2>عن الشركة</h2>
       <div class="company-box">
-        <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+        ${companyMark(j.company)}
         <div>
           <b>${esc(j.company)}</b>
           <p>${esc(co.about || '')}</p>
@@ -1100,7 +1106,7 @@ function enJobCard(j) {
   return `<article class="job-card">
   <div class="job-card-top">
     <h3><a href="${j.summaryEn ? `/en/jobs/${j.slug}/` : `/jobs/${j.slug}/`}">${esc(enTitle(j))}</a></h3>
-    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+    ${companyMark(j.company)}
   </div>
   <div class="job-card-sub">
     <span class="company">${esc(j.company)}</span>
@@ -1492,7 +1498,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
 <div class="wrap">
 <div class="job-head">
   <div class="job-co">
-    <span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span>
+    ${companyMark(j.company)}
     <span class="job-co-name">${esc(j.company)}</span>
     ${isFeatured(j) ? '<span class="chip chip-featured">Featured</span>' : ''}
   </div>
@@ -1525,7 +1531,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
       <li>Read the pay terms and the contract type in the ad before you apply, especially for contract or hourly roles.</li>
       <li>If the link is dead or the ad has closed, write to <a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> and we will review it and remove the listing.</li>
     </ol>
-    ${j.companyUrl ? `<h2>About ${esc(j.company)}</h2><div class="company-box"><span class="logo" data-tone="${tone(j.company)}" aria-hidden="true">${esc(initial(j.company))}</span><div><b>${esc(j.company)}</b><p><a href="${esc(j.companyUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">Company website ${icon('external')}</a></p></div></div>` : ''}
+    ${j.companyUrl ? `<h2>About ${esc(j.company)}</h2><div class="company-box">${companyMark(j.company)}<div><b>${esc(j.company)}</b><p><a href="${esc(j.companyUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">Company website ${icon('external')}</a></p></div></div>` : ''}
   </div>
   <aside class="side">
     ${isClosed ? `<div class="apply-card"><p class="closed-note">This listing has closed.</p><a class="btn btn-ghost btn-block" href="/en/jobs/">Open jobs</a></div>`
