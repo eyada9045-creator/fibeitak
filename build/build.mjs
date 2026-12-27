@@ -1311,6 +1311,10 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} in this category. ${esc(enNote)}</p>
   </div>
   <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
+  ${info.body && info.body.length ? `<div class="section">
+    <div class="section-head"><div><div class="label">Before you apply</div><h2>About remote ${esc(info.name)} work</h2></div></div>
+    <div class="intro-body">${renderIntroBody(info.body)}</div>
+  </div>` : ''}
   <div class="section">
     <div class="section-head"><div><div class="label">More</div><h2>Other categories</h2></div><a class="link-more" href="/en/categories/">All categories ${icon('arrow')}</a></div>
     <div class="cat-grid">${categories.filter((x) => x.slug !== c.slug && countIn(x.slug) > 0).slice(0, 8).map((x) => `<a class="cat-card" href="/en/categories/${x.slug}/"><span class="cat-icon">${icon(x.icon)}</span><b>${esc(enCat(x.slug).name)}</b><span>${countIn(x.slug)} open</span></a>`).join('')}</div>

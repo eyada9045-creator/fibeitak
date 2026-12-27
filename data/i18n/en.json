@@ -198,57 +198,229 @@
     "development": {
       "name": "Software development",
       "desc": "Web and app development, engineering roles",
-      "intro": "Remote development work is the largest category on most job boards and the most competitive. What decides it is real projects you can explain, not the number of certificates. The roles here are front-end, back-end, mobile and systems engineering at companies that hire across borders."
+      "intro": "Remote development work is the largest category on most job boards and the most competitive. What decides it is real projects you can explain, not the number of certificates. The roles here are front-end, back-end, mobile and systems engineering at companies that hire across borders.",
+      "body": [
+        "This section covers the jobs whose core is writing code: front ends in JavaScript or React, back ends in Python, Node or PHP, mobile apps, plus systems, testing and DevOps work. Most of the ads come from product companies and software agencies running teams across several countries, which is what makes the role genuinely remote rather than a temporary arrangement.",
+        "The day itself is not eight hours of coding. You join a short team meeting, pick a task off a board, open a pull request, and review someone else's code. That is why employers ask about your written communication as much as your language skills: working with a team in another timezone means writing enough context for people to act on, instead of waiting for an instant reply.",
+        {
+          "h": "Signs the ad is right for you",
+          "items": [
+            "The link goes to a real job ad on the employer's careers page, not a data-collection form.",
+            "The ad states the timezone or the hours of overlap the team needs.",
+            "The contract type is written down: full time, fixed term, or hourly freelance.",
+            "The salary or its range is stated, or the ad says plainly that it is not disclosed."
+          ]
+        },
+        "Before you apply, put code on a GitHub account you can talk through, with two lines per project: the problem and what you did about it. Roles that name a specific technology will ask about it in the first interview, so do not list a stack on your CV that you cannot discuss. And if the ad requires residence or a work permit in a particular country, that is not remote work in the sense this site uses, and we leave it out."
+      ]
     },
     "design": {
       "name": "Design and graphics",
       "desc": "Product design, visual identity, visual content",
-      "intro": "Design roles here cover product and interface design, brand and visual identity, and visual content for marketing. Employers usually ask for a portfolio with a short explanation of the problem behind each piece, and for remote designers that written explanation matters as much as the work itself."
+      "intro": "Design roles here cover product and interface design, brand and visual identity, and visual content for marketing. Employers usually ask for a portfolio with a short explanation of the problem behind each piece, and for remote designers that written explanation matters as much as the work itself.",
+      "body": [
+        "Design here covers more than one job: product and UX design, brand identity, social media content design, and light motion work. They differ a lot in the actual work, because a product designer is judged on decisions and reasoning while a content designer is judged on delivery speed and consistency.",
+        "The real work involves a lot of revision: you deliver a version, comments come back, you change it, and you document your decisions in a file or a design system. Companies that run remote well expect clear deliverables and organised file names, and that is part of the assessment, not a detail.",
+        {
+          "h": "What employers look at",
+          "items": [
+            "A portfolio link that opens without a sign-up, with three to six projects rather than twenty.",
+            "Two lines per project on your role: what exactly did you design inside the team?",
+            "A full free design task before any contract is not a normal requirement.",
+            "The ad says whether the work is product, brand or content, rather than a generic \"designer\"."
+          ]
+        },
+        "Be careful with design tests. A short timed exercise with clear tasks is normal. A complete project for free before any agreement is unpaid work. If an ad asks you to design a whole page or campaign as a condition of applying, ask about the time limit and who owns the work before you start."
+      ]
     },
     "marketing": {
       "name": "Digital marketing",
       "desc": "Marketing, content, ads and social media",
-      "intro": "Digital marketing remote roles span performance and paid channels, content and SEO, social media and lifecycle email. Ads in this category usually name the channels and the tools, so read which stack the team actually runs before you apply."
+      "intro": "Digital marketing remote roles span performance and paid channels, content and SEO, social media and lifecycle email. Ads in this category usually name the channels and the tools, so read which stack the team actually runs before you apply.",
+      "body": [
+        "Digital marketing here covers performance marketing and paid campaigns, social media management, marketing copy, email and funnels, and search optimisation. What they share is that the work is judged on a result, which changes the shape of the interview completely.",
+        "In a remote marketing role you deal with numbers every week: cost per acquisition, conversion rate, the growth of a list or an account. Employers expect a report or a dashboard, so if your experience comes from your own project, show the numbers as they are and do not inflate them.",
+        {
+          "h": "Before you apply",
+          "items": [
+            "Prepare one complete case: the problem, what you did, the number before and after.",
+            "Check who owns the ad account in the ad: you or the company?",
+            "Know whether the pay is a fixed salary, commission only, or both, and at what percentage.",
+            "If the role includes running a budget, ask what its limit is before the interview."
+          ]
+        },
+        "The biggest risk in this field is ads that mix marketing with commission-only sales, or that ask you to spend your own money on ads and get reimbursed later. A normal job gives you access to the company's account and a defined budget, and never asks you to pay anything in order to work."
+      ]
     },
     "support": {
       "name": "Customer support",
       "desc": "Customer support, technical support, order follow-up",
-      "intro": "Customer and technical support is one of the steadiest routes into remote work for Arabic speakers, because companies serving Arab customers need people who speak the language natively. Shifts, time zones and the tools used are the details worth checking in each ad."
+      "intro": "Customer and technical support is one of the steadiest routes into remote work for Arabic speakers, because companies serving Arab customers need people who speak the language natively. Shifts, time zones and the tools used are the details worth checking in each ad.",
+      "body": [
+        "Customer support here covers chat, email and phone support, plus first-line technical support that takes the problem and routes it. It is one of the clearest routes into remote work, because international companies hire in several languages and measure the work with clear metrics.",
+        "The work is more structured than people expect: tickets in a system such as Zendesk, a target response time, and quality scoring on conversations. Some companies run around the clock, so there may be a night shift or weekend cover, and that is the first thing to ask about before you accept.",
+        {
+          "h": "What the interview measures",
+          "items": [
+            "Clear, correctly written language, because most support is now written rather than spoken.",
+            "How you handle an angry customer without turning it into an argument.",
+            "Familiarity with ticketing tools, or at least how quickly you learn them.",
+            "Reliability on shift times, especially when the team sits in another timezone."
+          ]
+        },
+        "Before applying, read the shift section carefully: is it fixed, does it rotate monthly, is there a night differential, and does the company provide the equipment and the line or do you? Those answers change the real value of the salary more than the salary figure itself, and if the ad is silent, ask in your first message."
+      ]
     },
     "writing-translation": {
       "name": "Writing and translation",
       "desc": "Translation, editing, interpreting, content writing",
-      "intro": "Writing and translation work here covers translation, editing, interpreting and content writing in Arabic and English. Rates vary widely and are often per word, per hour or per project, so the ad's own wording on pay is the only figure we publish."
+      "intro": "Writing and translation work here covers translation, editing, interpreting and content writing in Arabic and English. Rates vary widely and are often per word, per hour or per project, so the ad's own wording on pay is the only figure we publish.",
+      "body": [
+        "Writing and translation is one of the fields where Arabic speakers find the most remote work, because the demand for Arabic is original, not translated. The section covers translation both ways, editing and proofreading, content writing, and sometimes interpreting in meetings or calls.",
+        "The work is measured in output and quality rather than hours. You will find ads that pay per word, ads that pay hourly, and monthly contracts with a fixed word count. Before you accept, work out the final number: how many words an hour can you produce at a quality you are happy with, and is that rate worth your time.",
+        {
+          "h": "What makes the difference in an application",
+          "items": [
+            "A short sample of the same kind of text the job needs, not an excerpt of anything.",
+            "The direction and the specialism: medical, legal, technical or marketing.",
+            "The translation tools you work in, and say so plainly if you do not use any.",
+            "Whether a human reviewer checks your work or you deliver final copy directly."
+          ]
+        },
+        "Watch out for long free translation tests: a test of 200 to 300 words is normal, a full thousand-word text with no payment is not. And if the ad asks for a sample while noting that the work \"may be published\", ask directly before you send it.",
+        {
+          "h": "The work is not one profession",
+          "items": [
+            "Editorial translation: written text for written text, usually in a clear specialism such as patents, contracts or medical documents.",
+            "Live interpreting: translating speech as it happens, such as medical interpreting on a call between a doctor and a patient. It needs speed, focus and being present at a set time, and it pays hourly or per session.",
+            "Review and editing: comparing a translation against the source, fixing terminology and style, and judging whether the meaning survived."
+          ]
+        },
+        "These differ in skill, in the test and in the pay, so do not treat them as one job while you search. Specialisation is what separates people, not the number of languages: a general translator with no specialism competes on the lowest price and loses. Pick two fields you can read confidently, learn their terminology, and build a small record of work in them."
+      ]
     },
     "sales": {
       "name": "Sales",
       "desc": "Sales, business development, account management",
-      "intro": "Remote sales roles cover inbound and outbound, account management and business development, usually with a language or regional focus. Many are commission-based or commission-heavy, and the ad states that when it is the case."
+      "intro": "Remote sales roles cover inbound and outbound, account management and business development, usually with a language or regional focus. Many are commission-based or commission-heavy, and the ad states that when it is the case.",
+      "body": [
+        "Remote sales usually means calls and online meetings, prospecting, and managing deals in a CRM. The section covers business development, inside sales, account management, and roles that build partnerships.",
+        "The work is tied to a monthly number. The company gives you a target and measures calls, meetings and closed deals. That makes it one of the fastest routes for people with less experience, on condition that your communication is strong and your English is good enough for a real call.",
+        {
+          "h": "Understand the pay before anything else",
+          "items": [
+            "Is there a base salary, or is it commission only on what you close?",
+            "What is the commission percentage, and when is it paid: on signature or on collection?",
+            "Who provides the leads: the company, or do you find them yourself?",
+            "Is there a paid ramp period before the monthly target starts?"
+          ]
+        },
+        "The most dangerous ads in this field are the ones that call themselves \"remote sales\" when they are really affiliate marketing: you bring the customer, you work for nothing until you sell, and then you take a cut. That is not necessarily a scam, but it is not a job and there is no guarantee in it. A real role gives you a lead list or an ad budget and pays you for your time."
+      ]
     },
     "business-ops": {
       "name": "Business operations",
       "desc": "Operations, analysis, project and process management",
-      "intro": "Business operations roles cover project and programme management, analysis, process and coordination work. They tend to ask for spreadsheets, clear writing and the ability to keep several workstreams moving without a shared office."
+      "intro": "Business operations roles cover project and programme management, analysis, process and coordination work. They tend to ask for spreadsheets, clear writing and the ability to keep several workstreams moving without a shared office.",
+      "body": [
+        "Business operations is a wide section, and that is both its advantage and its problem. It covers project management, business analysis, team coordination, executive assistance, and the daily operational work that keeps the rest of the team moving. These roles depend on organisation and written communication more than on any technical skill.",
+        "The work is spreadsheets, follow-up and writing: updating a project's status, coordinating two teams in two timezones, documenting a decision, preparing a report. What sets people apart is not skill in a particular tool, but whether anyone on the team can read your writing and know what is happening and what is waiting on what.",
+        {
+          "h": "How to judge the ad",
+          "items": [
+            "The title is broad, so the written daily tasks matter, not the title.",
+            "The tools are named: Notion, Asana, Jira, Sheets or similar.",
+            "It says whether the role deals directly with clients or senior management.",
+            "The ad states how much autonomy the role has, instead of just saying \"organised\"."
+          ]
+        },
+        "Before the interview, prepare one example of something you organised: a project, a tracker, or a process that was a mess and produced a result. In the interview, ask what decisions are actually yours, because many coordination roles are purely execution, and the difference shows up after two months, not in the ad."
+      ]
     },
     "data-entry": {
       "name": "Data entry",
       "desc": "Data entry, review and verification",
-      "intro": "Data entry and data review roles are among the most accessible remote jobs, and also the ones most often imitated by scams. Legitimate listings state the tool, the volume and the pay, and never ask an applicant for a fee."
+      "intro": "Data entry and data review roles are among the most accessible remote jobs, and also the ones most often imitated by scams. Legitimate listings state the tool, the volume and the pay, and never ask an applicant for a fee.",
+      "body": [
+        "Data entry and verification is one of the easiest fields to enter and, at the same time, one of the most targeted by scams. The section covers entering data into systems, data review, data labelling, record checking, and short tasks with clear standards.",
+        "The work is repetitive and needs accuracy more than speed. The company gives you guidelines, and we try to state them in each summary, because one wrong row can get an entire batch rejected. If you do not enjoy repetitive work that is not a flaw, but it is better to know before you start.",
+        {
+          "h": "Signs of real work",
+          "items": [
+            "An hourly or per-task rate stated clearly, along with how much work is available.",
+            "No registration fee, no software to buy, and no paid training.",
+            "It says what data you will work on and in which tool.",
+            "There is a short accuracy test, not a full free project."
+          ]
+        },
+        "If an ad asks you for money in any form, asks for bank details before a contract, or says you are paid once you reach a certain number of records, walk away and report it. Those ads target people looking for quick income and rely on the work itself being easy and ordinary."
+      ]
     },
     "hr": {
       "name": "Human resources",
       "desc": "Recruiting, interview coordination, candidate management",
-      "intro": "Human resources roles here are recruiting and coordination: sourcing, screening, scheduling interviews and managing candidates in an applicant tracking system. Most ask for strong written English and comfort with high volumes."
+      "intro": "Human resources roles here are recruiting and coordination: sourcing, screening, scheduling interviews and managing candidates in an applicant tracking system. Most ask for strong written English and comfort with high volumes.",
+      "body": [
+        "Remote HR in most ads means heavy recruiting: writing a job ad, sourcing candidates, screening CVs, short screening interviews, and following a candidate through to the offer. There are also roles in onboarding and in running HR systems.",
+        "The work is measured by the number of candidates, the speed of response, and the quality of the shortlist that reaches the manager. That means long hours in LinkedIn and an applicant tracking system, a lot of messages, and replying to candidates as part of the job rather than as an extra.",
+        {
+          "h": "Before you apply",
+          "items": [
+            "English is essential here, because most candidates and systems work in English.",
+            "The ad says whether the company hires for itself or is an agency hiring for a client.",
+            "Find out whether there is a placement bonus on top of salary, and when it is paid.",
+            "Ask how many open roles you would be working on at the same time."
+          ]
+        },
+        "If the company is a recruiting agency that changes the nature of the work: you cover several clients, and the target is usually a number of placements. Ask about the average time a role takes and how many placements a month are expected, because those numbers decide whether the salary matches the pressure."
+      ]
     },
     "education": {
       "name": "Teaching and training",
       "desc": "Teaching, training and educational content, remote",
-      "intro": "Teaching and training roles cover online tutoring, language instruction and curriculum work. Most require a degree or a teaching certificate, and the ad usually names the platform, the students' curriculum and whether lessons are one-to-one or group."
+      "intro": "Teaching and training roles cover online tutoring, language instruction and curriculum work. Most require a degree or a teaching certificate, and the ad usually names the platform, the students' curriculum and whether lessons are one-to-one or group.",
+      "body": [
+        "Remote education here covers live teaching in groups or one to one, producing teaching material, training teams inside companies, and sometimes curriculum design. The section is not tied to one school or platform, because the demand for Arabic teachers comes from institutions in the Gulf, Europe and the US.",
+        "The work includes preparation, because a one-hour class is often two hours of prep. It also involves more fixed scheduling than any other remote job, because a student is waiting for you at a set time. If you already have another job, check the times do not collide.",
+        {
+          "h": "What you will be asked for",
+          "items": [
+            "A short teaching sample, or a one to two minute recording, works better than a long CV.",
+            "The language level you teach in, and whether students are Arabic speakers or foreigners.",
+            "The pay basis: hourly, per class, or per task, and who pays for the curriculum material.",
+            "Do students cancel, and are you paid if they cancel late?"
+          ]
+        },
+        "Be careful with ads that ask you to prepare a full curriculum for free \"as a test\". A real teaching test is 15 to 30 minutes with defined material. And if an institution asks you to pay for materials or mandatory training before you start, that is not normal."
+      ]
     },
     "ai-training": {
       "name": "AI training",
       "desc": "Model output evaluation, data annotation, transcription",
-      "intro": "AI training work - transcription, annotation, model evaluation and linguistic review - is the fastest-growing category for Arabic speakers, because labs need native speakers of each dialect. Most of it is project-based, and the ads state the dialect, the experience required and the pay basis."
+      "intro": "AI training work - transcription, annotation, model evaluation and linguistic review - is the fastest-growing category for Arabic speakers, because labs need native speakers of each dialect. Most of it is project-based, and the ads state the dialect, the experience required and the pay basis.",
+      "body": [
+        "This is the field publishing the most Arabic remote work right now. AI training companies need native Arabic speakers to rate model responses, correct text, label data, record voice samples, and compare two answers and say which is better and why.",
+        "The work is usually a contract or per-task, not a monthly salary, and that matters from the start. Tasks are short and defined by long guidelines, and quality is measured by a review sample. What separates people here is following the instructions precisely, not speed, because work with a misunderstanding in it comes back in full.",
+        {
+          "h": "Before you apply",
+          "items": [
+            "The ad names the required language exactly: Modern Standard Arabic, Egyptian, Gulf, or another.",
+            "The pay basis is written: hourly, per task, or per rated item.",
+            "There is a qualification or acceptance test, which is normal in this field.",
+            "The platform is known and pays by bank transfer or a digital wallet you can use from Egypt."
+          ]
+        },
+        "A practical first step: create one account, finish the qualification calmly, take a small first task, and read the guidelines in full before starting. If the platform asks for a registration fee or paid training, or asks you to complete many tasks before a first payment, walk away and report it.",
+        {
+          "h": "Realistic expectations",
+          "items": [
+            "Work arrives in projects; a project ends or pauses, and there are weeks with many tasks and weeks with few.",
+            "There is no guaranteed steady income, and relying on it as your only income is risky.",
+            "People who stay treat it as extra income or a way into the market, and leave with a skill that moves them on: writing, review, proofreading or data analysis.",
+            "The wide pay ranges you see (for example 6 to 65 dollars an hour on one ad) mean the rate depends on the task and the specialism, not a fixed hourly wage. Do not read the top number as your salary."
+          ]
+        }
+      ]
     }
   },
   "levels": {
