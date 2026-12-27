@@ -1290,6 +1290,45 @@
         ]
       },
       "When a worldwide role is genuinely open, the competition is on evidence: a work sample, a clear record of what you have done, and an application that answers the ad's requirements in order rather than a generic cover letter."
+    ],
+    "jordan": [
+      "Jordan is one of the more active remote-work markets in the region, with companies hiring in Arabic and English and a large customer support and technical support sector.",
+      "Jordanian ads are usually written in English, and pay is set in dollars or dinars depending on the company. If the company serves customers in Europe or the US, expect evening shifts or weekend cover.",
+      {
+        "h": "Before you apply",
+        "items": [
+          "Check whether the role is open to applicants outside Jordan, because some are restricted to local residency.",
+          "Read the shift section if the job is support or sales, because it changes the shape of the day.",
+          "Ask about the payment method, especially with smaller companies or international transfers.",
+          "Keep your CV in English, since most candidates here compete for the same roles."
+        ]
+      }
+    ],
+    "morocco": [
+      "Morocco is a large market for outsourced work, particularly French and English support, translation, development and design. European companies hire there directly, partly because the timezone is close.",
+      "French opens opportunities that do not exist elsewhere in the region, and many Moroccan ads are in French. If you do not speak French, focus on the ads written in English or Arabic instead of applying to everything.",
+      {
+        "h": "Before you apply",
+        "items": [
+          "Note the language of the ad (French, English or Arabic) and apply to what you can actually work in.",
+          "Check the country requirement, because some ads require residency in Morocco.",
+          "Read the payment method, especially when the company is European and pays by international transfer.",
+          "Allow for the time difference with Europe when the hours are fixed."
+        ]
+      }
+    ],
+    "algeria": [
+      "Algeria has growing demand for remote work, and most of the roles open to applicants there come from global platforms and companies hiring in Arabic or French.",
+      "Locally advertised remote roles are fewer than in Egypt or Morocco, so it is better to focus on ads open worldwide or to the region, and to read the payment method carefully because it is the main practical obstacle.",
+      {
+        "h": "Before you apply",
+        "items": [
+          "Confirm the ad is open to Algeria by name or to the region, not restricted to one country.",
+          "Check how you will receive money before the interview, because it decides whether the work is possible at all.",
+          "Look for roles written in Arabic or French, which are closest to your experience.",
+          "Start with a small task or a short contract before leaving any steady job."
+        ]
+      }
     ]
   }
 }
