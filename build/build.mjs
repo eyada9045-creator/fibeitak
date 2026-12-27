@@ -346,8 +346,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<style>html{background:#0B1115}html[data-theme="light"]{background:#F6FAF8}</style>
-<script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('remotik-theme')}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:'dark')})();</script>
+<style>html{background:#F8FAFC}html[data-theme="dark"]{background:#0B1B2B}</style>
+<script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('remotik-theme')}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:'light')})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_V}">
 ${ads}
@@ -439,6 +439,7 @@ function jobCard(j) {
     <span class="foot-check" title="آخر مراجعة للإعلان">✓ روجعت ${fmtDayMonth(j.lastReviewed)}</span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="حفظ الوظيفة" title="حفظ الوظيفة">${icon('bookmark')}</button>
   </div>
+  <a class="card-cta" href="/jobs/${j.slug}/">عرض الوظيفة ${icon('arrow')}</a>
 </article>`;
 }
 
@@ -576,7 +577,8 @@ function homePage() {
   const newest = open.slice(4, 10);
   const visibleCats = categories.filter((c) => countIn(c.slug) > 0);
   const body = `
-<section class="hero"><div class="wrap hero-inner">
+<section class="hero"><div class="wrap hero-inner hero-split">
+  <div class="hero-copy">
   <span class="eyebrow"><span class="dot"></span>آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
   <h1>اعثر على وظيفتك عن بُعد</h1>
   <p class="lead">Remotik ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
@@ -600,6 +602,17 @@ function homePage() {
     <span><b>${new Set(open.map((j) => j.company)).size}</b> شركات</span>
     <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> من أي مكان</span>
   </div>
+  </div>
+  <aside class="hero-card" aria-label="ما نتحقق منه قبل النشر">
+    <div class="hero-card-head">${icon('shield')}<b>ما نتحقق منه قبل النشر</b></div>
+    <ul class="hero-checks">
+      <li>${icon('check')}نفتح رابط التقديم ونتأكد أنه يعمل ويؤدي إلى الإعلان نفسه</li>
+      <li>${icon('check')}نتأكد أن الإعلان ما زال مفتوحاً على موقع الشركة</li>
+      <li>${icon('check')}نكتب الملخص والمهام والمتطلبات بالعربي من نص الإعلان، لا نسخاً ولصقاً</li>
+      <li>${icon('check')}لا نقدّر راتباً لم يذكره الإعلان، ونكتب أنه غير معلن</li>
+    </ul>
+    <a class="hero-card-link" href="/trust/">كيف نتحقق من الوظائف ${icon('arrow')}</a>
+  </aside>
 </div></section>
 ${subscribeBand('ar')}
 ${browseStrip('ar')}
@@ -843,7 +856,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         ${linkcheck && linkcheck.checkedOn ? `<p class="note">آخر فحص لكل روابط التقديم على الموقع: ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
-      <div class="verified">${icon('check')} <b>آخر مراجعة للإعلان: ${fmtDate(j.lastReviewed)}</b><br><span class="muted-note">فتحنا الإعلان الأصلي على موقع الشركة وتأكدنا إنه لسه معروض.${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` آخر فحص لرابط التقديم: ${fmtDate(linkcheck.checkedOn)}.` : ''}</span></div>
+      <div class="verified"><div class="verified-head">${icon('check')}<b>آخر مراجعة للإعلان: ${fmtDate(j.lastReviewed)}</b></div><p>فتحنا الإعلان الأصلي على موقع الشركة وتأكدنا إنه لسه معروض.${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` آخر فحص لرابط التقديم: ${fmtDate(linkcheck.checkedOn)}.` : ''}</p></div>
       ${daysAgo(j.datePosted) > 180 ? `<p class="muted-note">نُشر الإعلان في ${fmtDate(j.datePosted)}، وكان لسه متاحاً على موقع الشركة وقت آخر مراجعة. راجع الإعلان الأصلي قبل ما تبعت، لأن الإعلانات القديمة بتتقفل من غير إشعار.</p>` : ''}
       <div class="facts">
         <dl>
@@ -1249,7 +1262,7 @@ function enHomePage() {
   const newest = open.slice(4, 10);
   const feat = featured.slice(0, 4);
   const body = `
-<section class="hero"><div class="wrap hero-inner">
+<section class="hero hero-center"><div class="wrap hero-inner">
   <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${open.length} ${h.openJobsLabel || 'open jobs'}</span>
   <h1>${esc(h.h1)}</h1>
   <p class="lead">${esc(h.lead)}</p>
