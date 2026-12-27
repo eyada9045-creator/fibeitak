@@ -8,7 +8,13 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "الشرق الأوسط وشمال أفريقيا — عن بعد، مع سفر قصير أحياناً",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Jordan", "Morocco"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco"
+  ],
   "scope": "region",
   "level": "mid",
   "levelText": "الإعلان بيطلب سنتين خبرة على الأقل في إدارة الشراكات أو تطوير الأعمال داخل الخدمات المالية",
@@ -60,6 +66,13 @@
     "لغة ثالثة"
   ],
   "suits": "مناسبة لحد عنده سنتين خبرة في الشراكات أو تطوير الأعمال داخل شركة مالية أو وساطة أو تداول، وبيتكلم عربي وإنجليزي، وعايز شغل عن بعد في سوق الشرق الأوسط. الإعلان ما بيذكرش راتباً، وبيقول إن السفر القصير وارد، فمحتاج تكون مرن في ده.",
-  "tags": ["شراكات", "تطوير أعمال", "عربي", "عن بعد", "الشرق الأوسط"],
-  "eligibilityNote": "موقع الإعلان «MENA» والإعلان مكتوب فيه «Opportunity to work remotely»، وما بيطلبش إقامة في دولة معينة."
+  "tags": [
+    "شراكات",
+    "تطوير أعمال",
+    "عربي",
+    "عن بعد",
+    "الشرق الأوسط"
+  ],
+  "eligibilityNote": "موقع الإعلان «MENA» والإعلان مكتوب فيه «Opportunity to work remotely»، وما بيطلبش إقامة في دولة معينة.",
+  "summaryEn": "JustMarkets is hiring an Arabic-speaking partner relationship manager to bring in new partners across the Middle East and North Africa and keep the existing ones. The role is at a global trading company, and the ad mentions the possibility of remote work with occasional short travel for exhibitions and training. It was first posted in May 2024, the company updated it in November 2026 and it is still open, and no salary is stated."
 }

@@ -8,7 +8,13 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "مصر — عن بعد (منطقة الشرق الأوسط وشمال أفريقيا)",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Jordan", "Morocco"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco"
+  ],
   "scope": "region",
   "level": "junior",
   "levelText": "الإعلان ما بيطلبش سنوات خبرة، وبيطلب عربي وإنجليزي وإجادة استخدام الكمبيوتر",
@@ -58,6 +64,13 @@
     "خبرة سابقة في دعم عملاء في التداول أو الخدمات المالية"
   ],
   "suits": "مناسبة لحد عنده عربي وإنجليزي كويسين وعايز شغل دعم عملاء عن بعد بدوام كامل في شركة عالمية، وعنده لابتوب حديث وإنترنت ثابت. الإعلان ما بيذكرش راتباً، وبيتكلم عن إجازات «بالورديات»، يعني الشغل غالباً بنظام ورديات، بس الإعلان نفسه ما بيحددش شكل الورديات ولا مواعيدها — اسأل عن ده في المقابلة.",
-  "tags": ["دعم عملاء", "عربي", "عن بعد", "دوام كامل", "مصر"],
-  "eligibilityNote": "موقع الإعلان «Middle East & North Africa» والوظيفة مصر، والإعلان بيقول «Remote work» ضمن المزايا ويطلب لابتوب وإنترنت من عند المتقدم."
+  "tags": [
+    "دعم عملاء",
+    "عربي",
+    "عن بعد",
+    "دوام كامل",
+    "مصر"
+  ],
+  "eligibilityNote": "موقع الإعلان «Middle East & North Africa» والوظيفة مصر، والإعلان بيقول «Remote work» ضمن المزايا ويطلب لابتوب وإنترنت من عند المتقدم.",
+  "summaryEn": "JustMarkets, a trading company, is hiring an Arabic-speaking customer support specialist to cover its Arab clients across chat, email and phone. The role is advertised as remote with the location listed as the Middle East and North Africa, and the company asks for a Windows laptop with 16 GB of RAM or a 2015-or-later Mac, plus stable internet. The ad was first posted in 2023, the company updated it on 11 December 2026, and it is still open."
 }

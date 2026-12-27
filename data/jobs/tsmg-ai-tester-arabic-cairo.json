@@ -58,5 +58,6 @@
   "lastReviewed": "2026-12-12",
   "companySlug": null,
   "scope": "country",
-  "eligibilityNote": "الإعلان مكتوب «Cairo — Remote» صراحةً."
+  "eligibilityNote": "الإعلان مكتوب «Cairo — Remote» صراحةً.",
+  "summaryEn": "Testing an AI agent while it is still in development: putting questions and requests to it, trying to push it into producing harmful, abusive or dangerous content, and then rating its responses against defined categories after training. The role is remote and full time for several months, extendable."
 }
