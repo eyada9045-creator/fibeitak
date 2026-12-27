@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد بدوام كامل",
   "locationAr": "الإمارات — عن بعد",
-  "countries": ["United Arab Emirates"],
+  "countries": [
+    "United Arab Emirates"
+  ],
   "scope": "country",
   "level": "none",
   "levelText": "لا تشترط خبرة سابقة، التنظيم والتواصل أهم",
@@ -49,6 +51,12 @@
     "خبرة سابقة في التنسيق أو التدريب"
   ],
   "suits": "مناسبة لشخص منظم في الإمارات عايز شغل تنسيق عن بعد بعقد كامل. الإعلان مكتوب «Remote in UAE» والراتب ما بيذكرش رقم، وفيه متابعة لأجهزة ومستلزمات لازم تتنسق.",
-  "tags": ["تنسيق", "الإمارات", "عن بعد", "إنجليزي"],
-  "eligibilityNote": "الإعلان مكتوب «Remote in UAE» صراحةً."
+  "tags": [
+    "تنسيق",
+    "الإمارات",
+    "عن بعد",
+    "إنجليزي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote in UAE» صراحةً.",
+  "summaryEn": "TSMG is looking for a team coordinator on a project that collects data and tests consumer medical devices in the UAE: coordinating with participants, briefing them on the project, scheduling appointments and following up sessions and required data. The work is remote on a full-time contract."
 }

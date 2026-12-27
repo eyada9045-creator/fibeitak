@@ -8,7 +8,11 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "دبي أو عن بعد في الشرق الأوسط وأوروبا وأفريقيا",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates"
+  ],
   "scope": "region",
   "level": "senior",
   "levelText": "الإعلان يطلب خبرة قوية في العملات الرقمية أو التمويل وبناء شبكات شركاء",
@@ -52,6 +56,13 @@
     "شبكة علاقات في الخليج"
   ],
   "suits": "مناسبة لحد عنده خبرة حقيقية في التمويل أو العملات الرقمية وعلاقات في المنطقة، وعايز دور مبيعات وشراكات كبير عن بعد. الإعلان مكتوب لدبي أو عن بعد في EMEA ومصر داخلة في النطاق، والراتب ما بيذكرش رقم، والشغل بيحتاج سفر وفعاليات.",
-  "tags": ["مبيعات", "شراكات", "عملات رقمية", "الشرق الأوسط", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Dubai, UAE; Remote Roles - EMEA» ومنطقة EMEA بتشمل مصر."
+  "tags": [
+    "مبيعات",
+    "شراكات",
+    "عملات رقمية",
+    "الشرق الأوسط",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Dubai, UAE; Remote Roles - EMEA» ومنطقة EMEA بتشمل مصر.",
+  "summaryEn": "OKX is looking for a business development manager to lead affiliate and partner growth in the Middle East: building a network of partners and influencers, managing relationships with high-value clients and professional traders, and planning campaigns and events that bring new users to the platform. The ad asks for strong experience in crypto, finance or trading markets, business development or partner management, existing relationships in the region, Arabic and English, and working with a global remote team."
 }
