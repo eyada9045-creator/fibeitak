@@ -187,7 +187,7 @@ const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.e
 const salaryLine = (j) => j.salary && j.salary.text ? toLatin(j.salary.text) : null;
 
 /* Short salary for cards: a value plus its period, one line. The full wording stays on the job page. */
-const SAL_CUR = { USD: '$', EGP: 'ج.م', SAR: 'ر.س', AED: 'د.إ', QAR: 'ر.ق', KWD: 'د.ك', EUR: '€', GBP: '£' };
+const SAL_CUR = { USD: 'دولار', EGP: 'جنيه', SAR: 'ريال', AED: 'درهم', QAR: 'ريال قطري', KWD: 'دينار', EUR: 'يورو', GBP: 'جنيه إسترليني' };
 const SAL_PER = { HOUR: '/ساعة', DAY: '/يوم', WEEK: '/أسبوع', MONTH: '/شهر', YEAR: '/سنة', PIECE: '/قطعة', PROJECT: '/مشروع' };
 const arNum = (n) => String(n); // Latin digits throughout, the convention used across the site
 const toLatin = (str = '') => String(str).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
