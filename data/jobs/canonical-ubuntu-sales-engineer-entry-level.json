@@ -1,0 +1,76 @@
+{
+  "slug": "canonical-ubuntu-sales-engineer-entry-level",
+  "titleAr": "مهندس مبيعات Ubuntu — مستوى الدخول",
+  "titleEn": "Ubuntu Sales Engineer (Entry-Level)",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "sales",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "junior",
+  "levelText": "الإعلان مكتوب لمستوى الدخول (Entry-Level)",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2024-03-25",
+  "addedOn": "2026-12-28",
+  "lastReviewed": "2026-12-28",
+  "verifiedOn": "2026-12-28",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5643282",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندس مبيعات لمستوى الدخول يساعد على تبنّي Ubuntu Pro في قاعدة عملاء المؤسسات الكبيرة: يجمع متطلبات العميل ويقدم له المشورة والعروض التوضيحية ويربط ملاحظاته بفرق المنتج. الوظيفة «من المنزل — أي مكان في العالم»، والراتب مش مذكور.",
+  "responsibilities": [
+    "جمع متطلبات العمل ويقديم المشورة في Ubuntu والتطبيقات مفتوحة المصدر",
+    "تحديد مشاكل العميل وشرح كيف يحلها Ubuntu Pro",
+    "تقديم عروض وعروض توضيحية للعملاء الحاليين والمحتملين",
+    "نقل ملاحظات العملاء لفرق المنتج",
+    "العمل مع فريق المبيعات على تحقيق الأهداف"
+  ],
+  "requirements": [
+    "خلفية تقنية في لينكس أو البرمجيات مفتوحة المصدر",
+    "مهارات عرض وتواصل قوية بالإنجليزية",
+    "قدرة على فهم متطلبات العملاء وتحويلها لحلول",
+    "اهتمام بالمبيعات والعمل مع العملاء",
+    "درجة جامعية"
+  ],
+  "skills": [
+    "لينكس",
+    "Ubuntu",
+    "مبيعات تقنية",
+    "عروض تقديمية",
+    "مفتوح المصدر"
+  ],
+  "suits": "مناسبة لحد في أول طريقه عنده أساس تقني في لينكس وبيحب التواصل مع العملاء. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "مبيعات",
+    "مبتدئ",
+    "لينكس",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring an entry-level Ubuntu Pro sales engineer to gather customer requirements, advise on open-source applications, deliver presentations and demos, and feed requirements back to product teams. Home based worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Collect business requirements and advise on Ubuntu and open-source applications",
+    "Identify customer challenges and explain how Ubuntu Pro helps",
+    "Deliver presentations and demonstrations",
+    "Pass requirements feedback to product teams",
+    "Work with the sales team on shared targets"
+  ],
+  "requirementsEn": [
+    "A technical background in Linux or open source",
+    "Strong English presentation and communication skills",
+    "Ability to turn customer requirements into solutions",
+    "Interest in sales and customer work",
+    "A degree"
+  ]
+}

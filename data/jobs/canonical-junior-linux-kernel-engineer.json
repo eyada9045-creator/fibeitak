@@ -1,0 +1,79 @@
+{
+  "slug": "canonical-junior-linux-kernel-engineer",
+  "titleAr": "مهندس نواة لينكس مبتدئ",
+  "titleEn": "Junior Linux Kernel Engineer - Ubuntu",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "junior",
+  "levelText": "الإعلان مخصص لمبتدئ بيتعلم من مرشدين أكبر منه",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "datePosted": "2024-02-25",
+  "addedOn": "2026-12-28",
+  "lastReviewed": "2026-12-28",
+  "verifiedOn": "2026-12-28",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندس نواة لينكس مبتدئ يتعلم من مرشدين خبراء دواخل نواة لينكس، ويشخص مشاكل النواة اللي بيبلغ عنها العملاء والمجتمع، ويشتغل مع فرق الشرائح والسحابة على منصات جديدة. الوظيفة «من المنزل — أي مكان في العالم»، والراتب مش مذكور.",
+  "responsibilities": [
+    "التعلم من مرشدين خبراء لفهم نواة لينكس وطريقة توزيعها",
+    "تشخيص مشاكل النواة وحلها",
+    "العمل مع فرق الشرائح والسحابة ومصنّعي العتاد",
+    "مسؤولية تسليم إصدارات نواة Ubuntu",
+    "تحسين أدوات وأتمتة التسليم والاختبار",
+    "مراجعة تصحيحات النواة وإرسالها"
+  ],
+  "requirements": [
+    "أساس برمجي قوي في C",
+    "فهم لأنظمة التشغيل ولينكس",
+    "قدرة على التعلم السريع والعمل مع فريق موزّع",
+    "إتقان الإنجليزية",
+    "شهادة جامعية أو خبرة معادلة"
+  ],
+  "skills": [
+    "C",
+    "نواة لينكس",
+    "لينكس",
+    "اختبار",
+    "أتمتة"
+  ],
+  "suits": "مناسبة لمهندس في أول طريقه عنده أساس في C وفهم للينكس وبيحب العمل العميق على مستوى النظام. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "مبتدئ",
+    "لينكس",
+    "نواة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring a junior Linux kernel engineer to learn from senior mentors, diagnose and resolve kernel issues reported by customers and the community, and work with silicon and cloud teams on new platforms. Home based worldwide; pay is not stated.",
+  "responsibilitiesEn": [
+    "Learn from senior mentors about the Linux kernel and how it is distributed",
+    "Diagnose and resolve kernel issues",
+    "Work with silicon, cloud and hardware teams",
+    "Own delivery of Ubuntu kernel flavours",
+    "Improve tooling and automation for delivery and testing",
+    "Review and submit kernel patches"
+  ],
+  "requirementsEn": [
+    "A solid foundation in C",
+    "Understanding of operating systems and Linux",
+    "Fast learner able to work with a distributed team",
+    "Fluent English",
+    "A degree or equivalent experience"
+  ]
+}

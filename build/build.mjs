@@ -387,6 +387,7 @@ ${content}
         <a href="${lang === 'ar' ? '/categories/' : '/en/categories/'}">${t.footer.categories}</a>
         <a href="${lang === 'ar' ? '/countries/' : '/en/countries/'}">${t.footer.countries}</a>
         <a href="${lang === 'ar' ? '/jobs/?fresh=1' : '/en/jobs/?fresh=1'}">${t.footer.fresh}</a>
+        <a href="${lang === 'ar' ? '/levels/no-experience/' : '/en/levels/no-experience/'}">${lang === 'ar' ? 'وظائف بدون خبرة' : 'Entry-level jobs'}</a>
       </div>
       <div class="footer-col">
         <b>${t.footer.info}</b>
