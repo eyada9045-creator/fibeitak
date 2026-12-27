@@ -5,11 +5,16 @@
  * تغيير اسم الموقع: data/site.json فقط.
  */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { validateJobs } from './lib/schema.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
+const ASSET_V = (() => {
+  const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
+  return `${h('assets/styles.css')}-${h('assets/app.js')}`;
+})();
 const CHECK_ONLY = process.argv.includes('--check');
 const AUDIT_ONLY = process.argv.includes('--audit');
 const PREVIEW = process.argv.includes('--preview');
@@ -328,7 +333,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <style>html{background:#0B1115}html[data-theme="light"]{background:#F6FAF8}</style>
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('remotik-theme')}catch(e){}d.setAttribute('data-theme',(s==='light'||s==='dark')?s:'dark')})();</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=${ASSET_V}">
 ${ads}
 ${ga}
 ${ld}
@@ -387,7 +392,7 @@ ${content}
   </div>
 </footer>
 ${consentBanner}
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 }
