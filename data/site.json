@@ -1,21 +1,21 @@
 {
-  "name": "ريموتيك",
-  "nameEn": "Remotik",
-  "tagline": "وظائف عن بعد بالعربي، مكتوبة بالعربي",
-  "titlePattern": "ريموتيك | وظائف عن بعد بالعربي",
-  "description": "ريموتيك موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
-  "baseUrl": "https://remotik.us.ci",
-  "contactEmail": "jobs@remotik.us.ci",
-  "companyPriceText": "السعر يعتمد على الوظيفة نفسها: مستوى الخبرة المطلوب، وعدد الدول اللي تُقبل منها الطلبات، وهل الإعلان مميز. مفيش سعر ثابت منشور هنا دلوقتي، فابعت تفاصيل الوظيفة ونبعتلك السعر قبل أي التزام.",
-  "ga4MeasurementId": "G-JCE8K01PL6",
-  "ownerName": "Eyad",
-  "defaultOgAlt": "ريموتيك — وظائف عن بعد بالعربي",
-  "authorName": "Eyad",
-  "authorBio": "أكتب صفحات الوظائف على ريموتيك: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي بدل نسخ النص الإنجليزي.",
-  "adsense": {
-    "enabled": false,
-    "publisherId": "ca-pub-7977763391059806"
-  },
-  "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
-  "handle": "remotik"
+ "name": "Remotik",
+ "nameEn": "Remotik",
+ "tagline": "وظائف عن بعد بالعربي، مكتوبة بالعربي",
+ "titlePattern": "Remotik | وظائف عن بعد بالعربي",
+ "description": "Remotik موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
+ "baseUrl": "https://remotik.us.ci",
+ "contactEmail": "jobs@remotik.us.ci",
+ "companyPriceText": "السعر يعتمد على الوظيفة نفسها: مستوى الخبرة المطلوب، وعدد الدول اللي تُقبل منها الطلبات، وهل الإعلان مميز. مفيش سعر ثابت منشور هنا دلوقتي، فابعت تفاصيل الوظيفة ونبعتلك السعر قبل أي التزام.",
+ "ga4MeasurementId": "G-JCE8K01PL6",
+ "ownerName": "Eyad",
+ "defaultOgAlt": "Remotik — وظائف عن بعد بالعربي",
+ "authorName": "Eyad",
+ "authorBio": "أكتب صفحات الوظائف على Remotik: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي بدل نسخ النص الإنجليزي.",
+ "adsense": {
+  "enabled": false,
+  "publisherId": "ca-pub-7977763391059806"
+ },
+ "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
+ "handle": "remotik"
 }

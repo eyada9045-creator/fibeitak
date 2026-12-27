@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ريموتيك — static site builder
+ * Remotik — static site builder
  * إضافة وظيفة: ملف JSON في data/jobs ثم: node build/build.mjs
  * تغيير اسم الموقع: data/site.json فقط.
  */
@@ -518,7 +518,7 @@ function homePage() {
 <section class="hero"><div class="wrap hero-inner">
   <span class="eyebrow"><span class="dot"></span>آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
   <h1>اعثر على وظيفتك عن بُعد</h1>
-  <p class="lead">ريموتيك ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
+  <p class="lead">Remotik ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
   <form class="search search-adv" action="/jobs/" method="get" role="search">
     <label for="q" class="visually-hidden">ابحث في الوظائف</label>
     <input id="q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">
