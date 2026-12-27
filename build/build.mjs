@@ -330,9 +330,6 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-${alt ? `<link rel="alternate" hreflang="${t.lang}" href="${esc(canonical)}">
-<link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${esc(alt)}">
-<link rel="alternate" hreflang="x-default" href="${esc(lang === 'ar' ? canonical : alt)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk">
 <meta name="theme-color" content="#0B1115">
@@ -368,7 +365,6 @@ ${ld}
     <nav class="nav" aria-label="${t.navAria}">${navHtml}</nav>
     <a class="btn btn-primary header-cta" href="${t.ctaHref}">${t.cta}</a>
     <div class="header-tools">
-      <a class="lang-switch" href="${t.switchHref}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" lang="${lang === 'ar' ? 'en' : 'ar'}">${t.switchLabel}</a>
       <button class="theme-toggle" type="button" aria-label="${t.theme}" title="${t.theme}" aria-pressed="false">${icon('sun', 'ic-sun')}${icon('moon', 'ic-moon')}</button>
       <button class="menu-toggle" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mobileNav">${icon('menu')}</button>
     </div>
@@ -1881,21 +1877,8 @@ function sitemap() {
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
-    ...open.filter((j) => j.summaryEn).map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.6']),
-    ['/en/countries/', JOBS_NEWEST, '0.5'],
-    ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.5']),
-    ['/en/levels/', JOBS_NEWEST, '0.4'],
-    ...levels.map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.4']),
-    ...guides.filter((g) => en.guides && en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.5']),
-    ['/en/guides/', JOBS_NEWEST, '0.4'],
-    ['/en/categories/', JOBS_NEWEST, '0.5'],
-    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.5']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
-    ['/en/', JOBS_NEWEST, '0.7'], ['/en/jobs/', JOBS_NEWEST, '0.6'],
-    ['/en/about/', STATIC_UPDATED.about, '0.3'], ['/en/trust/', STATIC_UPDATED.trust, '0.3'],
-    ['/en/editorial/', STATIC_UPDATED.trust, '0.3'], ['/en/contact/', STATIC_UPDATED.contact, '0.2'],
-    ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
-    ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'], ['/en/companies/', STATIC_UPDATED.companies, '0.4'],
+    ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.5'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -1918,7 +1901,6 @@ const write = (rel, html) => {
 write('index.html', homePage());
 write('jobs/index.html', jobsIndexPage());
 for (const j of jobs) write(`jobs/${j.slug}/index.html`, jobPage(j));
-for (const j of jobs) if (j.summaryEn) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
 write('categories/index.html', categoriesPage());
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
 write('countries/index.html', countriesPage());
@@ -1948,17 +1930,6 @@ if (guides.length) {
   write('guides/index.html', guidesIndex());
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
 }
-write('en/index.html', enHomePage());
-write('en/jobs/index.html', enJobsIndexPage());
-for (const slug of ['about', 'contact', 'trust', 'editorial', 'privacy', 'terms', 'companies']) write(`en/${slug}/index.html`, enDocPage(slug));
-write('en/categories/index.html', enCategoriesPage());
-for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
-write('en/countries/index.html', enCountriesPage());
-for (const c of countries.filter((x) => x.built)) write(`en/countries/${c.slug}/index.html`, enCountryPage(c));
-write('en/levels/index.html', enLevelsPage());
-for (const l of levels) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
-write('en/guides/index.html', enGuidesIndex());
-for (const g of guides.filter((x) => en.guides && en.guides[x.slug])) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
 const notFoundHtml = `
 <section class="nf"><div class="wrap nf-inner">
   <div class="nf-code" aria-hidden="true">404</div>
@@ -2001,7 +1972,12 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 // The git-connected Pages project also builds this dist on a pages.dev hostname that is not
 // the site's address. It redirects everything to the real domain; the direct-upload deploy for
 // the real domain strips this file so the canonical host never redirects to itself.
-fs.writeFileSync(path.join(OUT, '_redirects'), `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301\n`);
+const enRedirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/en-redirects.json'), 'utf8'));
+fs.writeFileSync(path.join(OUT, '_redirects'), [
+  ...enRedirects.map(([from, to]) => `${from} ${to} 301`),
+  '/en/* / 301',
+  `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301`,
+].join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
 fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());
 if (site.adsense && site.adsense.publisherId) {
