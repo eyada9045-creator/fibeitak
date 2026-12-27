@@ -8,7 +8,13 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "من أي مكان في العالم — عن بعد",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Jordan", "Morocco"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco"
+  ],
   "scope": "worldwide",
   "level": "mid",
   "levelText": "الإعلان يطلب سنة إلى سنتين خبرة في تدريس العربية",
@@ -53,6 +59,13 @@
     "معرفة بمعايير ACTFL"
   ],
   "suits": "مناسبة لمدرّس عربي عنده خبرة تدريس سنة على الأقل وعايز يشتغل من البيت مع طلبة في أمريكا. الإعلان بيقول إن التقديم مفتوح من أي دولة، والمتعاقدون من خارج أمريكا بيشتغلوا بعقود دولية، بس لازم تكون فاضي مساءً بتوقيت أمريكا (يعني آخر الليل بتوقيت مصر). الأجر ما بيذكرش رقم والوظيفة بالعقد.",
-  "tags": ["تدريس", "عربي", "أونلاين", "عقد حر", "من أي مكان"],
-  "eligibilityNote": "الإعلان مكتوب فيه صراحةً: «Arabic Instructors residing in any country are invited to apply»، والمتعاقدون من خارج أمريكا بيشتغلوا بعقود دولية."
+  "tags": [
+    "تدريس",
+    "عربي",
+    "أونلاين",
+    "عقد حر",
+    "من أي مكان"
+  ],
+  "eligibilityNote": "الإعلان مكتوب فيه صراحةً: «Arabic Instructors residing in any country are invited to apply»، والمتعاقدون من خارج أمريكا بيشتغلوا بعقود دولية.",
+  "summaryEn": "An accredited US online language school is hiring Arabic teachers for middle and high school students in the US. Lessons are one-to-one on Microsoft Teams, the curriculum is built on ACTFL standards without a set textbook, and teachers assess through projects and real conversation. The company says explicitly that applicants from any country are welcome."
 }

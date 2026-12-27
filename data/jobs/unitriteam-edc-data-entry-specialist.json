@@ -8,7 +8,9 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "مصر (القاهرة) — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان يطلب خلفية طبية، ويفضّل خبرة في إدخال بيانات الأبحاث السريرية",
@@ -51,6 +53,12 @@
     "معرفة بـ Medidata RAVE أو REDCap"
   ],
   "suits": "مناسبة لحد عنده خلفية طبية (تمريض أو صيدلة أو علوم صحية) وعايز وظيفة إدخال بيانات ثابتة عن بعد. مهم جداً: الشغل بساعات أمريكا، يعني PST تبدأ عندك حوالي السابعة مساءً، فمناسب أكتر للناس اللي بتحب الشغل بالليل. الراتب ما بيذكرش رقم.",
-  "tags": ["إدخال بيانات", "طبي", "مصر", "عن بعد"],
-  "eligibilityNote": "الإعلان بيذكر القاهرة ضمن أماكن العمل والوظيفة Remote، بس بساعات أمريكية (PST/CST/EST)."
+  "tags": [
+    "إدخال بيانات",
+    "طبي",
+    "مصر",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان بيذكر القاهرة ضمن أماكن العمل والوظيفة Remote، بس بساعات أمريكية (PST/CST/EST).",
+  "summaryEn": "UniTriTeam is hiring a remote data entry specialist to support clinical research sites in the US: entering trial data into EDC systems, reviewing it for completeness and accuracy, and following up discrepancies with research coordinators. The role is full time and Cairo is listed among the work locations."
 }

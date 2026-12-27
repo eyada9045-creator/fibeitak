@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان يطلب مستوى متوسط إلى خبير في البرمجة",
@@ -54,6 +56,13 @@
     "كتابة تقنية بالعربي"
   ],
   "suits": "مناسبة لمطور عنده خبرة عملية حقيقية وبيعرف يشرح بالعربي. الأجر بالساعة وبيتحدد بعد التقييم، والإعلان بيقول إن النطاق من 8 لـ65 دولاراً، والشغل حر بمشاريع متغيرة مش راتب ثابت.",
-  "tags": ["برمجة", "ذكاء اصطناعي", "عربي", "مصر", "مستقل"],
-  "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote."
+  "tags": [
+    "برمجة",
+    "ذكاء اصطناعي",
+    "عربي",
+    "مصر",
+    "مستقل"
+  ],
+  "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote.",
+  "summaryEn": "Meridial is hiring Arabic-speaking developers to work with AI models on coding tasks: conversing with the model on code problems, evaluating its answers, checking that its Arabic is sound, and documenting the errors it makes. The work is freelance and remote, and the hourly rate is set after assessment."
 }

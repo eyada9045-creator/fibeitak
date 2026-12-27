@@ -60,5 +60,6 @@
   "lastReviewed": "2026-12-12",
   "companySlug": null,
   "scope": "country",
-  "eligibilityNote": "موقع الإعلان مكتوب «Egypt (Remote)» صراحةً."
+  "eligibilityNote": "موقع الإعلان مكتوب «Egypt (Remote)» صراحةً.",
+  "summaryEn": "Training and evaluation projects for AI models in Arabic: judging how accurate a model's answers are and whether they fit Egyptian cultural context, correcting texts, reviewing audio and video content, and writing structured notes used to improve the model. Work is task-based rather than fixed hours, and you choose what fits your time."
 }

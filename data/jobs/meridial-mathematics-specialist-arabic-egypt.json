@@ -8,7 +8,9 @@
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
   "locationAr": "مصر — عن بعد",
-  "countries": ["Egypt"],
+  "countries": [
+    "Egypt"
+  ],
   "scope": "country",
   "level": "mid",
   "levelText": "الإعلان يطلب مستوى متوسط إلى خبير في الرياضيات",
@@ -54,6 +56,13 @@
     "بحث منشور"
   ],
   "suits": "مناسبة لطالب دراسات عليا أو مدرّس رياضيات أو حد شغال في مجال كمي وعايز دخل إضافي عن بعد. الإعلان بيقول النطاق من 6 لـ65 دولاراً في الساعة وبيتحدد بعد التقييم، والشغل بمشاريع مش راتب ثابت.",
-  "tags": ["رياضيات", "ذكاء اصطناعي", "عربي", "مصر", "مستقل"],
-  "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote."
+  "tags": [
+    "رياضيات",
+    "ذكاء اصطناعي",
+    "عربي",
+    "مصر",
+    "مستقل"
+  ],
+  "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote.",
+  "summaryEn": "Meridial is hiring someone strong in mathematics who speaks Arabic to test language models on maths problems, evaluate the accuracy of solutions and proofs, and check whether the Arabic explanation is sound and understandable. The work is freelance and remote, and the hourly rate is set after assessment."
 }

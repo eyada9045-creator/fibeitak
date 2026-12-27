@@ -8,7 +8,11 @@
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
   "locationAr": "عن بعد",
-  "countries": ["Egypt", "Saudi Arabia", "United Arab Emirates"],
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates"
+  ],
   "scope": "region",
   "level": "mid",
   "levelText": "الإعلان يطلب سنتين خبرة في التوظيف",
@@ -52,6 +56,12 @@
     "معرفة بسوق العمل في مصر والخليج"
   ],
   "suits": "مناسبة لشخص اشتغل في التوظيف سنتين أو أكثر وعايز وظيفة ثابتة عن بعد بدوام كامل. الإعلان مكتوب «Remote» وما بيحددش دولة، والراتب ما بيذكرش رقم.",
-  "tags": ["توظيف", "موارد بشرية", "عربي", "عن بعد"],
-  "eligibilityNote": "الإعلان مكتوب «Remote» بدوام كامل وما بيذكرش شرط إقامة أو تصريح عمل."
+  "tags": [
+    "توظيف",
+    "موارد بشرية",
+    "عربي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote» بدوام كامل وما بيذكرش شرط إقامة أو تصريح عمل.",
+  "summaryEn": "JustMarkets is looking for an Arabic-speaking talent acquisition specialist to work remotely and full time, running recruitment from posting a role to hiring: screening applicants, first-round interviews, scheduling with managers, and tracking candidates in the recruitment system."
 }
