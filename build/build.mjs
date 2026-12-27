@@ -787,7 +787,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <span class="chip">${esc(j.typeAr)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
-      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر تحقق: ${fmtDate(j.lastReviewed)}</span>`}
+      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر مراجعة: ${fmtDate(j.lastReviewed)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
       ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
@@ -847,7 +847,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
         ${linkcheck && linkcheck.checkedOn ? `<p class="note">آخر فحص لكل روابط التقديم على الموقع: ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener">شارك الوظيفة على واتساب</a>
       </div>`}
-      <div class="verified">${icon('check')} <b>آخر مراجعة للإعلان: ${fmtDate(j.lastReviewed)}</b> — فتحنا الإعلان الأصلي على موقع الشركة وتأكدنا إنه لسه معروض.${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` · فحصنا رابط التقديم في ${fmtDate(linkcheck.checkedOn)}` : ''}</div>
+      <div class="verified">${icon('check')} <b>آخر مراجعة للإعلان: ${fmtDate(j.lastReviewed)}</b><br><span class="muted-note">فتحنا الإعلان الأصلي على موقع الشركة وتأكدنا إنه لسه معروض.${linkcheck && linkcheck.checkedOn && linkcheck.checkedOn !== j.lastReviewed ? ` آخر فحص لرابط التقديم: ${fmtDate(linkcheck.checkedOn)}.` : ''}</span></div>
       ${daysAgo(j.datePosted) > 180 ? `<p class="muted-note">نُشر الإعلان في ${fmtDate(j.datePosted)}، وكان لسه متاحاً على موقع الشركة وقت آخر مراجعة. راجع الإعلان الأصلي قبل ما تبعت، لأن الإعلانات القديمة بتتقفل من غير إشعار.</p>` : ''}
       <div class="facts">
         <dl>
@@ -1582,7 +1582,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <span class="chip">${esc(enType(j))}</span>
     <span class="chip">${esc(lv.name)}</span>
     <span class="chip">${esc(enCountry(j))}</span>
-    ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">Last checked ${enFmtDate(j.lastReviewed)}</span>`}
+    ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">Last reviewed ${enFmtDate(j.lastReviewed)}</span>`}
     ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
     ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
   </div>
@@ -1613,7 +1613,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
       <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the company site ${icon('external')}</a>
       <p class="note">Opens in a new tab - the application is on the employer's site</p>
     </div>`}
-    <div class="verified">${icon('check')} <b>Ad last reviewed ${enFmtDate(j.lastReviewed)}</b> - we opened the original ad on the company's site and confirmed it is still live.</div>
+    <div class="verified">${icon('check')} <b>Ad last reviewed ${enFmtDate(j.lastReviewed)}</b><br><span class="muted-note">We opened the original ad on the company's site and confirmed it is still live.</span></div>
     <div class="facts">
       <dl>
         <div class="row"><dt>Company</dt><dd>${esc(j.company)}</dd></div>
