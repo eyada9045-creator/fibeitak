@@ -199,8 +199,12 @@ function salaryShort(j) {
   const unit = (sym ? ' ' + sym : '') + per;
   if (s.min && s.max && s.min !== s.max) return `${arNum(s.min)}–${arNum(s.max)}${unit}`;
   if (s.min || s.max) return `${arNum(s.min || s.max)}${unit}`;
-  return toLatin(String(s.text || '').trim());
+  return null; // text-only pay is not shortened on the card; see salaryNote()/the job page
 }
+/* Clean card label for an ad whose pay is stated in words rather than a range. */
+const hasTextSalary = (j) => Boolean(j.salary && !j.salary.min && !j.salary.max && String(j.salary.text || '').trim());
+const SAL_TEXT_LABEL_AR = 'الراتب في الإعلان';
+const SAL_TEXT_LABEL_EN = 'Pay in the ad';
 
 const countryLinks = (j) => countrySlugsOf(j).map((slug) => {
   const c = countries.find((x) => x.slug === slug);
@@ -434,7 +438,7 @@ function jobCard(j) {
   </div>
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
-    ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : ''}
+    ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text" title="${esc(salFull)}">${SAL_TEXT_LABEL_AR}</span>` : '')}
     <span class="foot-date">${dateLabel(j.datePosted)}</span>
     <span class="foot-check" title="آخر مراجعة للإعلان">✓ روجعت ${fmtDayMonth(j.lastReviewed)}</span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="حفظ الوظيفة" title="حفظ الوظيفة">${icon('bookmark')}</button>
@@ -1177,7 +1181,7 @@ function enJobCard(j) {
   </div>
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(enCountry(j))}</span>
-    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : ''}
+    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text" title="${esc(salaryLine(j) || '')}">${SAL_TEXT_LABEL_EN}</span>` : '')}
     <span class="foot-date">${esc(enDateLabel(j.datePosted))}</span>
     <span class="foot-check" title="Last review of the ad">✓ checked ${enFmtDayMonth(j.lastReviewed)}</span>
   </div>
