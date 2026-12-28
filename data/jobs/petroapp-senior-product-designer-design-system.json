@@ -1,0 +1,78 @@
+{
+  "titleAr": "مصمم منتجات أول — نظام تصميم (عقد 6 شهور)",
+  "titleEn": "Senior Product Designer - Design System (6 Months Contract)",
+  "company": "PetroApp",
+  "companyUrl": "https://petroapp.com",
+  "category": "design",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد 6 شهور",
+  "locationAr": "مصر — عن بعد",
+  "countries": [
+    "Egypt"
+  ],
+  "scope": "country",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مستوى Senior في تصميم المنتجات وبناء أنظمة التصميم",
+  "datePosted": "2026-12-28",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://apply.workable.com/petroapp/j/CC2B9CB579/",
+  "sourceName": "PetroApp (Workable)",
+  "sourceUrl": "https://apply.workable.com/petroapp/",
+  "summary": "PetroApp — منصة إدارة أساطيل وخدمات تنقل بتخدم الشرق الأوسط وأفريقيا — بتوظف مصمم منتجات أول لنظام التصميم بعقد 6 شهور. الشغل بيشمل مراجعة الأنماط الموجودة في تطبيقات B2B وB2C وبناء مكتبة مكونات في Figma وتحويل النظام لكود مع فريق الهندسة. الوظيفة عن بعد من مصر، والراتب مش مذكور في الإعلان.",
+  "responsibilities": [
+    "مراجعة أنماط التصميم الموجودة في تطبيقات B2B وB2C وبناء معمار مكونات موحّد وخطة تنفيذ",
+    "تعريف أساسيات التصميم: الألوان والخطوط والمسافات والحواف والظلال والأيقونات، وبناء Design Tokens بـFigma variables",
+    "توحيد المكونات الحالية في مكتبة Figma قابلة للتوسع مع الحالات والخصائص وحالات التفاعل وإمكانية الوصول",
+    "تحديد الاتجاه البصري للمنتجات واقتراح تعديلات لما لا يصلح من ألوان أو خطوط العلامة داخل الواجهة",
+    "العمل مع المهندسين على تنفيذ النظام في الكود"
+  ],
+  "requirements": [
+    "خبرة تصميم منتجات بمستوى Senior",
+    "خبرة مثبتة في بناء أنظمة تصميم ومكتبات مكونات",
+    "إجادة Figma وvariables",
+    "فهم لإمكانية الوصول",
+    "قدرة على العمل مع فريق هندسة",
+    "إتقان العربية والإنجليزية"
+  ],
+  "skills": [
+    "أنظمة تصميم",
+    "Figma",
+    "Design Tokens",
+    "إمكانية الوصول",
+    "تصميم منتجات"
+  ],
+  "suits": "مناسبة لمصمم منتجات عنده خبرة في أنظمة التصميم وبيحب الشغل المنظم على مستوى المنظومة كلها. الوظيفة عن بعد من مصر بعقد 6 شهور، والراتب مش مذكور.",
+  "tags": [
+    "تصميم",
+    "أنظمة تصميم",
+    "Figma",
+    "مصر",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان منشور على Workable بموقع مصر (Egypt) ووضع العمل عن بعد (TELECOMMUTE).",
+  "summaryEn": "PetroApp, a fleet management and mobility platform serving the Middle East and Africa, is hiring a senior product designer for a six-month design system contract: auditing patterns across its B2B and B2C apps, building a scalable Figma component library and tokens, and working with engineering to land the system in code. Remote from Egypt; pay is not stated.",
+  "responsibilitiesEn": [
+    "Audit existing patterns across B2B and B2C apps and define a unified component architecture",
+    "Define colour, typography, spacing, radius, elevation and iconography foundations and build tokens in Figma variables",
+    "Consolidate components into a scalable Figma library with variants, properties, states and accessibility",
+    "Set the visual direction and propose fixes where brand colours or type fail in product UI",
+    "Partner with engineering to implement the system in code"
+  ],
+  "requirementsEn": [
+    "Senior product design experience",
+    "A proven record building design systems and component libraries",
+    "Strong Figma and variables skills",
+    "Understanding of accessibility",
+    "Ability to work with an engineering team",
+    "Arabic and English"
+  ],
+  "slug": "petroapp-senior-product-designer-design-system",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

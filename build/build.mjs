@@ -1047,6 +1047,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
     </div>
   </div>
   <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  ${(l.key === 'none' || l.key === 'junior') ? `<div class="callout" style="margin:18px 0"><b>لسه بتبدأ؟</b><p>فيه دليل عملي على الموقع بيشرح إزاي تبدأ من غير خبرة: <a class="inline-link" href="/guides/start-remote-work-from-egypt/">كيف تبدأ العمل عن بعد من مصر بدون خبرة</a>.</p></div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${l.body && l.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">مستوى الخبرة</div><h2>عن وظائف ${esc(l.name)} عن بعد</h2></div></div>
