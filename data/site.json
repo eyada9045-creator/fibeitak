@@ -1,21 +1,21 @@
 {
- "name": "Remotik",
- "nameEn": "Remotik",
- "tagline": "وظائف عن بعد بالعربي، مكتوبة بالعربي",
- "titlePattern": "Remotik | وظائف عن بعد بالعربي",
- "description": "Remotik موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
- "baseUrl": "https://remotik.us.ci",
- "contactEmail": "jobs@remotik.us.ci",
- "companyPriceText": "يعتمد السعر على الوظيفة نفسها: مستوى الخبرة المطلوب، وعدد الدول التي تُقبل منها الطلبات، وهل الإعلان مميز. لا يوجد سعر ثابت منشور هنا حالياً، فأرسل تفاصيل الوظيفة ونرسل لك السعر قبل أي التزام.",
- "ga4MeasurementId": "G-JCE8K01PL6",
- "ownerName": "Eyad",
- "defaultOgAlt": "Remotik — وظائف عن بعد بالعربي",
- "authorName": "Eyad",
- "authorBio": "أكتب صفحات الوظائف على Remotik: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي بدل نسخ النص الإنجليزي.",
- "adsense": {
-  "enabled": false,
-  "publisherId": "ca-pub-7977763391059806"
- },
- "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
- "handle": "remotik"
+  "name": "Remotik",
+  "nameEn": "Remotik",
+  "tagline": "وظائف عن بعد بالعربي، مكتوبة بالعربي",
+  "titlePattern": "Remotik | وظائف عن بعد بالعربي",
+  "description": "Remotik موقع عربي يجمع وظائف العمل عن بعد من شركات حول العالم، ويكتب لكل وظيفة ملخصاً بالعربي مع رابط التقديم الأصلي.",
+  "baseUrl": "https://remotik.us.ci",
+  "contactEmail": "jobs@remotik.us.ci",
+  "companyPriceText": "يعتمد السعر على الوظيفة نفسها: مستوى الخبرة المطلوب، وعدد الدول التي تُقبل منها الطلبات، وهل الإعلان مميز. لا يوجد سعر ثابت منشور هنا حالياً، فأرسل تفاصيل الوظيفة ونرسل لك السعر قبل أي التزام.",
+  "ga4MeasurementId": "G-JCE8K01PL6",
+  "ownerName": "Eyad",
+  "defaultOgAlt": "Remotik — وظائف عن بعد بالعربي",
+  "authorName": "فريق تحرير Remotik",
+  "authorBio": "فريق تحرير Remotik يقرأ الإعلان الأصلي، ويتحقق من رابط التقديم، ويكتب الملخص والمهام والمتطلبات بالعربي بدل نسخ النص الإنجليزي. لا نكتب إعلانات بأنفسنا ولا ننشر راتباً لم يذكره الإعلان.",
+  "adsense": {
+    "enabled": false,
+    "publisherId": "ca-pub-7977763391059806"
+  },
+  "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
+  "handle": "remotik"
 }

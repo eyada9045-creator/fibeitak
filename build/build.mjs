@@ -1136,7 +1136,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g
     jsonLd: [
       { '@context':'https://schema.org', '@type':'BlogPosting', headline: g.title, description: g.description,
         inLanguage:'ar', datePublished: g.updated, dateModified: g.updated,
-        author: { '@type':'Person', name: site.authorName || site.ownerName },
+        author: { '@type':'Organization', name: site.authorName || site.name, url: url('/about/') },
         publisher: { '@type':'Organization', name: site.name, url: site.baseUrl },
         mainEntityOfPage: url(`/guides/${g.slug}/`),
         articleSection: 'العمل عن بعد' },
@@ -1712,7 +1712,7 @@ const aboutHtml = `
   <span class="logo" data-tone="2" aria-hidden="true">${esc((site.authorName || site.name)[0])}</span>
   <div>
     <b>${esc(site.authorName || site.ownerName)}</b>
-    <p>${esc(site.authorBio || 'أكتب صفحات الوظائف على الموقع: أقرأ الإعلان الأصلي، أتحقق من رابط التقديم، وأكتب الملخص والمتطلبات بالعربي.')}</p>
+    <p>${esc(site.authorBio || 'فريق التحرير يقرأ الإعلان الأصلي، ويتحقق من رابط التقديم، ويكتب الملخص والمتطلبات بالعربي.')}</p>
   </div>
 </div>
 <h2>كيف نختار الوظائف</h2>
