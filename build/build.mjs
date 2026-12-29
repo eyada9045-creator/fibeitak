@@ -156,6 +156,12 @@ function auditCounts() {
       seen.set(key, (seen.get(key) || 0) + 1);
       if (!(key in expected)) { bad.push(`${rel}: declares the count key "${key}", which no page can own`); continue; }
       if (expected[key] !== n) bad.push(`${rel}: ${key} prints ${n}, the job data says ${expected[key]}`);
+      /* The number itself must be on the page: a count written as a word cannot be added up. */
+      const spotTail = html.slice(m.index + m[0].length);
+      const spotGt = spotTail.indexOf('>');
+      const spotClose = spotTail.indexOf('</span>', spotGt + 1);
+      const spotText = (spotGt >= 0 ? spotTail.slice(spotGt + 1, spotClose > spotGt ? spotClose : spotGt + 160) : '').replace(/<[^>]*>/g, '');
+      if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(spotText)) bad.push(`${rel}: ${key} states its count without the numeral ${n} («${spotText.trim().slice(0, 40)}»)`);
     }
   }
   for (const k of ['total', 'cats', 'companies']) if (!seen.has(k)) bad.push(`no page states ${k}`);
@@ -236,10 +242,12 @@ const isLongOpen = (j) => {
   return Number.isFinite(n) && n > LONG_OPEN_DAYS;
 };
 
-/* Arabic counted noun: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة. */
+/* Arabic counted noun, numeral always written out so a reader can add the cards up:
+   1 وظيفة، 2 وظائف، 3-10 وظائف، 11+ وظيفة. A word-only count («وظيفتان») is what made
+   the eleven category cards look like they summed to 115 instead of 117. */
+const arJobNoun = (n) => (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف` : `${n} وظيفة`;
 /* 'worldwide' is a phrase, not a country name: pasting it after a preposition produced 'من من أي مكان'. */
 const countryFrom = (c) => (c.slug === 'worldwide' ? 'أي مكان في العالم' : c.name);
-const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيفتان' : (n >= 3 && n <= 10) ? `${n} وظائف` : `${n} وظيفة`;
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const fmtDayMonth = (iso) => { const [,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]}`; };
 /* Publication date as written on a card: always an Arabic date, with the year when it is not this year */
@@ -267,10 +275,14 @@ const url = (p) => site.baseUrl + p;
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
-/* صيغة عدد الوظائف بالعربي: ١ وظيفة، ٢ وظيفتان، ٣-١٠ وظائف، ١١ فأكثر وظيفة */
-/* صيغة عدد المجالات بالعربي: مجال واحد، مجالين، ٣-١٠ مجالات، ١١ فأكثر مجالاً */
-const arFieldNoun = (n) => n === 1 ? 'مجال واحد' : n === 2 ? 'مجالين' : n <= 10 ? `${n} مجالات` : `${n} مجالاً`;
-const jobsCountAr = (n) => n === 0 ? 'لا توجد وظائف مفتوحة' : n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتان مفتوحتان' : n <= 10 ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
+/* صيغة عدد الوظائف بالعربي، والرقم مكتوب دايماً: 1 وظيفة، 2 وظائف، 3-10 وظائف، 11 فأكثر وظيفة */
+/* صيغة عدد المجالات بالعربي، والرقم مكتوب دايماً: 1 مجال، 2 مجالات، 3-10 مجالات، 11 فأكثر مجالاً */
+const arFieldNoun = (n) => n === 1 ? '1 مجال' : (n === 2 || n <= 10) ? `${n} مجالات` : `${n} مجالاً`;
+const jobsCountAr = (n) => n === 0 ? '0 وظيفة مفتوحة' : (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
+/* حارس: مفيش عدد من غير رقمه. البناء يفشل لو أي صيغة رجعت كلمة بس بدل رقم. */
+for (const [countFnName, countFnAr] of [['arJobNoun', arJobNoun], ['jobsCountAr', jobsCountAr], ['arFieldNoun', arFieldNoun]]) {
+  for (let n = 0; n <= 400; n += 1) if (!countFnAr(n).includes(String(n))) throw new Error(`${countFnName}(${n}) hides its numeral: ${countFnAr(n)}`);
+}
 
 const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
 const initial = (name) => name.trim()[0];
@@ -874,7 +886,7 @@ function jobsIndexPage() {
   </div>
   <section class="section">
     <div class="section-head"><div><div class="label" data-i18n="levelsLabel">${esc(I18N.ar.levelsLabel)}</div><h2 data-i18n="levelsTitle">${esc(I18N.ar.levelsTitle)}</h2></div></div>
-    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b>${swapCount(`${jobsForLevel(l.key).length} وظيفة`, `${jobsForLevel(l.key).length} jobs`, `data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}"`)}</a>`).join('')}</div>
+    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b>${swapCount(arJobNoun(jobsForLevel(l.key).length), `${jobsForLevel(l.key).length} jobs`, `data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}"`)}</a>`).join('')}</div>
   </section>
 </div>`;
   return layout({
@@ -902,7 +914,7 @@ function companyCard(name) {
     ${companyMark(name)}
     <div class="co-id">
       <b>${esc(name)}</b>
-      ${swapCount(jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً', jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now', `data-count="company:${name}" data-count-n="${jobsOfCompany.length}"`)}
+      ${swapCount(jobsCountAr(jobsOfCompany.length), jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now', `data-count="company:${name}" data-count-n="${jobsOfCompany.length}"`)}
     </div>
   </div>
   ${co.about ? `<p class="co-about">${esc(co.about)}</p>` : ''}
@@ -1275,7 +1287,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
       ${levels.filter((x) => jobsForLevel(x.key).length > 0).map((x) => `<a class="filter${x.key === l.key ? ' is-active' : ''}" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line" data-count="level:${l.key}" data-count-n="${list.length}">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <p class="count-line" data-count="level:${l.key}" data-count-n="${list.length}">${arJobNoun(list.length)} · آخر تحديث ${fmtDate(TODAY)}</p>
   ${(l.key === 'none' || l.key === 'junior') ? `<div class="callout" style="margin:18px 0"><b>لسه بتبدأ؟</b><p>فيه دليل عملي على الموقع بيشرح إزاي تبدأ من غير خبرة: <a class="inline-link" href="/guides/start-remote-work-from-egypt/">كيف تبدأ العمل عن بعد من مصر بدون خبرة</a>.</p></div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${l.body && l.body.length ? `<div class="section">
