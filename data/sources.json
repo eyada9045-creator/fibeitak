@@ -1,7 +1,46 @@
 {
-  "ashby": ["supabase", "Railway", "oyster", "resend", "linear", "attio", "sanity", "modal", "neon", "prefect", "render"],
-  "greenhouse": ["canonical", "gitlab", "agency", "correlationone", "unitriteam"],
-  "lever": [],
-  "workable": ["petroapp", "lucidya", "volga-partners"],
-  "smartrecruiters": []
+  "ashby": [
+    "supabase",
+    "Railway",
+    "oyster",
+    "resend",
+    "linear",
+    "attio",
+    "sanity",
+    "modal",
+    "neon",
+    "prefect",
+    "render"
+  ],
+  "greenhouse": [
+    "agency",
+    "airtable",
+    "canonical",
+    "careem",
+    "coinbase",
+    "correlationone",
+    "datadog",
+    "discord",
+    "duolingo",
+    "gitlab",
+    "monzo",
+    "reddit",
+    "stripe",
+    "tamara",
+    "twilio",
+    "unitriteam"
+  ],
+  "lever": [
+    "binance"
+  ],
+  "workable": [
+    "petroapp",
+    "lucidya",
+    "volga-partners"
+  ],
+  "smartrecruiters": [],
+  "teamtailor": [
+    "https://careers.learnatnoon.com/jobs.rss",
+    "https://careers.sigma.ai/jobs.rss"
+  ]
 }

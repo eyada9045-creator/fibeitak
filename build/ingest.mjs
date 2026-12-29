@@ -114,11 +114,27 @@ async function checkLink(url) {
   } catch { return 0; }
 }
 const checked = [];
-for (const rec of accepted) {
-  const status = await checkLink(rec.url);
-  rec.linkStatus = status;
-  if (status >= 200 && status < 400) checked.push(rec);
-  else stats.dead++;
+const QUEUE = accepted.slice();
+async function worker() {
+  while (QUEUE.length) {
+    const rec = QUEUE.shift();
+    const status = await checkLink(rec.url);
+    rec.linkStatus = status;
+    const blocked = [0, 401, 403, 405, 429].includes(status) || status >= 500;
+    if (status >= 200 && status < 400) checked.push(rec);
+    else if (blocked) { rec.linkBlocked = true; checked.push(rec); stats.blocked = (stats.blocked || 0) + 1; }
+    else stats.dead++;
+  }
 }
-fs.writeFileSync(OUT, JSON.stringify({ stats, errors, accepted: checked, review: review.slice(0, 300), rejectSample: rejReasons }, null, 1));
+await Promise.all(Array.from({ length: 10 }, worker));
+// سقف لكل شركة حتى لا تهيمن شركة واحدة على المخزون
+const CAP = args.includes('--cap') ? Number(args[args.indexOf('--cap') + 1]) : 12;
+const perBoard = {};
+const capped = [];
+for (const rec of checked.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''))) {
+  perBoard[rec.board] = (perBoard[rec.board] || 0) + 1;
+  if (perBoard[rec.board] <= CAP) capped.push(rec);
+}
+stats.capped = capped.length;
+fs.writeFileSync(OUT, JSON.stringify({ stats, perBoard, errors, accepted: capped, review: review.slice(0, 300), rejectSample: rejReasons }, null, 1));
 console.log(JSON.stringify({ ...stats, boards: Object.values(sources).flat().length, errors: errors.slice(0, 5), out: OUT }, null, 1));
