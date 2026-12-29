@@ -860,3 +860,6 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
   .header-inner{min-height:64px;gap:10px}
   .brand-ar{font-size:19px}
 }
+/* brand lockup: Arabic dominant, MASAR a quiet second line */
+.brand-ar{font-size:22px}
+.brand small{font-size:9.5px;letter-spacing:.22em;margin-top:2px;opacity:.85}

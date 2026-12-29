@@ -534,7 +534,8 @@ function subscribeBand(lang) {
 
 /* ---------------- home ---------------- */
 function homePage() {
-  const latest = open.slice(0, 9);
+  const featuredSlugs = new Set(featured.map((j) => j.slug));
+  const latest = open.filter((j) => !featuredSlugs.has(j.slug)).slice(0, 9);
   const visibleCats = categories.filter((c) => countIn(c.slug) > 0);
   const companyCount = new Set(open.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
