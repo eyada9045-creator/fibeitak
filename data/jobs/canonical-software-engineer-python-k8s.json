@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
   "sourceName": "Greenhouse Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
-  "summary": "Canonical بتوظف مهندس برمجيات يشتغل بـPython وKubernetes على منتجات مفتوحة المصدر زي Juju. الوظيفة من المنزل عالمياً، والراتب مش مذكور.",
+  "summary": "مهندس برمجيات في Canonical بيشتغل بـPython على كود تشغيل برمجيات مفتوحة المصدر، وبيتحرك عبر طبقات لينكس من النواة والشبكات والتخزين لحد التطبيقات، وبيبني مراقبة وتنبيهات بجودة عالية لمنتجات زي Juju. الإعلان بيطلب اختبارات وتصميم واضح ومراجعات كود وشغل داخل فريق موزّع. من المنزل من أي مكان في العالم، والراتب مش مذكور.",
   "responsibilities": [
     "تطوير وحدات وعوامل تشغيل بـPython",
     "العمل مع Kubernetes",

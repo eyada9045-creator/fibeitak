@@ -219,6 +219,16 @@ if (CHECK_ONLY) {
 
 /* ---------------- derived ---------------- */
 const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
+/* A summary is a string, not a list or a number: a wrong type here renders as junk on the
+   page and in the meta description. Thin summaries are reported, not failed, so an ingest
+   run still lands and the thin ones can be rewritten. */
+for (const j of allJobs) {
+  if (typeof j.summary !== 'string') throw new Error(`${j.slug}: summary must be a string, got ${Array.isArray(j.summary) ? 'array' : typeof j.summary}`);
+  if (!j.summary.trim()) throw new Error(`${j.slug}: summary is empty`);
+}
+const thinSummaries = allJobs.filter((j) => j.status === 'open' && j.summary.trim().length < 250).map((j) => j.slug);
+if (thinSummaries.length) console.warn(`! ${thinSummaries.length} open jobs have a summary under 250 characters: ${thinSummaries.join(', ')}`);
+
 const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
 /* A job has three states, not two. "verify" is a job whose apply link the last check could not
    confirm (blocked, timed out, 5xx): it is not closed, and it is not honestly "open" either.
