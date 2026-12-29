@@ -29,6 +29,10 @@
       var v = dict[el.getAttribute('data-i18n-title')];
       if (v != null) el.setAttribute('title', v);
     });
+    Array.prototype.forEach.call(document.querySelectorAll('option[data-en]'), function (o) {
+      var v = l === 'en' ? o.getAttribute('data-en') : o.getAttribute('data-ar');
+      if (v != null) o.textContent = v;
+    });
     var lt = document.getElementById('langToggle');
     var lbl = document.getElementById('langToggleLabel');
     if (lt && lbl) {

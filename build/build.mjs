@@ -32,6 +32,12 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
    data-i18n key used in the output exists in both languages. */
 const I18N = readJSON(path.join(ROOT, 'data/i18n/ui.json'));
 const tr = (k) => I18N.ar[k] || k;
+/* a data label (category, level, contract type) rendered in both languages */
+const dual = (ar, en) => `<span class="ar-only">${esc(ar)}</span><span class="en-only">${esc(en || ar)}</span>`;
+/* a select option that carries both languages for the client-side switch */
+const enTypeOf = (v) => (TYPE_LABELS.find((t) => t[0] === v) || [])[2];
+const typeDual = (j) => dual(j.typeAr, enTypeOf(j.employmentType));
+const opt = (value, ar, en) => `<option value="${esc(value)}" data-ar="${esc(ar)}" data-en="${esc(en || ar)}">${esc(ar)}</option>`;
 const site = readJSON(path.join(ROOT, 'data/site.json'));
 const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
 const EN = '/en';
@@ -451,9 +457,9 @@ function jobCard(j) {
     </div>
   </div>
   <div class="tags">
-    <span class="chip chip-accent">${esc(c.name)}</span>
-    <span class="chip">${esc(j.typeAr)}</span>
-    <span class="chip">${esc(levelOf(j.level).name)}</span>
+    <span class="chip chip-accent">${dual(c.name, c.nameEn)}</span>
+    <span class="chip">${typeDual(j)}</span>
+    <span class="chip">${dual(levelOf(j.level).name, levelOf(j.level).nameEn)}</span>
     ${badges}
   </div>
   <div class="foot">
@@ -485,7 +491,7 @@ function catCard(c) {
   const n = countIn(c.slug);
   return `<a class="cat-card" href="/categories/${c.slug}/">
   <span class="cat-icon">${icon(c.icon)}</span>
-  <b>${esc(c.name)}</b>
+  <b>${dual(c.name, c.nameEn)}</b>
   <span>${jobsCountAr(n)}</span>
 </a>`;
 }
@@ -509,7 +515,7 @@ function reportLink(j) {
 }
 
 /* ---------------- filters ---------------- */
-const TYPE_LABELS = [['FULL_TIME','دوام كامل'],['PART_TIME','دوام جزئي'],['CONTRACTOR','عقد حر'],['TEMPORARY','مؤقت'],['INTERN','تدريب']];
+const TYPE_LABELS = [['FULL_TIME','دوام كامل','Full-time'],['PART_TIME','دوام جزئي','Part-time'],['CONTRACTOR','عقد حر','Contract'],['TEMPORARY','مؤقت','Temporary'],['INTERN','تدريب','Internship']];
 /* Telegram subscribe band: the only honest "come back" hook on a static site */
 const TG_HANDLE = 'FibeitakJobsBot';
 const TG_URL = `https://t.me/${TG_HANDLE}`;
@@ -547,7 +553,7 @@ function homePage() {
         <label for="heroCountry" class="visually-hidden" data-i18n="heroCountry">${esc(I18N.ar.heroCountry)}</label>
         <select id="heroCountry" name="country" aria-label="${esc(I18N.ar.heroCountry)}" data-i18n-aria="heroCountry">
           <option value="" data-i18n="optAllCountries">${esc(I18N.ar.optAllCountries)}</option>
-          ${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+          ${countries.filter((c) => c.built).map((c) => opt(c.slug, c.name, c.en)).join('')}
         </select>
       </div>
       <button class="btn btn-primary hs-btn" type="submit" data-i18n="heroSearchBtn">${esc(I18N.ar.heroSearchBtn)}</button>
@@ -670,25 +676,25 @@ function filterRail() {
   <div class="rail-group">
     <label for="f-cat" data-i18n="fCat">${esc(I18N.ar.fCat)}</label>
     <select id="f-cat" name="cat"><option value="" data-i18n="optAllCats">${esc(I18N.ar.optAllCats)}</option>
-      ${categories.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+      ${categories.map((c) => opt(c.slug, c.name, c.nameEn)).join('')}
     </select>
   </div>
   <div class="rail-group">
     <label for="f-country" data-i18n="fCountry">${esc(I18N.ar.fCountry)}</label>
     <select id="f-country" name="country"><option value="" data-i18n="optAllCountries">${esc(I18N.ar.optAllCountries)}</option>
-      ${builtCountries.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+      ${builtCountries.map((c) => opt(c.slug, c.name, c.en)).join('')}
     </select>
   </div>
   <div class="rail-group">
     <label for="f-level" data-i18n="fLevel">${esc(I18N.ar.fLevel)}</label>
     <select id="f-level" name="level"><option value="" data-i18n="optAllLevels">${esc(I18N.ar.optAllLevels)}</option>
-      ${levels.map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
+      ${levels.map((l) => opt(l.key, l.name, l.nameEn)).join('')}
     </select>
   </div>
   <div class="rail-group">
     <label for="f-type" data-i18n="fType">${esc(I18N.ar.fType)}</label>
     <select id="f-type" name="type"><option value="" data-i18n="optAllTypes">${esc(I18N.ar.optAllTypes)}</option>
-      ${TYPE_LABELS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
+      ${TYPE_LABELS.map(([v, l, e]) => opt(v, l, e)).join('')}
     </select>
   </div>
   <div class="rail-group rail-toggles">
@@ -732,7 +738,7 @@ function jobsIndexPage() {
   </div>
   <section class="section">
     <div class="section-head"><div><div class="label" data-i18n="levelsLabel">${esc(I18N.ar.levelsLabel)}</div><h2 data-i18n="levelsTitle">${esc(I18N.ar.levelsTitle)}</h2></div></div>
-    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(l.name)}</b><span class="ar-only">${jobsForLevel(l.key).length} وظيفة</span><span class="en-only">${jobsForLevel(l.key).length} jobs</span></a>`).join('')}</div>
+    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b><span class="ar-only">${jobsForLevel(l.key).length} وظيفة</span><span class="en-only">${jobsForLevel(l.key).length} jobs</span></a>`).join('')}</div>
   </section>
 </div>`;
   return layout({
@@ -874,9 +880,9 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
     <h1>${esc(j.titleAr)}</h1>
     <p class="orig">${esc(j.titleEn)}</p>
     <div class="job-meta">
-      <a class="chip chip-accent" href="/categories/${c.slug}/">${esc(c.name)}</a>
-      <span class="chip">${esc(j.typeAr)}</span>
-      <a class="chip" href="/levels/${lv.slug}/">${esc(lv.name)}</a>
+      <a class="chip chip-accent" href="/categories/${c.slug}/">${dual(c.name, c.nameEn)}</a>
+      <span class="chip">${typeDual(j)}</span>
+      <a class="chip" href="/levels/${lv.slug}/">${dual(lv.name, lv.nameEn)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
       ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر مراجعة: ${fmtDate(j.lastReviewed)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
@@ -943,8 +949,8 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/
       <div class="facts">
         <dl>
           <div class="row"><dt data-i18n="lblCompany">${esc(I18N.ar.lblCompany)}</dt><dd>${esc(j.company)}</dd></div>
-          <div class="row"><dt data-i18n="lblContract">${esc(I18N.ar.lblContract)}</dt><dd>${esc(j.typeAr)}</dd></div>
-          <div class="row"><dt data-i18n="lblLevel">${esc(I18N.ar.lblLevel)}</dt><dd>${esc(lv.name)}</dd></div>
+          <div class="row"><dt data-i18n="lblContract">${esc(I18N.ar.lblContract)}</dt><dd>${typeDual(j)}</dd></div>
+          <div class="row"><dt data-i18n="lblLevel">${esc(I18N.ar.lblLevel)}</dt><dd>${dual(lv.name, lv.nameEn)}</dd></div>
           <div class="row"><dt data-i18n="lblLocation">${esc(I18N.ar.lblLocation)}</dt><dd>${esc(scopeLabel(j))}</dd></div>
           <div class="row"><dt data-i18n="lblCountries">${esc(I18N.ar.lblCountries)}</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : countryLinks(j)}</dd></div>
           <div class="row"><dt data-i18n="lblEligibility">${esc(I18N.ar.lblEligibility)}</dt><dd>${esc(j.eligibilityNote)}</dd></div>
