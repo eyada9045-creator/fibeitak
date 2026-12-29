@@ -2173,7 +2173,8 @@ const write = (rel, html) => {
 
 write('index.html', homePage());
 write('jobs/index.html', jobsIndexPage());
-for (const j of jobs) write(`jobs/${j.slug}/index.html`, jobPage(j));
+/* A closed ad keeps its record in data/jobs but no page: its old URL 301s to /jobs/ (see _redirects below). */
+for (const j of jobs.filter((x) => x.status !== 'closed')) write(`jobs/${j.slug}/index.html`, jobPage(j));
 write('categories/index.html', categoriesPage());
 write('domains/index.html', domainsIndexPage());
 for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`domains/${d.slug}/index.html`, domainPage(d));
@@ -2249,8 +2250,13 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 // the site's address. It redirects everything to the real domain; the direct-upload deploy for
 // the real domain strips this file so the canonical host never redirects to itself.
 const enRedirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/en-redirects.json'), 'utf8'));
+/* Closed ads are deleted from the site, and every old URL redirects to /jobs/ instead of 404ing,
+   so a search result or an old share never lands on a dead page. */
+const closedJobPaths = allJobs.filter((j) => j.status === 'closed')
+  .flatMap((j) => [`/jobs/${j.slug}/ /jobs/ 301`, `/jobs/${j.slug} /jobs/ 301`]);
 fs.writeFileSync(path.join(OUT, '_redirects'), [
   ...enRedirects.map(([from, to]) => `${from} ${to} 301`),
+  ...closedJobPaths,
   '/en/jobs/* /jobs/ 301',
   '/en/categories/* /categories/ 301',
   '/en/countries/* /countries/ 301',
