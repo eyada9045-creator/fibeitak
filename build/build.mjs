@@ -19,7 +19,7 @@ function companyMark(name) {
 }
 const ASSET_V = (() => {
   const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
-  return `${h('assets/styles.css')}-${h('assets/app.js')}-${h('assets/i18n.js')}`;
+  return `${h('assets/styles.css')}-${h('assets/app.js')}-${h('data/i18n/ui.json')}`;
 })();
 const CHECK_ONLY = process.argv.includes('--check');
 const AUDIT_ONLY = process.argv.includes('--audit');
