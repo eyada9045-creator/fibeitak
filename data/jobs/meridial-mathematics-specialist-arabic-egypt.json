@@ -17,7 +17,9 @@
   "salary": {
     "text": "من 6 إلى 65 دولاراً في الساعة، والسعر النهائي بيتحدد بعد تقييم خبرتك ومكان إقامتك (كما يوضح الإعلان)",
     "currency": "USD",
-    "period": "HOUR"
+    "period": "HOUR",
+    "min": 6,
+    "max": 65
   },
   "salaryAr": "من 6 إلى 65 دولاراً في الساعة بحسب الخبرة",
   "validThrough": null,
@@ -64,5 +66,6 @@
     "مستقل"
   ],
   "eligibilityNote": "الإعلان مكتوب لمصر صراحةً (Location: Egypt) ونوع العمل Remote.",
-  "summaryEn": "Meridial is hiring someone strong in mathematics who speaks Arabic to test language models on maths problems, evaluate the accuracy of solutions and proofs, and check whether the Arabic explanation is sound and understandable. The work is freelance and remote, and the hourly rate is set after assessment."
+  "summaryEn": "Meridial is hiring someone strong in mathematics who speaks Arabic to test language models on maths problems, evaluate the accuracy of solutions and proofs, and check whether the Arabic explanation is sound and understandable. The work is freelance and remote, and the hourly rate is set after assessment.",
+  "seoTitle": "أخصائي رياضيات عربي — Meridial | مَسار"
 }

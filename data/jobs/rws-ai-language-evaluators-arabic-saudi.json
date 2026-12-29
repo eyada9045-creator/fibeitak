@@ -17,7 +17,9 @@
   "salary": {
     "text": "16 دولاراً في الساعة (كما يذكر الإعلان)",
     "currency": "USD",
-    "period": "HOUR"
+    "period": "HOUR",
+    "min": 16,
+    "max": 16
   },
   "salaryAr": "16 دولاراً في الساعة",
   "validThrough": "2026-12-31",

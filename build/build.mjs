@@ -272,6 +272,16 @@ const arDaysAgo = (n) => n === 1 ? 'منذ يوم' : n === 2 ? 'منذ يومي�
 const enFmtDayMonth = (iso) => { const [y,m,d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m-1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
 const dateLabel = (iso) => { const n = daysAgo(iso); if (n <= 0) return 'نُشرت اليوم'; if (n === 1) return 'نُشرت أمس'; if (n <= 30) return arDaysAgo(n); return `نُشرت في ${fmtDate(iso)}`; };
 const url = (p) => site.baseUrl + p;
+/* Search results cut a title around 60 characters, so a long one loses its own company name.
+   Prefer an explicit seoTitle, then drop the brand, and only then shorten the job title. */
+const jobPageTitle = (j) => {
+  const full = j.seoTitle || `${j.titleAr} — ${j.company} | ${site.name}`;
+  if (full.length <= 60) return full;
+  const noBrand = `${j.titleAr} — ${j.company}`;
+  if (noBrand.length <= 60) return noBrand;
+  if (j.titleAr.length <= 60) return j.titleAr;
+  return j.titleAr.slice(0, 58) + '…';
+};
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
@@ -617,6 +627,15 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'المجالات', 'Fi
   </div>
   <div class="section"><div class="cat-grid">${live.map(domainCard).join('\n')}</div></div>
   <p class="muted-note">الوظيفة ممكن تظهر في أكتر من قسم: قسم نوع الشغل ومجالها. مجموع الوظائف في الأقسام والمجالات مش لازم يساوي عدد الوظائف المفتوحة، لأن الوظيفة الواحدة بتتحسب في كل قسم بتظهر فيه.</p>
+  <div class="section doc">
+    <h2>إزاي بنحدد مجال الوظيفة</h2>
+    <p>المجال بيتحدد من موضوع الشغل نفسه، مش من اسم الشركة ولا من القسم. وظيفة «خبير قانوني — تقييم محتوى ذكاء اصطناعي» نوع شغلها تدريب وتقييم نماذج، ومجالها قانون وامتثال، لأن اللي بيتقيّم محتوى قانوني. ووظيفة «مدرّس فيزياء أونلاين» نوع شغلها تعليم ومجالها تعليم وتدريس.</p>
+    <p>وعشان كده الوظيفة بتظهر مرتين: مرة في قسم نوع الشغل ومرة في مجالها. اللي بيدور على شغل قانوني بيلاقيه من غير ما يعرف إن اسمه الوظيفي «تقييم محتوى».</p>
+  </div>
+  <div class="section doc">
+    <h2>ليه مش كل وظيفة ليها مجال</h2>
+    <p>${open.filter((j) => j.domain).length} وظيفة من ${open.length} عندها مجال دلوقتي. الباقي إما مجاله مش واضح من الإعلان، أو المجال نفسه لسه مش كفاية وظائف عشان يستاهل قسم. بنضيف مجال جديد لما يبقى فيه كذا وظيفة حقيقية، مش عشان القائمة تبان كاملة.</p>
+  </div>
 </div>`;
   return layout({ title: `المجالات | ${site.name}`, description: 'مجالات العمل عن بعد: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس.', canonical: url('/domains/'), content: body });
 }
@@ -637,6 +656,8 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/domains/', 'المجالا�
   </div>
   <p class="count-line" data-count="domain:${d.slug}" data-count-n="${list.length}">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا المجال الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>` : ''}
+  ${(d.body || []).map((sec) => `<section class="doc" style="margin-top:26px"><h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((t) => `<p>${rich(t)}</p>`).join('')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+  <p class="muted-note" style="margin-top:18px">الوظيفة اللي ليها مجال بتظهر في قسم نوع الشغل وفي مجالها مع بعض. <a href="/categories/" class="inline-link">كل الأقسام</a> · <a href="/jobs/" class="inline-link">كل الوظائف المفتوحة</a></p>
 </div>`;
   return layout({ title: `وظائف ${d.name} عن بعد | ${site.name}`, description: d.meta, canonical: url(`/domains/${d.slug}/`), content: body });
 }
@@ -1009,9 +1030,15 @@ function jobPage(j) {
   };
   if (j.companyUrl) posting.hiringOrganization.sameAs = j.companyUrl;
   if (j.validThrough) posting.validThrough = j.validThrough;
-  if (j.salary && j.salary.min && j.salary.max) {
-    posting.baseSalary = { '@type':'MonetaryAmount', currency: j.salary.currency || 'USD',
-      value: { '@type':'QuantitativeValue', minValue: j.salary.min, maxValue: j.salary.max, unitText: j.salary.period || 'MONTH' } };
+  /* Pay goes into the structured data only where the ad itself states a number and a period.
+     Nothing is derived from a guess, and a commission estimate stays out. */
+  const SAL_UNITS = ['HOUR', 'DAY', 'WEEK', 'MONTH', 'YEAR'];
+  if (j.salary && typeof j.salary === 'object' && SAL_UNITS.includes(j.salary.period)
+      && (Number.isFinite(j.salary.min) || Number.isFinite(j.salary.max))) {
+    const qv = { '@type':'QuantitativeValue', unitText: j.salary.period };
+    if (Number.isFinite(j.salary.min)) qv.minValue = j.salary.min;
+    if (Number.isFinite(j.salary.max)) qv.maxValue = j.salary.max;
+    posting.baseSalary = { '@type':'MonetaryAmount', currency: j.salary.currency || 'USD', value: qv };
   }
   const body = `
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [`/categories/${c.slug}/`, c.name, c.nameEn || c.name], [null, j.titleAr, enTitle(j)]])}
@@ -1127,7 +1154,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
   <div class="job-grid">${nearby.map(jobCard).join('\n')}</div>
 </div></section>` : ''}`;
   return layout({
-    title: j.seoTitle || `${j.titleAr} — ${j.company} | ${site.name}`,
+    title: jobPageTitle(j),
     description: `${j.summary}`.slice(0, 148).replace(/[\s،.]+$/, ''),
     canonical: url(`/jobs/${j.slug}/`),
     alt: j.summaryEn ? url(`/en/jobs/${j.slug}/`) : null,
@@ -1198,7 +1225,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
   <div class="cat-grid">${others.map(catCard).join('\n')}</div></div>` : ''}
 </div>`;
   return layout({
-    title: `وظائف ${c.name} عن بعد — تقديم من مصر والخليج | ${site.name}`,
+    title: c.seoTitle || `وظائف ${c.name} عن بعد — تقديم من مصر والخليج | ${site.name}`,
     description: (c.meta || c.intro || '').slice(0, 158),
     canonical: url(`/categories/${c.slug}/`),
     alt: url(`/en/categories/${c.slug}/`),
@@ -1216,6 +1243,9 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
 /* ---------------- countries ---------------- */
 function countriesPage() {
   const built = countries.filter((c) => c.built);
+  const worldwideCount = jobsForCountry('worldwide').length;
+  const topCountries = built.filter((c) => c.slug !== 'worldwide')
+    .map((c) => [c.name, jobsForCountry(c.slug).length]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const body = `
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countries']])}
 <div class="wrap">
@@ -1223,6 +1253,26 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countrie
   <div class="section"><div class="cat-grid">
     ${built.map((c) => `<a class="cat-card" href="/countries/${c.slug}/"><span class="cat-icon">${icon('pin')}</span><b>${esc(c.name)}</b><span>${arJobNoun(jobsForCountry(c.slug).length)} تقبل التقديم</span></a>`).join('\n')}
   </div></div>
+  <div class="section doc">
+    <h2>الأرقام هنا بتتحسب إزاي</h2>
+    <p>كل عدد على الصفحة دي بيتحسب من الوظائف المفتوحة وقت بناء الصفحة، مش رقم مكتوب بإيد. وفيه حاجة مقصودة لازم تعرفها: الإعلان اللي مكتوب فيه «من أي مكان في العالم» بيتحسب في كل دولة، لأنه فعلاً بينفع لمتقدم من مصر ومن السعودية ومن الإمارات في نفس الوقت.</p>
+    <p>عشان كده مجموع الأعداد في الصفحة أكبر من عدد الوظائف المفتوحة (${open.length} وظيفة). الوظيفة الواحدة بتظهر في أكتر من مكان، وده مش خطأ في العد.</p>
+  </div>
+  <div class="section doc">
+    <h2>${worldwideCount} وظيفة مفتوحة من أي مكان في العالم</h2>
+    <p>لو معندكش إقامة في دولة خليجية، ابدأ بالوظائف المكتوب فيها «من أي مكان في العالم» أو «عن بعد من مصر». الإعلانات اللي بتذكر دولة معينة ممكن تكون بتطلب إقامة أو حساب بنكي محلي، حتى لو كانت عن بعد.</p>
+    <p>أكبر الدول عندنا دلوقتي: ${topCountries.map(([n, c]) => `${esc(n)} ${arJobNoun(c)}`).join(' · ')}. الأعداد بتتغير كل ما نضيف وظيفة أو نقفل إعلان، والصفحة بتتبني من نفس البيانات اللي بتتبني منها صفحة الوظائف.</p>
+  </div>
+  <div class="section doc">
+    <h2>حاجات تتأكد منها قبل التقديم من مصر على وظيفة خليجية</h2>
+    <ul>
+      <li>الإقامة: بعض الإعلانات بتكتب «عن بعد» وفي نفس الوقت بتشترط إقامة سعودية أو إماراتية. اقرأ سطر الأهلية في صفحة الوظيفة قبل ما تبدأ.</li>
+      <li>القبض: هل الشركة بتحوّل على حساب بنكي محلي أو دولي، ومين بياخد عمولة التحويل.</li>
+      <li>التوقيت: شغل السعودية من الأحد للخميس، وفيه وظائف بتطلب 9 لـ6 بتوقيت السعودية.</li>
+      <li>نوع التعاقد: وظيفة دائمة ولا عقد بمشروع، ومدة العقد وإيه اللي بعده.</li>
+    </ul>
+    <p>وفي كل الحالات، الإعلان الأصلي على موقع الشركة هو المرجع، ومكتوب في كل صفحة وظيفة مع تاريخ آخر مراجعة.</p>
+  </div>
 </div>`;
   return layout({
     title: `وظائف عن بعد حسب الدولة | ${site.name}`,
@@ -2052,8 +2102,14 @@ const contactHtml = site.contactEmail
 <h2>للإبلاغ عن إعلان</h2>
 <ul><li>رابط صفحة الوظيفة على موقعنا أو رابط الإعلان الأصلي.</li><li>سبب الإبلاغ: الرابط لا يعمل، الإعلان أُغلق، طلب رسوم، أو معلومات غلط.</li></ul>
 <h2>لإرسال وظيفة</h2>
-<ul><li>رابط الإعلان الأصلي على صفحة توظيف الشركة.</li><li>اسم الشركة ونوع التعاقد.</li><li>الدول المسموح لها بالتقديم، وهل تقبل مصر.</li></ul>
-<p>نراجع كل طلب قبل النشر، والنشر مجاني ولا يأخذ منك أي بيانات دفع.</p>`
+<ul><li>رابط الإعلان الأصلي على صفحة توظيف الشركة.</li><li>اسم الشركة ونوع التعاقد.</li><li>الدول المسموح لها بالتقديم، وهل تقبل مصر.</li><li>موعد إغلاق التقديم لو الإعلان بيذكره، لأننا بنكتبه في الصفحة.</li></ul>
+<p>نراجع كل طلب قبل النشر، والنشر مجاني ولا يأخذ منك أي بيانات دفع.</p>
+<h2>اللي بنعمله واللي مش بنعمله</h2>
+<p>بنكتب ملخص عربي لكل إعلان من الإعلان الأصلي نفسه، وبنراجع إن الرابط لسه شغال، وبنشيل الإعلان اللي بيتقفل من الموقع ونحوّل رابطه لصفحة الوظائف المفتوحة. اللي مش بنعمله: مش بنرشّح حد لوظيفة، ومش بناخد سيرة ذاتية ونبعتها لشركة، ومش بنضمن رد من أي شركة، ومش بنطلب فلوس من متقدم في أي مرحلة.</p>
+<h2>لو بتبعت مشكلة تقنية</h2>
+<p>اكتب رابط الصفحة، والمتصفح اللي بتستخدمه، وإيه اللي حصل (زرار مش بيفتح، فلتر مش بيرجّع نتيجة، صفحة بتظهر فاضية). الوصف القصير الواضح أسرع بكتير من لقطة شاشة من غير شرح.</p>
+<h2>اللغة</h2>
+<p>تقدر تكتب بالعربي أو بالإنجليزي، والرد بييجي بنفس لغة رسالتك. الموقع عربي الأصل، وواجهة الإنجليزية موجودة للي بيقرأ بالإنجليزي.</p>`
   : `<p class="notice">بريد الموقع قيد التجهيز وسيُضاف هنا قبل الإطلاق. حالياً أي ملاحظة أو إبلاغ يمكن إرساله عبر القناة التي عرفت منها الموقع.</p>
 <h2>لو بتبلغ عن إعلان</h2>
 <ul><li>رابط صفحة الوظيفة على موقعنا أو رابط الإعلان الأصلي.</li><li>سبب الإبلاغ: الرابط لا يعمل، الإعلان أُغلق، طلب رسوم، أو معلومات غلط.</li></ul>
@@ -2315,6 +2371,8 @@ if (arabicLeaks.length) {
 }
 console.log(`✓ Arabic text audit: ${AR_FORBIDDEN.length} English interface strings absent from all ${fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length} pages, no en-only elements`);
 const i18nUnused = Object.keys(I18N.ar).filter((k) => !i18nUsed.has(k));
+const longTitles = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).filter((rel) => { const m = fs.readFileSync(path.join(OUT, rel), 'utf8').match(/<title>(.*?)<\/title>/s); return m && m[1].length > 60; });
+console.log(`✓ page titles: ${longTitles.length ? longTitles.length + ' still over 60 characters - ' + longTitles.join(', ') : 'all within 60 characters'}`);
 console.log(`✓ i18n: ${i18nUsed.size} keys on the page, ${Object.keys(I18N.ar).length} in the dictionary, ${i18nMissing.size} missing`);
 if (i18nMissing.size) console.log(`  MISSING: ${[...i18nMissing].join(', ')}`);
 if (i18nUnused.length) console.log(`  unused dictionary keys (${i18nUnused.length}): ${i18nUnused.join(', ')}`);
