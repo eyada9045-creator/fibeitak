@@ -522,7 +522,6 @@ function subscribeBand(lang) {
   </div>
   <div class="sub-actions">
     <a class="btn btn-primary" href="${TG_URL}" target="_blank" rel="noopener" data-i18n="subBtn">${esc(I18N.ar.subBtn)}</a>
-    <span class="sub-handle" dir="ltr">@${TG_HANDLE}</span>
   </div>
 </div></section>`;
 }

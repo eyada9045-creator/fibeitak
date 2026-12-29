@@ -825,3 +825,38 @@ html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3,html[dat
   .hero-stats b{font-size:17px}
   .jobs-searchbar{top:64px}
 }
+
+/* ===== Arabic is the default even if the language flag never gets set ===== */
+.en-only{display:none!important}
+html[data-lang="en"] .en-only{display:inline!important}
+html[data-lang="en"] p.en-only,html[data-lang="en"] div.en-only,html[data-lang="en"] li.en-only,html[data-lang="en"] .notice.en-only{display:block!important}
+html[data-lang="en"] .ar-only{display:none!important}
+
+/* ===== polish pass: brand spacing, hierarchy, card and logo rhythm ===== */
+.brand-ar{letter-spacing:.01em;font-feature-settings:"kern" 1}
+.brand small{letter-spacing:.2em;font-weight:700}
+.brand-mark{box-shadow:0 2px 8px -4px rgba(11,124,94,.55)}
+.nav a{padding:9px 12px}
+html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
+.hero-lead{font-size:16.5px;line-height:1.9;max-width:64ch}
+.hero-label{letter-spacing:.12em}
+.job-card h3{font-size:16px;line-height:1.55}
+.job-card .company{font-size:12.5px;letter-spacing:.01em}
+.job-card .chip{font-size:11.5px}
+.job-card-top .logo{box-shadow:0 1px 0 rgba(16,42,67,.04)}
+.logo-img{border:1px solid var(--line);background:#fff}
+.logo-img.dark-tile{background:#0F1A17;border-color:#22322C}
+.co-head{gap:12px}
+.co-id b{font-size:15.5px}
+.company-card{padding:17px}
+.guide-body b{font-size:16px}
+.page-head h1{letter-spacing:0}
+.mobile-nav a{padding:13px 20px;font-size:15px}
+.mobile-nav{border-top:1px solid var(--line)}
+@media (max-width:719px){
+  .hero h1{line-height:1.32}
+  .hero-lead{font-size:15.5px;line-height:1.85}
+  .job-card h3{font-size:15.5px}
+  .header-inner{min-height:64px;gap:10px}
+  .brand-ar{font-size:19px}
+}
