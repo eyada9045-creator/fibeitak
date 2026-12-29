@@ -195,6 +195,8 @@ const countryFrom = (c) => (c.slug === 'worldwide' ? 'أي مكان في الع�
 const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيفتان' : (n >= 3 && n <= 10) ? `${n} وظائف` : `${n} وظيفة`;
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const fmtDayMonth = (iso) => { const [,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]}`; };
+/* Publication date as written on a card: always an Arabic date, with the year when it is not this year */
+const arPosted = (iso) => { const y = Number(iso.slice(0, 4)); const now = Number(TODAY.slice(0, 4)); return `نُشر ${fmtDayMonth(iso)}${y === now ? '' : ' ' + y}`; };
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
 const isNew = (j) => daysAgo(j.datePosted) <= 21;
@@ -491,7 +493,7 @@ function jobCard(j) {
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
     ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text" title="${esc(salFull)}" data-i18n="salaryUndisclosed">${esc(SAL_TEXT_LABEL_AR)}</span>` : '')}
-    <span class="foot-date"><span class="ar-only">${dateLabel(j.datePosted)}</span><span class="en-only">${enDateLabel(j.datePosted)}</span></span>
+    <span class="foot-date"><span class="ar-only">${arPosted(j.datePosted)}</span><span class="en-only">${enDateLabel(j.datePosted)}</span></span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="${esc(I18N.ar.cardSave)}" title="${esc(I18N.ar.cardSave)}" data-i18n-aria="cardSave" data-i18n-title="cardSave">${icon('bookmark')}</button>
   </div>
   <div class="foot-check"><span class="ar-only">✓ آخر مراجعة ${fmtDayMonth(j.lastReviewed)}</span><span class="en-only">✓ Checked ${enFmtDayMonth(j.lastReviewed)}</span></div>
@@ -610,7 +612,7 @@ function homePage() {
   </div>
   <ul class="ts-items">
     <li><b data-i18n="trust1t">${esc(I18N.ar.trust1t)}</b><span data-i18n="trust1b">${esc(I18N.ar.trust1b)}</span></li>
-    <li><b data-i18n="trust2t">${esc(I18N.ar.trust2t)}</b><span data-i18n="trust2b">${esc(I18N.ar.trust2b)}</span></li>
+    <li><b data-i18n="trust2t">${esc(I18N.ar.trust2t)}</b></li>
     <li><b data-i18n="trust3t">${esc(I18N.ar.trust3t)}</b><span data-i18n="trust3b">${esc(I18N.ar.trust3b)}</span></li>
     <li><b data-i18n="trust4t">${esc(I18N.ar.trust4t)}</b><span data-i18n="trust4b">${esc(I18N.ar.trust4b)}</span></li>
   </ul>
