@@ -1,4 +1,54 @@
 (function () {
+  var DICT = (window.MASAR_I18N || { ar: {}, en: {} });
+  var LKEY = 'masar-lang';
+  var root = document.documentElement;
+
+  function lang() {
+    return root.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+  }
+
+  /* ---------- language toggle ---------- */
+  function applyLang(l) {
+    var dict = DICT[l] || DICT.ar;
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    root.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+      var v = dict[el.getAttribute('data-i18n-ph')];
+      if (v != null) el.setAttribute('placeholder', v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var v = dict[el.getAttribute('data-i18n-aria')];
+      if (v != null) el.setAttribute('aria-label', v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (el) {
+      var v = dict[el.getAttribute('data-i18n-title')];
+      if (v != null) el.setAttribute('title', v);
+    });
+    var lt = document.getElementById('langToggle');
+    var lbl = document.getElementById('langToggleLabel');
+    if (lt && lbl) {
+      lbl.textContent = l === 'en' ? 'عربي' : 'EN';
+      lt.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+      lt.setAttribute('aria-label', dict.langToEn || '');
+      lt.setAttribute('title', dict.langToEn || '');
+    }
+    if (typeof window.__masarRepaint === 'function') window.__masarRepaint();
+  }
+
+  var langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', function () {
+      var next = lang() === 'en' ? 'ar' : 'en';
+      try { localStorage.setItem(LKEY, next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
   /* ---------- cookie consent ---------- */
   var CKEY = 'remotik-consent';
   var banner = document.getElementById('cookieBanner');
@@ -21,7 +71,6 @@
 
   /* ---------- theme ---------- */
   var KEY = 'remotik-theme';
-  var root = document.documentElement;
   var btn = document.querySelector('.theme-toggle');
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -35,9 +84,10 @@
     root.setAttribute('data-theme', theme);
     if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1115' : '#F6FAF8');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1115' : '#0B7C5E');
     if (btn) {
-      var label = theme === 'dark' ? 'تبديل إلى الوضع النهاري' : 'تبديل إلى الوضع الليلي';
+      var dict = DICT[lang()] || DICT.ar;
+      var label = theme === 'dark' ? (dict.themeToDay || '') : (dict.themeToNight || '');
       btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
@@ -55,23 +105,23 @@
     else if (mq.addListener) mq.addListener(onSystem);
   }
 
-  var toggle = document.querySelector('.menu-toggle');
+  var menuToggle = document.querySelector('.menu-toggle');
   var mobile = document.getElementById('mobileNav');
-  if (toggle && mobile) {
-    toggle.addEventListener('click', function () {
+  if (menuToggle && mobile) {
+    menuToggle.addEventListener('click', function () {
       var open = mobile.getAttribute('data-open') === 'true';
       mobile.setAttribute('data-open', open ? 'false' : 'true');
-      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      menuToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
   }
 
+  /* ---------- jobs filters (search bar + side rail share one state) ---------- */
   var grid = document.getElementById('jobGrid');
-  if (!grid) return;
   var form = document.getElementById('filterForm');
   var countLine = document.getElementById('countLine');
   var empty = document.getElementById('emptyState');
   var clearBtn = document.getElementById('clearFilters');
-  var items = Array.prototype.slice.call(grid.querySelectorAll('.job-item'));
+  var items = grid ? Array.prototype.slice.call(grid.querySelectorAll('.job-item')) : [];
   var total = items.length;
   var params = new URLSearchParams(location.search);
   var state = {
@@ -93,6 +143,7 @@
   var freshCutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
 
   function apply() {
+    if (!grid) return;
     var terms = norm(state.q).split(/\s+/).filter(Boolean);
     var shown = 0;
     items.forEach(function (el) {
@@ -115,7 +166,7 @@
       el.hidden = !ok;
       if (ok) shown++;
     });
-    var isEn = (document.documentElement.lang || 'ar').indexOf('en') === 0;
+    var isEn = lang() === 'en';
     if (countLine) countLine.textContent = isEn
       ? (shown === total ? shown + ' jobs' : shown + ' of ' + total + ' jobs')
       : (shown === total ? total + ' وظيفة' : shown + ' من ' + total + ' وظيفة');
@@ -139,7 +190,6 @@
   }
 
   function syncControls() {
-    if (!form) return;
     var map = { cat: 'f-cat', country: 'f-country', level: 'f-level', type: 'f-type' };
     Object.keys(map).forEach(function (k) {
       var el = document.getElementById(map[k]);
@@ -147,60 +197,56 @@
     });
     var qEl = document.getElementById('f-q');
     if (qEl && qEl.value !== state.q) qEl.value = state.q;
-    Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) {
-      btn.setAttribute('aria-pressed', state[btn.dataset.toggle] ? 'true' : 'false');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (b) {
+      b.setAttribute('aria-pressed', state[b.dataset.toggle] ? 'true' : 'false');
     });
   }
 
   var filtersToggle = document.getElementById('filtersToggle');
   var filterFields = document.getElementById('filterFields');
+  function setDrawer(open) {
+    if (!filterFields) return;
+    filterFields.setAttribute('data-open', open ? 'true' : 'false');
+    if (filtersToggle) filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
   if (filtersToggle && filterFields) {
     filtersToggle.addEventListener('click', function () {
-      var open = filterFields.getAttribute('data-open') === 'true';
-      filterFields.setAttribute('data-open', open ? 'false' : 'true');
-      filtersToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      setDrawer(filterFields.getAttribute('data-open') !== 'true');
     });
-    if (state.cat || state.country || state.level || state.type || state.salary || state.fresh) {
-      filterFields.setAttribute('data-open', 'true');
-      filtersToggle.setAttribute('aria-expanded', 'true');
-    }
   }
+  var filtersClose = document.getElementById('filtersClose');
+  if (filtersClose) filtersClose.addEventListener('click', function () { setDrawer(false); });
+  if (filterFields && (state.cat || state.country || state.level || state.type || state.salary || state.fresh)) setDrawer(true);
 
-  if (form) {
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
-    form.addEventListener('input', function (e) {
+  if (grid) {
+    document.addEventListener('input', function (e) {
       var t = e.target;
-      if (t.id === 'f-q') state.q = t.value;
-      else if (t.name && t.name in state) state[t.name] = t.value;
+      if (t.id === 'f-q') { state.q = t.value; apply(); }
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name && t.name in state && t.closest && t.closest('.filters-rail, #filterForm')) { state[t.name] = t.value; apply(); }
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-toggle]') : null;
+      if (!b || !b.dataset.toggle) return;
+      e.preventDefault();
+      state[b.dataset.toggle] = !state[b.dataset.toggle];
       apply();
     });
-    form.addEventListener('change', function (e) {
-      var t = e.target;
-      if (t.name && t.name in state) { state[t.name] = t.value; apply(); }
-    });
-    Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) {
-      btn.addEventListener('click', function () {
-        state[btn.dataset.toggle] = !state[btn.dataset.toggle];
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        Object.keys(state).forEach(function (k) { state[k] = (k === 'salary' || k === 'fresh' || k === 'saved') ? false : ''; });
+        Array.prototype.forEach.call(document.querySelectorAll('#filterForm input, #filterForm select, .filters-rail input, .filters-rail select'), function (el) {
+          if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = '';
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+        if (location.search) history.replaceState(null, '', location.pathname);
         apply();
       });
-    });
+    }
   }
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function () {
-      Object.keys(state).forEach(function (k) { state[k] = (k === 'salary' || k === 'fresh') ? false : ''; });
-      if (form) {
-        Array.prototype.forEach.call(form.querySelectorAll('input, select'), function (el) {
-          if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
-          else if (el.tagName === 'SELECT') el.selectedIndex = 0;
-          else el.value = '';
-        });
-        Array.prototype.forEach.call(form.querySelectorAll('[data-toggle]'), function (btn) { btn.setAttribute('aria-pressed', 'false'); btn.classList.remove('is-on'); });
-      }
-      if (location.search) history.replaceState(null, '', location.pathname);
-      apply();
-    });
-  }
-  apply();
 
   /* ---------- saved jobs (localStorage only) ---------- */
   var SKEY = 'remotik-saved';
@@ -208,11 +254,13 @@
     try { var v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
   }
   function storeSaved(a) { try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (e) {} }
-  function paintSave(btn, on) {
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.classList.toggle('is-on', on);
-    btn.setAttribute('aria-label', on ? 'إزالة من المحفوظة' : 'حفظ الوظيفة');
-    btn.setAttribute('title', on ? 'إزالة من المحفوظة' : 'حفظ الوظيفة');
+  function paintSave(b, on) {
+    var dict = DICT[lang()] || DICT.ar;
+    var label = on ? (dict.cardSaved || '') : (dict.cardSave || '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-label', label);
+    b.setAttribute('title', label);
   }
   var saveBtns = document.querySelectorAll('[data-save]');
   if (saveBtns.length) {
@@ -228,5 +276,42 @@
     if (i > -1) list.splice(i, 1); else list.push(slug);
     storeSaved(list);
     paintSave(b, i === -1);
+    if (state.saved) apply();
   });
+
+  /* ---------- companies directory search ---------- */
+  var coGrid = document.getElementById('companyGrid');
+  if (coGrid) {
+    var coInput = document.getElementById('coSearch');
+    var coEmpty = document.getElementById('coEmpty');
+    var coCount = document.getElementById('coCountLine');
+    var cards = Array.prototype.slice.call(coGrid.querySelectorAll('.company-card'));
+    var coApply = function () {
+      var q = norm(coInput ? coInput.value : '');
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = !q || norm(c.dataset.name).indexOf(q) !== -1;
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (coEmpty) coEmpty.hidden = shown !== 0;
+      if (coCount) coCount.textContent = lang() === 'en' ? shown + ' companies' : shown + ' شركة';
+    };
+    if (coInput) coInput.addEventListener('input', coApply);
+    window.__masarCoApply = coApply;
+  }
+
+  /* ---------- repaint hooks for the language toggle ---------- */
+  window.__masarRepaint = function () {
+    if (grid) apply();
+    if (window.__masarCoApply) window.__masarCoApply();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function (b) {
+      paintSave(b, b.getAttribute('aria-pressed') === 'true');
+    });
+    paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  };
+
+  applyLang(lang());
+  if (grid) apply();
+  if (window.__masarCoApply) window.__masarCoApply();
 })();

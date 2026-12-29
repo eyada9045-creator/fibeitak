@@ -17,5 +17,10 @@
     "publisherId": "ca-pub-7977763391059806"
   },
   "renameHint": "لتغيير اسم الموقع: هذا الملف فقط (name, nameEn, tagline, description, ownerName, authorName) ثم أعد البناء.",
-  "handle": "remotik"
+  "handle": "remotik",
+  "heroLabel": "REMOTE CAREERS PLATFORM",
+  "heroTitle": "مستقبلك المهني، بلا حدود.",
+  "heroLead": "مَسار يجمع وظائف العمل عن بُعد من شركات حول العالم ويكتبها بالعربي: المهام والمتطلبات ومستوى الخبرة والدول المؤهلة، مع رابط التقديم الأصلي وتاريخ آخر مراجعة. لا إعلانات منتهية، ولا رواتب مخترعة.",
+  "searchPlaceholder": "المسمى الوظيفي أو المهارة",
+  "enNavHref": null
 }
