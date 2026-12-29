@@ -1,0 +1,57 @@
+{
+  "titleAr": "محاسب",
+  "titleEn": "Accountant",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "business-ops",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "منطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) — عن بعد أو من مكتب لندن",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة محاسبية ومؤهل محاسبي",
+  "datePosted": "2024-01-22",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5569916",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف محاسب يمسك دورة المحاسبة اليومية والتقارير المالية الشهرية، والإعلان بيقول إن الوظيفة ممكن تكون من مكتب لندن أو عن بعد داخل توقيتات EMEA. الراتب مش مذكور.",
+  "responsibilities": [
+    "مسك قيود المحاسبة والتسويات الشهرية",
+    "إعداد تقارير مالية دورية",
+    "المساهمة في إقفال الحسابات في موعده",
+    "العمل مع فريق المالية على تحسين الإجراءات"
+  ],
+  "requirements": [
+    "خبرة محاسبية عملية",
+    "معرفة بمعايير المحاسبة",
+    "إجادة إكسل وأدوات المحاسبة",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "محاسبة",
+    "تقارير مالية",
+    "إكسل",
+    "إقفال حسابات"
+  ],
+  "suits": "مناسبة لمحاسب عنده خبرة عملية وبيشتغل بالإنجليزية. الإعلان مكتوب لمنطقة EMEA ومصر داخلة فيها، والراتب مش مذكور.",
+  "tags": [
+    "محاسبة",
+    "مالية",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان بيقول «This role may be office based in London, or Remote in EMEA Time Zones» أي عن بعد داخل توقيتات EMEA، ومصر داخلة فيها.",
+  "slug": "canonical-accountant",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

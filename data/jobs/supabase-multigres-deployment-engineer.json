@@ -1,0 +1,58 @@
+{
+  "titleAr": "مهندس نشر Multigres",
+  "titleEn": "Multigres Deployment Engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في تشغيل قواعد بيانات موزعة",
+  "datePosted": "2026-11-19",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مهندس يملك نشر وتشغيل Multigres، نظام قاعدة البيانات الموزع مفتوح المصدر، عند العملاء وعلى السحابة. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "امتلاك نشر Multigres وتشغيله",
+    "بناء أدوات أتمتة للنشر والترقية",
+    "دعم العملاء في التشغيل واستكشاف الأعطال",
+    "العمل مع فرق Postgres والبنية التحتية"
+  ],
+  "requirements": [
+    "خبرة في تشغيل قواعد بيانات أو أنظمة موزعة",
+    "معرفة بـKubernetes والحاويات",
+    "إجادة Go أو لغة مشابهة",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "PostgreSQL",
+    "Kubernetes",
+    "نشر",
+    "أتمتة",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو قواعد بيانات عنده خبرة في النشر الآلي. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "قواعد بيانات",
+    "نشر",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-multigres-deployment-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

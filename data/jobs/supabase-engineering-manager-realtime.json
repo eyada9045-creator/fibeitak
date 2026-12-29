@@ -1,0 +1,57 @@
+{
+  "titleAr": "مدير هندسة — منتج Realtime",
+  "titleEn": "Engineering Manager - Realtime",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "وظيفة إدارية بتطلب خبرة قيادية وهندسية",
+  "datePosted": "2026-11-12",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/33caf92a-986f-4695-a84c-792720ff832d",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "summary": "Supabase بتوظف مدير هندسة لمنتج Realtime، يقود الفريق المسؤول عن البث اللحظي في المنصة. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "قيادة فريق Realtime وتوزيع العمل",
+    "الإشراف على تصميم الميزات وتسليمها",
+    "التوظيف وتطوير أعضاء الفريق",
+    "التعاون مع فرق المنتج والدعم"
+  ],
+  "requirements": [
+    "خبرة هندسية قوية وخبرة قيادية",
+    "معرفة بأنظمة البث اللحظي أو الأنظمة الموزعة",
+    "إتقان الإنجليزية",
+    "قدرة على إدارة فريق موزّع"
+  ],
+  "skills": [
+    "قيادة",
+    "Realtime",
+    "أنظمة موزعة",
+    "Elixir"
+  ],
+  "suits": "مناسبة لمهندس Senior عايز ينتقل للإدارة في منتج تقني. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "إدارة",
+    "عالمي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-engineering-manager-realtime",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

@@ -1,0 +1,58 @@
+{
+  "titleAr": "مهندس بنية تحتية أول — تنسيق Baremetal",
+  "titleEn": "Senior Infra Engineer: Baremetal Orchestration",
+  "company": "Railway",
+  "companyUrl": "https://railway.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في تنسيق العتاد والأنظمة",
+  "datePosted": "2026-05-08",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://jobs.ashbyhq.com/Railway/d93c8794-6058-4295-83a0-092b05664f34",
+  "sourceName": "Railway Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/Railway",
+  "summary": "Railway بتوظف مهندس بنية تحتية أول لتنسيق خوادم Baremetal: توفير العتاد وتشغيله وربطه بمنصة Railway. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "أتمتة توفير الخوادم وتشغيلها",
+    "إدارة دورة حياة العتاد والشبكات",
+    "بناء أدوات تنسيق قابلة للتوسع",
+    "المشاركة في الاستجابة للحوادث"
+  ],
+  "requirements": [
+    "خبرة في بنية تحتية أو أنظمة منخفضة المستوى",
+    "معرفة بلينكس والشبكات",
+    "إجادة Go أو Rust",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "بنية تحتية",
+    "Baremetal",
+    "لينكس",
+    "شبكات",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس بنية تحتية عنده خبرة في العتاد والشبكات. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "بنية تحتية",
+    "عالمي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "slug": "railway-senior-infra-engineer-baremetal",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

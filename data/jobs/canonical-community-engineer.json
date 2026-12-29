@@ -1,0 +1,57 @@
+{
+  "titleAr": "مهندس مجتمع",
+  "titleEn": "Community Engineer (multiple roles and seniority levels)",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان مفتوح لمستويات خبرة مختلفة",
+  "datePosted": "2021-09-16",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3275433",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندسي مجتمع للعمل مع مجتمع المصادر المفتوحة على مشاريع Ubuntu، بمستويات خبرة مختلفة. الإعلان بيقول إن الأدوار دي عن بعد بالكامل ومفتوحة عالمياً. الراتب مش مذكور.",
+  "responsibilities": [
+    "المساهمة في مشاريع مفتوحة المصدر والعمل مع المساهمين الخارجيين",
+    "مراجعة المساهمات ودعم المجتمع",
+    "بناء أدوات ووثائق تفيد المساهمين",
+    "تمثيل الشركة في المجتمع"
+  ],
+  "requirements": [
+    "خبرة برمجية عملية",
+    "معرفة بثقافة المصادر المفتوحة",
+    "إتقان الإنجليزية",
+    "قدرة على التواصل مع أشخاص من خلفيات مختلفة"
+  ],
+  "skills": [
+    "مفتوح المصدر",
+    "برمجة",
+    "تواصل",
+    "مجتمع"
+  ],
+  "suits": "مناسبة لمهندس بيحب المجتمع والمصادر المفتوحة. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "مفتوح المصدر",
+    "عالمي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان بيقول «These are fully remote roles, open to candidates across the globe» أي عن بعد ومفتوحة عالمياً.",
+  "slug": "canonical-community-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}

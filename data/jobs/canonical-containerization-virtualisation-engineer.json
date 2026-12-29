@@ -1,0 +1,58 @@
+{
+  "titleAr": "مهندس حاويات ومحاكاة افتراضية",
+  "titleEn": "Containerization & Virtualisation Engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في الحاويات والمحاكاة الافتراضية",
+  "datePosted": "2023-09-24",
+  "addedOn": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "verifiedOn": "2026-12-29",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5172247",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مهندس حاويات ومحاكاة افتراضية للعمل على LXD وDocker وKubernetes وأدوات التشغيل في Ubuntu. الإعلان بيقول إن عندهم أدوار عن بعد في كل التوقيتات. الراتب مش مذكور.",
+  "responsibilities": [
+    "تطوير ودعم أدوات الحاويات والمحاكاة الافتراضية",
+    "العمل على LXD وDocker وKubernetes",
+    "تشخيص مشاكل التشغيل وحلها",
+    "المساهمة في مشاريع مفتوحة المصدر"
+  ],
+  "requirements": [
+    "خبرة في لينكس والحاويات",
+    "معرفة بـGo أو Python أو C",
+    "فهم للشبكات والتخزين",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "لينكس",
+    "حاويات",
+    "Kubernetes",
+    "LXD",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس أنظمة عنده خبرة في الحاويات واللينكس. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "برمجة",
+    "حاويات",
+    "لينكس",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان بيقول إن عندهم «remote container and virt engineering roles in every time zone» أي عن بعد في كل التوقيتات.",
+  "slug": "canonical-containerization-virtualisation-engineer",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": []
+}
