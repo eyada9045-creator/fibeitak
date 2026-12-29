@@ -7,6 +7,16 @@
     return root.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
   }
 
+  /* the page's English strings, written by the build into one JSON block */
+  var _swap = null;
+  function swapDict() {
+    if (_swap) return _swap;
+    _swap = {};
+    var el = document.getElementById('i18nEn');
+    if (el) { try { _swap = JSON.parse(el.textContent) || {}; } catch (e) { _swap = {}; } }
+    return _swap;
+  }
+
   /* ---------- language toggle ---------- */
   function applyLang(l) {
     var dict = DICT[l] || DICT.ar;
@@ -25,11 +35,13 @@
       var v = dict[el.getAttribute('data-i18n-aria')];
       if (v != null) el.setAttribute('aria-label', v);
     });
-    /* Values that exist in both languages on one element: the English is only ever an
-       attribute, so an Arabic page carries no English text in its DOM. */
-    Array.prototype.forEach.call(document.querySelectorAll('.i18n-swap'), function (el) {
-      var v = el.getAttribute(l === 'en' ? 'data-en' : 'data-ar');
-      if (v != null) el.textContent = v;
+    /* Values that exist in both languages: the Arabic is the page's own text and the English
+       lives in this page's JSON block, so the Arabic document carries no English at all. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-swap]'), function (el) {
+      if (!el.__arText) el.__arText = el.textContent;
+      var key = el.getAttribute('data-swap');
+      var v = l === 'en' ? swapDict()[key] : null;
+      el.textContent = (v != null) ? v : el.__arText;
     });
     /* Blocks that carry markup (the static pages' bodies): English lives in a JSON script. */
     Array.prototype.forEach.call(document.querySelectorAll('[data-en-html]'), function (el) {
@@ -44,10 +56,6 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (el) {
       var v = dict[el.getAttribute('data-i18n-title')];
       if (v != null) el.setAttribute('title', v);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('option[data-en]'), function (o) {
-      var v = l === 'en' ? o.getAttribute('data-en') : o.getAttribute('data-ar');
-      if (v != null) o.textContent = v;
     });
     var lt = document.getElementById('langToggle');
     var lbl = document.getElementById('langToggleLabel');
