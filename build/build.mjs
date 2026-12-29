@@ -1067,7 +1067,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
 </div></section>` : ''}`;
   return layout({
     title: `${j.titleAr} — ${j.company} | ${site.name}`,
-    description: `${j.summary}`.slice(0, 158),
+    description: `${j.summary}`.slice(0, 148).replace(/[\s،.]+$/, ''),
     canonical: url(`/jobs/${j.slug}/`),
     alt: j.summaryEn ? url(`/en/jobs/${j.slug}/`) : null,
     content: body,
