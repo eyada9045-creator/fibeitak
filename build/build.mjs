@@ -179,6 +179,25 @@ if (AUDIT_ONLY) {
 }
 
 /* ---------------- validation ---------------- */
+/* بعض الملفات اتكتبت وفيها مصفوفة جوه مصفوفة (متطلبات أو مهام في قائمة واحدة).
+   بنفردها هنا مرة واحدة، وإلا بتطبع كعنصر واحد فيه كل النقط مفصولة بفواصل. */
+const flatten = (v) => {
+  if (v == null) return v;
+  if (!Array.isArray(v)) return typeof v === 'string' ? v : v;
+  const out = [];
+  for (const item of v) {
+    if (Array.isArray(item)) out.push(...flatten(item));
+    else out.push(item);
+  }
+  return out;
+};
+for (const j of allJobs) {
+  for (const k of ['responsibilities', 'requirements', 'benefits', 'skills', 'tags', 'summary', 'suits']) {
+    if (Array.isArray(j[k])) j[k] = flatten(j[k]);
+    else if (Array.isArray(j[k + 'En'])) j[k + 'En'] = flatten(j[k + 'En']);
+  }
+  for (const k of ['responsibilitiesEn', 'requirementsEn', 'benefitsEn']) if (Array.isArray(j[k])) j[k] = flatten(j[k]);
+}
 const problems = validateJobs(allJobs, { categories, companies, levels });
 if (problems.length) {
   console.error('✗ Validation failed:\n' + problems.map((p) => '  - ' + p).join('\n'));
@@ -708,7 +727,7 @@ ${guides.length ? `<section class="section"><div class="wrap">
 </div></section>`;
   return layout({
     title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
-    description: `${site.description} ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
+    description: `منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص عربي ورابط التقديم الأصلي لكل وظيفة. ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
     canonical: url('/'),
     alt: null,
     content: body,
@@ -1866,7 +1885,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, title, enPage.title]])}
   ${swapHtml('docBody', html, htmlEn)}
 </div></div>`;
   return layout({
-    title: `${title} | ${site.nameEn || site.name}`,
+    title: `${title} | ${site.name}`,
     description,
     canonical: url(`/${slug}/`),
     content: body,
@@ -2103,14 +2122,14 @@ const editorialHtml = `
 <h2>الإعلانات المميزة</h2>
 <p>يظهر الإعلان المميز في موضع أوضح على الموقع، وهذا يتعلق بالترتيب فقط: ليس وعداً بالقبول، وليس وساطة في التوظيف، ولا نبيع ترتيب نتائج البحث. التقديم يتم دائماً على موقع الشركة نفسها.</p>`;
 
-write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`من يكتب ${site.name}، وكيف نختار الوظائف ونكتبها بالعربي، وسياسة التصحيح.`, html: aboutHtml, active:'about' }));
-write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'ما نفحصه قبل نشر أي وظيفة، وما لا نضمنه، وكيف تبلغ عن إعلان مشبوه.', html: trustHtml }));
+write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`مين بيكتب ${site.name}، وإزاي بنختار الوظائف ونكتب لكل واحدة ملخص عربي، وسياسة التصحيح اللي بنمشي عليها لما نغلط.`, html: aboutHtml, active:'about' }));
+write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'إيه اللي بنفحصه قبل ما ننشر أي وظيفة، وإيه اللي مش بنضمنه، وإزاي تبلّغ عن إعلان مشبوه أو رابط تقديم مش شغال.', html: trustHtml }));
 write('companies/index.html', companiesDirectory());
 write('employers/index.html', docPage({ slug:'employers', title:'للشركات', description:`انشر وظيفة عن بعد على ${site.name}: ما نحتاجه من الشركة، والإعلان المميز، والأسعار. التقديم للباحثين عن عمل مجاني.`, html: companiesHtml, active:'employers' }));
-write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل ${site.name} لإرسال وظيفة عن بعد أو للإبلاغ عن إعلان لا يعمل.`, html: contactHtml }));
+write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل فريق ${site.name} لو عندك وظيفة عن بعد تنشرها، أو لقيت إعلان مش شغال أو رابط تقديم واقف، أو عندك تصحيح.`, html: contactHtml }));
 write('privacy/index.html', docPage({ slug:'privacy', title:'سياسة الخصوصية', description:'البيانات التي يتعامل معها الموقع، وملفات تعريف الارتباط، وسياسة إعلانات Google.', html: privacyHtml }));
 write('editorial/index.html', docPage({ slug:'editorial', title:'سياسة التحرير', description:`كيف يكتب فريق ${site.name} صفحات الوظائف، وما يأتي من الشركة، وكيف نتحقق ونصحّح.`, html: editorialHtml }));
-write('terms/index.html', docPage({ slug:'terms', title:'شروط الاستخدام', description:`شروط استخدام ${site.name} وحدود مسؤوليتنا.`, html: termsHtml }));
+write('terms/index.html', docPage({ slug:'terms', title:'شروط الاستخدام', description:`شروط استخدام ${site.name}: إيه اللي بنضمنه وإيه لأ، ومصدر كل إعلان، وحدود مسؤوليتنا عن التقديم والتعاقد مع الشركات.`, html: termsHtml }));
 if (guides.length) {
   write('guides/index.html', guidesIndex());
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
