@@ -1,0 +1,57 @@
+{
+  "slug": "lucidya-ai-ops-engineer",
+  "titleAr": "مهندس تشغيل ذكاء اصطناعي",
+  "titleEn": "AI Ops Engineer",
+  "company": "Lucidya",
+  "companyUrl": "https://lucidya.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "السعودية — عن بعد",
+  "countries": [
+    "Saudi Arabia"
+  ],
+  "scope": "country",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في تشغيل البنية التحتية للذكاء الاصطناعي",
+  "datePosted": "2026-12-22",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/lucidya/j/7B69D1C416/",
+  "sourceName": "Workable Careers",
+  "sourceUrl": "https://apply.workable.com/lucidya/j/7B69D1C416/",
+  "summary": "Lucidya بتوظف مهندس تشغيل ذكاء اصطناعي يملك البنية التحتية الإنتاجية وأدوات التشغيل وراء النماذج والخدمات الذكية. الوظيفة عن بعد من السعودية، والراتب مش مذكور.",
+  "responsibilities": [
+    "تشغيل البنية التحتية للنماذج والخدمات",
+    "بناء أدوات مراقبة وأتمتة",
+    "متابعة الأداء والتكاليف",
+    "دعم فرق الذكاء الاصطناعي"
+  ],
+  "requirements": [
+    "خبرة في تشغيل أنظمة إنتاجية",
+    "معرفة بـKubernetes والسحابة",
+    "إجادة Python أو Bash",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "MLOps",
+    "Kubernetes",
+    "سحابة",
+    "مراقبة"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو MLOps عنده خبرة عملية. الوظيفة عن بعد من السعودية، والراتب مش مذكور.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "تشغيل",
+    "السعودية",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان منشور بموقع «Riyadh, Saudi Arabia, Remote» أي عن بعد من السعودية، والسعودية ضمن جمهور الموقع."
+}

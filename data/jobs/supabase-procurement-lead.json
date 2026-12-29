@@ -1,0 +1,57 @@
+{
+  "titleAr": "قائد مشتريات",
+  "titleEn": "Procurement Lead",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "business-ops",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في المشتريات وإدارة الموردين",
+  "summary": "Supabase بتوظف قائد مشتريات يمسك إدارة الموردين والعقود والتكاليف التقنية في شركة عن بعد بالكامل. الوظيفة من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "إدارة دورة المشتريات والموردين",
+    "التفاوض على العقود والأسعار",
+    "مراقبة التكاليف وتحسينها",
+    "العمل مع فرق المالية والهندسة"
+  ],
+  "requirements": [
+    "خبرة في المشتريات أو إدارة الموردين",
+    "مهارات تفاوض",
+    "إتقان الإنجليزية",
+    "تنظيم ومتابعة"
+  ],
+  "skills": [
+    "مشتريات",
+    "تفاوض",
+    "عقود",
+    "موردين"
+  ],
+  "suits": "مناسبة لحد عنده خبرة في المشتريات أو العمليات. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "مشتريات",
+    "عمليات",
+    "عالمي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-procurement-lead",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/603a39a9-7cbd-4a57-b27e-daae86885d82",
+  "datePosted": "2026-11-12",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "sourceName": "Ashby Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+}

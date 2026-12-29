@@ -1,0 +1,57 @@
+{
+  "titleAr": "قائد منتج — التحليلات وOLAP",
+  "titleEn": "Product Lead - Analytics & OLAP",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "وظيفة قيادية في المنتج بتطلب خبرة في قواعد بيانات تحليلية",
+  "summary": "Supabase بتوظف قائد منتج لمنتج التحليلات وOLAP، يحدد رؤية المنتج وأولوياته ويشتغل مع الهندسة والتصميم على تسليمه. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "responsibilities": [
+    "تحديد استراتيجية منتج التحليلات وأولوياته",
+    "العمل مع الهندسة والتصميم على خطة التسليم",
+    "التحدث مع العملاء وتحويل احتياجاتهم لميزات",
+    "قياس استخدام المنتج وتحسينه"
+  ],
+  "requirements": [
+    "خبرة في إدارة منتجات تقنية",
+    "معرفة بقواعد البيانات التحليلية أو OLAP",
+    "إتقان الإنجليزية",
+    "قدرة على العمل مع فريق موزّع"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "OLAP",
+    "تحليلات",
+    "Postgres"
+  ],
+  "suits": "مناسبة لمدير منتج عنده خبرة في منتجات البيانات. الشركة بتوظف من أي مكان في العالم، والراتب مش مذكور.",
+  "tags": [
+    "منتج",
+    "بيانات",
+    "عالمي",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-product-lead-analytics-olap",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/0cb7cb9d-adf2-4820-975e-f4ddd2028b01",
+  "datePosted": "2026-12-15",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false,
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "sourceName": "Ashby Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+}
