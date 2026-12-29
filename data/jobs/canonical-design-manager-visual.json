@@ -1,78 +1,78 @@
 {
- "slug": "canonical-design-manager-visual",
- "titleAr": "مدير تصميم — الهوية البصرية",
- "titleEn": "Design Manager (Visual)",
- "company": "Canonical",
- "companyUrl": "https://canonical.com",
- "category": "design",
- "employmentType": "FULL_TIME",
- "typeAr": "دوام كامل",
- "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
- "countries": [
-  "Egypt",
-  "Saudi Arabia",
-  "United Arab Emirates",
-  "Jordan",
-  "Morocco",
-  "Algeria",
-  "Tunisia",
-  "Qatar",
-  "Kuwait",
-  "Oman",
-  "Bahrain",
-  "Lebanon",
-  "Iraq",
-  "South Africa",
-  "Kenya",
-  "Nigeria"
- ],
- "datePosted": "2026-01-29",
- "validThrough": null,
- "salary": null,
- "benefits": [
-  "شركة تعمل بالكامل عن بعد"
- ],
- "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7566317",
- "sourceName": "Canonical Careers",
- "sourceUrl": "https://canonical.com/careers",
- "verifiedOn": "2026-12-12",
- "status": "open",
- "addedOn": "2026-12-12",
- "lastReviewed": "2026-12-12",
- "featured": false,
- "level": "senior",
- "levelText": "خبرة تصميم سابقة مع قيادة عمل بصري",
- "skills": [
-  "تصميم بصري",
-  "هوية وعلامة",
-  "قيادة مصممين",
-  "تصميم مواقع"
- ],
- "summary": "Canonical بتوظف مدير تصميم يقود ممارسة التصميم البصري ويساهم فيها: هوية العلامة وتجربة الموقع، وأصول الحملات التسويقية، وتصور البيانات، والتصميم المطبوع وتصميم الواجهات. الدور قيادي وعملي في نفس الوقت، وبيشتغل مع فريق أنظمة التصميم وفريق الموقع. الشغل عن بعد.",
- "responsibilities": [
-  "قيادة فريق مصممين بصريين وتطويرهم مهنياً",
-  "تطبيق دليل الهوية وتطويره والحفاظ على الاتساق بين نقاط التواصل",
-  "إدارة مشاريع تصميم الحملات وتصور البيانات والمطبوعات والواجهات",
-  "التنسيق مع فريق أنظمة التصميم وفريق الموقع على واجهة كل التجارب الرقمية",
-  "ضبط الجودة والتسليم في المواعيد"
- ],
- "requirements": [
-  "خبرة في التصميم البصري مع خبرة في قيادة فريق",
-  "خبرة في إدارة المشاريع والتسليم",
-  "إجادة أدوات التصميم الحديثة",
-  "إنجليزية قوية"
- ],
- "niceToHave": [
-  "خبرة في شركات تقنية أو مفتوحة المصدر."
- ],
- "suits": "مناسبة لمصمم بصري عنده خبرة قيادة فريق وبيحب يشتغل بإيده مع الفريق، في شركة برمجيات مفتوحة المصدر.",
- "tags": [
-  "تصميم",
-  "عالمي",
-  "دوام كامل"
- ],
- "companySlug": null,
- "scope": "region",
- "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» ومصر داخل نطاق EMEA، وما بيذكرش شرط إقامة في دولة بعينها.",
- "summaryEn": "Leading and practising visual design at Canonical: working on brand identity and the website experience, with hands-on responsibility for the output rather than management alone."
+  "slug": "canonical-design-manager-visual",
+  "titleAr": "مدير تصميم — الهوية البصرية",
+  "titleEn": "Design Manager (Visual)",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "design",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Jordan",
+    "Morocco",
+    "Algeria",
+    "Tunisia",
+    "Qatar",
+    "Kuwait",
+    "Oman",
+    "Bahrain",
+    "Lebanon",
+    "Iraq",
+    "South Africa",
+    "Kenya",
+    "Nigeria"
+  ],
+  "datePosted": "2026-01-29",
+  "validThrough": null,
+  "salary": null,
+  "benefits": [
+    "شركة تعمل بالكامل عن بعد"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7566317",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://canonical.com/careers",
+  "verifiedOn": "2026-12-12",
+  "status": "open",
+  "addedOn": "2026-12-12",
+  "lastReviewed": "2026-12-12",
+  "featured": false,
+  "level": "senior",
+  "levelText": "خبرة تصميم سابقة مع قيادة عمل بصري",
+  "skills": [
+    "تصميم بصري",
+    "هوية وعلامة",
+    "قيادة مصممين",
+    "تصميم مواقع"
+  ],
+  "summary": "Canonical بتوظف مدير تصميم بصري (Design Manager, Visual) لقيادة مصممين وبناء هوية الشركة البصرية عبر منتجاتها وصفحاتها. الشغل إداري وتصميمي مع بعض: توجيه الفريق ومراجعة الشغل ورفع مستوى التنفيذ، وتحديد معايير التايبوغرافي والألوان والتخطيط والأيقونات، وتطوير نظام التصميم اللي بيستخدمه كل فريق، والتنسيق مع المنتج والهندسة والتسويق. الشركة ورا أوبونتو وفيها أكتر من 1200 شخص في 75 دولة. الوظيفة دوام كامل وعن بعد، ومنشورة لمنطقة EMEA، والراتب مش مذكور.",
+  "responsibilities": [
+    "قيادة فريق مصممين بصريين وتطويرهم مهنياً",
+    "تطبيق دليل الهوية وتطويره والحفاظ على الاتساق بين نقاط التواصل",
+    "إدارة مشاريع تصميم الحملات وتصور البيانات والمطبوعات والواجهات",
+    "التنسيق مع فريق أنظمة التصميم وفريق الموقع على واجهة كل التجارب الرقمية",
+    "ضبط الجودة والتسليم في المواعيد"
+  ],
+  "requirements": [
+    "خبرة في التصميم البصري مع خبرة في قيادة فريق",
+    "خبرة في إدارة المشاريع والتسليم",
+    "إجادة أدوات التصميم الحديثة",
+    "إنجليزية قوية"
+  ],
+  "niceToHave": [
+    "خبرة في شركات تقنية أو مفتوحة المصدر."
+  ],
+  "suits": "مناسبة لمصمم بصري عنده خبرة قيادة أو توجيه مصممين، وبورتفوليو قوي في هوية بصرية وأنظمة تصميم، وعايز يشتغل مع فريق موزع عالميًا. الراتب مش مذكور.",
+  "tags": [
+    "تصميم",
+    "عالمي",
+    "دوام كامل"
+  ],
+  "companySlug": null,
+  "scope": "region",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» ومصر داخل نطاق EMEA، وما بيذكرش شرط إقامة في دولة بعينها.",
+  "summaryEn": "Leading and practising visual design at Canonical: working on brand identity and the website experience, with hands-on responsibility for the output rather than management alone."
 }
