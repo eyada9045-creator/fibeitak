@@ -33,7 +33,10 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const I18N = readJSON(path.join(ROOT, 'data/i18n/ui.json'));
 const tr = (k) => I18N.ar[k] || k;
 /* a data label (category, level, contract type) rendered in both languages */
-const dual = (ar, en) => `<span class="ar-only">${esc(ar)}</span><span class="en-only">${esc(en || ar)}</span>`;
+const dual = (ar, en) => `<span class="i18n-swap" data-ar="${esc(ar)}" data-en="${esc(en || ar)}">${esc(ar)}</span>`;
+/* Same idea for interface text that carries markup: the Arabic renders in the page, the
+   English sits in a JSON block the toggle reads, so the Arabic document contains no English. */
+const swapHtml = (id, arHtml, enHtml) => `<span id="${id}" data-en-html="${id}-en">${arHtml}</span><script type="application/json" id="${id}-en">${JSON.stringify(enHtml).replace(/<\//g, '<\\/')}</script>`;
 /* a select option that carries both languages for the client-side switch */
 const enTypeOf = (v) => (TYPE_LABELS.find((t) => t[0] === v) || [])[2];
 const typeDual = (j) => dual(j.typeAr, enTypeOf(j.employmentType));
@@ -459,7 +462,7 @@ ${content}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — <span data-i18n="footRights">${esc(I18N.ar.footRights)}</span></span>
-      <span><span data-i18n="footUpdatedLabel">${esc(I18N.ar.footUpdatedLabel)}</span>: <span class="ar-only">${fmtDate(TODAY)}</span><span class="en-only">${enFmtDate(TODAY)}</span> · <span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} ${esc(I18N.ar.footOpenJobs)}</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} ${esc(I18N.en.footOpenJobs)}</span>${ga ? ` · <button type="button" class="link-btn" id="cookieSettings" data-i18n="footCookieSettings">${esc(I18N.ar.footCookieSettings)}</button>` : ''}</span>
+      <span><span data-i18n="footUpdatedLabel">${esc(I18N.ar.footUpdatedLabel)}</span>: <span class="i18n-swap" data-ar="${esc(fmtDate(TODAY))}" data-en="${esc(enFmtDate(TODAY))}">${fmtDate(TODAY)}</span> · <span class="i18n-swap" data-count="total" data-count-n="${open.length}" data-ar="${esc(`${open.length} ${I18N.ar.footOpenJobs}`)}" data-en="${esc(`${open.length} ${I18N.en.footOpenJobs}`)}">${open.length} ${esc(I18N.ar.footOpenJobs)}</span>${ga ? ` · <button type="button" class="link-btn" id="cookieSettings" data-i18n="footCookieSettings">${esc(I18N.ar.footCookieSettings)}</button>` : ''}</span>
     </div>
   </div>
 </footer>
@@ -485,18 +488,18 @@ function jobCard(j) {
     </div>
   </div>
   <div class="tags">
-    <span class="chip chip-accent">${dual(c.name, c.nameEn)}</span>
-    <span class="chip">${typeDual(j)}</span>
-    <span class="chip">${dual(levelOf(j.level).name, levelOf(j.level).nameEn)}</span>
+    <span class="chip chip-accent chip-tax">${dual(c.name, c.nameEn)}</span>
+    <span class="chip chip-tax">${typeDual(j)}</span>
+    <span class="chip chip-tax">${dual(levelOf(j.level).name, levelOf(j.level).nameEn)}</span>
     ${badges}
   </div>
   <div class="foot">
     <span class="foot-loc">${icon('pin')} ${esc(scopeLabel(j))}</span>
     ${sal ? `<span class="foot-salary" title="${esc(salFull)}">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text" title="${esc(salFull)}" data-i18n="salaryUndisclosed">${esc(SAL_TEXT_LABEL_AR)}</span>` : '')}
-    <span class="foot-date"><span class="ar-only">${arPosted(j.datePosted)}</span><span class="en-only">${enDateLabel(j.datePosted)}</span></span>
+    <span class="foot-date">${dual(arPosted(j.datePosted), enDateLabel(j.datePosted))}</span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="${esc(I18N.ar.cardSave)}" title="${esc(I18N.ar.cardSave)}" data-i18n-aria="cardSave" data-i18n-title="cardSave">${icon('bookmark')}</button>
   </div>
-  <div class="foot-check"><span class="ar-only">✓ آخر مراجعة ${fmtDayMonth(j.lastReviewed)}</span><span class="en-only">✓ Checked ${enFmtDayMonth(j.lastReviewed)}</span></div>
+  <div class="foot-check">${dual(`✓ آخر مراجعة ${fmtDayMonth(j.lastReviewed)}`, `✓ Checked ${enFmtDayMonth(j.lastReviewed)}`)}</div>
   <a class="card-cta" href="/jobs/${j.slug}/"><span data-i18n="cardView">${esc(I18N.ar.cardView)}</span> ${icon('arrow')}</a>
 </article>`;
 }
@@ -520,13 +523,13 @@ function catCard(c) {
   return `<a class="cat-card" href="/categories/${c.slug}/">
   <span class="cat-icon">${icon(c.icon)}</span>
   <b>${dual(c.name, c.nameEn)}</b>
-  <span class="ar-only" data-count="cat:${c.slug}" data-count-n="${n}">${jobsCountAr(n)}</span><span class="en-only">${n} jobs</span>
+  <span class="i18n-swap" data-count="cat:${c.slug}" data-count-n="${n}" data-ar="${esc(jobsCountAr(n))}" data-en="${esc(`${n} jobs`)}">${jobsCountAr(n)}</span>
 </a>`;
 }
 
 function breadcrumbs(items) {
   const parts = items.map(([href, label, labelEn], i) => {
-    const text = `<span class="ar-only">${esc(label)}</span><span class="en-only">${esc(labelEn || label)}</span>`;
+    const text = dual(label, labelEn || label);
     return i === items.length - 1 ? `<span aria-current="page">${text}</span>` : `<a href="${href}">${text}</a>`;
   });
   return `<nav class="crumbs wrap" aria-label="مسار التنقل" data-i18n-aria="crumbsAria">${parts.join('<span class="sep">/</span>')}</nav>`;
@@ -596,12 +599,12 @@ function homePage() {
       <a class="qf" href="/jobs/?fresh=1" data-i18n="qfFresh">${esc(I18N.ar.qfFresh)}</a>
     </div>
     <div class="hero-stats">
-      <span><b data-count="total" data-count-n="${open.length}">${open.length}</b><span class="ar-only">وظيفة مفتوحة</span><span class="en-only">open jobs</span></span>
+      <span><b data-count="total" data-count-n="${open.length}">${open.length}</b>${dual('وظيفة مفتوحة', 'open jobs')}</span>
       <span><b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b><span data-i18n="statCats">${esc(I18N.ar.statCats)}</span></span>
       <span><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><span data-i18n="statCompanies">${esc(I18N.ar.statCompanies)}</span></span>
       <span><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
     </div>
-    <p class="hero-meta"><span class="ar-only">آخر تحديث: ${fmtDate(TODAY)}</span><span class="en-only">Last updated: ${enFmtDate(TODAY)}</span></p>
+    <p class="hero-meta">${dual(`آخر تحديث: ${fmtDate(TODAY)}`, `Last updated: ${enFmtDate(TODAY)}`)}</p>
   </div>
 </section>
 
@@ -653,7 +656,7 @@ ${subscribeBand('ar')}
     <p data-i18n="secCountriesDesc">${esc(I18N.ar.secCountriesDesc)}</p></div>
     <a class="link-more" href="/countries/">${icon('arrow')}<span data-i18n="linkAllCountries">${esc(I18N.ar.linkAllCountries)}</span></a>
   </div>
-  <div class="country-grid">${countries.filter((c) => c.built).map((c) => `<a class="country-card" href="/countries/${c.slug}/"><b>${esc(c.name)}</b><span class="ar-only" data-count="country:${c.slug}" data-count-n="${jobsForCountry(c.slug).length}">${jobsCountAr(jobsForCountry(c.slug).length)}</span><span class="en-only" data-count="country:${c.slug}" data-count-n="${jobsForCountry(c.slug).length}">${jobsForCountry(c.slug).length} jobs</span></a>`).join('\n')}</div>
+  <div class="country-grid">${countries.filter((c) => c.built).map((c) => `<a class="country-card" href="/countries/${c.slug}/"><b>${esc(c.name)}</b><span class="i18n-swap" data-count="country:${c.slug}" data-count-n="${jobsForCountry(c.slug).length}" data-ar="${esc(jobsCountAr(jobsForCountry(c.slug).length))}" data-en="${esc(`${jobsForCountry(c.slug).length} jobs`)}">${jobsCountAr(jobsForCountry(c.slug).length)}</span></a>`).join('\n')}</div>
 </div></section>
 
 ${guides.length ? `<section class="section"><div class="wrap">
@@ -742,14 +745,14 @@ function jobsIndexPage() {
 <div class="wrap">
   <div class="page-head">
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
-    <p><span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span></p>
+    <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
   </div>
   ${jobsSearchBar()}
   <div class="jobs-layout">
     ${filterRail()}
     <div class="jobs-results">
-      <p class="count-line" id="countLine" aria-live="polite"><span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} وظيفة</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} jobs</span></p>
+      <p class="count-line" id="countLine" aria-live="polite"><span class="i18n-swap" data-count="total" data-count-n="${open.length}" data-ar="${esc(`${open.length} وظيفة`)}" data-en="${esc(`${open.length} jobs`)}">${open.length} وظيفة</span></p>
       <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden data-i18n="jobsFilterReset">${esc(I18N.ar.jobsFilterReset)}</button></p>
       <div class="job-grid" id="jobGrid">
         ${open.map(jobItem).join('\n')}
@@ -769,7 +772,7 @@ function jobsIndexPage() {
   </div>
   <section class="section">
     <div class="section-head"><div><div class="label" data-i18n="levelsLabel">${esc(I18N.ar.levelsLabel)}</div><h2 data-i18n="levelsTitle">${esc(I18N.ar.levelsTitle)}</h2></div></div>
-    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b><span class="ar-only" data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}">${jobsForLevel(l.key).length} وظيفة</span><span class="en-only" data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}">${jobsForLevel(l.key).length} jobs</span></a>`).join('')}</div>
+    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b><span class="i18n-swap" data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}" data-ar="${esc(`${jobsForLevel(l.key).length} وظيفة`)}" data-en="${esc(`${jobsForLevel(l.key).length} jobs`)}">${jobsForLevel(l.key).length} وظيفة</span></a>`).join('')}</div>
   </section>
 </div>`;
   return layout({
@@ -797,15 +800,14 @@ function companyCard(name) {
     ${companyMark(name)}
     <div class="co-id">
       <b>${esc(name)}</b>
-      <span class="ar-only" data-count="company:${name}" data-count-n="${jobsOfCompany.length}">${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً'}</span>
-      <span class="en-only" data-count="company:${name}" data-count-n="${jobsOfCompany.length}">${jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now'}</span>
+      <span class="i18n-swap" data-count="company:${name}" data-count-n="${jobsOfCompany.length}" data-ar="${esc(jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً')}" data-en="${esc(jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now')}">${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً'}</span>
     </div>
   </div>
   ${co.about ? `<p class="co-about">${esc(co.about)}</p>` : ''}
   ${list ? `<div class="co-jobs">${list}</div>` : ''}
   <div class="co-links">
-    ${jobsOfCompany.length ? `<a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}"><span class="ar-only">كل وظائف الشركة</span><span class="en-only">All jobs at this company</span></a>` : ''}
-    ${co.url ? `<a class="inline-link co-site" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}<span class="ar-only">موقع الشركة</span><span class="en-only">Company site</span></a>` : ''}
+    ${jobsOfCompany.length ? `<a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">${dual('كل وظائف الشركة', 'All jobs at this company')}</a>` : ''}
+    ${co.url ? `<a class="inline-link co-site" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}${dual('موقع الشركة', 'Company site')}</a>` : ''}
   </div>
 </article>`;
 }
@@ -826,7 +828,7 @@ function companiesDirectory() {
       <input id="coSearch" type="search" placeholder="${esc(I18N.ar.coSearchLabel)}" data-i18n-ph="coSearchLabel" autocomplete="off">
     </div>
   </div>
-  <p class="count-line" id="coCountLine" aria-live="polite"><span class="ar-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} شركة</span><span class="en-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} companies</span> · <span class="ar-only" data-count="companies" data-count-n="${withJobs.length}">${withJobs.length} منها لديها وظائف مفتوحة الآن</span><span class="en-only" data-count="companies" data-count-n="${withJobs.length}">${withJobs.length} with open jobs right now</span></p>
+  <p class="count-line" id="coCountLine" aria-live="polite"><span class="i18n-swap" data-count="dirCompanies" data-count-n="${all.length}" data-ar="${esc(`${all.length} شركة`)}" data-en="${esc(`${all.length} companies`)}">${all.length} شركة</span> · <span class="i18n-swap" data-count="companies" data-count-n="${withJobs.length}" data-ar="${esc(`${withJobs.length} منها لديها وظائف مفتوحة الآن`)}" data-en="${esc(`${withJobs.length} with open jobs right now`)}">${withJobs.length} منها لديها وظائف مفتوحة الآن</span></p>
   <div class="company-grid" id="companyGrid">
     ${all.map(companyCard).join('\n')}
   </div>
@@ -912,7 +914,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
     <p class="orig">${esc(j.titleEn)}</p>
     <div class="job-meta">
       <a class="chip chip-accent" href="/categories/${c.slug}/">${dual(c.name, c.nameEn)}</a>
-      <span class="chip">${typeDual(j)}</span>
+      <span class="chip chip-tax">${typeDual(j)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${dual(lv.name, lv.nameEn)}</a>
       <span class="chip">${esc(scopeLabel(j))}</span>
       ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر مراجعة: ${fmtDate(j.lastReviewed)}</span>`}
@@ -1825,11 +1827,9 @@ function docPage({ slug, title, description, html, active = '' }) {
   const body = `
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, title, enPage.title]])}
 <div class="wrap"><div class="doc">
-  <h1 class="ar-only">${esc(title)}</h1>
-  <h1 class="en-only">${esc(enPage.title)}</h1>
-  <p class="updated"><span class="ar-only">آخر تحديث: ${fmtDate(TODAY)}</span><span class="en-only">Last updated: ${enFmtDate(TODAY)}</span></p>
-  <div class="ar-only">${html}</div>
-  <div class="en-only">${htmlEn}</div>
+  <h1>${dual(title, enPage.title)}</h1>
+  <p class="updated">${dual(`آخر تحديث: ${fmtDate(TODAY)}`, `Last updated: ${enFmtDate(TODAY)}`)}</p>
+  ${swapHtml('docBody', html, htmlEn)}
 </div></div>`;
   return layout({
     title: `${title} | ${site.nameEn || site.name}`,
@@ -2155,6 +2155,32 @@ for (const f of fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) 
     if (!I18N.ar[m[1]] || !I18N.en[m[1]]) i18nMissing.add(m[1]);
   }
 }
+/* Arabic pages carry no English interface text at all: English values live in attributes
+   or in a JSON block the toggle reads, never as text in the document. This check reads the
+   built HTML with every tag and script removed, so it sees exactly what a reader with no
+   CSS and no JavaScript would see. */
+const AR_FORBIDDEN = ['Digital marketing','No experience','Posted yesterday','Posted today','open jobs','Last updated','Checked ','Read more','Apply now','Company site','All jobs at this company'];
+const arabicLeaks = [];
+for (const f of fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) => x.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(OUT, f), 'utf8');
+  if (/class="en-only"/.test(html)) arabicLeaks.push(`${f}: an en-only element is back in the markup`);
+  /* per text node, so an English phrase inside a quoted ad («Remote, Full-time») stays content */
+  const nodes = html.replace(/<script[\s\S]*?<\/script>/g, ' ').split(/<[^>]+>/);
+  for (const node of nodes) {
+    if (node.includes('«') || node.includes('»')) continue;
+    for (const b of AR_FORBIDDEN) if (node.includes(b)) arabicLeaks.push(`${f}: "${b}" appears as text`);
+  }
+  /* the taxonomy chips (category, contract type, level) are interface labels: Arabic only */
+  for (const m of html.matchAll(/<span class="chip[^"]*chip-tax[^"]*">([\s\S]*?)<\/span>/g)) {
+    if (/[A-Za-z]{3,}/.test(m[1].replace(/<[^>]+>/g, ' '))) arabicLeaks.push(`${f}: a taxonomy chip carries Latin text: ${m[1].slice(0, 40)}`);
+  }
+}
+if (arabicLeaks.length) {
+  console.error(`\n✗ ARABIC-ONLY AUDIT FAILED (${arabicLeaks.length}):`);
+  for (const b of arabicLeaks.slice(0, 20)) console.error('    - ' + b);
+  process.exit(1);
+}
+console.log(`✓ Arabic text audit: ${AR_FORBIDDEN.length} English interface strings absent from all ${fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length} pages, no en-only elements`);
 const i18nUnused = Object.keys(I18N.ar).filter((k) => !i18nUsed.has(k));
 console.log(`✓ i18n: ${i18nUsed.size} keys on the page, ${Object.keys(I18N.ar).length} in the dictionary, ${i18nMissing.size} missing`);
 if (i18nMissing.size) console.log(`  MISSING: ${[...i18nMissing].join(', ')}`);

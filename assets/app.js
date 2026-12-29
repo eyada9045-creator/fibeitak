@@ -25,6 +25,22 @@
       var v = dict[el.getAttribute('data-i18n-aria')];
       if (v != null) el.setAttribute('aria-label', v);
     });
+    /* Values that exist in both languages on one element: the English is only ever an
+       attribute, so an Arabic page carries no English text in its DOM. */
+    Array.prototype.forEach.call(document.querySelectorAll('.i18n-swap'), function (el) {
+      var v = el.getAttribute(l === 'en' ? 'data-en' : 'data-ar');
+      if (v != null) el.textContent = v;
+    });
+    /* Blocks that carry markup (the static pages' bodies): English lives in a JSON script. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-html]'), function (el) {
+      if (!el.getAttribute('data-ar-html')) el.setAttribute('data-ar-html', el.innerHTML);
+      if (l === 'en') {
+        var src = document.getElementById(el.getAttribute('data-en-html'));
+        if (src) { try { el.innerHTML = JSON.parse(src.textContent); } catch (e) {} }
+      } else {
+        el.innerHTML = el.getAttribute('data-ar-html');
+      }
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (el) {
       var v = dict[el.getAttribute('data-i18n-title')];
       if (v != null) el.setAttribute('title', v);
