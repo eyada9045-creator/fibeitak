@@ -1066,7 +1066,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
   <div class="job-grid">${nearby.map(jobCard).join('\n')}</div>
 </div></section>` : ''}`;
   return layout({
-    title: `${j.titleAr} — ${j.company} | ${site.name}`,
+    title: j.seoTitle || `${j.titleAr} — ${j.company} | ${site.name}`,
     description: `${j.summary}`.slice(0, 148).replace(/[\s،.]+$/, ''),
     canonical: url(`/jobs/${j.slug}/`),
     alt: j.summaryEn ? url(`/en/jobs/${j.slug}/`) : null,
