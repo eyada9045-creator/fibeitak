@@ -824,7 +824,7 @@ function companiesDirectory() {
       <input id="coSearch" type="search" placeholder="${esc(I18N.ar.coSearchLabel)}" data-i18n-ph="coSearchLabel" autocomplete="off">
     </div>
   </div>
-  <p class="count-line" id="coCountLine" aria-live="polite"><span class="ar-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} شركة</span><span class="en-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} companies</span></p>
+  <p class="count-line" id="coCountLine" aria-live="polite"><span class="ar-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} شركة</span><span class="en-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} companies</span> · <span class="ar-only" data-count="companies" data-count-n="${withJobs.length}">${withJobs.length} منها لديها وظائف مفتوحة الآن</span><span class="en-only" data-count="companies" data-count-n="${withJobs.length}">${withJobs.length} with open jobs right now</span></p>
   <div class="company-grid" id="companyGrid">
     ${all.map(companyCard).join('\n')}
   </div>
