@@ -179,13 +179,6 @@ function auditCounts() {
   return true;
 }
 
-if (AUDIT_ONLY) {
-  const a = auditSitemap();
-  if (a.nofile) { console.error('✗ dist/sitemap.xml not found - build first'); process.exit(1); }
-  const smOk = reportSitemapAudit(a);
-  const countOk = auditCounts();
-  process.exit(smOk && countOk ? 0 : 1);
-}
 
 /* ---------------- validation ---------------- */
 /* بعض الملفات اتكتبت وفيها مصفوفة جوه مصفوفة (متطلبات أو مهام في قائمة واحدة).
@@ -2319,6 +2312,17 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأسئلة الش�
       breadcrumbLd([['/', 'الرئيسية'], ['/faq/', 'الأسئلة الشائعة']]),
     ],
   });
+}
+
+/* --audit runs the checks against an existing dist and exits. It sits below the data
+   declarations on purpose: countExpectations reads `open`, `categories`, `domains` and the
+   rest, and running it from the top of the file hit their temporal dead zone. */
+if (AUDIT_ONLY) {
+  const a = auditSitemap();
+  if (a.nofile) { console.error('✗ dist/sitemap.xml not found - build first'); process.exit(1); }
+  const smOk = reportSitemapAudit(a);
+  const countOk = auditCounts();
+  process.exit(smOk && countOk ? 0 : 1);
 }
 
 /* ---------------- build ---------------- */
