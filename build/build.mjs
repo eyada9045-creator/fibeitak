@@ -52,7 +52,16 @@ const swapCount = (ar, en, attrs = '') => `<span${attrs ? ' ' + attrs : ''} data
 const swapHtml = (id, arHtml, enHtml) => `<span id="${id}" data-en-html="${id}-en">${arHtml}</span><script type="application/json" id="${id}-en">${JSON.stringify(enHtml).replace(/<\//g, '<\\/')}</script>`;
 /* a select option that carries both languages for the client-side switch */
 const enTypeOf = (v) => (TYPE_LABELS.find((t) => t[0] === v) || [])[2];
-const typeDual = (j) => dual(j.typeAr, enTypeOf(j.employmentType));
+const canonType = (j) => TYPE_LABELS.find((t) => t[0] === j.employmentType);
+/* الشريحة تاخد المصطلح القياسي اللي طلبه صاحب الموقع، والتفصيل الحقيقي (عمولة، 6 شهور، بالمشروع)
+   ينزل في صف «نوع العقد» بين قوسين بدل ما يتلغي */
+const typeExtra = (j) => {
+  const c = canonType(j);
+  if (!c || !j.typeAr) return '';
+  const rest = j.typeAr.replace(c[1], '').replace(/^[\s—–/,-]+/, '').trim();
+  return rest.length > 2 ? rest : '';
+};
+const typeDual = (j) => { const c = canonType(j); return dual(c ? c[1] : j.typeAr, c ? c[2] : enTypeOf(j.employmentType)); };
 const opt = (value, ar, en) => `<option value="${esc(value)}" data-swap="${enKey(en || ar)}">${esc(ar)}</option>`;
 const site = readJSON(path.join(ROOT, 'data/site.json'));
 const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
@@ -1007,7 +1016,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
       <div class="facts">
         <dl>
           <div class="row"><dt data-i18n="lblCompany">${esc(I18N.ar.lblCompany)}</dt><dd>${esc(j.company)}</dd></div>
-          <div class="row"><dt data-i18n="lblContract">${esc(I18N.ar.lblContract)}</dt><dd>${typeDual(j)}</dd></div>
+          <div class="row"><dt data-i18n="lblContract">${esc(I18N.ar.lblContract)}</dt><dd>${typeDual(j)}${typeExtra(j) ? ` (${esc(typeExtra(j))})` : ''}</dd></div>
           <div class="row"><dt data-i18n="lblLevel">${esc(I18N.ar.lblLevel)}</dt><dd>${dual(lv.name, lv.nameEn)}</dd></div>
           <div class="row"><dt data-i18n="lblLocation">${esc(I18N.ar.lblLocation)}</dt><dd>${esc(scopeLabel(j))}</dd></div>
           <div class="row"><dt data-i18n="lblCountries">${esc(I18N.ar.lblCountries)}</dt><dd>${j.scope === 'worldwide' ? 'أي مكان في العالم' : countryLinks(j)}</dd></div>

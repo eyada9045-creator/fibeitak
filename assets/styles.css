@@ -861,7 +861,7 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
   .brand-ar{font-size:19px}
 }
 /* brand lockup: «مَسار | MASAR», Arabic clearly primary, a hairline separator between them */
-.brand-text{display:flex;align-items:baseline;gap:9px;line-height:1.1}
+.brand-text{display:flex;flex-direction:row;align-items:baseline;gap:8px;line-height:1.1;white-space:nowrap}
 .brand-ar{font-size:22px;line-height:1.1}
 .brand-sep{width:1px;height:16px;background:var(--line-strong);align-self:center;flex:0 0 auto}
 .brand small{font-size:11px;letter-spacing:.14em;margin:0;opacity:.85;line-height:1;font-weight:600}
