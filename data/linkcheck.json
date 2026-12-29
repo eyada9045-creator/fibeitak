@@ -1,10 +1,6 @@
 {
-  "checkedOn": "2026-12-28",
-  "openJobs": 90,
-  "blocked": [
-    "perle-expert-audio-transcriber-egyptian-arabic",
-    "perle-expert-audio-transcriber-emirati-arabic",
-    "perle-expert-audio-transcriber-najdi-arabic",
-    "perle-expert-audio-transcriber-saidi-arabic"
-  ]
+  "checkedOn": "2026-12-29",
+  "openJobs": 118,
+  "blocked": [],
+  "method": "HTTP GET لكل رابط تقديم، والأربعة اللي ردت 403 فتحناها في متصفح حقيقي وظهرت صفحة الوظيفة"
 }
