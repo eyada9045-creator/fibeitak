@@ -248,7 +248,7 @@ const CHROME = {
   ar: {
     lang: 'ar', dir: 'rtl', ogLocale: 'ar_AR',
     skip: 'تجاوز إلى المحتوى',
-    brandSmall: 'وظائف عن بعد بالعربي',
+    brandSmall: 'MASAR',
     navAria: 'التنقل الرئيسي',
     cta: 'تصفح الوظائف', ctaHref: '/jobs/',
     nav: [['/jobs/', 'الوظائف', 'jobs'], ['/categories/', 'الأقسام', 'categories'], ['/countries/', 'الدول', 'countries'], ['/guides/', 'أدلة', 'guides'], ['/trust/', 'كيف نتحقق', 'trust'], ['/companies/', 'للشركات', 'companies'], ['/about/', 'عن الموقع', 'about']],
@@ -360,7 +360,7 @@ ${ld}
   <div class="wrap header-inner">
     <a class="brand" href="${lang === 'ar' ? '/' : '/en/'}">
       <span class="brand-mark">${icon('briefcase')}</span>
-      <span>${esc(site.name)}<small>${t.brandSmall}</small></span>
+      <span><b class="brand-ar">${esc(site.name)}</b><small>${t.brandSmall}</small></span>
     </a>
     <nav class="nav" aria-label="${t.navAria}">${navHtml}</nav>
     <a class="btn btn-primary header-cta" href="${t.ctaHref}">${t.cta}</a>
@@ -580,9 +580,10 @@ function homePage() {
   const body = `
 <section class="hero"><div class="wrap hero-inner hero-split">
   <div class="hero-copy">
-  <span class="eyebrow"><span class="dot"></span>آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
+  <span class="eyebrow"><span class="dot"></span>${esc(site.tagline)}</span>
+  <span class="eyebrow eyebrow-sub">آخر تحديث: ${fmtDate(TODAY)} · ${open.length} وظيفة مفتوحة</span>
   <h1>اعثر على وظيفتك عن بُعد</h1>
-  <p class="lead">Remotik ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
+  <p class="lead">مَسار ينشر وظائف عن بعد موثّقة بالعربي: نفتح رابط التقديم الأصلي، نتأكد أن الإعلان ما زال مفتوحاً، ونكتب لكل وظيفة ملخصاً بالعربي يوضح المهام والمتطلبات ومستوى الخبرة والدول المؤهلة. <strong>لا إعلانات منتهية، ولا رواتب مخترعة.</strong></p>
   <form class="search search-adv" action="/jobs/" method="get" role="search">
     <label for="q" class="visually-hidden">ابحث في الوظائف</label>
     <input id="q" name="q" type="search" placeholder="ابحث: دعم فني، ترجمة، تصميم…" autocomplete="off">

@@ -3,39 +3,40 @@
    (set by the inline script in <head>) or, with JS off, by the system preference. */
 :root{
   color-scheme:light;
-  --bg:#F8FAFC;
+  --bg:#F7F9FC;
   --surface:#FFFFFF;
-  --surface-2:#EAF0F6;
+  --surface-2:#EEF3F8;
   --ink:#102A43;
-  --ink-2:#1E3A5F;
-  --text:#334155;
-  --muted:#64748B;
-  --muted-2:#94A3B8;
-  --line:#E2E8F0;
-  --line-strong:#CBD5E1;
-  --accent:#14B8A6;
-  --accent-ink:#0F766E;
-  --accent-btn:#0F766E;
-  --accent-btn-hover:#115E59;
-  --accent-soft:#E6F7F5;
-  --success:#16A34A;
+  --ink-2:#1B3A56;
+  --text:#172B3A;
+  --muted:#697B8C;
+  --muted-2:#93A3B1;
+  --line:#E5EAF0;
+  --line-strong:#D3DCE6;
+  --accent:#0F9D78;
+  --accent-2:#24B78D;
+  --accent-ink:#0B7C5E;
+  --accent-btn:#0B7C5E;
+  --accent-btn-hover:#096349;
+  --accent-soft:#E7F5F0;
+  --success:#0F9D78;
   --gold:#B45309;
   --gold-soft:#FEF3C7;
   --on-accent:#FFFFFF;
   --radius:14px;
   --radius-sm:10px;
-  --shadow:0 1px 2px rgba(16,42,67,.05),0 8px 24px -18px rgba(16,42,67,.22);
-  --shadow-lg:0 1px 2px rgba(16,42,67,.06),0 18px 40px -24px rgba(16,42,67,.28);
+  --shadow:0 1px 2px rgba(16,42,67,.05),0 8px 24px -18px rgba(16,42,67,.20);
+  --shadow-lg:0 1px 2px rgba(16,42,67,.06),0 18px 40px -24px rgba(16,42,67,.26);
   --wrap:1120px;
   --font:'Inter','Plex Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-head:'Inter','Plex Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-head:'Alexandria','Inter','Plex Arabic',system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0B1B2B;--surface:#102A43;--surface-2:#16324C;--ink:#F1F5F9;--ink-2:#D7E1EC;
-  --text:#D7E1EC;--muted:#94A3B8;--muted-2:#7A8CA1;--line:#1E3A56;--line-strong:#2A4C6B;
-  --accent:#2DD4BF;--accent-ink:#5EEAD4;--accent-btn:#14B8A6;--accent-btn-hover:#0F766E;
-  --accent-soft:#0F3B3A;--success:#4ADE80;--gold:#FBBF24;--gold-soft:#2A2415;--on-accent:#04211A;
+  --text:#D7E1EC;--muted:#93A3B1;--muted-2:#7A8CA1;--line:#1E3A56;--line-strong:#2A4C6B;
+  --accent:#24B78D;--accent-2:#34D399;--accent-ink:#5EEAD4;--accent-btn:#0F9D78;--accent-btn-hover:#0B7C5E;
+  --accent-soft:#0F3B33;--success:#34D399;--gold:#FBBF24;--gold-soft:#2A2415;--on-accent:#04211A;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 36px -22px rgba(0,0,0,.8);
   --shadow-lg:0 1px 2px rgba(0,0,0,.4),0 20px 44px -24px rgba(0,0,0,.85);
 }
@@ -44,9 +45,9 @@
   :root:not([data-theme]){
     color-scheme:dark;
     --bg:#0B1B2B;--surface:#102A43;--surface-2:#16324C;--ink:#F1F5F9;--ink-2:#D7E1EC;
-    --text:#D7E1EC;--muted:#94A3B8;--muted-2:#7A8CA1;--line:#1E3A56;--line-strong:#2A4C6B;
-    --accent:#2DD4BF;--accent-ink:#5EEAD4;--accent-btn:#14B8A6;--accent-btn-hover:#0F766E;
-    --accent-soft:#0F3B3A;--success:#4ADE80;--gold:#FBBF24;--gold-soft:#2A2415;--on-accent:#04211A;
+    --text:#D7E1EC;--muted:#93A3B1;--muted-2:#7A8CA1;--line:#1E3A56;--line-strong:#2A4C6B;
+    --accent:#24B78D;--accent-2:#34D399;--accent-ink:#5EEAD4;--accent-btn:#0F9D78;--accent-btn-hover:#0B7C5E;
+    --accent-soft:#0F3B33;--success:#34D399;--gold:#FBBF24;--gold-soft:#2A2415;--on-accent:#04211A;
     --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 36px -22px rgba(0,0,0,.8);
     --shadow-lg:0 1px 2px rgba(0,0,0,.4),0 20px 44px -24px rgba(0,0,0,.85);
   }
@@ -644,3 +645,9 @@ button{font:inherit;cursor:pointer}
 .job-card{display:flex;flex-direction:column}
 .job-card .foot{margin-top:auto}
 .card-cta{margin-top:12px}
+
+/* ---------- MASAR wordmark ---------- */
+.brand-ar{font-family:'Alexandria','Plex Arabic',sans-serif;font-weight:700;font-size:21px;letter-spacing:0;color:var(--ink);line-height:1.15;display:block}
+.brand small{font-family:'Inter','Plex Arabic',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-top:1px}
+.brand-mark{background:linear-gradient(140deg,var(--accent) 0%,var(--accent-2) 100%)}
+.eyebrow-sub{background:transparent;border:1px solid var(--line);color:var(--muted);margin-inline-start:6px;font-weight:500}
