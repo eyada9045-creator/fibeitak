@@ -220,6 +220,14 @@ if (CHECK_ONLY) {
 /* ---------------- derived ---------------- */
 const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
 const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
+/* A job has three states, not two. "verify" is a job whose apply link the last check could not
+   confirm (blocked, timed out, 5xx): it is not closed, and it is not honestly "open" either.
+   data/linkcheck.json carries the slugs; MASAR_FORCE_VERIFY builds a preview of the state. */
+const unverifiedSlugs = new Set([
+  ...((linkcheck && linkcheck.unverified) || []),
+  ...String(process.env.MASAR_FORCE_VERIFY || '').split(',').map((x) => x.trim()).filter(Boolean),
+]);
+const jobState = (j) => (j.status === 'closed' ? 'closed' : unverifiedSlugs.has(j.slug) ? 'verify' : 'open');
 
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const esc = (s = '') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -283,6 +291,14 @@ const jobPageTitle = (j) => {
   return j.titleAr.slice(0, 58) + '…';
 };
 const catOf = (slug) => categories.find((c) => c.slug === slug) || { name: '—', slug: 'x' };
+/* Categories that share real tags with this job, so "related" means something on the data. */
+const relatedCatsOf = (j) => {
+  const tags = new Set((j.tags || []).map((t) => String(t).trim()));
+  const extra = categories.filter((c) => c.slug !== j.category && countIn(c.slug) > 0)
+    .map((c) => [c, open.filter((x) => x.category === c.slug && (x.tags || []).some((t) => tags.has(String(t).trim()))).length])
+    .filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => c);
+  return { own: catOf(j.category), dom: j.domain ? domains.find((d) => d.slug === j.domain) : null, extra };
+};
 const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slug: 'x' };
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
 /* صيغة عدد الوظائف بالعربي، والرقم مكتوب دايماً: 1 وظيفة، 2 وظائف، 3-10 وظائف، 11 فأكثر وظيفة */
@@ -420,7 +436,7 @@ const CHROME = {
 
 /* ---------------- layout ---------------- */
 const NAV = [['/jobs/', 'navJobs', 'jobs'], ['/categories/', 'navCategories', 'categories'], ['/guides/', 'navGuides', 'guides']];
-const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/employers/', 'navEmployers'], ['/about/', 'navAbout'], ['/contact/', 'navContact']];
+const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/faq/', 'navFaq'], ['/employers/', 'navEmployers'], ['/about/', 'navAbout'], ['/contact/', 'navContact']];
 
 function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null }) {
   const t = CHROME[lang];
@@ -469,7 +485,14 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${url(site.ogImage || '/assets/og.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${url(site.ogImage || '/assets/og.png')}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url('/feed.xml')}">
 <link rel="preload" href="/assets/fonts/plex-ar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -527,6 +550,7 @@ ${content}
         <a href="/employers/" data-i18n="footEmployers">${esc(I18N.ar.footEmployers)}</a>
         <a href="/companies/" data-i18n="footCompanies">${esc(I18N.ar.footCategories)}</a>
         <a href="/trust/" data-i18n="footTrust">${esc(I18N.ar.footTrust)}</a>
+        <a href="/faq/" data-i18n="footFaq">${esc(I18N.ar.footFaq)}</a>
         <a href="/editorial/" data-i18n="footEditorial">${esc(I18N.ar.footEditorial)}</a>
         <a href="/contact/" data-i18n="footContact">${esc(I18N.ar.footContact)}</a>
         <a href="/privacy/" data-i18n="footPrivacy">${esc(I18N.ar.footPrivacy)}</a>
@@ -557,7 +581,7 @@ function jobCard(j) {
   const c = catOf(j.category);
   const sal = salaryShort(j);
   const salFull = salaryLine(j) || '';
-  const badges = `${isFeatured(j) ? `<span class="chip chip-featured" data-i18n="chipFeatured">${esc(I18N.ar.chipFeatured)}</span>` : ''}${isFreshAdd(j) ? `<span class="chip chip-new" data-i18n="chipNew">${esc(I18N.ar.chipNew)}</span>` : (isLongOpen(j) ? `<span class="chip chip-long" data-i18n="chipLong">${esc(I18N.ar.chipLong)}</span>` : '')}`;
+  const badges = `${jobState(j) === 'verify' ? `<span class="chip chip-verify" data-i18n="chipVerify">${esc(I18N.ar.chipVerify)}</span>` : ''}${isFeatured(j) ? `<span class="chip chip-featured" data-i18n="chipFeatured">${esc(I18N.ar.chipFeatured)}</span>` : ''}${isFreshAdd(j) ? `<span class="chip chip-new" data-i18n="chipNew">${esc(I18N.ar.chipNew)}</span>` : (isLongOpen(j) ? `<span class="chip chip-long" data-i18n="chipLong">${esc(I18N.ar.chipLong)}</span>` : '')}`;
   return `<article class="job-card">
   <div class="job-card-top">
     ${companyMark(j.company)}
@@ -996,6 +1020,7 @@ function jobPage(j) {
   const co = companies[j.company] || {};
   const sal = salaryLine(j);
   const isClosed = j.status === 'closed';
+  const isVerify = jobState(j) === 'verify';
   // وظائف تانية من نفس الشركة: بتفيد الزائر اللي عاجبته الشركة نفسها
   const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
   const sameSlugs = new Set(sameCompany.map((x) => x.slug));
@@ -1044,6 +1069,7 @@ function jobPage(j) {
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [`/categories/${c.slug}/`, c.name, c.nameEn || c.name], [null, j.titleAr, enTitle(j)]])}
 <div class="wrap">
   ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
+  ${isVerify ? `<div class="banner-verify"><b data-i18n="verifyTitle">${esc(I18N.ar.verifyTitle)}</b> <span data-i18n="verifyBody">${esc(I18N.ar.verifyBody)}</span> <a href="/jobs/">وظائف مفتوحة مؤكدة</a>.</div>` : ''}
   <p class="ad-lang-note" data-swap="${enKey('The job ad is in Arabic, as the employer published it.')}"></p>
   <div class="job-head">
     <div class="job-co">
@@ -1062,7 +1088,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
       ${isClosed ? '' : `<span class="chip chip-verified">${dual(`آخر مراجعة: ${fmtDate(j.lastReviewed)}`, `Last reviewed: ${enFmtDate(j.lastReviewed)}`)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? `<span class="chip chip-featured">${dual('مميزة', 'Featured')}</span>` : ''}
-      ${isClosed ? `<span class="chip chip-closed">${dual('مغلق', 'Closed')}</span>` : `<span class="chip chip-open">${dual('مفتوح للتقديم', 'Open to apply')}</span>`}
+      ${isClosed ? `<span class="chip chip-closed">${dual('مغلق', 'Closed')}</span>` : isVerify ? `<span class="chip chip-verify">${dual(I18N.ar.chipVerify, I18N.en.chipVerify)}</span>` : `<span class="chip chip-open">${dual('مفتوح للتقديم', 'Open to apply')}</span>`}
     </div>
     ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener"><span data-i18n="applyCta">${esc(I18N.ar.applyCta)}</span> ${icon('external')}</a>`}
   </div>
@@ -1114,8 +1140,9 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
     <aside class="side">
       ${isClosed ? `<div class="apply-card"><p class="closed-note" data-i18n="closedNote">${esc(I18N.ar.closedNote)}</p><a class="btn btn-ghost btn-block" href="/jobs/">وظائف مفتوحة الآن</a></div>`
       : `<div class="apply-card">
-        <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener"><span data-i18n="applyCta">${esc(I18N.ar.applyCta)}</span> ${icon('external')}</a>
+        <a class="btn btn-primary btn-block" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener" data-loading-label="${esc(I18N.ar.applyOpening)}"><span data-i18n="applyCta">${esc(I18N.ar.applyCta)}</span> ${icon('external')}</a>
         <p class="note" data-i18n="applyNote">${esc(I18N.ar.applyNote)}</p>
+        ${isVerify ? `<p class="note note-warn" data-i18n="verifyApplyNote">${esc(I18N.ar.verifyApplyNote)}</p>` : ''}
         ${linkcheck && linkcheck.checkedOn ? `<p class="note"><span data-i18n="applyCheckNote">${esc(I18N.ar.applyCheckNote)}</span> ${fmtDate(linkcheck.checkedOn)}</p>` : ''}
         <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(`${j.titleAr} — ${j.company}\n${url(`/jobs/${j.slug}/`)}`)}" target="_blank" rel="nofollow noopener"><span data-i18n="shareWa">${esc(I18N.ar.shareWa)}</span></a>
       </div>`}
@@ -1149,6 +1176,19 @@ ${related.length ? `<section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">وظائف مشابهة</div><h2 data-i18n="similarCat">${esc(I18N.ar.similarCat)}</h2></div><a class="link-more" href="/categories/${c.slug}/">كل وظائف القسم ${icon('arrow')}</a></div>
   <div class="job-grid">${related.map(jobCard).join('\n')}</div>
 </div></section>` : ''}
+${(() => {
+    const rel = relatedCatsOf(j);
+    const links = [
+      `<a class="chip chip-accent" href="/categories/${rel.own.slug}/">${esc(rel.own.name)}</a>`,
+      rel.dom ? `<a class="chip" href="/domains/${rel.dom.slug}/">${esc(rel.dom.name)}</a>` : '',
+      ...rel.extra.map((c) => `<a class="chip" href="/categories/${c.slug}/">${esc(c.name)}</a>`),
+    ].filter(Boolean).join(' ');
+    return `<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="label">تصنيفات مرتبطة</div><h2>تصنيفات مرتبطة بالوظيفة</h2></div><a class="link-more" href="/categories/">كل التصنيفات ${icon('arrow')}</a></div>
+  <div class="filters">${links}</div>
+  <p class="muted-note">التصنيف الأول هو نوع شغل الوظيفة، واللي بعده مجالاتها أو أقسام بتشاركها نفس المهارات.</p>
+</div></section>`;
+  })()}
 ${nearby.length ? `<section class="section"><div class="wrap">
   <div class="section-head"><div><div class="label">وظائف مشابهة</div><h2><span data-i18n="similarCountry">${esc(I18N.ar.similarCountry)}</span> ${esc(primaryCountry.name)}</h2></div><a class="link-more" href="/countries/${primaryCountry.slug}/">كل وظائف ${esc(primaryCountry.name)} ${icon('arrow')}</a></div>
   <div class="job-grid">${nearby.map(jobCard).join('\n')}</div>
@@ -1161,7 +1201,8 @@ ${nearby.length ? `<section class="section"><div class="wrap">
     content: body,
     active: 'jobs',
     noindex: isClosed,
-    jsonLd: isClosed
+    /* A listing we could not confirm is not advertised to Google as an open JobPosting. */
+    jsonLd: (isClosed || isVerify)
       ? [breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/jobs/${j.slug}/`, j.titleAr]])]
       : [posting, breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/categories/${c.slug}/`, c.name], [`/jobs/${j.slug}/`, j.titleAr]])],
   });
@@ -2029,10 +2070,14 @@ const aboutHtml = `
   <li>نقرأ الإعلان ونكتب له ملخصاً والمهام والمتطلبات ومستوى الخبرة التقديري بالعربي.</li>
   <li>نذكر المصدر وتاريخ النشر وتاريخ آخر مراجعة في كل صفحة.</li>
 </ul>
+<h2>التلات تواريخ على كل صفحة</h2>
+<p>كل صفحة وظيفة فيها تلات تواريخ منفصلة: تاريخ نشر الإعلان الأصلي، وتاريخ آخر مراجعة للمحتوى العربي، وتاريخ آخر فحص لرابط التقديم. فصلناهم عشان تعرف بالظبط إيه اللي اتفحص وإمتى، بدل تاريخ واحد عام بيوهم إن كل حاجة اتراجعت النهاردة.</p>
 <h2>نحن لسنا شركة توظيف</h2>
 <p>الموقع لا يوظّف ولا يتوسط ولا يطلب مالاً من الباحثين عن عمل، ولا يضمن القبول في أي وظيفة. التقديم يتم على موقع الشركة، وهي المرجع الرسمي في الشروط والراتب.</p>
 <h2>الأخطاء والتصحيح</h2>
 <p>إذا وجدت معلومة خاطئة في ملخص، أو رابطاً لا يعمل، أو إعلاناً أُغلق، فاستخدم زر الإبلاغ في صفحة الوظيفة أو <a href="/contact/">صفحة التواصل</a>. نصحّح أو نحذف، والأولوية دائماً للإعلان الأصلي.</p>
+<h2>مين بيمول الموقع</h2>
+<p>الموقع بيتموّل من إعلانات الشركات اللي بتدفع مقابل نشر أو مقعد مميز، ومن إعلانات عرض على الشبكات الإعلانية. التقديم على الوظائف مجاني دايماً، والدفع مش بيغيّر نتيجة المراجعة ولا بيضمن النشر، وأي مقعد مدفوع بيظهر عليه وسم واضح.</p>
 <h2>الشفافية</h2>
 <p>لا نأخذ أموالاً مقابل إخفاء إعلان أو تغيير تقييمه أو تعديل ملخصه، ولا نطلب مالاً من الباحثين عن عمل. الإعلان المميز مقعد أعلى في الموقع، وقد يكون اختياراً تحريرياً أو مقعداً مدفوعاً، وأي مقعد مدفوع يظهر عليه وسم واضح. تفاصيل التحقق في صفحة <a href="/trust/">كيف نتحقق من الوظائف</a>، وتفاصيل النشر للشركات في صفحة <a href="/employers/">للشركات</a>.</p>`;
 
@@ -2044,7 +2089,7 @@ const trustHtml = `
   <li><b>مصدر الإعلان:</b> ننشر فقط إعلانات من صفحات توظيف الشركات أو منصات توظيف معروفة، ونذكر المصدر في الصفحة.</li>
   <li><b>وضوح الإعلان:</b> يجب أن يذكر الإعلان مهام ومتطلبات حقيقية. الإعلانات الغامضة أو التي تطلب رسوماً لا ننشرها.</li>
   <li><b>الدول المؤهلة:</b> نذكر الدولة أو الدول المكتوبة في الإعلان، ومن أي مكان لو كان الإعلان مفتوحاً عالمياً.</li>
-  <li><b>المراجعة الدورية:</b> نعيد فحص الروابط، وإذا أُغلق الإعلان نزيله من القوائم ونكتب على صفحته أنه مغلق.</li>
+  <li><b>المراجعة الدورية:</b> نعيد فحص روابط التقديم آلياً كل 6 ساعات، وإذا أُغلق الإعلان نشيل صفحته من الموقع ونحوّل رابطه القديم إلى صفحة الوظائف المفتوحة.</li>
 </ul>
 <h2>ما لا نضمنه</h2>
 <ul>
@@ -2056,7 +2101,9 @@ const trustHtml = `
 <h2>إذا وجدت إعلاناً مشبوهاً</h2>
 <p>استخدم زر <b>أبلغ عن هذا الإعلان</b> في صفحة الوظيفة. أبلغنا فوراً إذا طلبت منك الشركة مالاً أو بيانات بنكية أو رسوماً للتدريب، أو إذا كان الرابط لا يعمل. نراجع البلاغ ونحذف الإعلان إن ثبت خطؤه.</p>
 <h2>إعلانات مغلقة</h2>
-<p>لا نترك إعلاناً منتهياً في القوائم أو في خريطة الموقع. صفحة الإعلان المغلق تظل متاحة للوصول من الروابط القديمة، لكنها تُوسم بأنها مغلقة، وتُحذف منها بيانات الوظيفة المنظمة، وتُستبعد من الفهرسة.</p>
+<p>لا نترك إعلاناً منتهياً في القوائم ولا في خريطة الموقع. لما إعلان يتقفل، صفحته بتتشال من الموقع بالكامل، ورابطه القديم بيحوّل بشكل دائم (301) إلى صفحة الوظائف المفتوحة. يعني مش هتلاقي صفحة وظيفة بتقول «مفتوحة» وهي مقفولة، ومش هتقع على صفحة خطأ من لينك قديم.</p>
+<h2>الحالات التلاتة لأي وظيفة</h2>
+<p>كل وظيفة عندنا في واحدة من تلات حالات: مفتوحة (الرابط شغال والإعلان موجود)، مغلقة (اتشالت من الموقع ورابطها بيحوّل)، أو محتاجة إعادة تحقق (فحص الرابط ما قدرش يأكد إن الإعلان لسه متاح، لأن الموقع حجب الفحص أو ما ردش). الحالة التالتة مش تخمين ومش إغلاق: بنعلّمها على الصفحة وفي الكروت، وبنشيل بيانات الوظيفة المنظمة منها عشان جوجل ما يعرضهاش كوظيفة مفتوحة، وبنسيب القرار للزائر بعد ما يراجع الإعلان الأصلي.</p>
 <h2>التقديم مجاني</h2>
 <p>التقديم على أي وظيفة في ${esc(site.name)} مجاني تماماً للباحث عن عمل. لا رسوم تقديم، ولا رسوم تسجيل، ولا وسطاء، ولا بيع بيانات، ولا نطلب رقم بطاقة أو أي بيانات دفع في أي خطوة.</p>
 <p>إذا طلبت منك شركة أو شخص مالاً مقابل وظيفة أو تدريب أو «تثبيت» تقديمك، فهذا ليس من الموقع. أبلغنا عنه من زر الإبلاغ في صفحة الوظيفة أو من <a href="/contact/">صفحة التواصل</a>.</p>
@@ -2151,6 +2198,10 @@ const termsHtml = `
 <p>الموقع ينشر إعلانات وظائف عن بعد جمعناها من مصادر عامة، ويكتب لها ملخصاً بالعربي. لسنا طرفاً في عملية التوظيف ولا وكيلاً عن أي شركة، ولا نتحمل مسؤولية قرارات الشركات أو ردها أو عدم ردها.</p>
 <h2>دقة المعلومات</h2>
 <p>نتأكد أن الإعلان مفتوح وأن الرابط يعمل وقت المراجعة المذكورة في الصفحة، لكن الإعلانات تتغير. المرجع الرسمي دائماً هو الإعلان الأصلي على موقع الشركة، ويجب قراءته كاملاً قبل التقديم.</p>
+<h2>التواريخ على الصفحة</h2>
+<p>تاريخ النشر وتاريخ آخر مراجعة للمحتوى وتاريخ آخر فحص لرابط التقديم تلات حاجات مختلفة، وكل واحدة مكتوبة في مكانها. أي واحدة منهم بتتغير لما العملية اللي بتقيسها تحصل فعلاً، ومش بنحدّثها تلقائياً.</p>
+<h2>التقديم والتعاقد</h2>
+<p>التقديم بيحصل على موقع الشركة، وأي تعاقد أو تفاوض أو التزام مالي بينك وبين الشركة خارج نطاق الموقع. إحنا مش طرف في العقد، ومش بنحصّل أو نضمن أي مستحقات.</p>
 <h2>محتوى الملخصات</h2>
 <p>الملخصات والمتطلبات المكتوبة بالعربي من إعداد الموقع، وهي شرح وليست ترجمة رسمية للإعلان. النصوص الأصلية وشعارات الشركات مملوكة لأصحابها، وتُستخدم هنا للتعريف فقط.</p>
 <h2>ما لا نضمنه</h2>
@@ -2208,12 +2259,56 @@ function sitemap() {
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.6'], ['/employers/', STATIC_UPDATED.employers, '0.5'],
-    ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
+    ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, lm, pr]) => `  <url><loc>${url(p)}</loc><lastmod>${lm}</lastmod><priority>${pr}</priority></url>`).join('\n')}
 </urlset>`;
+}
+
+function faqPage() {
+  const qa = [
+    ['إزاي بتتأكدوا إن الوظيفة حقيقية؟',
+     'كل إعلان بنكتبه من صفحة التوظيف الأصلية للشركة، مش من تجميع مواقع تانية. بنفتح رابط التقديم ونتأكد إن الصفحة لسه بتعرض الإعلان، وبنكتب في صفحة الوظيفة تاريخ آخر مراجعة وتاريخ آخر فحص للرابط كحاجتين منفصلتين. لو الرابط وقف أو الإعلان اتقفل، بنشيل الوظيفة من القوائم.'],
+    ['كل قد إيه بتراجعوا الإعلانات؟',
+     'فحص روابط التقديم بيتم آلياً كل 6 ساعات، وأي رابط بيرجع «الصفحة غير موجودة» بيقفل الإعلان. مراجعة المحتوى (الوصف والمتطلبات والدول) يدوية وبتتسجل بتاريخ في كل صفحة، وبنراجعها لما الإعلان يتغير أو حد يبلّغ عن خطأ.'],
+    ['هل الموقع بياخد فلوس من المتقدم؟',
+     'لا. التصفح والتقديم مجاني بالكامل، ومفيش تسجيل ولا حساب. إحنا بنوصلك لرابط التقديم الأصلي على موقع الشركة، والتقديم نفسه بيحصل عندهم.'],
+    ['ليه في وظائف من غير راتب مكتوب؟',
+     'لأن كتير من الإعلانات الأصلية مش بتذكر الراتب. إحنا بنكتب الراتب بس لما يكون منشور في الإعلان، وبنكتب «الراتب مش مذكور» في الحالة التانية. مفيش رقم بنقدّره أو بنخمّنه.'],
+    ['إيه معنى «من أي مكان في العالم»؟',
+     'معناها إن الإعلان نفسه مكتوب فيه إنه بيقبل متقدمين من أي دولة. الوظيفة دي بتتحسب في صفحة كل دولة، عشان كده مجموع الأعداد في صفحات الدول أكبر من عدد الوظائف.'],
+    ['أقدر أقدّم من مصر على وظيفة مكتوب عليها السعودية؟',
+     'شوف سطر «الأهلية» في صفحة الوظيفة. الإعلانات اللي بتذكر دولة معينة ممكن تكون بتطلب إقامة أو تصريح عمل هناك، وممكن تكون بتقبل التقديم من خارجها. إحنا بنكتب اللي الإعلان بيقوله بالحرف، والقرار النهائي للشركة.'],
+    ['إيه اللي بيحصل لما الإعلان يتقفل؟',
+     'بنشيل صفحة الوظيفة من الموقع، وبنحوّل رابطها القديم لصفحة الوظائف المفتوحة، فمش هتلاقي صفحة بتقول «متاح» لوظيفة اتقفلت. الإعلان الأصلي على موقع الشركة هو المرجع دايماً.'],
+    ['إزاي أبلغ عن إعلان مش شغال؟',
+     'من رابط «بلّغ عن مشكلة» في صفحة الوظيفة، أو بالبريد. اكتب رابط صفحة الوظيفة أو رابط الإعلان الأصلي، وسبب البلاغ: الرابط لا يعمل، الإعلان أُغلق، طلب رسوم، أو معلومات غلط.'],
+    ['ليه بعض الوظايف مكتوب عليها «يحتاج إعادة تحقق»؟',
+     'لما فحص الرابط ما يقدرش يأكد إن الإعلان لسه مفتوح (الموقع بيرفض الفحص الآلي أو ما ردش). في الحالة دي الوظيفة مش مقفولة ومش مؤكدة، فبنعلّمها بدل ما نخفيها أو نكدب ونقول إنها مفتوحة.'],
+    ['هل بتحتفظوا بسيرتي الذاتية؟',
+     'لا. الموقع ملهوش حسابات ولا رفع سيرة ذاتية، ومفيش نموذج تسجيل. أي رسالة تبعتها بالبريد بتتحفظ للرد عليها بس، وتقدر تطلب حذفها.'],
+  ];
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأسئلة الشائعة', 'FAQ']])}
+<div class="wrap">
+  <div class="page-head"><h1>الأسئلة الشائعة</h1><p>إجابات مباشرة عن أكتر حاجة بتتسأل: إزاي بنتحقق من الإعلانات، وليه في وظائف من غير راتب، وإيه اللي بيحصل لما إعلان يتقفل.</p></div>
+  <div class="section doc">
+    ${qa.map(([q, a], i) => `<h2 id="q${i}">${esc(q)}</h2><p>${rich(a)}</p>`).join('\n    ')}
+    <p class="muted-note">لو سؤالك مش هنا: <a href="/contact/" class="inline-link">تواصل معنا</a> · <a href="/trust/" class="inline-link">كيف نتحقق من الوظائف</a> · <a href="/editorial/" class="inline-link">سياسة التحرير</a>.</p>
+  </div>
+</div>`;
+  return layout({
+    title: `الأسئلة الشائعة عن الوظائف والتحقق | ${site.name}`,
+    description: 'إجابات عن التحقق من الإعلانات، وتكرار المراجعة، والراتب غير المعلن، وإيه اللي بيحصل لما وظيفة تتقفل، وإزاي تبلّغ عن إعلان.',
+    canonical: url('/faq/'),
+    content: body,
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) },
+      breadcrumbLd([['/', 'الرئيسية'], ['/faq/', 'الأسئلة الشائعة']]),
+    ],
+  });
 }
 
 /* ---------------- build ---------------- */
@@ -2245,7 +2340,17 @@ const editorialHtml = `
 <h2>ما نكتبه وما يأتي من الشركة</h2>
 <p>الملخص والمهام والمتطلبات ومستوى الخبرة والدول المؤهلة: هذه كتابتنا بالعربي بعد قراءة الإعلان الأصلي. أما اسم الشركة والراتب وأي أرقام أو شروط رسمية فتُنقل كما وردت في الإعلان. وإذا لم يذكر الإعلان راتباً نكتب أنه غير معلن ولا نقدّر رقماً من عندنا.</p>
 <h2>كيف نتحقق</h2>
-<p>نفتح رابط التقديم ونتأكد أن الإعلان ما زال موجوداً على صفحة توظيف الشركة أو منصة معروفة. الإعلانات المغلقة تُزال من قوائم الوظائف المفتوحة، وإذا بقيت لها صفحة تظل مكتوباً عليها أنها مغلقة. نعيد فحص الروابط دورياً ونذكر تاريخ آخر فحص على الصفحة.</p>
+<p>نفتح رابط التقديم ونتأكد أن الإعلان ما زال موجوداً على صفحة توظيف الشركة أو منصة معروفة. الإعلانات المغلقة تُزال من قوائم الوظائف المفتوحة وتُحذف صفحاتها، ويُحوَّل رابطها القديم إلى صفحة الوظائف المفتوحة.</p>
+<h2>التلات تواريخ، ومعنى كل واحد</h2>
+<p>في كل صفحة وظيفة تلات تواريخ مختلفة، وكل واحد بيقيس حاجة تانية:</p>
+<ul>
+  <li><b>تاريخ النشر:</b> اليوم اللي الإعلان الأصلي اتنشر فيه على موقع الشركة، مش اليوم اللي إحنا أضفناه فيه.</li>
+  <li><b>آخر مراجعة للمحتوى:</b> اليوم اللي قُرئ فيه الإعلان واتكتب أو اتراجع الملخص والمتطلبات والدول. ده تاريخ بشري، بيتغير بس لما نراجع فعلاً.</li>
+  <li><b>آخر فحص لرابط التقديم:</b> اليوم اللي اتفتح فيه الرابط آلياً واتأكدنا إنه بيرد. ده فحص تقني، مش مراجعة محتوى.</li>
+</ul>
+<p>مش بنحدّث أي تاريخ من التلاتة تلقائياً كل يوم عشان الصفحة تبان جديدة. التاريخ بيتغيّر لما العملية اللي بيقيسها تحصل بالفعل.</p>
+<h2>مصادرنا</h2>
+<p>مصادرنا هي صفحات التوظيف الرسمية للشركات وأنظمة التوظيف المعروفة (Greenhouse وAshby وLever وWorkable وRippling)، وبنكتب اسم المصدر ورابطه في كل صفحة. مش بننشر إعلان مصدره مجهول، ولا إعلان بيطلب رسوم من المتقدم.</p>
 <h2>التصحيح</h2>
 <p>إذا وجدت معلومة خاطئة أو رابطاً لا يعمل، ففي كل صفحة وظيفة زر إبلاغ. نراجع البلاغ ونصحّح أو نزيل الإعلان إذا ثبت خطؤه، ونحدّث تاريخ المراجعة. يظهر التصحيح على الصفحة نفسها، لا في مكان آخر.</p>
 <h2>الإعلانات المميزة</h2>
@@ -2255,6 +2360,7 @@ write('about/index.html', docPage({ slug:'about', title:'عن الموقع', des
 write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'إيه اللي بنفحصه قبل ما ننشر أي وظيفة، وإيه اللي مش بنضمنه، وإزاي تبلّغ عن إعلان مشبوه أو رابط تقديم مش شغال.', html: trustHtml }));
 write('companies/index.html', companiesDirectory());
 write('employers/index.html', docPage({ slug:'employers', title:'للشركات', description:`انشر وظيفة عن بعد على ${site.name}: ما نحتاجه من الشركة، والإعلان المميز، والأسعار. التقديم للباحثين عن عمل مجاني.`, html: companiesHtml, active:'employers' }));
+write('faq/index.html', faqPage());
 write('contact/index.html', docPage({ slug:'contact', title:'تواصل معنا', description:`راسل فريق ${site.name} لو عندك وظيفة عن بعد تنشرها، أو لقيت إعلان مش شغال أو رابط تقديم واقف، أو عندك تصحيح.`, html: contactHtml }));
 write('privacy/index.html', docPage({ slug:'privacy', title:'سياسة الخصوصية', description:'البيانات التي يتعامل معها الموقع، وملفات تعريف الارتباط، وسياسة إعلانات Google.', html: privacyHtml }));
 write('editorial/index.html', docPage({ slug:'editorial', title:'سياسة التحرير', description:`كيف يكتب فريق ${site.name} صفحات الوظائف، وما يأتي من الشركة، وكيف نتحقق ونصحّح.`, html: editorialHtml }));

@@ -866,3 +866,14 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 .brand-sep{width:1px;height:16px;background:var(--line-strong);align-self:center;flex:0 0 auto}
 .brand small{font-size:11px;letter-spacing:.14em;margin:0;opacity:.85;line-height:1;font-weight:600}
 .ad-lang-note:empty{display:none}
+
+/* third job state: needs re-verification (link check could not confirm) */
+.chip-verify{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.banner-verify{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:var(--radius);padding:14px 16px;margin-top:18px;font-size:14.5px;color:var(--ink-2)}
+.banner-verify b{color:var(--gold)}
+.banner-verify a{color:var(--accent-ink);text-decoration:underline}
+.note-warn{color:var(--gold)}
+.btn.is-loading{opacity:.7;pointer-events:none}
+.btn.is-loading::after{content:"";display:inline-block;width:12px;height:12px;margin-inline-start:8px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:masarSpin .7s linear infinite;vertical-align:-2px}
+@keyframes masarSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.btn.is-loading::after{animation:none}}

@@ -340,6 +340,32 @@
     paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   };
 
+  /* ---------- apply button and search loading states ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-loading-label]'), function (a) {
+    a.addEventListener('click', function () {
+      if (a.classList.contains('is-loading')) return;
+      var label = a.querySelector('span') || a;
+      if (!a.__orig) a.__orig = label.textContent;
+      a.classList.add('is-loading');
+      label.textContent = a.getAttribute('data-loading-label');
+      setTimeout(function () {
+        a.classList.remove('is-loading');
+        label.textContent = a.__orig;
+      }, 6000);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('form.hero-search, form#filterForm'), function (f) {
+    f.addEventListener('submit', function () {
+      var b = f.querySelector('button[type=submit], .btn');
+      if (!b) return;
+      var t = b.querySelector('span') || b;
+      if (!b.__orig) b.__orig = t.textContent;
+      b.classList.add('is-loading');
+      t.textContent = lang() === 'en' ? 'Searching…' : 'بندوّر…';
+      setTimeout(function () { b.classList.remove('is-loading'); t.textContent = b.__orig; }, 2500);
+    });
+  });
+
   applyLang(lang());
   if (grid) apply();
   if (window.__masarCoApply) window.__masarCoApply();
