@@ -829,7 +829,7 @@ html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3,html[dat
 /* ===== Arabic is the default even if the language flag never gets set ===== */
 .en-only{display:none!important}
 html[data-lang="en"] .en-only{display:inline!important}
-html[data-lang="en"] p.en-only,html[data-lang="en"] div.en-only,html[data-lang="en"] li.en-only,html[data-lang="en"] .notice.en-only{display:block!important}
+html[data-lang="en"] p.en-only,html[data-lang="en"] div.en-only,html[data-lang="en"] li.en-only,html[data-lang="en"] .notice.en-only,html[data-lang="en"] h1.en-only,html[data-lang="en"] h2.en-only{display:block!important}
 html[data-lang="en"] .ar-only{display:none!important}
 
 /* ===== polish pass: brand spacing, hierarchy, card and logo rhythm ===== */

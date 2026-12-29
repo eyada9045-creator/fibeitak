@@ -5,7 +5,7 @@
   "menuLabel": "القائمة",
   "themeToNight": "الوضع الليلي",
   "themeToDay": "الوضع النهاري",
-  "langToEn": "Switch to English",
+  "langToEn": "التبديل إلى الإنجليزية",
   "langToAr": "التبديل إلى العربية",
   "navJobs": "الوظائف",
   "navCategories": "التصنيفات",
@@ -129,7 +129,7 @@
   "h2AboutCompany": "عن الشركة",
   "h2Before": "قبل ما تقدم",
   "h2Useful": "روابط مفيدة",
-  "similarCompany": "وظائف تانية من نفس الشركة",
+  "similarCompany": "وظائف أخرى من نفس الشركة",
   "similarCat": "وظائف أخرى في نفس القسم",
   "similarCountry": "وظائف أخرى تقبل التقديم من",
   "closedBanner": "هذا الإعلان أُغلق. لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف.",
@@ -180,8 +180,6 @@
   "nfAll": "كل الوظائف",
   "nfCats": "التصنيفات",
   "nfGuides": "الأدلة",
-  "enOnlyNote": "هذه الصفحة متاحة بالعربية فقط حالياً.",
-  "arOnlyNote": "This page is available in Arabic only for now.",
   "coH1": "دليل الشركات",
   "coLead": "الشركات التي تنشر وظائف عن بعد على مَسار، وما تعمل فيه، والوظائف المفتوحة عند كل واحدة منها.",
   "coSearchLabel": "ابحث عن شركة",
@@ -194,7 +192,8 @@
   "footCompanies": "دليل الشركات",
   "heroTitle": "مستقبلك المهني، بلا حدود.",
   "heroLead": "مَسار يجمع وظائف العمل عن بُعد من شركات حول العالم ويكتبها بالعربي: المهام والمتطلبات ومستوى الخبرة والدول المؤهلة، مع رابط التقديم الأصلي وتاريخ آخر مراجعة. لا إعلانات منتهية، ولا رواتب مخترعة.",
-  "siteDesc": "مَسار (MASAR) منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، وتكتب لكل وظيفة صفحة بالعربي مع رابط التقديم الأصلي وتاريخ آخر مراجعة."
+  "siteDesc": "مَسار (MASAR) منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، وتكتب لكل وظيفة صفحة بالعربي مع رابط التقديم الأصلي وتاريخ آخر مراجعة.",
+  "crumbsAria": "مسار التنقل"
  },
  "en": {
   "skip": "Skip to content",
@@ -377,8 +376,6 @@
   "nfAll": "All jobs",
   "nfCats": "Categories",
   "nfGuides": "Guides",
-  "enOnlyNote": "This page is available in Arabic only for now.",
-  "arOnlyNote": "This page is available in Arabic only for now.",
   "coH1": "Companies directory",
   "coLead": "Companies that publish remote jobs on MASAR: what each one does, and the jobs open at each right now.",
   "coSearchLabel": "Search companies",
@@ -391,6 +388,7 @@
   "footCompanies": "Companies",
   "heroTitle": "Your career, without borders.",
   "heroLead": "MASAR collects remote jobs from companies around the world and writes them in Arabic: the duties, requirements, experience level and eligible countries, with the original apply link and the date each ad was last checked. No expired ads, no invented salaries.",
-  "siteDesc": "MASAR is an Arabic platform that collects remote jobs from companies around the world and writes an Arabic page for each one, with the original apply link and the last-checked date."
+  "siteDesc": "MASAR is an Arabic platform that collects remote jobs from companies around the world and writes an Arabic page for each one, with the original apply link and the last-checked date.",
+  "crumbsAria": "Breadcrumb"
  }
 }

@@ -40,6 +40,9 @@ const typeDual = (j) => dual(j.typeAr, enTypeOf(j.employmentType));
 const opt = (value, ar, en) => `<option value="${esc(value)}" data-ar="${esc(ar)}" data-en="${esc(en || ar)}">${esc(ar)}</option>`;
 const site = readJSON(path.join(ROOT, 'data/site.json'));
 const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
+/* English text of the static pages: rendered into the same HTML as the Arabic and
+   swapped by the header toggle, so there is one URL per page and no /en/ tree. */
+const PAGES_EN = readJSON(path.join(ROOT, 'data/i18n/pages-en.json'));
 const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
@@ -91,31 +94,54 @@ function reportSitemapAudit(a) {
   console.error(`  (${a.pages} indexable pages on disk, ${a.listed} URLs in sitemap.xml)`);
   return false;
 }
-/* Every count of open jobs on the site comes from open.length. This check reads
-   the rendered HTML back and fails the build if any page shows a different
-   number, so a hardcoded count can never ship. */
-function auditCounts(expected) {
-  const pages = ['index.html', 'jobs/index.html', 'about/index.html', 'companies/index.html'];
-  const seen = [];
-  for (const rel of pages) {
-    const f = path.join(OUT, rel);
-    if (!fs.existsSync(f)) continue;
-    /* per-company and per-country tiles carry their own counts, not the site total */
-    const html = fs.readFileSync(f, 'utf8')
-      .replace(/<article class="company-card"[\s\S]*?<\/article>/g, '')
-      .replace(/<a class="country-card"[\s\S]*?<\/a>/g, '')
-      .replace(/<a class="cat-card"[\s\S]*?<\/a>/g, '');
-    for (const m of html.matchAll(/<b>(\d+)<\/b><span class="ar-only">وظيفة مفتوحة|<span class="ar-only">(\d+) وظيفة مفتوحة/g)) {
-      seen.push({ rel, n: Number(m[1] || m[2]) });
+/* Every number the site states about jobs, categories, countries, levels and
+   companies is computed here from data/jobs, never typed. Each spot that prints
+   one declares the key it stands for and the number it prints
+   (`data-count="total" data-count-n="118"`); this audit reads the built HTML back
+   and fails the build when any spot disagrees with the job data, when a spot
+   declares a key that does not exist, or when a group that has a page never
+   states its count. One source, one number, everywhere. */
+function countExpectations() {
+  const m = {
+    total: open.length,
+    cats: categories.filter((c) => countIn(c.slug) > 0).length,
+    companies: new Set(open.map((j) => j.company)).size,
+    anywhere: open.filter((j) => j.scope === 'worldwide').length,
+    dirCompanies: new Set([...open.map((j) => j.company), ...Object.keys(companies)]).size,
+  };
+  for (const c of categories) m[`cat:${c.slug}`] = countIn(c.slug);
+  for (const c of countries) m[`country:${c.slug}`] = jobsForCountry(c.slug).length;
+  for (const l of levels) m[`level:${l.key}`] = jobsForLevel(l.key).length;
+  for (const name of Object.keys(companies)) m[`company:${name}`] = open.filter((j) => j.company === name).length;
+  return m;
+}
+
+function auditCounts() {
+  const expected = countExpectations();
+  const seen = new Map();
+  const bad = [];
+  const files = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  for (const rel of files) {
+    const html = fs.readFileSync(path.join(OUT, rel), 'utf8');
+    for (const m of html.matchAll(/data-count="([^"]+)"\s+data-count-n="(\d+)"/g)) {
+      const key = m[1];
+      const n = Number(m[2]);
+      seen.set(key, (seen.get(key) || 0) + 1);
+      if (!(key in expected)) { bad.push(`${rel}: declares the count key "${key}", which no page can own`); continue; }
+      if (expected[key] !== n) bad.push(`${rel}: ${key} prints ${n}, the job data says ${expected[key]}`);
     }
   }
-  const bad = seen.filter((x) => x.n !== expected);
+  for (const k of ['total', 'cats', 'companies']) if (!seen.has(k)) bad.push(`no page states ${k}`);
+  for (const c of categories.filter((x) => countIn(x.slug) > 0)) if (!seen.has(`cat:${c.slug}`)) bad.push(`category ${c.slug} never states its count`);
+  for (const c of countries.filter((x) => x.built)) if (!seen.has(`country:${c.slug}`)) bad.push(`country ${c.slug} never states its count`);
+  for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) if (!seen.has(`level:${l.key}`)) bad.push(`level ${l.key} never states its count`);
   if (bad.length) {
-    console.error(`\n✗ JOB COUNT MISMATCH - the site says ${expected} open jobs (open.length), but:`);
-    for (const b of bad) console.error(`    - ${b.rel} shows ${b.n}`);
+    console.error(`\n✗ JOB COUNT AUDIT FAILED (${bad.length}) - ${open.length} open jobs in data/jobs:`);
+    for (const b of bad) console.error('    - ' + b);
     return false;
   }
-  console.log(`✓ open-job count is ${expected} on every page that states it (${seen.length} spots)`);
+  const spots = [...seen.values()].reduce((a, b) => a + b, 0);
+  console.log(`✓ job counts: ${seen.size} keys over ${spots} spots, all equal to the ${open.length} open jobs in data/jobs`);
   return true;
 }
 
@@ -123,7 +149,7 @@ if (AUDIT_ONLY) {
   const a = auditSitemap();
   if (a.nofile) { console.error('✗ dist/sitemap.xml not found - build first'); process.exit(1); }
   const smOk = reportSitemapAudit(a);
-  const countOk = auditCounts(allJobs.filter((j) => j.status === 'open').length);
+  const countOk = auditCounts();
   process.exit(smOk && countOk ? 0 : 1);
 }
 
@@ -431,7 +457,7 @@ ${content}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.name)} — <span data-i18n="footRights">${esc(I18N.ar.footRights)}</span></span>
-      <span><span data-i18n="footUpdatedLabel">${esc(I18N.ar.footUpdatedLabel)}</span>: <span class="ar-only">${fmtDate(TODAY)}</span><span class="en-only">${enFmtDate(TODAY)}</span> · <span class="ar-only">${open.length} ${esc(I18N.ar.footOpenJobs)}</span><span class="en-only">${open.length} ${esc(I18N.en.footOpenJobs)}</span>${ga ? ` · <button type="button" class="link-btn" id="cookieSettings" data-i18n="footCookieSettings">${esc(I18N.ar.footCookieSettings)}</button>` : ''}</span>
+      <span><span data-i18n="footUpdatedLabel">${esc(I18N.ar.footUpdatedLabel)}</span>: <span class="ar-only">${fmtDate(TODAY)}</span><span class="en-only">${enFmtDate(TODAY)}</span> · <span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} ${esc(I18N.ar.footOpenJobs)}</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} ${esc(I18N.en.footOpenJobs)}</span>${ga ? ` · <button type="button" class="link-btn" id="cookieSettings" data-i18n="footCookieSettings">${esc(I18N.ar.footCookieSettings)}</button>` : ''}</span>
     </div>
   </div>
 </footer>
@@ -468,7 +494,7 @@ function jobCard(j) {
     <span class="foot-date"><span class="ar-only">${dateLabel(j.datePosted)}</span><span class="en-only">${enDateLabel(j.datePosted)}</span></span>
     <button type="button" class="save-btn" data-save="${esc(j.slug)}" aria-pressed="false" aria-label="${esc(I18N.ar.cardSave)}" title="${esc(I18N.ar.cardSave)}" data-i18n-aria="cardSave" data-i18n-title="cardSave">${icon('bookmark')}</button>
   </div>
-  <div class="foot-check"><span class="ar-only">✓ روجعت ${fmtDayMonth(j.lastReviewed)}</span><span class="en-only">✓ Checked ${enFmtDayMonth(j.lastReviewed)}</span></div>
+  <div class="foot-check"><span class="ar-only">✓ آخر مراجعة ${fmtDayMonth(j.lastReviewed)}</span><span class="en-only">✓ Checked ${enFmtDayMonth(j.lastReviewed)}</span></div>
   <a class="card-cta" href="/jobs/${j.slug}/"><span data-i18n="cardView">${esc(I18N.ar.cardView)}</span> ${icon('arrow')}</a>
 </article>`;
 }
@@ -492,14 +518,16 @@ function catCard(c) {
   return `<a class="cat-card" href="/categories/${c.slug}/">
   <span class="cat-icon">${icon(c.icon)}</span>
   <b>${dual(c.name, c.nameEn)}</b>
-  <span>${jobsCountAr(n)}</span>
+  <span class="ar-only" data-count="cat:${c.slug}" data-count-n="${n}">${jobsCountAr(n)}</span><span class="en-only">${n} jobs</span>
 </a>`;
 }
 
 function breadcrumbs(items) {
-  const parts = items.map(([href, label], i) => i === items.length - 1
-    ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a>`);
-  return `<nav class="crumbs wrap" aria-label="مسار التنقل">${parts.join('<span class="sep">/</span>')}</nav>`;
+  const parts = items.map(([href, label, labelEn], i) => {
+    const text = `<span class="ar-only">${esc(label)}</span><span class="en-only">${esc(labelEn || label)}</span>`;
+    return i === items.length - 1 ? `<span aria-current="page">${text}</span>` : `<a href="${href}">${text}</a>`;
+  });
+  return `<nav class="crumbs wrap" aria-label="مسار التنقل" data-i18n-aria="crumbsAria">${parts.join('<span class="sep">/</span>')}</nav>`;
 }
 function breadcrumbLd(items) {
   return { '@context':'https://schema.org', '@type':'BreadcrumbList',
@@ -566,10 +594,10 @@ function homePage() {
       <a class="qf" href="/jobs/?fresh=1" data-i18n="qfFresh">${esc(I18N.ar.qfFresh)}</a>
     </div>
     <div class="hero-stats">
-      <span><b>${open.length}</b><span class="ar-only">وظيفة مفتوحة</span><span class="en-only">open jobs</span></span>
-      <span><b>${visibleCats.length}</b><span data-i18n="statCats">${esc(I18N.ar.statCats)}</span></span>
-      <span><b>${companyCount}</b><span data-i18n="statCompanies">${esc(I18N.ar.statCompanies)}</span></span>
-      <span><b>${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
+      <span><b data-count="total" data-count-n="${open.length}">${open.length}</b><span class="ar-only">وظيفة مفتوحة</span><span class="en-only">open jobs</span></span>
+      <span><b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b><span data-i18n="statCats">${esc(I18N.ar.statCats)}</span></span>
+      <span><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><span data-i18n="statCompanies">${esc(I18N.ar.statCompanies)}</span></span>
+      <span><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
     </div>
     <p class="hero-meta"><span class="ar-only">آخر تحديث: ${fmtDate(TODAY)}</span><span class="en-only">Last updated: ${enFmtDate(TODAY)}</span></p>
   </div>
@@ -603,7 +631,7 @@ ${featured.length ? `<section class="section"><div class="wrap">
     <a class="link-more" href="/jobs/">${icon('arrow')}<span data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</span></a>
   </div>
   <div class="job-grid">${latest.map(jobCard).join('\n')}</div>
-  <div class="section-foot"><a class="btn btn-ghost" href="/jobs/"><span data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</span> (${open.length})</a></div>
+  <div class="section-foot"><a class="btn btn-ghost" href="/jobs/"><span data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</span> (<span data-count="total" data-count-n="${open.length}">${open.length}</span>)</a></div>
 </div></section>
 
 ${subscribeBand('ar')}
@@ -623,7 +651,7 @@ ${subscribeBand('ar')}
     <p data-i18n="secCountriesDesc">${esc(I18N.ar.secCountriesDesc)}</p></div>
     <a class="link-more" href="/countries/">${icon('arrow')}<span data-i18n="linkAllCountries">${esc(I18N.ar.linkAllCountries)}</span></a>
   </div>
-  <div class="country-grid">${countries.filter((c) => c.built).map((c) => `<a class="country-card" href="/countries/${c.slug}/"><b>${esc(c.name)}</b><span class="ar-only">${jobsCountAr(jobsForCountry(c.slug).length)}</span><span class="en-only">${jobsForCountry(c.slug).length} jobs</span></a>`).join('\n')}</div>
+  <div class="country-grid">${countries.filter((c) => c.built).map((c) => `<a class="country-card" href="/countries/${c.slug}/"><b>${esc(c.name)}</b><span class="ar-only" data-count="country:${c.slug}" data-count-n="${jobsForCountry(c.slug).length}">${jobsCountAr(jobsForCountry(c.slug).length)}</span><span class="en-only" data-count="country:${c.slug}" data-count-n="${jobsForCountry(c.slug).length}">${jobsForCountry(c.slug).length} jobs</span></a>`).join('\n')}</div>
 </div></section>
 
 ${guides.length ? `<section class="section"><div class="wrap">
@@ -712,14 +740,14 @@ function jobsIndexPage() {
 <div class="wrap">
   <div class="page-head">
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
-    <p><span class="ar-only">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span><span class="en-only">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span></p>
+    <p><span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span></p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
   </div>
   ${jobsSearchBar()}
   <div class="jobs-layout">
     ${filterRail()}
     <div class="jobs-results">
-      <p class="count-line" id="countLine" aria-live="polite"><span class="ar-only">${open.length} وظيفة</span><span class="en-only">${open.length} jobs</span></p>
+      <p class="count-line" id="countLine" aria-live="polite"><span class="ar-only" data-count="total" data-count-n="${open.length}">${open.length} وظيفة</span><span class="en-only" data-count="total" data-count-n="${open.length}">${open.length} jobs</span></p>
       <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden data-i18n="jobsFilterReset">${esc(I18N.ar.jobsFilterReset)}</button></p>
       <div class="job-grid" id="jobGrid">
         ${open.map(jobItem).join('\n')}
@@ -739,7 +767,7 @@ function jobsIndexPage() {
   </div>
   <section class="section">
     <div class="section-head"><div><div class="label" data-i18n="levelsLabel">${esc(I18N.ar.levelsLabel)}</div><h2 data-i18n="levelsTitle">${esc(I18N.ar.levelsTitle)}</h2></div></div>
-    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b><span class="ar-only">${jobsForLevel(l.key).length} وظيفة</span><span class="en-only">${jobsForLevel(l.key).length} jobs</span></a>`).join('')}</div>
+    <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${dual(l.name, l.nameEn)}</b><span class="ar-only" data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}">${jobsForLevel(l.key).length} وظيفة</span><span class="en-only" data-count="level:${l.key}" data-count-n="${jobsForLevel(l.key).length}">${jobsForLevel(l.key).length} jobs</span></a>`).join('')}</div>
   </section>
 </div>`;
   return layout({
@@ -767,8 +795,8 @@ function companyCard(name) {
     ${companyMark(name)}
     <div class="co-id">
       <b>${esc(name)}</b>
-      <span class="ar-only">${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً'}</span>
-      <span class="en-only">${jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now'}</span>
+      <span class="ar-only" data-count="company:${name}" data-count-n="${jobsOfCompany.length}">${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'}` : 'لا وظائف مفتوحة حالياً'}</span>
+      <span class="en-only" data-count="company:${name}" data-count-n="${jobsOfCompany.length}">${jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'}` : 'No open jobs right now'}</span>
     </div>
   </div>
   ${co.about ? `<p class="co-about">${esc(co.about)}</p>` : ''}
@@ -796,7 +824,7 @@ function companiesDirectory() {
       <input id="coSearch" type="search" placeholder="${esc(I18N.ar.coSearchLabel)}" data-i18n-ph="coSearchLabel" autocomplete="off">
     </div>
   </div>
-  <p class="count-line" id="coCountLine" aria-live="polite"><span class="ar-only">${all.length} شركة</span><span class="en-only">${all.length} companies</span></p>
+  <p class="count-line" id="coCountLine" aria-live="polite"><span class="ar-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} شركة</span><span class="en-only" data-count="dirCompanies" data-count-n="${all.length}">${all.length} companies</span></p>
   <div class="company-grid" id="companyGrid">
     ${all.map(companyCard).join('\n')}
   </div>
@@ -868,7 +896,7 @@ function jobPage(j) {
       value: { '@type':'QuantitativeValue', minValue: j.salary.min, maxValue: j.salary.max, unitText: j.salary.period || 'MONTH' } };
   }
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/categories/${c.slug}/`, c.name], [null, j.titleAr]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [`/categories/${c.slug}/`, c.name, c.nameEn || c.name], [null, j.titleAr, enTitle(j)]])}
 <div class="wrap">
   ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
   <p class="ad-lang-note en-only" data-i18n="adLangNote">${esc(I18N.en.adLangNote)}</p>
@@ -996,7 +1024,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
 /* ---------------- categories ---------------- */
 function categoriesPage() {
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], [null, 'الأقسام']])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأقسام', 'Categories']])}
 <div class="wrap">
   <div class="page-head"><h1 data-i18n="catsH1">${esc(I18N.ar.catsH1)}</h1><p data-i18n="catsLead">${esc(I18N.ar.catsLead)}</p></div>
   <div class="section"><div class="cat-grid">${categories.map(catCard).join('\n')}</div></div>
@@ -1016,7 +1044,7 @@ function categoryPage(c) {
   const list = open.filter((j) => j.category === c.slug);
   const others = categories.filter((x) => x.slug !== c.slug && countIn(x.slug) > 0).slice(0, 4);
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [null, c.name]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسام', 'Categories'], [null, c.name, c.nameEn || c.name]])}
 <div class="wrap">
   <div class="page-head">
     <h1>وظائف ${esc(c.name)} عن بعد</h1>
@@ -1026,7 +1054,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
       ${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter${x.slug === c.slug ? ' is-active' : ''}" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
+  <p class="count-line" data-count="cat:${c.slug}" data-count-n="${list.length}">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
@@ -1064,7 +1092,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [n
 function countriesPage() {
   const built = countries.filter((c) => c.built);
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], [null, 'الدول']])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countries']])}
 <div class="wrap">
   <div class="page-head"><h1 data-i18n="countriesH1">${esc(I18N.ar.countriesH1)}</h1><p data-i18n="countriesLead">${esc(I18N.ar.countriesLead)}</p></div>
   <div class="section"><div class="cat-grid">
@@ -1085,7 +1113,7 @@ ${breadcrumbs([['/', 'الرئيسية'], [null, 'الدول']])}
 function countryPage(c) {
   const list = jobsForCountry(c.slug);
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, c.name]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 'Countries'], [null, c.name, (en.countries || {})[c.slug] || c.name]])}
 <div class="wrap">
   <div class="page-head">
     <h1>وظائف عن بعد تقبل التقديم من ${esc(countryFrom(c))}</h1>
@@ -1095,7 +1123,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
       ${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <p class="count-line" data-count="country:${c.slug}" data-count-n="${list.length}">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${c.body && c.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: ما يجب أن تعرفه</h2></div></div>
@@ -1124,7 +1152,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/countries/', 'الدول'], [null, 
 function levelPage(l) {
   const list = jobsForLevel(l.key);
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [null, l.name]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [null, l.name, l.nameEn || l.name]])}
 <div class="wrap">
   <div class="page-head">
     <h1>وظائف عن بعد ${esc(l.name)}</h1>
@@ -1134,7 +1162,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [nu
       ${levels.filter((x) => jobsForLevel(x.key).length > 0).map((x) => `<a class="filter${x.key === l.key ? ' is-active' : ''}" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
-  <p class="count-line">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <p class="count-line" data-count="level:${l.key}" data-count-n="${list.length}">${list.length} ${list.length === 1 ? 'وظيفة' : 'وظائف'} · آخر تحديث ${fmtDate(TODAY)}</p>
   ${(l.key === 'none' || l.key === 'junior') ? `<div class="callout" style="margin:18px 0"><b>لسه بتبدأ؟</b><p>فيه دليل عملي على الموقع بيشرح إزاي تبدأ من غير خبرة: <a class="inline-link" href="/guides/start-remote-work-from-egypt/">كيف تبدأ العمل عن بعد من مصر بدون خبرة</a>.</p></div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${l.body && l.body.length ? `<div class="section">
@@ -1205,7 +1233,7 @@ function guidePage(g) {
   const others = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
   const toc = g.sections.map((s, i) => `<li><a href="#s${i}">${esc(s.h2)}</a></li>`).join('');
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], ['/guides/', 'الأدلة'], [null, g.title]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/guides/', 'الأدلة', 'Guides'], [null, g.title, g.titleEn || g.title]])}
 <div class="wrap"><div class="guide-layout">
   <article class="doc guide">
     <h1>${esc(g.title)}</h1>
@@ -1790,20 +1818,21 @@ function enDocPage(slug) {
 
 /* ---------------- static pages ---------------- */
 function docPage({ slug, title, description, html, active = '' }) {
-  const EN_TWINS = new Set(['about', 'contact', 'trust', 'editorial', 'privacy', 'terms']);
+  const enPage = PAGES_EN[slug];
+  const htmlEn = (enPage.html || '').replaceAll('__MAIL__', site.contactEmail || '');
   const body = `
-${breadcrumbs([['/', 'الرئيسية'], [null, title]])}
+${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, title, enPage.title]])}
 <div class="wrap"><div class="doc">
-  <h1>${esc(title)}</h1>
-  <p class="updated">آخر تحديث: ${fmtDate(TODAY)}</p>
+  <h1 class="ar-only">${esc(title)}</h1>
+  <h1 class="en-only">${esc(enPage.title)}</h1>
+  <p class="updated"><span class="ar-only">آخر تحديث: ${fmtDate(TODAY)}</span><span class="en-only">Last updated: ${enFmtDate(TODAY)}</span></p>
   <div class="ar-only">${html}</div>
-  <div class="en-only"><p class="notice" data-i18n="enOnlyNote">${esc(I18N.en.enOnlyNote)}</p><p><a class="inline-link" href="/jobs/" data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</a></p></div>
+  <div class="en-only">${htmlEn}</div>
 </div></div>`;
   return layout({
     title: `${title} | ${site.nameEn || site.name}`,
     description,
     canonical: url(`/${slug}/`),
-    alt: EN_TWINS.has(slug) ? url(`/en/${slug}/`) : null,
     content: body,
     active,
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], [`/${slug}/`, title]])],
@@ -2061,7 +2090,7 @@ const notFoundHtml = `
     <button class="btn btn-primary" type="submit" data-i18n="nfBtn">${esc(I18N.ar.nfBtn)}</button>
   </form>
   <div class="nf-links">
-    <a class="strip-chip" href="/jobs/"><span class="strip-ic">${icon('briefcase')}</span><span><span data-i18n="nfAll">${esc(I18N.ar.nfAll)}</span> (${open.length})</span></a>
+    <a class="strip-chip" href="/jobs/"><span class="strip-ic">${icon('briefcase')}</span><span><span data-i18n="nfAll">${esc(I18N.ar.nfAll)}</span> (<span data-count="total" data-count-n="${open.length}">${open.length}</span>)</span></a>
     <a class="strip-chip" href="/categories/"><span class="strip-ic">${icon('code')}</span><span>الأقسام</span></a>
     <a class="strip-chip" href="/countries/"><span class="strip-flag" aria-hidden="true">🌍</span><span>حسب الدولة</span></a>
     <a class="strip-chip" href="/guides/"><span class="strip-ic">${icon('translate')}</span><span>الأدلة</span></a>
@@ -2112,7 +2141,7 @@ fs.writeFileSync(path.join(OUT, 'assets/i18n.js'), `window.MASAR_I18N=${JSON.str
 const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length;
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
 const sitemapOk = reportSitemapAudit(sitemapAudit);
-const countsOk = auditCounts(open.length);
+const countsOk = auditCounts();
 if (!sitemapOk || !countsOk) process.exit(1);
 /* every data-i18n key that reaches the output must exist in both languages */
 const i18nUsed = new Set();

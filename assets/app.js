@@ -38,8 +38,9 @@
     if (lt && lbl) {
       lbl.textContent = l === 'en' ? 'عربي' : 'EN';
       lt.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
-      lt.setAttribute('aria-label', dict.langToEn || '');
-      lt.setAttribute('title', dict.langToEn || '');
+      var nextLabel = l === 'en' ? (dict.langToAr || 'Switch to Arabic') : (dict.langToEn || 'Switch to English');
+      lt.setAttribute('aria-label', nextLabel);
+      lt.setAttribute('title', nextLabel);
     }
     if (typeof window.__masarRepaint === 'function') window.__masarRepaint();
   }
