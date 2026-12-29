@@ -277,6 +277,7 @@ const jobsForCountry = (slug) => slug === 'worldwide'
   : open.filter((j) => j.scope === 'worldwide' || countrySlugsOf(j).includes(slug));
 const jobsForLevel = (key) => open.filter((j) => j.level === key);
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
+const scopeLabelEn = (j) => j.scope === 'worldwide' ? 'Anywhere in the world' : (j.locationEn || j.locationAr);
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
 const salaryLine = (j) => j.salary && j.salary.text ? toLatin(j.salary.text) : null;
 
@@ -961,7 +962,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
     <div class="job-co">
       ${companyMark(j.company)}
       <span class="job-co-name">${esc(j.company)}</span>
-      ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
+      ${isFeatured(j) ? `<span class="chip chip-featured">${dual('مميزة', 'Featured')}</span>` : ''}
     </div>
     <h1>${esc(j.titleAr)}</h1>
     <p class="orig">${esc(j.titleEn)}</p>
@@ -969,11 +970,11 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
       <a class="chip chip-accent" href="/categories/${c.slug}/">${dual(c.name, c.nameEn)}</a>
       <span class="chip chip-tax">${typeDual(j)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${dual(lv.name, lv.nameEn)}</a>
-      <span class="chip">${esc(scopeLabel(j))}</span>
-      ${isClosed ? '' : `<span class="chip chip-verified" title="تاريخ آخر مراجعة للإعلان">آخر مراجعة: ${fmtDate(j.lastReviewed)}</span>`}
+      <span class="chip">${dual(scopeLabel(j), scopeLabelEn(j))}</span>
+      ${isClosed ? '' : `<span class="chip chip-verified">${dual(`آخر مراجعة: ${fmtDate(j.lastReviewed)}`, `Last reviewed: ${enFmtDate(j.lastReviewed)}`)}</span>`}
       ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
-      ${isFeatured(j) ? '<span class="chip chip-featured">مميزة</span>' : ''}
-      ${isClosed ? '<span class="chip chip-closed">مغلق</span>' : '<span class="chip chip-open">مفتوح للتقديم</span>'}
+      ${isFeatured(j) ? `<span class="chip chip-featured">${dual('مميزة', 'Featured')}</span>` : ''}
+      ${isClosed ? `<span class="chip chip-closed">${dual('مغلق', 'Closed')}</span>` : `<span class="chip chip-open">${dual('مفتوح للتقديم', 'Open to apply')}</span>`}
     </div>
     ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener"><span data-i18n="applyCta">${esc(I18N.ar.applyCta)}</span> ${icon('external')}</a>`}
   </div>
