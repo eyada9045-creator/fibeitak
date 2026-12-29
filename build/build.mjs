@@ -517,7 +517,7 @@ function reportLink(j) {
 /* ---------------- filters ---------------- */
 const TYPE_LABELS = [['FULL_TIME','دوام كامل','Full-time'],['PART_TIME','دوام جزئي','Part-time'],['CONTRACTOR','عقد حر','Contract'],['TEMPORARY','مؤقت','Temporary'],['INTERN','تدريب','Internship']];
 /* Telegram subscribe band: the only honest "come back" hook on a static site */
-const TG_HANDLE = 'FibeitakJobsBot';
+const TG_HANDLE = 'MasarRemoteJobsBot';
 const TG_URL = `https://t.me/${TG_HANDLE}`;
 function subscribeBand(lang) {
   const ar = lang === 'ar';
