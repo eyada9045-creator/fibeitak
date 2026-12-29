@@ -212,7 +212,13 @@ const arJobNoun = (n) => n === 1 ? 'وظيفة واحدة' : n === 2 ? 'وظيف
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
 const fmtDayMonth = (iso) => { const [,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]}`; };
 /* Publication date as written on a card: always an Arabic date, with the year when it is not this year */
-const arPosted = (iso) => { const y = Number(iso.slice(0, 4)); const now = Number(TODAY.slice(0, 4)); return `نُشر ${fmtDayMonth(iso)}${y === now ? '' : ' ' + y}`; };
+const arPosted = (iso) => {
+  const d = daysAgo(iso);
+  if (d <= 0) return 'نُشر اليوم';
+  if (d === 1) return 'نُشر أمس';
+  const y = Number(iso.slice(0, 4)); const now = Number(TODAY.slice(0, 4));
+  return `نُشر ${fmtDayMonth(iso)}${y === now ? '' : ' ' + y}`;
+};
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const daysAgo = (iso) => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
 const isNew = (j) => daysAgo(j.datePosted) <= 21;
@@ -429,7 +435,7 @@ ${ld}
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)}">
       <span class="brand-mark">${icon('briefcase')}</span>
-      <span class="brand-text"><b class="brand-ar">${esc(site.name)}</b><small>${esc(site.nameEn)}</small></span>
+      <span class="brand-text"><b class="brand-ar">${esc(site.name)}</b><span class="brand-sep" aria-hidden="true"></span><small>${esc(site.nameEn)}</small></span>
     </a>
     <nav class="nav" aria-label="${esc(I18N.ar.navJobs)}" data-i18n-aria="navJobs">${navHtml}</nav>
     <div class="header-tools">
@@ -448,7 +454,7 @@ ${content}
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="${esc(site.name)}"><span class="brand-mark">${icon('briefcase')}</span><span class="brand-text"><b class="brand-ar">${esc(site.name)}</b><small>${esc(site.nameEn)}</small></span></a>
+        <a class="brand" href="/" aria-label="${esc(site.name)}"><span class="brand-mark">${icon('briefcase')}</span><span class="brand-text"><b class="brand-ar">${esc(site.name)}</b><span class="brand-sep" aria-hidden="true"></span><small>${esc(site.nameEn)}</small></span></a>
         <p class="footer-tag" data-i18n="heroLabel">${esc(I18N.ar.heroLabel)}</p>
         <p data-i18n="siteDesc">${esc(I18N.ar.siteDesc)}</p>
       </div>
@@ -567,7 +573,7 @@ function reportLink(j) {
 }
 
 /* ---------------- filters ---------------- */
-const TYPE_LABELS = [['FULL_TIME','دوام كامل','Full-time'],['PART_TIME','دوام جزئي','Part-time'],['CONTRACTOR','عقد حر','Contract'],['TEMPORARY','مؤقت','Temporary'],['INTERN','تدريب','Internship']];
+const TYPE_LABELS = [['FULL_TIME','دوام كامل','Full-time'],['PART_TIME','دوام جزئي','Part-time'],['CONTRACTOR','عقد','Contract'],['TEMPORARY','عقد مؤقت','Temporary'],['INTERN','تدريب','Internship']];
 /* Telegram subscribe band: the only honest "come back" hook on a static site */
 const TG_HANDLE = 'MasarRemoteJobsBot';
 const TG_URL = `https://t.me/${TG_HANDLE}`;
@@ -922,7 +928,7 @@ function jobPage(j) {
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [`/categories/${c.slug}/`, c.name, c.nameEn || c.name], [null, j.titleAr, enTitle(j)]])}
 <div class="wrap">
   ${isClosed ? `<div class="banner-closed"><b>هذا الإعلان أُغلق.</b> لم يعد متاحاً للتقديم، وأزلناه من قوائم الوظائف. <a href="/categories/${c.slug}/">شوف وظائف ${esc(c.name)} المفتوحة</a>.</div>` : ''}
-  <p class="ad-lang-note en-only" data-i18n="adLangNote">${esc(I18N.en.adLangNote)}</p>
+  <p class="ad-lang-note" data-swap="${enKey('The job ad is in Arabic, as the employer published it.')}"></p>
   <div class="job-head">
     <div class="job-co">
       ${companyMark(j.company)}
@@ -2183,6 +2189,7 @@ const arabicLeaks = [];
 for (const f of fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) => x.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(OUT, f), 'utf8');
   if (/class="en-only"/.test(html)) arabicLeaks.push(`${f}: an en-only element is back in the markup`);
+  if (f.startsWith('jobs/') && /en-only/.test(html)) arabicLeaks.push(`${f}: a job page carries an en-only element`);
   /* Nothing outside the JSON blocks may carry an English interface string: not text, not an
      attribute, not a comment. This is the property a reader of the source sees. */
   const withoutJson = html.replace(/<script[^>]*type="application\/(?:json|ld\+json)"[^>]*>[\s\S]*?<\/script>/g, ' ');
