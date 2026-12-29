@@ -72,5 +72,6 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "domain": "hr"
 }

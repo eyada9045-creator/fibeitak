@@ -72,6 +72,7 @@ const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
 const categories = readJSON(path.join(ROOT, 'data/categories.json'));
+const domains = readJSON(path.join(ROOT, 'data/domains.json'));
 const countries = readJSON(path.join(ROOT, 'data/countries.json'));
 const levels = readJSON(path.join(ROOT, 'data/levels.json'));
 const companies = readJSON(path.join(ROOT, 'data/companies.json'));
@@ -135,6 +136,7 @@ function countExpectations() {
     dirCompanies: new Set([...open.map((j) => j.company), ...Object.keys(companies)]).size,
   };
   for (const c of categories) m[`cat:${c.slug}`] = countIn(c.slug);
+  for (const d of domains) m[`domain:${d.slug}`] = open.filter((j) => j.domain === d.slug).length;
   for (const c of countries) m[`country:${c.slug}`] = jobsForCountry(c.slug).length;
   for (const l of levels) m[`level:${l.key}`] = jobsForLevel(l.key).length;
   for (const name of Object.keys(companies)) m[`company:${name}`] = open.filter((j) => j.company === name).length;
@@ -158,6 +160,7 @@ function auditCounts() {
   }
   for (const k of ['total', 'cats', 'companies']) if (!seen.has(k)) bad.push(`no page states ${k}`);
   for (const c of categories.filter((x) => countIn(x.slug) > 0)) if (!seen.has(`cat:${c.slug}`)) bad.push(`category ${c.slug} never states its count`);
+  for (const d of domains) if (open.some((j) => j.domain === d.slug) && !seen.has(`domain:${d.slug}`)) bad.push(`domain ${d.slug} never states its count`);
   for (const c of countries.filter((x) => x.built)) if (!seen.has(`country:${c.slug}`)) bad.push(`country ${c.slug} never states its count`);
   for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) if (!seen.has(`level:${l.key}`)) bad.push(`level ${l.key} never states its count`);
   if (bad.length) {
@@ -581,6 +584,51 @@ function catCard(c) {
 </a>`;
 }
 
+function domainCard(d) {
+  const n = open.filter((j) => j.domain === d.slug).length;
+  return `<a class="cat-card" href="/domains/${d.slug}/">
+  <span class="cat-icon">${icon(d.icon)}</span>
+  <b>${dual(d.name, d.nameEn)}</b>
+  ${swapCount(jobsCountAr(n), `${n} jobs`, `data-count="domain:${d.slug}" data-count-n="${n}"`)}
+</a>`;
+}
+const domainOf = (j) => domains.find((d) => d.slug === j.domain);
+
+function domainsIndexPage() {
+  const live = domains.filter((d) => open.some((j) => j.domain === d.slug));
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'المجالات', 'Fields']])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>المجالات</h1>
+    <p>المجال هو موضوع الشغل: قانون، محاسبة، موارد بشرية، تعليم. الوظيفة بتظهر في قسم واحد حسب نوع الشغل (زي «تدريب الذكاء الاصطناعي» أو «البرمجة») وكمان في مجالها لو كان ليها مجال، عشان اللي بيدور على شغل قانوني يلاقيه من غير ما يعرف اسم الشركة.</p>
+  </div>
+  <div class="section"><div class="cat-grid">${live.map(domainCard).join('\n')}</div></div>
+  <p class="muted-note">الوظيفة ممكن تظهر في أكتر من قسم: قسم نوع الشغل ومجالها. مجموع الوظائف في الأقسام والمجالات مش لازم يساوي عدد الوظائف المفتوحة، لأن الوظيفة الواحدة بتتحسب في كل قسم بتظهر فيه.</p>
+</div>`;
+  return layout({ title: `المجالات | ${site.name}`, description: 'مجالات العمل عن بعد: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس.', canonical: url('/domains/'), content: body });
+}
+
+function domainPage(d) {
+  const list = open.filter((j) => j.domain === d.slug);
+  const others = domains.filter((x) => x.slug !== d.slug && open.some((j) => j.domain === x.slug));
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/domains/', 'المجالات', 'Fields'], [null, d.name, d.nameEn]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>وظائف ${esc(d.name)} عن بعد</h1>
+    <p>${esc(d.intro)}</p>
+    <div class="filters">
+      <a class="filter" href="/jobs/">كل الوظائف</a>
+      ${others.map((x) => `<a class="filter" href="/domains/${x.slug}/">${esc(x.name)}</a>`).join('')}
+    </div>
+  </div>
+  <p class="count-line" data-count="domain:${d.slug}" data-count-n="${list.length}">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا المجال الآن'}</p>
+  ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>` : ''}
+</div>`;
+  return layout({ title: `وظائف ${d.name} عن بعد | ${site.name}`, description: d.meta, canonical: url(`/domains/${d.slug}/`), content: body });
+}
+
 function breadcrumbs(items) {
   const parts = items.map(([href, label, labelEn], i) => {
     const text = dual(label, labelEn || label);
@@ -968,6 +1016,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
     <p class="orig">${esc(j.titleEn)}</p>
     <div class="job-meta">
       <a class="chip chip-accent" href="/categories/${c.slug}/">${dual(c.name, c.nameEn)}</a>
+      ${domainOf(j) ? `<a class="chip" href="/domains/${domainOf(j).slug}/">${dual(domainOf(j).name, domainOf(j).nameEn)}</a>` : ''}
       <span class="chip chip-tax">${typeDual(j)}</span>
       <a class="chip" href="/levels/${lv.slug}/">${dual(lv.name, lv.nameEn)}</a>
       <span class="chip">${dual(scopeLabel(j), scopeLabelEn(j))}</span>
@@ -1086,6 +1135,12 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأقسام', 'Cate
 <div class="wrap">
   <div class="page-head"><h1 data-i18n="catsH1">${esc(I18N.ar.catsH1)}</h1><p data-i18n="catsLead">${esc(I18N.ar.catsLead)}</p></div>
   <div class="section"><div class="cat-grid">${categories.map(catCard).join('\n')}</div></div>
+  <div class="section">
+    <h2>المجالات</h2>
+    <p>بجانب نوع الشغل، فيه تصنيف تاني بالمجال: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس. الوظيفة بتظهر في الاتنين، فخبير قانوني في مشروع تقييم ذكاء اصطناعي تلاقيه تحت «تدريب الذكاء الاصطناعي» وتحت «قانون وامتثال» في نفس الوقت.</p>
+    <div class="cat-grid">${domains.filter((d) => open.some((j) => j.domain === d.slug)).map(domainCard).join('\n')}</div>
+    <p class="muted-note">مجموع الأعداد في الأقسام والمجالات أكبر من عدد الوظائف المفتوحة، لأن الوظيفة الواحدة بتتحسب في كل قسم بتظهر فيه.</p>
+  </div>
 </div>`;
   return layout({
     title: `أقسام وظائف العمل عن بعد | ${site.name}`,
@@ -2078,6 +2133,8 @@ function sitemap() {
   const urls = [
     ['/', JOBS_NEWEST, '1.0'], ['/jobs/', JOBS_NEWEST, '0.9'], ['/categories/', JOBS_NEWEST, '0.7'], ['/countries/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.7']),
+    ['/domains/', JOBS_NEWEST, '0.6'],
+    ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']),
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
@@ -2106,6 +2163,8 @@ write('index.html', homePage());
 write('jobs/index.html', jobsIndexPage());
 for (const j of jobs) write(`jobs/${j.slug}/index.html`, jobPage(j));
 write('categories/index.html', categoriesPage());
+write('domains/index.html', domainsIndexPage());
+for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`domains/${d.slug}/index.html`, domainPage(d));
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
 write('countries/index.html', countriesPage());
 for (const c of countries.filter((x) => x.built)) write(`countries/${c.slug}/index.html`, countryPage(c));

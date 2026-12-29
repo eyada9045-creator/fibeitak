@@ -58,5 +58,6 @@
   "companySlug": null,
   "scope": "country",
   "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد)، وأسبوع العمل من الأحد للخميس بتوقيت السعودية.",
-  "summaryEn": "Full-cycle recruiting for a set of open roles at the company: from the intake meeting with the hiring manager, through screening and interviews, to the offer, at high hiring volume. The ad asks for fluent Arabic and C1 English, experience in full-cycle recruiting preferably at volume, the ability to work independently across several pipelines, and Sunday to Thursday working days on Saudi time."
+  "summaryEn": "Full-cycle recruiting for a set of open roles at the company: from the intake meeting with the hiring manager, through screening and interviews, to the offer, at high hiring volume. The ad asks for fluent Arabic and C1 English, experience in full-cycle recruiting preferably at volume, the ability to work independently across several pipelines, and Sunday to Thursday working days on Saudi time.",
+  "domain": "hr"
 }

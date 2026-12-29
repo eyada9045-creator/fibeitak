@@ -73,5 +73,6 @@
   "companySlug": null,
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Remote (Worldwide)».",
-  "summaryEn": "High-volume recruiting for AI training data projects: handling applicant flow, running short interviews in English, and following each candidate through to onboarding. The role is remote from anywhere in the world and asks for strong English, organisation in an applicant tracking system, and the ability to work at volume without losing detail."
+  "summaryEn": "High-volume recruiting for AI training data projects: handling applicant flow, running short interviews in English, and following each candidate through to onboarding. The role is remote from anywhere in the world and asks for strong English, organisation in an applicant tracking system, and the ability to work at volume without losing detail.",
+  "domain": "hr"
 }
