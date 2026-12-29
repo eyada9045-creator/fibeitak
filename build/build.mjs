@@ -383,7 +383,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
-<meta name="google-site-verification" content="HWdgNL0jjASFAlMKYxsyuP8raM5-BViZSgxO8cwlQZk">
+<meta name="google-site-verification" content="Mj_sfa55CS8w-TYArEr1Dln-z4G96M_PPh4fZMT87H8">
 <meta name="theme-color" content="#0B7C5E">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
