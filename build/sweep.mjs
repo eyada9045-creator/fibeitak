@@ -38,6 +38,12 @@ function logReview(slug, check, outcome, url, note) {
     if (!Array.isArray(rec.entries)) rec.entries = [];
   }
   rec.slug = slug;
+  // سطر واحد لكل حالة: لو آخر سطر مسجّل هو نفس الفحص بنفس النتيجة، منكتبش سطر مكرر كل تشغيل.
+  const last = rec.entries[rec.entries.length - 1];
+  if (last && last.check === check && last.outcome === outcome && last.url === url && last.note === note) {
+    fs.writeFileSync(file, JSON.stringify(rec, null, 2) + '\n');
+    return;
+  }
   rec.entries.push({ ts: STAMP, check, outcome, url, method: 'http', note });
   rec.entries.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   fs.writeFileSync(file, JSON.stringify(rec, null, 2) + '\n');
