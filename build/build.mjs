@@ -1659,7 +1659,7 @@ function guideCard(g, i = 0) {
   </span>
   <span class="guide-body">
     <b>${esc(g.title)}</b>
-    <p>${esc(g.description)}</p>
+    <p>${esc(fillInventory(g.description, 'ar'))}</p>
     <span class="link-more"><span data-i18n="guideRead">${esc(I18N.ar.guideRead)}</span> ${icon('arrow')}</span>
   </span>
 </a>`;
@@ -1721,14 +1721,14 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/guides/', 'الأدلة', '
 </div></div>`;
   return layout({
     title: `${g.seoTitle || g.title + ' | ' + site.name}`,
-    description: g.description,
+    description: fillInventory(g.description, 'ar'),
     canonical: url(`/guides/${g.slug}/`),
     alt: (en.guides && en.guides[g.slug]) ? url(`/en/guides/${g.slug}/`) : null,
     content: body,
     active: 'guides',
     ogType: 'article',
     jsonLd: [
-      { '@context':'https://schema.org', '@type':'BlogPosting', headline: g.title, description: g.description,
+      { '@context':'https://schema.org', '@type':'BlogPosting', headline: g.title, description: fillInventory(g.description, 'ar'),
         inLanguage:'ar', datePublished: g.updated, dateModified: g.updated,
         author: { '@type':'Organization', name: site.authorName || site.name, url: url('/about/') },
         publisher: { '@type':'Organization', name: site.name, url: site.baseUrl },
@@ -2141,7 +2141,7 @@ function enGuidesIndex() {
     <h1>Remote work guides</h1>
     <p>Short guides to the questions that come up before a first remote application: what to check in an ad, how to write the CV, and how to prepare for a remote interview.</p>
   </div>
-  <div class="guide-cards">${list.map((g) => `<a class="guide-card" href="/en/guides/${g.slug}/"><b>${esc(en.guides[g.slug].title)}</b><p>${esc(en.guides[g.slug].description)}</p><span class="link-more">Read the guide ${icon('arrow')}</span></a>`).join('\n')}</div>
+  <div class="guide-cards">${list.map((g) => `<a class="guide-card" href="/en/guides/${g.slug}/"><b>${esc(en.guides[g.slug].title)}</b><p>${esc(fillInventory(en.guides[g.slug].description, 'en'))}</p><span class="link-more">Read the guide ${icon('arrow')}</span></a>`).join('\n')}</div>
 </div>`;
   return layout({
     lang: 'en', alt: url('/guides/'),
@@ -2173,11 +2173,11 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/guides/', 'Guides'], [null, t.title]])}
   return layout({
     lang: 'en', alt: url(`/guides/${g.slug}/`),
     title: `${t.title} | ${site.nameEn || site.name}`,
-    description: t.description,
+    description: fillInventory(t.description, 'en'),
     canonical: url(`/en/guides/${g.slug}/`),
     content: body,
     ogType: 'article',
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.description,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: fillInventory(t.description, 'en'),
       inLanguage: 'en', datePublished: g.updated, dateModified: g.updated,
       author: { '@type': 'Organization', name: site.nameEn || site.name },
       publisher: { '@type': 'Organization', name: site.nameEn || site.name, url: site.baseUrl },
@@ -2981,6 +2981,28 @@ function enTextAudit() {
   }
   return { pages: files.length, leaks, cut };
 }
+/* Token audit: an inventory token ({{count:...}}, {{platforms}}) is filled at render time. If one
+   reaches a built page, some render path skipped fillInventory, so a visitor reads the token as
+   text. This scans every built page - visible text, attributes, and inline JSON - and fails the
+   build on a single leftover. */
+function tokenAudit() {
+  const files = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.html')) files.push(p);
+    }
+  };
+  if (fs.existsSync(OUT)) walk(OUT);
+  const leaks = [];
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8');
+    const hits = html.match(/\{\{[^}]{0,120}\}\}/g);
+    if (hits) leaks.push(`${path.relative(OUT, f)}: ${[...new Set(hits)].slice(0, 3).join(' ')}`);
+  }
+  return { pages: files.length, leaks };
+}
 /* English content is the gate for the English tree, not an audit failure: a job with no English
    block gets no English page at all, and the build reports the gap so it stays visible. */
 const withBlock = open.filter(hasEnBlock);
@@ -3069,10 +3091,19 @@ if (enAudit.leaks.length) {
   console.log(`✓ English text audit: ${enAudit.pages} English pages carry no Arabic outside the employer's own quoted title or pay`);
 }
 
+const tokenAuditRes = tokenAudit();
+const tokenOk = !tokenAuditRes.leaks.length;
+if (!tokenOk) {
+  console.error(`\u2717 TOKEN AUDIT FAILED: ${tokenAuditRes.leaks.length} of ${tokenAuditRes.pages} pages carry an unfilled {{token}}`);
+  for (const l of tokenAuditRes.leaks.slice(0, 15)) console.error('   ' + l);
+  process.exitCode = 1;
+} else {
+  console.log(`\u2713 tokens: no page carries an unfilled {{token}} (${tokenAuditRes.pages} pages scanned)`);
+}
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
 const sitemapOk = reportSitemapAudit(sitemapAudit);
 const countsOk = auditCounts();
-if (!sitemapOk || !countsOk) process.exit(1);
+if (!sitemapOk || !countsOk || !tokenOk) process.exit(1);
 /* every data-i18n key that reaches the output must exist in both languages */
 const i18nUsed = new Set();
 const i18nMissing = new Set();
