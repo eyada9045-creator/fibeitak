@@ -60,5 +60,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Own the technical motion from discovery through proof of value",
+    "Build a consumption hypothesis and define measurable adoption outcomes",
+    "Design the solution and run the proof of value with the account executive",
+    "Guide customers from deployment to production adoption",
+    "Connect technical usage to customer business value"
+  ],
+  "requirementsEn": [
+    "Hands-on experience with Git, CI/CD pipelines and containers",
+    "Working knowledge of cloud and self-managed environments",
+    "Understanding of usage-based, cloud or platform sales motions",
+    "Ability to explain technical trade-offs to business stakeholders",
+    "Willingness to travel at least 25%"
+  ]
 }

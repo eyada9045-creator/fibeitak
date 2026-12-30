@@ -59,5 +59,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Assess learning needs with R&D leaders and build a multi-year enablement roadmap",
+    "Design onboarding tracks covering architecture, codebase, tools and workflows",
+    "Build labs, workshops and technical deep dives with subject matter experts",
+    "Support adoption of AI agents in development, review, testing and deployment",
+    "Define success measures with People Analytics and report on outcomes"
+  ],
+  "requirementsEn": [
+    "Experience running enablement programmes across engineering and product",
+    "Hands-on software engineering or SRE experience",
+    "Experience designing technical curricula, labs or structured learning",
+    "Hands-on proficiency with AI-assisted development",
+    "Clear written and verbal English communication"
+  ]
 }

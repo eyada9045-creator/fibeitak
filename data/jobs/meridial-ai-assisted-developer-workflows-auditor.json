@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether AI-assisted developer workflow tasks are accurate",
+    "Review AI coding assistant and trace analysis scenarios",
+    "Catch workflow and documentation errors and record them",
+    "Judge evaluation criteria and the attached tests"
+  ],
+  "requirementsEn": [
+    "Professional experience with modern developer tooling and AI coding assistants",
+    "Knowledge of telemetry and trace analysis",
+    "Ability to evaluate an end-to-end engineering workflow",
+    "Clear technical writing in English"
+  ]
 }

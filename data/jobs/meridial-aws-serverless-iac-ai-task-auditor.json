@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether Lambda and infrastructure-as-code tasks are accurate and runnable",
+    "Review Terraform or CloudFormation templates and IAM policies",
+    "Catch provisioning, cost and permission errors and document them",
+    "Judge evaluation criteria and the attached tests"
+  ],
+  "requirementsEn": [
+    "Professional experience with AWS Serverless and infrastructure as code",
+    "Familiarity with Terraform or CloudFormation",
+    "Understanding of IAM permissions and service design",
+    "Clear technical writing in English"
+  ]
 }

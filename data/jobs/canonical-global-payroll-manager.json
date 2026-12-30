@@ -62,5 +62,20 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Run multi-country payroll end to end from input to review and approval",
+    "Build payroll controls and keep tax and statutory compliance per jurisdiction",
+    "Manage payroll vendors and service levels",
+    "Lead payroll audits and answer internal and external auditors",
+    "Analyse payroll costs and variances and automate recurring work",
+    "Lead, mentor and develop a team of payroll professionals"
+  ],
+  "requirementsEn": [
+    "Significant experience running multi-country or global payroll",
+    "Strong knowledge of payroll compliance, taxation and internal controls",
+    "Experience managing payroll audits and regulatory requirements",
+    "Proficiency with payroll systems, HRIS platforms and spreadsheets",
+    "Exceptional academic record, professional English and team leadership"
+  ]
 }

@@ -62,5 +62,20 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Lead, hire and develop the GRC team and own its budget and tooling",
+    "Own ISO 27001 and SOC 2 certification end to end, including audits",
+    "Run the risk framework, risk register and key risk indicators",
+    "Own the information security policy framework and exceptions",
+    "Partner with Finance on IT general controls ahead of a public listing",
+    "Turn EU CRA, NIS2, DORA and EU AI Act into working programmes"
+  ],
+  "requirementsEn": [
+    "Hands-on ownership of ISO 27001 and/or SOC 2 through external audits",
+    "Experience designing or running a risk management framework",
+    "Experience with IT general controls supporting financial audits",
+    "Experience leading a GRC or security compliance team in technology",
+    "Exceptional academic record and professional English"
+  ]
 }

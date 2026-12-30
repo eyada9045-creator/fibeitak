@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether machine learning tasks are correct and reproducible",
+    "Review data preprocessing pipelines and training and evaluation logic",
+    "Catch methodological errors and data leakage in tasks",
+    "Judge the measurement criteria and attached tests"
+  ],
+  "requirementsEn": [
+    "Hands-on professional machine learning experience",
+    "Familiarity with frameworks such as PyTorch or TensorFlow",
+    "Understanding of data pipelines and model evaluation",
+    "Clear technical writing in English"
+  ]
 }

@@ -60,5 +60,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Define success metrics and measurement plans with product managers",
+    "Analyse journeys, funnels, cohorts, retention and churn to find friction",
+    "Evaluate experiments and A/B tests and interpret the results",
+    "Build dashboards and reporting that tie product performance to business goals",
+    "Present insights to leadership and recommend what to improve, scale or stop"
+  ],
+  "requirementsEn": [
+    "4+ years in product analytics, digital analytics or business intelligence",
+    "Strong SQL for exploring and analysing large datasets",
+    "Experience with Mixpanel, Heap, Amplitude, Looker, Tableau or Power BI",
+    "Deep understanding of funnels, retention, engagement and cohorts",
+    "Professional English and comfort working remotely"
+  ]
 }
