@@ -7,9 +7,9 @@
   "category": "business-ops",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "القاهرة — عن بعد",
+  "locationAr": "أي مكان في العالم — عن بعد",
   "countries": [
-    "Egypt"
+    "Worldwide"
   ],
   "datePosted": "2026-08-16",
   "validThrough": null,
@@ -56,8 +56,8 @@
     "دوام كامل"
   ],
   "companySlug": null,
-  "scope": "country",
-  "eligibilityNote": "الإعلان مكتوب «Remote» ولم يذكر دولة في نصه. الصفحة تعرضه لمن يتقدم من مصر لأن سوم توظف في السوق المصري، وليس لأن الإعلان نص على مصر.",
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب «Remote» ولم يذكر دولة، فالصفحة تعرضه لكل من يتقدم. سوم شركة سعودية، وما فيش في الإعلان ما يخص مصر.",
   "summaryEn": "Analysing car pricing and inventory to support commercial decisions: what to buy and at what price, how inventory moves, and which segments deliver the better margin. The ad asks for experience in commercial analysis, pricing or planning, confidence with spreadsheets and building analysis from raw data, commercial thinking that turns numbers into a decision, and Arabic and English.",
   "domain": "finance"
 }
