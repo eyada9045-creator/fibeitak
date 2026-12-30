@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-software-engineer-turso",
+  "titleAr": "مهندس برمجيات — Turso",
+  "titleEn": "Software Engineer - Turso",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة هندسية عملية في تطوير قواعد البيانات أو الأنظمة",
+  "datePosted": "2026-10-21",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/7c5eb3fc-1087-4c1c-b3a2-a19fe01dd259",
+  "summary": "Supabase بتوظف مهندس برمجيات في فريق Turso، قاعدة بيانات مفتوحة المصدر بديلة لـSQLite وشغالة على دعم واجهة Postgres، وخدمة سحابية بقتنشئ قواعد بيانات عند الطلب. الدور بيقود تطوير القاعدة مفتوحة المصدر خصوصاً طبقة التوافق مع Postgres، ويضمن إن الكود شغال ومش بيتكسر، ويبني الضمانات والأنظمة اللي تخلي ده حقيقي، ويتعامل مع العملاء ومستخدمي الأداة. الإعلان بيطلب خبرة هندسية عملية. الشغل عن بعد، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Software Engineer for Turso, its open source SQLite replacement with a Postgres interface, to drive the database forward, especially the Postgres compatibility layer, and keep it reliable. Remote, global; salary not stated.",
+  "responsibilities": [
+    "تطوير قاعدة Turso مفتوحة المصدر وطبقة التوافق مع Postgres",
+    "ضمان موثوقية الكود وبناء الضمانات والاختبارات",
+    "التعامل مع العملاء ومستخدمي القاعدة",
+    "العمل مع فرق Supabase على التكامل",
+    "مراجعة الكود وتوثيق التغييرات"
+  ],
+  "requirements": [
+    "خبرة هندسية عملية في تطوير الأنظمة أو قواعد البيانات",
+    "إجادة لغة أنظمة (Rust أو C أو ما يعادلها)",
+    "فهم لقواعد البيانات وSQL",
+    "قدرة على العمل غير المتزامن مع فريق موزّع",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "Rust",
+    "SQLite",
+    "Postgres",
+    "قواعد بيانات",
+    "أنظمة"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو قواعد بيانات عايز يشتغل على قاعدة بيانات مفتوحة المصدر بتتطور بسرعة، من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "قواعد بيانات",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس برمجيات Turso (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Advance the Turso open source database and its Postgres compatibility layer",
+    "Keep the code working and never breaking, with tests and guarantees",
+    "Work with customers and users of the database",
+    "Collaborate with Supabase teams on integration",
+    "Review code and document changes"
+  ],
+  "requirementsEn": [
+    "Hands-on systems or database engineering experience",
+    "Proficiency in a systems language such as Rust or C",
+    "Understanding of databases and SQL",
+    "Comfort with asynchronous work in a distributed team",
+    "Professional English"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-gtm-strategic-planning",
+  "titleAr": "قائد التخطيط الاستراتيجي للدخول للسوق",
+  "titleEn": "GTM, Strategic Planning",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب قيادة تخطيط الدخول للسوق وخبرة في البيانات والتنفيذ",
+  "datePosted": "2026-11-06",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/1dfafad5-e177-4d31-bc94-e8b6d0a7a046",
+  "summary": "Supabase بتوظف قائداً للتخطيط الاستراتيجي في فريق الدخول للسوق (GTM): تصميم الأقاليم والتقسيم والتخطيط للأهداف وقدرة الفريق، وبناء مصدر بيانات واحد للتخطيط عبر HubSpot وBigQuery وHex، وترجمة أولويات الشركة لأفعال ميدانية، والعمل مع النجاح والمبيعات والتسويق والمالية والشراكات والمنتج. الإعلان بيطلب قدرة على الجمع بين الاستراتيجية والبيانات والتنفيذ. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a GTM Strategic Planning lead to own territory and segmentation design, target and capacity planning, a single planning data source across HubSpot, BigQuery and Hex, and turning priorities into field action. Remote, global; salary not stated.",
+  "responsibilities": [
+    "ملكية تخطيط الدخول للسوق من تصميم الأقاليم للتقسيم للأهداف",
+    "بناء مصدر بيانات واحد للتخطيط عبر HubSpot وBigQuery وHex",
+    "ترجمة أولويات الشركة لأفعال ميدانية قابلة للقياس",
+    "العمل مع المبيعات والنجاح والتسويق والمالية والمنتج",
+    "قياس أثر التخطيط وتحسينه"
+  ],
+  "requirements": [
+    "خبرة في تخطيط الدخول للسوق أو عمليات المبيعات",
+    "إجادة SQL والتحليل وبيانات CRM",
+    "قدرة على بناء عمليات وأنظمة قابلة للتوسع",
+    "تواصل قوي مع أصحاب القرار",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "تخطيط GTM",
+    "SQL",
+    "HubSpot",
+    "BigQuery",
+    "تحليل"
+  ],
+  "suits": "مناسبة لشخص بيجمع بين التحليل والعمليات التجارية وعنده خبرة في تخطيط المبيعات، والدور بيأثر في طريقة شغل فريق كامل.",
+  "tags": [
+    "مبيعات",
+    "تخطيط",
+    "بيانات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "قائد التخطيط الاستراتيجي GTM — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Own GTM planning: territory, segmentation, targets and capacity",
+    "Build a single planning data source across HubSpot, BigQuery and Hex",
+    "Turn company priorities into measurable field actions",
+    "Work with Sales, Success, Marketing, Finance and Product",
+    "Measure planning impact and improve it"
+  ],
+  "requirementsEn": [
+    "Experience in GTM or sales operations planning",
+    "Strong SQL and CRM data analysis",
+    "Ability to build scalable processes and systems",
+    "Clear communication with senior stakeholders",
+    "Professional English"
+  ]
+}

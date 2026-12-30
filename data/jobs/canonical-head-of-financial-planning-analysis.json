@@ -1,0 +1,76 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "salary": null,
+  "salaryAr": null,
+  "slug": "canonical-head-of-financial-planning-analysis",
+  "titleAr": "رئيس التخطيط والتحليل المالي",
+  "titleEn": "Head of Financial Planning & Analysis",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب قيادة وظيفة FP&A وخبرة في تقارير مجلس الإدارة والنمذجة",
+  "datePosted": "2026-10-05",
+  "locationAr": "EMEA والأمريكتين — عن بعد (مع خيار مكتب لندن)",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان بيحدد الموقع: وظيفة عن بعد في مناطق AMER أو EMEA، مع خيار مكتب لندن.",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8142970",
+  "summary": "Canonical بتوظف رئيساً للتخطيط والتحليل المالي (FP&A) يشتغل عن بعد من EMEA أو الأمريكتين أو من مكتب لندن. الدور بيقود تقارير الإدارة ومجلس الإدارة، وتحليل النتائج الشهرية والمؤشرات القائدة لدعم التوقعات والخطة السنوية، والتحليل التجاري وتحديد أهداف النمو وتقييم المبادرات الاستراتيجية، والعمل مع المنتج والهندسة والتجارة على اقتصاديات المنتج. الإعلان بيطلب خبرة قيادية في FP&A ونمذجة مالية قوية. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Head of FP&A, remote in AMER or EMEA with a London option, to own board and management reporting, monthly analysis and forecasting, commercial analysis and growth targets. Senior FP&A leadership and strong modelling required. Salary not stated.",
+  "responsibilities": [
+    "بناء تقارير مجلس الإدارة والنتائج الشهرية والوثائق الإدارية",
+    "تحليل النتائج والمؤشرات القائدة لدعم التوقعات والخطة",
+    "التحليل التجاري وتحديد أهداف النمو وتقييم المبادرات",
+    "العمل مع المنتج والهندسة والتجارة على اقتصاديات المنتج",
+    "قيادة فريق التخطيط والتحليل المالي وتطويره"
+  ],
+  "requirements": [
+    "خبرة قيادية في التخطيط والتحليل المالي",
+    "نمذجة مالية متقدمة وExcel",
+    "مؤهل محاسبي أو مالي مفيد",
+    "سجل أكاديمي قوي وإنجليزي بمستوى عمل",
+    "قدرة على العمل عن بعد مع فرق موزعة"
+  ],
+  "skills": [
+    "FP&A",
+    "نمذجة مالية",
+    "تقارير مجلس إدارة",
+    "تحليل تجاري"
+  ],
+  "suits": "مناسبة لمدير مالي عنده خبرة قيادية في FP&A وعايز دوراً قريباً من القيادة في شركة برمجيات موزعة.",
+  "tags": [
+    "مالية",
+    "تخطيط",
+    "EMEA",
+    "عن بعد",
+    "قيادة"
+  ],
+  "seoTitle": "رئيس التخطيط والتحليل المالي — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Build board and management reporting and monthly results documents",
+    "Analyse results and leading indicators to support forecasting and the annual plan",
+    "Run commercial analysis, set growth targets and evaluate initiatives",
+    "Work with product, engineering and commercial teams on product economics",
+    "Lead and develop the FP&A team"
+  ],
+  "requirementsEn": [
+    "Senior FP&A leadership experience",
+    "Advanced financial modelling and Excel",
+    "An accounting or finance qualification helps",
+    "Strong academic record and business-level English",
+    "Ability to work remotely with distributed teams"
+  ]
+}

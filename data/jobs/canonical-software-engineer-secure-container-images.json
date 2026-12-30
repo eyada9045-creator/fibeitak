@@ -1,0 +1,77 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "salary": null,
+  "salaryAr": null,
+  "slug": "canonical-software-engineer-secure-container-images",
+  "titleAr": "مهندس برمجيات — صور حاويات آمنة",
+  "titleEn": "Software Engineer - Secure Container Images",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة هندسية عملية في بناء وصيانة صور الحاويات",
+  "datePosted": "2026-08-14",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان بيقول إن الوظيفة عن بعد عالمياً (This is a globally remote role).",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8130859",
+  "summary": "Canonical بتوظف مهندس برمجيات لبناء وصيانة صور الحاويات الآمنة، في دور عن بعد عالمي. صور Ubuntu بتاعة الشركة اتسحبت أكتر من ١٠ مليار مرة، والدور مسؤول عن الجيل الجديد من الصور المبنية على Ubuntu والمسماة rocks: صور مصغّرة مهندسة للأداء والأمان، مع بناء وصيانة المحفظة، والتحديثات الأمنية، والاختبار، والتوثيق، والعمل مع فرق الأمان والمنتج. الإعلان بيطلب خبرة هندسية عملية وخبرة في لينكس والحاويات. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Software Engineer for secure container images, globally remote, to build and maintain the Ubuntu-based rocks image portfolio: minimal, hardened, tested and documented. Hands-on Linux and container experience required. Salary not stated.",
+  "responsibilities": [
+    "بناء وصيانة محفظة صور الحاويات الآمنة",
+    "تطبيق التحديثات الأمنية وضمان الحد الأدنى من الصور",
+    "بناء اختبارات للصور وتوثيقها",
+    "العمل مع فرق الأمان والمنتج على المتطلبات",
+    "تحسين الأداء وحجم الصور"
+  ],
+  "requirements": [
+    "خبرة هندسية عملية في لينكس والحاويات",
+    "معرفة بـDocker وOCI وسلاسل البناء",
+    "قدرة على كتابة سكربتات وأتمتة (Python أو Go)",
+    "فهم أساسيات الأمان في الصور",
+    "إنجليزي بمستوى عمل"
+  ],
+  "skills": [
+    "Linux",
+    "Docker",
+    "OCI",
+    "Python",
+    "أمان"
+  ],
+  "suits": "مناسبة لمهندس لينكس أو DevOps عنده خبرة في الحاويات وعايز يشتغل على صور يستخدمها ملايين المطورين، من أي مكان.",
+  "tags": [
+    "هندسة",
+    "حاويات",
+    "أمان",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس صور حاويات آمنة (عن بعد) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Build and maintain the secure container image portfolio",
+    "Apply security updates and keep images minimal",
+    "Build image tests and documentation",
+    "Work with security and product teams on requirements",
+    "Improve performance and image size"
+  ],
+  "requirementsEn": [
+    "Hands-on Linux and container engineering",
+    "Knowledge of Docker, OCI and build pipelines",
+    "Scripting and automation (Python or Go)",
+    "Understanding of image security basics",
+    "Business-level English"
+  ]
+}

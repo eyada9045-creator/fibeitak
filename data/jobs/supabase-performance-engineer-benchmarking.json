@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-performance-engineer-benchmarking",
+  "titleAr": "مهندس أداء — القياس والمقارنة",
+  "titleEn": "Performance Engineer - Benchmarking",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مهندسي أداء ذوي خبرة لبناء منهجية قياس صارمة",
+  "datePosted": "2026-07-28",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/11beb619-0c25-4b11-9818-3f18e278c65b",
+  "summary": "Supabase بتوظف مهندس أداء لفريق أداء جديد، مسؤول عن أنظمة القياس والمقارنة اللي بتكشف تراجع الأداء وتشرح تغيّره وتنشر أرقاماً موثوقة للعملاء. الشغل على بناء أدوات القياس والتتبع واختبار الحمل للسحابة وقاعدة البيانات، وتعريف مجموعات اختبار وأحمال مرجعية، وبناء المنهجية اللي تخلي فرق المنتج تستخدمها صح. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Performance Engineer to build the benchmarking, profiling and load-testing systems that catch regressions and publish credible numbers, joining as one of the first members of a new performance team. Remote, global; salary not stated.",
+  "responsibilities": [
+    "بناء وتطوير أدوات القياس والتتبع واختبار الحمل",
+    "تعريف مجموعات اختبار وأحمال مرجعية تعكس الاستخدام الحقيقي",
+    "كشف تراجع الأداء وشرح أسبابه",
+    "بناء منهجية موثوقة وقابلة للتكرار ونشرها للفرق",
+    "التعاون مع فرق المنتج على تفسير النتائج"
+  ],
+  "requirements": [
+    "خبرة عملية في قياس أداء الأنظمة",
+    "معرفة بقواعد البيانات والسحابة وأدوات التتبع",
+    "قدرة على بناء أدوات وكتابة كود (Python أو Go)",
+    "تفكير منهجي في تصميم التجارب",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "قياس أداء",
+    "Profiling",
+    "قواعد بيانات",
+    "Python",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس أداء أو أنظمة عنده خبرة حقيقية في القياس وعايز يبني المنهجية من الصفر في فريق جديد.",
+  "tags": [
+    "أداء",
+    "هندسة",
+    "قواعد بيانات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس أداء — القياس (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Build benchmarking, profiling and load-testing tooling",
+    "Define benchmark suites and reference workloads",
+    "Detect performance regressions and explain them",
+    "Build a rigorous, repeatable methodology and teach teams to use it",
+    "Work with product teams to interpret results"
+  ],
+  "requirementsEn": [
+    "Hands-on experience measuring system performance",
+    "Knowledge of databases, cloud and profiling tools",
+    "Ability to build tooling and write code (Python or Go)",
+    "Methodical approach to experiment design",
+    "Professional English"
+  ]
+}
