@@ -1,0 +1,78 @@
+{
+  "company": "Volga Partners",
+  "companyUrl": "https://volgapartners.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Volga Partners Careers",
+  "sourceUrl": "https://apply.workable.com/volga-partners/",
+  "slug": "volga-ai-evaluator-legal-sme-arabic-egypt",
+  "titleAr": "خبير قانوني — مقيّم ذكاء اصطناعي (العربية — مصر)",
+  "titleEn": "Arabic (Egypt) | Legal Subject Matter Expert (SME) - AI Evaluator",
+  "locationAr": "مصر والأردن وتونس — عن بعد",
+  "countries": [
+    "Egypt",
+    "Jordan",
+    "Tunisia"
+  ],
+  "scope": "countries",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب مؤهلاً قانونياً أو خبرة عملية في القانون التجاري والتنظيمي",
+  "datePosted": "2026-12-18",
+  "salary": null,
+  "salaryAr": null,
+  "applyUrl": "https://apply.workable.com/volga-partners/j/9BEF34FD99/",
+  "summary": "Volga Partners بتوظف قانونيين بيتكلموا عربي مصري لتقييم محتوى قانوني مولّد بالذكاء الاصطناعي في مشروع تقييم. الشغل مش وظيفة قانونية تقليدية: بتراجع نصوص قانونية بالعربي، وتتحقق من دقة المعلومات والقراءات التنظيمية، وتقيّم الصياغة القانونية، وتكتب ملاحظات منظمة تحسّن جودة المخرجات. مطلوب مؤهل قانوني أو خبرة في القانون التجاري والتنظيمي والصياغة، وخبرة سابقة في التقييم بالذكاء الاصطناعي مش مطلوبة. الشغل حر وعن بعد من مصر أو الأردن أو تونس، والراتب مش مذكور.",
+  "summaryEn": "Volga Partners is recruiting Arabic (Egypt) legal professionals to evaluate AI-generated legal content: reviewing legal text, checking regulatory accuracy, validating drafting and writing structured feedback. Prior AI evaluation experience is not required. Freelance, remote, salary not stated.",
+  "responsibilities": [
+    "مراجعة محتوى قانوني بالعربية والتحقق من دقته",
+    "تقييم القراءات التنظيمية والصياغة القانونية",
+    "كشف الأخطاء والمعلومات غير الدقيقة وتوثيقها",
+    "كتابة ملاحظات منظمة تحسّن مخرجات النموذج",
+    "الالتزام بمعايير الجودة وتعليمات المشروع"
+  ],
+  "requirements": [
+    "مؤهل قانوني أو خبرة عملية في القانون التجاري والتنظيمي",
+    "قدرة على الصياغة القانونية بالعربية على مستوى متقدم",
+    "خبرة أو دراسة في السوق المصري تحديداً",
+    "إنجليزي للتواصل وفهم التعليمات",
+    "إقامة في مصر أو الأردن أو تونس"
+  ],
+  "skills": [
+    "قانون تجاري",
+    "صياغة قانونية",
+    "امتثال",
+    "مراجعة محتوى"
+  ],
+  "suits": "مناسبة لمحامٍ أو مستشار قانوني عايز شغل إضافي بالساعة عن بعد، والمهم إنك تعرف السوق المصري وتكتب عربي قانوني دقيق.",
+  "tags": [
+    "قانون",
+    "ذكاء اصطناعي",
+    "عن بعد",
+    "عمل حر",
+    "مصر"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Arabic (Egypt)» وبيحدد مصر والأردن وتونس كأسواق العمل المؤهلة.",
+  "seoTitle": "خبير قانوني — مقيّم ذكاء اصطناعي (مصر) | مَسار",
+  "responsibilitiesEn": [
+    "Review Arabic legal content and check its accuracy",
+    "Assess regulatory interpretation and legal drafting",
+    "Identify inaccuracies and document them",
+    "Write structured feedback that improves model output",
+    "Follow the project quality standards"
+  ],
+  "requirementsEn": [
+    "A legal qualification or hands-on corporate and regulatory law experience",
+    "Advanced Arabic legal drafting",
+    "Education or experience in the Egyptian market specifically",
+    "English to follow instructions and communicate",
+    "Residence in Egypt, Jordan or Tunisia"
+  ]
+}

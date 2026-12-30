@@ -1,0 +1,82 @@
+{
+  "slug": "canonical-senior-site-reliability-engineer-public-cloud",
+  "titleAr": "مهندس موثوقية أنظمة أول — السحابة العامة",
+  "titleEn": "Senior Site Reliability Engineer - Public Cloud",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا والأمريكتين — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة واسعة في SRE أو DevOps ومعرفة عميقة بداخل لينكس",
+  "datePosted": "2026-12-11",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false,
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8476430",
+  "summary": "Canonical بتوظف مهندس موثوقية أنظمة أول في فريق السحابة العامة، يشتغل عن بعد من EMEA أو الأمريكتين. الفريق بيبني ويختبر وينشر صور Ubuntu اللي بتشتغل عليها آلاف السيرفرات كل ساعة على AWS وAzure وGoogle Cloud وOracle، والدور مسؤول عن ممارسة التشغيل كلها: النشر والاختبار الآمن، والبنية ككود مع Terraform وGitHub Actions، والمراقبة بمؤشرات SLI وSLO وأدوات زي Prometheus وGrafana، والإنذار والاستجابة للحوادث ومراجعات ما بعد الحادث، وكتابة خدمات وأدوات بـPython أو Go، وتدريب المهندسين الأصغر. الدور فيه on-call لاحقاً، والراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Senior SRE for its public cloud team, remote in EMEA or the Americas, to own deployment and testing, infrastructure as code, observability with SLIs and SLOs, incident response and Python or Go tooling for Ubuntu image delivery. On-call rotation later. Salary not stated.",
+  "responsibilities": [
+    "تصميم وتوسيع وتحصين أنظمة النشر والاختبار الآلي في بيئات متعددة السحابات",
+    "قيادة البنية ككود وGitOps باستخدام Terraform وGitHub Actions وJuju",
+    "تأسيس مؤشرات الخدمة وأهدافها وتوسيع أنظمة التتبع والمراقبة",
+    "إدارة الإنذارات والاستجابة للحوادث عالية الخطورة ومراجعات ما بعدها",
+    "كتابة خدمات وأدوات إنتاجية بـPython أو Go ومراجعة الكود",
+    "تدريب مهندسي الموثوقية الأصغر"
+  ],
+  "requirements": [
+    "خبرة واسعة في SRE أو DevOps أو إدارة سيرفرات أنظمة حرجة عالية الإتاحة",
+    "معرفة متقدمة بداخل لينكس: النواة والمساحات والحاويات وتحسين الأداء",
+    "قدرة تحليلية قوية في تشخيص أعطال موزعة",
+    "خبرة في أتمتة البنية والمراقبة",
+    "إنجليزي بمستوى عمل وسجل أكاديمي قوي"
+  ],
+  "skills": [
+    "SRE",
+    "Linux",
+    "Terraform",
+    "Kubernetes",
+    "Prometheus",
+    "Grafana",
+    "Python",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو DevOps عنده سنين خبرة حقيقية في أنظمة كبيرة وعايز يشتغل من البيت في فريق موزّع، بس الدور فيه on-call ومسؤولية إنتاج.",
+  "tags": [
+    "هندسة",
+    "موثوقية",
+    "سحابة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "eligibilityNote": "الإعلان بيحدد الموقع: Remote (AMER and EMEA)، أي عمل عن بعد من الأمريكتين أو أوروبا والشرق الأوسط وأفريقيا.",
+  "seoTitle": "مهندس موثوقية أنظمة أول (EMEA عن بعد) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Design, scale and harden automated deployment and testing across multi-cloud regions",
+    "Champion infrastructure as code and GitOps with Terraform, GitHub Actions and Juju",
+    "Establish SLIs and SLOs and scale telemetry with Prometheus and OpenTelemetry",
+    "Own alerting, high-severity incident response and post-mortems",
+    "Write production services and tooling in Python or Go and review code",
+    "Mentor junior and mid-level SREs"
+  ],
+  "requirementsEn": [
+    "Extensive SRE, DevOps or server administration experience on high-availability systems",
+    "Advanced Linux internals knowledge: kernel and user space, cgroups, namespaces, tuning",
+    "Outstanding root-cause analysis across distributed stacks",
+    "Experience automating infrastructure and observability",
+    "Business-level English and a strong academic record"
+  ]
+}

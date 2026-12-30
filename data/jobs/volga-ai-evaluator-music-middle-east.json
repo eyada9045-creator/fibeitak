@@ -1,0 +1,84 @@
+{
+  "company": "Volga Partners",
+  "companyUrl": "https://volgapartners.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Volga Partners Careers",
+  "sourceUrl": "https://apply.workable.com/volga-partners/",
+  "slug": "volga-ai-evaluator-music-middle-east",
+  "titleAr": "مقيّم ذكاء اصطناعي — موسيقيون ومطربون وطلبة موسيقى (٠–٣ سنوات)",
+  "titleEn": "AI Evaluator - Musicians, Singers & Music Students (0-3 Yrs) | Middle East",
+  "locationAr": "مصر والأردن والمغرب — عن بعد",
+  "countries": [
+    "Egypt",
+    "Jordan",
+    "Morocco"
+  ],
+  "scope": "countries",
+  "level": "junior",
+  "levelText": "الإعلان مفتوح لطلبة موسيقى وحديثي الخبرة من ٠ لـ٣ سنين",
+  "datePosted": "2026-12-21",
+  "salary": {
+    "text": "من ١٣ إلى ١٥ دولاراً في الساعة حسب الدولة والخبرة (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 13,
+    "max": 15
+  },
+  "salaryAr": "من ١٣ إلى ١٥ دولاراً في الساعة بحسب الدولة والخبرة",
+  "applyUrl": "https://apply.workable.com/volga-partners/j/45014E51F5/",
+  "summary": "Volga Partners بتوظف أشخاص عندهم معرفة موسيقية عملية — مطربين أو عازفين أو طلبة موسيقى من ٠ لـ٣ سنين خبرة — لتقييم موسيقى وغناء مولّد بالذكاء الاصطناعي في مشروع تقييم. الشغل مش إنتاج موسيقى: بتسمع المقاطع وتحكم هل الصوت طبيعي ومعبّر ومتناغم، وتقيّم الإبداع والأصالة وتجربة السماع، وتكتب ملاحظات موضوعية حسب معايير المشروع. الشغل حر وعن بعد، والأجر من ١٣ لـ١٥ دولاراً في الساعة حسب الدولة والخبرة، واللغة الأساسية للشغل إنجليزي.",
+  "summaryEn": "Volga Partners is recruiting people with practical music knowledge, including music students with 0-3 years of experience, to evaluate AI-generated music and vocals: judging whether it sounds natural and musically convincing and writing objective feedback. Freelance, fully remote, $13-$15/hour depending on country and experience.",
+  "responsibilities": [
+    "سماع وتقييم موسيقى وغناء مولّد بالذكاء الاصطناعي",
+    "الحكم على الطبيعية والتناغم وجودة الأداء",
+    "تقييم الإبداع والأصالة وتجربة السماع",
+    "كتابة ملاحظات دقيقة وموضوعية حسب معايير المشروع",
+    "الالتزام بتعليمات المشروع ومعايير الجودة"
+  ],
+  "requirements": [
+    "معرفة موسيقية عملية: غناء أو عزف أو دراسة موسيقى",
+    "خبرة من ٠ لـ٣ سنين (الطلبة مؤهلون)",
+    "أذن قادرة على تمييز الفروق في الأداء والإنتاج",
+    "إنجليزي للقراءة والكتابة لأن لغة المشروع إنجليزية",
+    "إقامة في مصر أو الأردن أو المغرب"
+  ],
+  "skills": [
+    "تقييم صوتي",
+    "موسيقى",
+    "إنتاج موسيقي",
+    "ملاحظات تقنية"
+  ],
+  "suits": "مناسبة لطالب موسيقى أو عازف عايز دخل بالساعة من البيت، والخبرة المطلوبة قليلة (٠–٣ سنين) بس لازم إنجليزي وتقييم صوتي دقيق.",
+  "tags": [
+    "موسيقى",
+    "ذكاء اصطناعي",
+    "عن بعد",
+    "عمل حر",
+    "مبتدئ"
+  ],
+  "eligibilityNote": "الإعلان بيحدد «Middle East & Other Eligible Countries» في التسعير، وبيذكر مصر والأردن والمغرب ضمن أسواق العمل، والأجر ١٣–١٥ دولاراً في الساعة.",
+  "seoTitle": "مقيّم ذكاء اصطناعي — موسيقى (٠–٣ سنوات) | مَسار",
+  "responsibilitiesEn": [
+    "Listen to and evaluate AI-generated music and vocals",
+    "Judge naturalness, musicality and performance quality",
+    "Assess creativity, originality and the listening experience",
+    "Write accurate, objective feedback against the project criteria",
+    "Follow project instructions and quality standards"
+  ],
+  "requirementsEn": [
+    "Practical musical knowledge: singing, an instrument or music study",
+    "0-3 years of experience; students are eligible",
+    "An ear for differences in performance and production",
+    "English for reading and writing, the project language",
+    "Residence in Egypt, Jordan or Morocco"
+  ]
+}
