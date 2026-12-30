@@ -65,9 +65,12 @@ const typeDual = (j) => { const c = canonType(j); return dual(c ? c[1] : j.typeA
 const opt = (value, ar, en) => `<option value="${esc(value)}" data-swap="${enKey(en || ar)}">${esc(ar)}</option>`;
 const site = readJSON(path.join(ROOT, 'data/site.json'));
 const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
+/* The English static pages carry their own HTML (data/i18n/pages-en.json); merge it over the
+   shorter entries so /en/about/ and friends are the full page, not a summary. */
 /* English text of the static pages: rendered into the same HTML as the Arabic and
    swapped by the header toggle, so there is one URL per page and no /en/ tree. */
 const PAGES_EN = readJSON(path.join(ROOT, 'data/i18n/pages-en.json'));
+en.pages = Object.assign({}, en.pages, PAGES_EN);
 const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
@@ -443,11 +446,22 @@ const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/f
 
 function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null }) {
   const t = CHROME[lang];
+  /* English titles run longer than the Arabic ones; keep them inside the same 60 characters
+     by dropping the brand suffix first and only then shortening the title itself. */
+  if (lang === 'en' && title.length > 60) {
+    const brand = ` | ${site.nameEn || site.name}`;
+    title = title.endsWith(brand) ? title.slice(0, -brand.length) : title;
+    if (title.length > 60) title = title.slice(0, 58) + '…';
+  }
   const navHtml = NAV.map(([href, key, k]) => `<a href="${href}"${active === k ? ' class="is-active"' : ''} data-i18n="${key}">${esc(tr(key))}</a>`).join('');
   const moreHtml = NAV_MORE.map(([href, key]) => `<a href="${href}" data-i18n="${key}">${esc(tr(key))}</a>`).join('');
-  const enSlot = site.enNavHref
-    ? `<a class="lang-toggle" href="${esc(site.enNavHref)}" hreflang="en">EN</a>`
-    : `<button class="lang-toggle" type="button" id="langToggle" aria-pressed="false" aria-label="${esc(I18N.ar.langToEn)}" data-i18n-aria="langToEn"><span id="langToggleLabel">EN</span></button>`;
+  /* With a real English tree the switch is a link to the twin page; the label toggle stays
+     only for a page that has no twin. */
+  const enSlot = alt
+    ? `<a class="lang-toggle" href="${esc(alt)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" aria-label="${lang === 'ar' ? 'English version' : 'النسخة العربية'}">${lang === 'ar' ? 'EN' : 'AR'}</a>`
+    : (site.enNavHref
+      ? `<a class="lang-toggle" href="${esc(site.enNavHref)}" hreflang="en">EN</a>`
+      : `<button class="lang-toggle" type="button" id="langToggle" aria-pressed="false" aria-label="${esc(I18N.ar.langToEn)}" data-i18n-aria="langToEn"><span id="langToggleLabel">EN</span></button>`);
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
   const ga = /^G-[A-Z0-9]+$/i.test(gaId)
@@ -479,6 +493,9 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+${alt ? `<link rel="alternate" hreflang="ar" href="${esc(lang === 'ar' ? canonical : alt)}">
+<link rel="alternate" hreflang="en" href="${esc(lang === 'ar' ? alt : canonical)}">
+<link rel="alternate" hreflang="x-default" href="${esc(lang === 'ar' ? canonical : alt)}">` : `<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">`}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="google-site-verification" content="Mj_sfa55CS8w-TYArEr1Dln-z4G96M_PPh4fZMT87H8">
 <meta name="theme-color" content="#0B7C5E">
@@ -1637,7 +1654,7 @@ function enHomePage() {
 </div></section>
 
 ${subscribeBand('en')}
-${browseStrip('en')}
+<section class="section"><div class="wrap"><div class="strip">${['development','ai-training','support','design','marketing','sales'].map((slug) => { const c = categories.find((x) => x.slug === slug); return c && countIn(slug) > 0 ? `<a class="strip-chip" href="/en/categories/${slug}/">${esc(enCat(slug).name)} (${countIn(slug)})</a>` : ''; }).join('')}<a class="strip-chip" href="/en/categories/">All categories</a></div></div></section>
 ${feat.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
     <div><div class="label">${esc(h.featuredLabel)}</div><h2>${esc(h.featuredTitle)}</h2><p>${esc(h.featuredNote)}</p></div>
@@ -1925,6 +1942,10 @@ function enJobPage(j) {
   const sal = salaryShortEn(j);
   const countryTxt = j.scope === 'worldwide' ? 'Anywhere in the world' : (j.countries || []).map((n) => n).join(', ');
   const enUrl = `/en/jobs/${j.slug}/`;
+  /* Some employers publish only in Arabic. We do not translate their ad loosely: the English
+     page keeps the employer's own English title, says the ad is Arabic-only, and links to the
+     Arabic page that carries the full breakdown. */
+  const enSummary = typeof j.summaryEn === 'string' && j.summaryEn.trim() ? j.summaryEn : null;
   const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug && x.summaryEn).slice(0, 3);
   const related = open.filter((x) => x.category === j.category && x.slug !== j.slug && x.summaryEn && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
   const body = `
@@ -1951,7 +1972,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
 </div>
 <div class="job-body">
   <div class="prose">
-    <p class="lede">${esc(j.summaryEn)}</p>
+    ${enSummary ? `<p class="lede">${esc(enSummary)}</p>` : `<p class="lede">The employer published this ad in Arabic only. This page keeps the ad's own title, company and apply link; the full breakdown we wrote (tasks, requirements, eligible countries) is on the <a class="inline-link" href="/jobs/${j.slug}/">Arabic page for this job</a>.</p>`}
     ${(j.responsibilitiesEn && j.responsibilitiesEn.length) ? `<h2>What you will do</h2><ul>${j.responsibilitiesEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${(j.requirementsEn && j.requirementsEn.length) ? `<h2>Requirements</h2><ul>${j.requirementsEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <h2>Experience</h2>
@@ -2263,6 +2284,17 @@ function sitemap() {
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.6'], ['/employers/', STATIC_UPDATED.employers, '0.5'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
+    /* English twin tree */
+    ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
+    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.7']),
+    ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
+    ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
+    ...open.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
+    ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
+    ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
+    ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
+    ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -2325,6 +2357,57 @@ if (AUDIT_ONLY) {
   process.exit(smOk && countOk ? 0 : 1);
 }
 
+function enCompaniesPage() {
+  const names = Object.keys(companies).sort((a, b) => a.localeCompare(b, 'en'));
+  const withJobs = names.filter((n) => open.some((j) => j.company === n));
+  return layout({
+    lang: 'en', alt: url('/companies/'),
+    title: `Companies hiring remotely | ${site.nameEn || site.name}`,
+    description: 'The companies with remote listings on MASAR, each linked to its open roles and its own careers page.',
+    canonical: url('/en/companies/'),
+    content: `
+${breadcrumbs([['/en/', 'Home'], [null, 'Companies']])}
+<div class="wrap">
+  <div class="page-head"><h1>Companies hiring remotely</h1><p>${names.length} companies, ${withJobs.length} of them with open roles right now. Every listing links to the employer's own application page.</p></div>
+  <div class="section"><div class="company-grid">${names.map((n) => {
+    const count = open.filter((j) => j.company === n).length;
+    const url2 = (companies[n] || {}).url;
+    return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count} open ${count === 1 ? 'job' : 'jobs'}</span><p>${url2 ? `<a class="inline-link" href="${esc(url2)}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
+  }).join('\n')}</div></div>
+</div>`,
+  });
+}
+
+function enFaqPage() {
+  const qa = [
+    ['How do you check that a job is real?', 'Every listing is written from the employer\'s own careers page or a recognised applicant tracking system, never copied from an aggregator. We open the application link and confirm the ad is still shown, and each job page states the date we last reviewed the content and the date we last checked the link as two separate dates.'],
+    ['How often are listings checked?', 'Application links are checked automatically every six hours, and a link that returns not-found closes the listing. Content review is manual and dated on every page; we re-review when the ad changes or when someone reports an error.'],
+    ['Does it cost anything to apply?', 'No. Browsing and applying are free, and there is no account. We send you to the employer\'s own application page.'],
+    ['Why do some jobs have no salary?', 'Because many ads do not state one. We publish a salary only when the ad states it, and say "salary not stated" otherwise. We never estimate a number.'],
+    ['What does "Anywhere in the world" mean?', 'It means the ad itself says it accepts applicants from any country. Those jobs are counted on every country page, which is why country totals add up to more than the number of open jobs.'],
+    ['Can I apply from Egypt to a job listed for Saudi Arabia?', 'Read the eligibility line on the job page. Ads that name a country may require residency or a work permit there, and may still accept applicants from abroad. We quote what the ad says; the employer decides.'],
+    ['What happens when a job closes?', 'We remove the page from the site and its old URL redirects permanently to the open jobs list, so a stale link never shows an ad as available.'],
+    ['How do I report a broken or suspicious listing?', 'Use the report link on the job page, or email us. Include the job page or the original ad link and what is wrong: dead link, closed ad, a fee request, or wrong information.'],
+    ['What does "Needs re-check" mean?', 'The last link check could not confirm the ad is still open (the site blocked the check or did not respond). The listing is neither closed nor confirmed, so we mark it and remove it from the structured data rather than claiming it is open.'],
+    ['Do you keep my CV?', 'No. There are no accounts and no CV uploads, and we do not forward applications. Any email you send is kept only to answer it, and you can ask us to delete it.'],
+  ];
+  return layout({
+    lang: 'en', alt: url('/faq/'),
+    title: `Frequently asked questions | ${site.nameEn || site.name}`,
+    description: 'How we verify remote job listings, how often links are checked, why some ads show no salary, and what happens when a job closes.',
+    canonical: url('/en/faq/'),
+    content: `
+${breadcrumbs([['/en/', 'Home'], [null, 'FAQ']])}
+<div class="wrap">
+  <div class="page-head"><h1>Frequently asked questions</h1><p>Direct answers about how the listings are checked, what we do not guarantee, and how to report a problem.</p></div>
+  <div class="section doc">${qa.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}
+  <p class="muted-note"><a class="inline-link" href="/en/contact/">Contact us</a> · <a class="inline-link" href="/en/trust/">How we verify jobs</a></p></div>
+</div>`,
+    jsonLd: [{ '@context':'https://schema.org', '@type':'FAQPage', inLanguage:'en', mainEntity: qa.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) },
+      breadcrumbLd([['/en/', 'Home'], ['/en/faq/', 'FAQ']])],
+  });
+}
+
 /* ---------------- build ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -2335,6 +2418,24 @@ const write = (rel, html) => {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html);
 };
+
+/* ---- English tree: one twin per Arabic page, same paths under /en/ ---- */
+write('en/index.html', enHomePage());
+write('en/jobs/index.html', enJobsIndexPage());
+for (const j of open) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
+write('en/categories/index.html', enCategoriesPage());
+for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
+write('en/countries/index.html', enCountriesPage());
+for (const c of countries.filter((x) => x.built)) write(`en/countries/${c.slug}/index.html`, enCountryPage(c));
+for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
+write('en/guides/index.html', enGuidesIndex());
+for (const g of guides) if (en.guides[g.slug]) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
+write('en/companies/index.html', enCompaniesPage());
+write('en/faq/index.html', enFaqPage());
+for (const slug of ['about', 'contact', 'privacy', 'terms']) if (en.pages[slug]) write(`en/${slug}/index.html`, enDocPage(slug));
+if (en.pages.editorial) write('en/editorial-policy/index.html', enDocPage('editorial'));
+if (en.pages.trust) write('en/how-we-verify/index.html', enDocPage('trust'));
+if (en.pages.employers) write('en/employers/index.html', enDocPage('employers'));
 
 write('index.html', homePage());
 write('jobs/index.html', jobsIndexPage());
@@ -2433,12 +2534,6 @@ const closedJobPaths = allJobs.filter((j) => j.status === 'closed')
 fs.writeFileSync(path.join(OUT, '_redirects'), [
   ...enRedirects.map(([from, to]) => `${from} ${to} 301`),
   ...closedJobPaths,
-  '/en/jobs/* /jobs/ 301',
-  '/en/categories/* /categories/ 301',
-  '/en/countries/* /countries/ 301',
-  '/en/guides/* /guides/ 301',
-  '/en/levels/* /jobs/ 301',
-  '/en/* / 301',
   `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301`,
 ].join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
@@ -2468,7 +2563,9 @@ for (const f of fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) 
    CSS and no JavaScript would see. */
 const AR_FORBIDDEN = ['Digital marketing','No experience','Posted yesterday','Posted today','open jobs','Last updated','Checked ','Read more','Apply now','Company site','All jobs at this company'];
 const arabicLeaks = [];
-for (const f of fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) => x.endsWith('.html'))) {
+/* Scoped to the Arabic tree: the English pages are supposed to be English. */
+const AR_PAGES = fs.readdirSync(OUT, { recursive: true }).map(String).filter((x) => x.endsWith('.html') && !x.startsWith('en/'));
+for (const f of AR_PAGES) {
   const html = fs.readFileSync(path.join(OUT, f), 'utf8');
   if (/class="en-only"/.test(html)) arabicLeaks.push(`${f}: an en-only element is back in the markup`);
   if (f.startsWith('jobs/') && /en-only/.test(html)) arabicLeaks.push(`${f}: a job page carries an en-only element`);
@@ -2489,7 +2586,7 @@ if (arabicLeaks.length) {
   for (const b of arabicLeaks.slice(0, 20)) console.error('    - ' + b);
   process.exit(1);
 }
-console.log(`✓ Arabic text audit: ${AR_FORBIDDEN.length} English interface strings absent from all ${fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length} pages, no en-only elements`);
+console.log(`✓ Arabic text audit: ${AR_FORBIDDEN.length} English interface strings absent from all ${AR_PAGES.length} Arabic pages, no en-only elements`);
 const i18nUnused = Object.keys(I18N.ar).filter((k) => !i18nUsed.has(k));
 const longTitles = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).filter((rel) => { const m = fs.readFileSync(path.join(OUT, rel), 'utf8').match(/<title>(.*?)<\/title>/s); return m && m[1].length > 60; });
 console.log(`✓ page titles: ${longTitles.length ? longTitles.length + ' still over 60 characters - ' + longTitles.join(', ') : 'all within 60 characters'}`);
