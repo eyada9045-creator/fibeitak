@@ -10,7 +10,7 @@
       "h2": "تلات أنواع من المواقع، وكل نوع بيشتغل بطريقة مختلفة",
       "paragraphs": [
         "الإعلانات اللي بتشوفها على أي موقع وظائف بتتقسم لتلات أنواع: أنظمة توظيف (ATS) بتستخدمها الشركات عشان تستقبل الطلبات، مواقع تجميع بتلم الإعلانات من كل حتة، وصفحات التوظيف على مواقع الشركات نفسها.",
-        "عندنا على مَسار الـ117 وظيفة المفتوحة موزعة كده: 49 إعلان على Greenhouse، و30 على Ashby، و18 على Lever، و7 على Workable، و4 على Rippling، و9 على صفحات شركات مباشرة. الرقم ده مش إحصائية للعرض، هو نفسه اللي بيحدد إنت هتضغط على إيه لما تقرأ إعلان.",
+        "{{platforms}}",
         "الفرق العملي: نظام التوظيف بيوريك الإعلان الأصلي بحالته الحقيقية، وموقع التجميع بيوريك نسخة ممكن تكون قديمة بأسبوع أو شهر. والتاني هو اللي بيضيّع وقتك."
       ],
       "list": [
@@ -66,14 +66,41 @@
     }
   ],
   "links": [
-    { "href": "/jobs/", "label": "كل الوظائف المفتوحة على مَسار (117)" },
-    { "href": "/guides/spot-fake-remote-jobs/", "label": "إزاي تتحقق من إعلان الوظيفة قبل التقديم" },
-    { "href": "/guides/remote-cv-guide/", "label": "سيرة ذاتية للعمل عن بعد" },
-    { "href": "/guides/linkedin-profile-remote-guide/", "label": "تجهيز حساب LinkedIn للعمل عن بعد" },
-    { "href": "/guides/remote-programming-jobs-guide/", "label": "وظائف البرمجة عن بعد: الطرق والشروط" },
-    { "href": "/jobs/canonical-golang-engineer/", "label": "مهندس Go في Canonical على Greenhouse" },
-    { "href": "/jobs/supabase-software-engineer-auth/", "label": "مهندس برمجيات في Supabase على Ashby" },
-    { "href": "/jobs/soum-recruiter/", "label": "مسؤول توظيف في Soum على Lever" }
+    {
+      "href": "/jobs/",
+      "label": "كل الوظائف المفتوحة على مَسار ({{count:jobs}})"
+    },
+    {
+      "href": "/guides/spot-fake-remote-jobs/",
+      "label": "إزاي تتحقق من إعلان الوظيفة قبل التقديم"
+    },
+    {
+      "href": "/guides/remote-cv-guide/",
+      "label": "سيرة ذاتية للعمل عن بعد"
+    },
+    {
+      "href": "/guides/linkedin-profile-remote-guide/",
+      "label": "تجهيز حساب LinkedIn للعمل عن بعد"
+    },
+    {
+      "href": "/guides/remote-programming-jobs-guide/",
+      "label": "وظائف البرمجة عن بعد: الطرق والشروط"
+    },
+    {
+      "href": "/jobs/canonical-golang-engineer/",
+      "label": "مهندس Go في Canonical على Greenhouse"
+    },
+    {
+      "href": "/jobs/supabase-software-engineer-auth/",
+      "label": "مهندس برمجيات في Supabase على Ashby"
+    },
+    {
+      "href": "/jobs/soum-recruiter/",
+      "label": "مسؤول توظيف في Soum على Lever"
+    }
   ],
-  "relatedCategories": ["development", "ai-training"]
+  "relatedCategories": [
+    "development",
+    "ai-training"
+  ]
 }

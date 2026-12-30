@@ -19,8 +19,8 @@
       {
         "h2": "Route one: employers that hire on open-source contribution",
         "paragraphs": [
-          "Canonical has eight jobs in the section, from graduate software engineer to a Go engineer on the dqlite project to a cloud engineering manager. Every ad is written \"Home based - Worldwide\", and the company says it has 1,200+ colleagues in more than 75 countries with very few office-based roles.",
-          "These roles ask for Linux and Go or a similar systems language, and for fluent written English. The last part is not a detail: in a company spread over 75 countries, clear writing is the working method, and one interview will not show them what they need.",
+          "Canonical has eight jobs in the section, from graduate software engineer to a Go engineer on the dqlite project to a cloud engineering manager. Every ad is written \"Home based - Worldwide\", and the company says its team is spread across many countries with very few office-based roles.",
+          "These roles ask for Linux and Go or a similar systems language, and for fluent written English. The last part is not a detail: in a company spread across many countries, clear writing is the working method, and one interview will not show them what they need.",
           "The practical way in: pick an open-source project the company genuinely needs (for Canonical: Linux, containers, Go, dqlite), and start with small accepted contributions, not a fork of your own project. An accepted contribution to a company's project counts as evidence of work, and it turns into an interview question: why did you make that change?"
         ],
         "list": [
@@ -95,6 +95,7 @@
       {
         "h2": "Three kinds of site, three different behaviours",
         "paragraphs": [
+          "{{platforms}}",
           "Every job you see on any board belongs to one of three kinds: applicant tracking systems (ATS) that employers use to receive applications, aggregators that collect listings from everywhere, and the careers pages on company sites.",
           "On MASAR the 163 open jobs split like this: 49 on Greenhouse, 30 on Ashby, 18 on Lever, 7 on Workable, 4 on Rippling, and 9 on company pages. That number is not decoration; it tells you what you are clicking when you open a listing.",
           "The practical difference: an ATS shows the original ad in its real state, while an aggregator shows a copy that may be a week or a month old. The copy is what wastes your time."
