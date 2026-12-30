@@ -1,0 +1,116 @@
+[
+ {
+  "slug": "legal",
+  "name": "قانون وامتثال",
+  "nameEn": "Legal & compliance",
+  "icon": "shield",
+  "intro": "Remote legal work: contract and policy review, regulatory accuracy, and legal content evaluation.",
+  "body": [
+   {
+    "h2": "Legal work here is review and evaluation, not litigation",
+    "paragraphs": [
+     "The three listings in this field look alike: a legal expert evaluating legal content inside an AI project (Volga Partners), a government-sector expert on the same kind of work (LILT), and a patent linguist working from English into Arabic (Welocalize). There is no courtroom or client-advice role here.",
+     "What the work asks for is not memorised statute but precise judgement: read a text or an answer, decide whether a legal term or claim is wrong, and write the reason in two lines. Speed matters, accuracy matters more."
+    ],
+    "list": [
+     "A law degree or real experience drafting contracts and regulations.",
+     "Precision with terms: the difference between compensation and a penalty is not a detail.",
+     "Legal English for patent or translation work.",
+     "The ability to explain a rejection in writing, because evaluations are recorded."
+    ]
+   },
+   {
+    "h2": "What is actually measured",
+    "paragraphs": [
+     "These employers measure your agreement with a second reviewer, not how many words you wrote. Rejecting a correct answer counts against you exactly like accepting a wrong one.",
+     "Without evaluation experience, the closest entry point is patent translation or contract review, then applying to evaluation work on the strength of that drafting experience."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "finance",
+  "name": "محاسبة ومالية",
+  "nameEn": "Accounting & finance",
+  "icon": "data",
+  "intro": "Remote finance work: bookkeeping, month-end close, analysis, tax, and financial content evaluation.",
+  "body": [
+   {
+    "h2": "Two different jobs under one name",
+    "paragraphs": [
+     "The finance listings split in two. The first is real accounting: an accountant and an accounts-receivable clerk at Canonical, a senior accountant for EMEA at Oyster, and a commercial analyst for pricing and inventory at Soum. The second is financial content evaluation: a Gulf Arabic finance expert at LILT and a tax and audit expert at Volga Partners.",
+     "The difference is the working day. An accountant closes a month, reviews entries and works inside an accounting system; an expert reads, judges and writes a verdict. Both are measured on the same thing: whether the number and the term are right."
+    ],
+    "list": [
+     "Accounting: ledgers, close, Excel and systems, plus local or international standards.",
+     "Commercial analysis: pricing, inventory and sales numbers, with strong Excel.",
+     "Content evaluation: tax and standards knowledge, and precision in the written verdict."
+    ]
+   },
+   {
+    "h2": "What separates applications",
+    "paragraphs": [
+     "For accounting roles, what separates you is being able to describe closing a month end to end, from trial balance to statements. For evaluation roles, it is showing you can tell a real accounting error from a wording error.",
+     "If you are considering Gulf-based roles, check the residency line in the ad, and note that working hours may follow Saudi time."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hr",
+  "name": "موارد بشرية وتوظيف",
+  "nameEn": "HR & recruiting",
+  "icon": "hr",
+  "intro": "Remote HR work: recruiting, talent operations, and HR policy evaluation.",
+  "body": [
+   {
+    "h2": "Recruiting dominates this field",
+    "paragraphs": [
+     "Six of the seven listings are recruiting: a graduate recruiting analyst at Canonical, recruiters at Soum and Mindy Support, an Arabic-speaking recruiter at JustMarkets, a senior recruiting manager for the Middle East, Europe and Africa at OKX, and a recruiting operations coordinator at Supabase. The seventh is an HR, labour-law and payroll expert on an evaluation project at Volga.",
+     "These roles ask for something a certificate cannot show: hiring quickly without a bad hire. That is why the ads ask about applicant tracking systems and about numbers: hires per month, and days from first contact to offer."
+    ],
+    "list": [
+     "Real sourcing experience, not a course.",
+     "Working knowledge of an ATS and its reporting.",
+     "English for distributed teams.",
+     "For some roles, Saudi working hours or coverage across time zones."
+    ]
+   },
+   {
+    "h2": "The expert role is different",
+    "paragraphs": [
+     "The Volga role is not recruiting: it is an expert reviewing HR, labour-law and payroll content. It needs employment-law and payroll knowledge, not sourcing experience, so do not assume a similar title means the same job."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "education",
+  "name": "تعليم وتدريس",
+  "nameEn": "Teaching & education",
+  "icon": "education",
+  "intro": "Remote teaching work: online tutoring, language teaching, and subject instruction.",
+  "body": [
+   {
+    "h2": "All of it is online teaching; the contract type is what differs",
+    "paragraphs": [
+     "The five listings are all teaching: Modern Standard Arabic at Berlitz (freelance), Arabic at LanguageBird, secondary physics at Nagwa, English for Gulf students at Yalla English, and private tutoring across subjects at Eduremo (part-time).",
+     "What separates them is not the subject but the contract and the pay: some pay hourly, some per session, and some deduct a platform share before paying you. Read the pay line in each ad before you calculate a monthly income, because the number in the ad is not always what reaches you."
+    ],
+    "list": [
+     "Command of the subject, ideally with teaching experience or a teaching qualification.",
+     "Camera, microphone and stable internet, because sessions are recorded and reviewed.",
+     "Availability after school hours, when most Gulf students study.",
+     "Knowledge of the going hourly rate before you negotiate."
+    ]
+   },
+   {
+    "h2": "What teachers are measured on",
+    "paragraphs": [
+     "Platforms track clear things: punctuality, whether the student returns for the next session, and the student or parent rating. A session cancelled without notice hurts your account more than your explanation does.",
+     "If you are starting out, part-time and freelance listings are an easier entry than roles asking for years of classroom experience."
+    ]
+   }
+  ]
+ }
+]

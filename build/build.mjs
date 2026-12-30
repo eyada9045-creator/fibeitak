@@ -31,6 +31,7 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
    English is swapped in client-side by the header toggle. The build audits that every
    data-i18n key used in the output exists in both languages. */
 const I18N = readJSON(path.join(ROOT, 'data/i18n/ui.json'));
+const LOC_EN = readJSON(path.join(ROOT, 'data/i18n/locations-en.json'));
 const tr = (k) => I18N.ar[k] || k;
 /* a data label (category, level, contract type) rendered in both languages */
 /* Every English value on a page is collected here and written once into a
@@ -71,6 +72,11 @@ const en = readJSON(path.join(ROOT, 'data/i18n/en.json'));
    swapped by the header toggle, so there is one URL per page and no /en/ tree. */
 const PAGES_EN = readJSON(path.join(ROOT, 'data/i18n/pages-en.json'));
 en.pages = Object.assign({}, en.pages, PAGES_EN);
+/* English guide texts written against the current Arabic guides, overriding the older drafts. */
+const GUIDES_EN = readJSON(path.join(ROOT, 'data/i18n/guides-en.json'));
+en.guides = Object.assign({}, en.guides, GUIDES_EN);
+const GUIDES_EN_2 = readJSON(path.join(ROOT, 'data/i18n/guides-en-2.json'));
+en.guides = Object.assign({}, en.guides, GUIDES_EN_2);
 const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
@@ -324,7 +330,7 @@ const jobsForCountry = (slug) => slug === 'worldwide'
   : open.filter((j) => j.scope === 'worldwide' || countrySlugsOf(j).includes(slug));
 const jobsForLevel = (key) => open.filter((j) => j.level === key);
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
-const scopeLabelEn = (j) => j.scope === 'worldwide' ? 'Anywhere in the world' : (j.locationEn || j.locationAr);
+const scopeLabelEn = (j) => j.locationEn || LOC_EN[j.locationAr] || (j.scope === 'worldwide' ? 'Anywhere in the world' : j.locationAr);
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
 const salaryLine = (j) => j.salary && j.salary.text ? toLatin(j.salary.text) : null;
 
@@ -444,10 +450,29 @@ const CHROME = {
 const NAV = [['/jobs/', 'navJobs', 'jobs'], ['/categories/', 'navCategories', 'categories'], ['/guides/', 'navGuides', 'guides']];
 const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/faq/', 'navFaq'], ['/employers/', 'navEmployers'], ['/about/', 'navAbout'], ['/contact/', 'navContact']];
 
+/* Every English path this build writes, so an Arabic page can point at its twin without each
+   builder remembering to pass one. */
+const EN_PATHS = new Set([
+  '/en/', '/en/jobs/', '/en/categories/', '/en/countries/', '/en/companies/', '/en/guides/', '/en/faq/', '/en/domains/', '/en/404/',
+  '/en/about/', '/en/contact/', '/en/privacy/', '/en/terms/', '/en/editorial-policy/', '/en/how-we-verify/', '/en/employers/',
+  ...open.map((j) => `/en/jobs/${j.slug}/`),
+  ...categories.filter((c) => countIn(c.slug) > 0).map((c) => `/en/categories/${c.slug}/`),
+  ...countries.filter((c) => c.built).map((c) => `/en/countries/${c.slug}/`),
+  ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `/en/levels/${l.slug}/`),
+  ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => `/en/domains/${d.slug}/`),
+]);
+
 function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null }) {
+  if (lang === 'ar' && !alt) {
+    const selfPath = canonical.replace(site.baseUrl, '');
+    const RENAMED = { '/editorial/': '/en/editorial-policy/', '/trust/': '/en/how-we-verify/' };
+    if (RENAMED[selfPath]) alt = url(RENAMED[selfPath]);
+    else if (EN_PATHS.has('/en' + selfPath)) alt = url('/en' + selfPath);
+  }
   const t = CHROME[lang];
   /* English titles run longer than the Arabic ones; keep them inside the same 60 characters
      by dropping the brand suffix first and only then shortening the title itself. */
+  if (lang === 'en') title = title.replace(/Remotik/g, site.nameEn || 'MASAR');
   if (lang === 'en' && title.length > 60) {
     const brand = ` | ${site.nameEn || site.name}`;
     title = title.endsWith(brand) ? title.slice(0, -brand.length) : title;
@@ -458,7 +483,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   /* With a real English tree the switch is a link to the twin page; the label toggle stays
      only for a page that has no twin. */
   const enSlot = alt
-    ? `<a class="lang-toggle" href="${esc(alt)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" aria-label="${lang === 'ar' ? 'English version' : 'النسخة العربية'}">${lang === 'ar' ? 'EN' : 'AR'}</a>`
+    ? `<a class="lang-toggle" href="${esc(alt)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" aria-label="${lang === 'ar' ? 'English version' : 'Switch to Arabic'}">${lang === 'ar' ? 'EN' : 'AR'}</a>`
     : (site.enNavHref
       ? `<a class="lang-toggle" href="${esc(site.enNavHref)}" hreflang="en">EN</a>`
       : `<button class="lang-toggle" type="button" id="langToggle" aria-pressed="false" aria-label="${esc(I18N.ar.langToEn)}" data-i18n-aria="langToEn"><span id="langToggleLabel">EN</span></button>`);
@@ -486,7 +511,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsense.publisherId)}" crossorigin="anonymous"></script>`
     : '';
   const outHtml = `<!doctype html>
-<html lang="${t.lang}" dir="${t.dir}" data-lang="ar">
+<html lang="${t.lang}" dir="${t.dir}" data-lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -514,7 +539,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${url(site.ogImage || '/assets/og.png')}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${url('/feed.xml')}">
+<link rel="alternate" type="application/rss+xml" title="${esc(lang === 'en' ? (site.nameEn || 'MASAR') : site.name)}" href="${url('/feed.xml')}">
 <link rel="preload" href="/assets/fonts/plex-ar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -578,7 +603,7 @@ ${content}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${esc(site.name)} — <span data-i18n="footRights">${esc(I18N.ar.footRights)}</span></span>
+      <span>© ${new Date().getFullYear()} ${esc(lang === 'en' ? (site.nameEn || 'MASAR') : site.name)} — <span data-i18n="footRights">${esc(I18N.ar.footRights)}</span></span>
       <span><span data-i18n="footUpdatedLabel">${esc(I18N.ar.footUpdatedLabel)}</span>: ${swapCount(fmtDate(TODAY), enFmtDate(TODAY))} · ${swapCount(`${open.length} ${I18N.ar.footOpenJobs}`, `${open.length} ${I18N.en.footOpenJobs}`, `data-count="total" data-count-n="${open.length}"`)}${ga ? ` · <button type="button" class="link-btn" id="cookieSettings" data-i18n="footCookieSettings">${esc(I18N.ar.footCookieSettings)}</button>` : ''}</span>
     </div>
   </div>
@@ -1538,6 +1563,13 @@ const enCat = (slug) => (en.categories[slug] || { name: slug, desc: '' });
 const enLevel = (key) => (en.levels[key] || { name: key, desc: '' });
 const enCountry = (j) => (j.scope === 'worldwide' ? en.countries.worldwide : (en.countries[countrySlugsOf(j)[0]] || j.locationAr));
 const enTitle = (j) => j.titleEn || j.titleAr;
+/* A source name is often the Arabic title of the page the ad came from ("Yalla English — انضم كمعلم").
+   The English page shows the site part only, and falls back to the domain. */
+const enSourceName = (j) => {
+  const cut = String(j.sourceName || '').replace(/\s*[—–-]\s*[\u0600-\u06FF].*$/, '').trim();
+  if (cut && !/[\u0600-\u06FF]/.test(cut)) return cut;
+  try { return new URL(j.sourceUrl).hostname.replace(/^www\./, ''); } catch (e) { return j.company || ''; }
+};
 const enNote = 'Job details are in Arabic for now; the original ad is in the employer\'s language.';
 
 function enJobCard(j) {
@@ -1560,8 +1592,8 @@ function enJobCard(j) {
     <span class="chip">${esc(lv.name)}</span>
   </div>
   <div class="foot">
-    <span class="foot-loc">${icon('pin')} ${esc(enCountry(j))}</span>
-    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text" title="${esc(salaryLine(j) || '')}">${SAL_TEXT_LABEL_EN}</span>` : '')}
+    <span class="foot-loc">${icon('pin')} ${esc(scopeLabelEn(j))}</span>
+    ${sal ? `<span class="foot-salary">${esc(sal)}</span>` : (hasTextSalary(j) ? `<span class="foot-salary foot-salary-text">${SAL_TEXT_LABEL_EN}</span>` : '')}
     <span class="foot-date">${esc(enDateLabel(j.datePosted))}</span>
     <span class="foot-check" title="Last review of the ad">✓ checked ${enFmtDayMonth(j.lastReviewed)}</span>
   </div>
@@ -1711,7 +1743,7 @@ function enJobsIndexPage() {
   <p class="count-line" id="countLine" aria-live="polite">${open.length} jobs</p>
   <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden>Clear filters and show every job</button></p>
   <div class="job-grid" id="jobGrid">
-    ${open.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleAr, j.titleEn, j.company, j.locationAr, catOf(j.category).name, levelOf(j.level).name].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
+    ${open.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleEn || j.titleAr, j.company, scopeLabelEn(j), catOf(j.category).nameEn || '', levelOf(j.level).nameEn || ''].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
@@ -1963,7 +1995,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <span class="chip chip-accent">${esc(c.name)}</span>
     <span class="chip">${esc(enType(j))}</span>
     <span class="chip">${esc(lv.name)}</span>
-    <span class="chip">${esc(enCountry(j))}</span>
+    <span class="chip">${esc(scopeLabelEn(j))}</span>
     ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">Last reviewed ${enFmtDate(j.lastReviewed)}</span>`}
     ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
     ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
@@ -2001,13 +2033,13 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
         <div class="row"><dt>Company</dt><dd>${esc(j.company)}</dd></div>
         <div class="row"><dt>Contract type</dt><dd>${esc(enType(j))}</dd></div>
         <div class="row"><dt>Experience level</dt><dd>${esc(lv.name)}</dd></div>
-        <div class="row"><dt>Location</dt><dd>${esc(enCountry(j))}</dd></div>
+        <div class="row"><dt>Location</dt><dd>${esc(scopeLabelEn(j))}</dd></div>
         <div class="row"><dt>Eligible countries</dt><dd>${esc(countryTxt)}</dd></div>
         <div class="row"><dt>Posted</dt><dd>${enFmtDate(j.datePosted)}</dd></div>
         <div class="row"><dt>Added</dt><dd>${enFmtDate(j.addedOn)}</dd></div>
         <div class="row"><dt>Last reviewed</dt><dd>${enFmtDate(j.lastReviewed)}</dd></div>
         ${j.validThrough ? `<div class="row"><dt>Applications close</dt><dd>${enFmtDate(j.validThrough)}</dd></div>` : ''}
-        <div class="row"><dt>Source</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(j.sourceName)}</a></dd></div>
+        <div class="row"><dt>Source</dt><dd><a href="${esc(j.sourceUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">${esc(enSourceName(j))}</a></dd></div>
         <div class="row"><dt>Found a problem?</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('Job report: ' + enTitle(j))}&amp;body=${encodeURIComponent(`Job page: ${url(enUrl)}\nOriginal ad: ${j.applyUrl}\n\nProblem (dead link / closed ad / asks for money / wrong information): `)}">Report a dead link or wrong information</a></dd></div>
       </dl>
     </div>
@@ -2291,7 +2323,8 @@ function sitemap() {
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
-    ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
+    ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
+    ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
     ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
@@ -2408,15 +2441,140 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'FAQ']])}
   });
 }
 
+const DOMAINS_EN = readJSON(path.join(ROOT, 'data/i18n/domains-en.json'));
+const domainEn = (slug) => DOMAINS_EN.find((d) => d.slug === slug) || {};
+
+function enDomainsPage() {
+  const live = domains.filter((d) => open.some((j) => j.domain === d.slug));
+  return layout({
+    lang: 'en', alt: url('/domains/'),
+    title: `Fields of work | ${site.nameEn || site.name}`,
+    description: 'Remote jobs by field: legal and compliance, accounting and finance, HR and recruiting, teaching and education.',
+    canonical: url('/en/domains/'),
+    content: `
+${breadcrumbs([['/en/', 'Home'], [null, 'Fields']])}
+<div class="wrap">
+  <div class="page-head"><h1>Fields of work</h1><p>A field is the subject of the job: legal, finance, HR, education. A job keeps its work type (for example AI model training) and can also carry a field, so someone looking for legal work finds it without knowing the internal job title.</p></div>
+  <div class="section"><div class="cat-grid">${live.map((d) => {
+    const e = domainEn(d.slug); const n = open.filter((j) => j.domain === d.slug).length;
+    return `<a class="cat-card" href="/en/domains/${d.slug}/"><span class="cat-icon">${icon(d.icon)}</span><b>${esc(e.nameEn || d.nameEn)}</b><span>${enJobsCount(n)}</span></a>`;
+  }).join('\n')}</div></div>
+  <div class="section doc"><h2>Why not every job has a field</h2><p>${open.filter((j) => j.domain).length} of ${open.length} open jobs carry a field today. The rest either do not state one clearly in the ad, or the field does not yet have enough real listings to deserve a page. A field is added when several genuine jobs belong to it, not to complete a list.</p></div>
+</div>`,
+    jsonLd: [breadcrumbLd([['/en/', 'Home'], ['/en/domains/', 'Fields']])],
+  });
+}
+
+function enDomainPage(d) {
+  const e = domainEn(d.slug);
+  const list = open.filter((j) => j.domain === d.slug);
+  const others = domains.filter((x) => x.slug !== d.slug && open.some((j) => j.domain === x.slug));
+  return layout({
+    lang: 'en', alt: url(`/domains/${d.slug}/`),
+    title: `${e.nameEn || d.nameEn} jobs, remote | ${site.nameEn || site.name}`,
+    description: (e.intro || '').slice(0, 158),
+    canonical: url(`/en/domains/${d.slug}/`),
+    content: `
+${breadcrumbs([['/en/', 'Home'], ['/en/domains/', 'Fields'], [null, e.nameEn || d.nameEn]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>${esc(e.nameEn || d.nameEn)} jobs, remote</h1>
+    <p>${esc(e.intro || '')}</p>
+    <div class="filters"><a class="filter" href="/en/jobs/">All jobs</a>${others.map((x) => `<a class="filter" href="/en/domains/${x.slug}/">${esc((domainEn(x.slug).nameEn) || x.nameEn)}</a>`).join('')}</div>
+  </div>
+  <p class="count-line">${enJobsCount(list.length)} · last updated ${enFmtDate(TODAY)}</p>
+  ${list.length ? `<div class="job-grid">${list.map(enJobCard).join('\n')}</div>` : ''}
+  ${(e.body || []).map((sec) => `<section class="doc" style="margin-top:26px"><h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((t) => `<p>${rich(t)}</p>`).join('')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+</div>`,
+  });
+}
+
+function en404() {
+  return layout({
+    lang: 'en', noindex: true,
+    title: `Page not found | ${site.nameEn || site.name}`,
+    description: 'This page does not exist. Browse the open remote jobs instead.',
+    canonical: url('/en/404/'),
+    content: `
+<section class="nf"><div class="wrap nf-inner">
+  <div class="nf-code" aria-hidden="true">404</div>
+  <h1>Page not found</h1>
+  <p>The page you asked for does not exist or has moved. The open jobs are all here:</p>
+  <div class="nf-links"><a class="btn btn-primary" href="/en/jobs/">Open remote jobs (${open.length})</a><a class="btn btn-ghost" href="/en/">Home</a></div>
+  <p class="muted-note">Looking for the Arabic site? <a class="inline-link" href="/">masar.us.ci</a></p>
+</div></section>`,
+  });
+}
+
 /* ---------------- build ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 
+/* English pages are rendered from the same layout, so the static text starts as Arabic and is
+   swapped in by script. A reader of the English source must see English only, so every English
+   page is localised at write time: interface keys, swapped labels and swapped HTML blocks are
+   replaced by their English value and the JSON blocks that held it are dropped. */
+function setAttr(attrs, name, val) {
+  const re = new RegExp('\\s' + name + '="[^"]*"');
+  return re.test(attrs) ? attrs.replace(re, ` ${name}="${esc(val)}"`) : attrs + ` ${name}="${esc(val)}"`;
+}
+function delAttr(attrs, name) {
+  return attrs.replace(new RegExp('\\s' + name + '="[^"]*"'), '');
+}
+function localizeEn(html) {
+  let out = html
+    /* interface keys: the element's own text becomes the English value */
+    .replace(/<([a-zA-Z][a-zA-Z0-9]*)([^>]*?)\sdata-i18n="([A-Za-z0-9_]+)"([^>]*)>([\s\S]*?)<\/\1>/g,
+      (m, tag, a1, key, a2, inner) => {
+        const v = I18N.en[key];
+        return v == null ? m : `<${tag}${a1} data-i18n="${key}"${a2}>${esc(v)}</${tag}>`;
+      })
+    /* interface text that lives in an attribute (aria-label, title, placeholder) */
+    .replace(/<([a-zA-Z][a-zA-Z0-9]*)([^<>]*)>/g, (m, tag, attrs) => {
+      if (!/data-i18n-(aria|title|placeholder)/.test(attrs)) return m;
+      let a = attrs;
+      for (const [kind, attr] of [['aria', 'aria-label'], ['title', 'title'], ['placeholder', 'placeholder']]) {
+        const re = new RegExp('\\sdata-i18n-' + kind + '="([A-Za-z0-9_]+)"');
+        const hit = a.match(re);
+        if (!hit) continue;
+        const key = hit[1] === 'langToEn' ? 'langToAr' : hit[1];
+        const v = I18N.en[key];
+        if (v != null) a = setAttr(a, attr, v);
+        a = delAttr(a, 'data-i18n-' + kind);
+      }
+      return `<${tag}${a}>`;
+    })
+    /* labels the build already knows in both languages (dual / swapCount) */
+    .replace(/<span([^>]*?)\sdata-swap="(e[0-9a-z]+)"([^>]*)>([\s\S]*?)<\/span>/g,
+      (m, a1, key, a2, inner) => {
+        const v = EN_STRINGS.get(key);
+        return v == null ? m : `<span${a1}${a2}>${esc(v)}</span>`;
+      })
+    /* markup blocks whose English twin sits in a JSON block */
+    .replace(/<span id="([A-Za-z0-9_-]+)" data-en-html="[^"]*">([\s\S]*?)<\/span><script type="application\/json" id="[A-Za-z0-9_-]+-en">([\s\S]*?)<\/script>/g,
+      (m, id, inner, json) => {
+        let v = inner;
+        try { v = JSON.parse(json); } catch (e) { /* keep what is there */ }
+        return `<span id="${id}">${v}</span>`;
+      })
+    /* the brand lockup is bilingual by design; the English page carries the English name once */
+    .replace(/<span class="brand-text"><b class="brand-ar">[^<]*<\/b><span class="brand-sep" aria-hidden="true"><\/span><small>[^<]*<\/small><\/span>/g,
+      '<span class="brand-text"><b class="brand-ar">MASAR</b></span>')
+    .replace(/<a class="brand" href="\/" aria-label="[^"]*">/g, '<a class="brand" href="/" aria-label="MASAR">')
+    /* client-side search text on the English tree must be English */
+    .replace(/(data-search=")([^"]*)(")/g, (m, a, v, b) => a + v.replace(/[\u0600-\u06FF\u0660-\u0669]+/g, ' ').replace(/\s+/g, ' ').trim() + b)
+    .replace(/<meta property="og:site_name" content="[^"]*">/, '<meta property="og:site_name" content="MASAR">')
+    .replace(/"name":"مَسار"/g, '"name":"MASAR"')
+    .replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="MASAR">')
+    .replace(/<script type="application\/json" id="i18nEn">[\s\S]*?<\/script>/, '');
+  return out;
+}
+
 const write = (rel, html) => {
   const p = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, html);
+  fs.writeFileSync(p, rel.startsWith('en/') ? localizeEn(html) : html);
 };
 
 /* ---- English tree: one twin per Arabic page, same paths under /en/ ---- */
@@ -2431,6 +2589,9 @@ for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`en/
 write('en/guides/index.html', enGuidesIndex());
 for (const g of guides) if (en.guides[g.slug]) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
 write('en/companies/index.html', enCompaniesPage());
+write('en/domains/index.html', enDomainsPage());
+for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`en/domains/${d.slug}/index.html`, enDomainPage(d));
+write('en/404/index.html', en404());
 write('en/faq/index.html', enFaqPage());
 for (const slug of ['about', 'contact', 'privacy', 'terms']) if (en.pages[slug]) write(`en/${slug}/index.html`, enDocPage(slug));
 if (en.pages.editorial) write('en/editorial-policy/index.html', enDocPage('editorial'));
@@ -2544,6 +2705,44 @@ if (site.adsense && site.adsense.publisherId) {
 }
 fs.writeFileSync(path.join(OUT, 'assets/i18n.js'), `window.MASAR_I18N=${JSON.stringify(I18N)};\n`);
 const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).length;
+
+/* ---------------- English text audit ----------------
+   The Arabic tree carries no English in its source; the English tree must carry no Arabic.
+   Two blocks may hold Arabic because they are the employer's own words, quoted on purpose:
+   the original ad title, and pay quoted verbatim from an Arabic-only ad. Anything else is a
+   leak and fails the build. */
+function enTextAudit() {
+  const files = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.html')) files.push(p);
+    }
+  };
+  const enDir = path.join(OUT, 'en');
+  if (!fs.existsSync(enDir)) return { pages: 0, leaks: [] };
+  walk(enDir);
+  const leaks = [];
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8')
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<p class="orig">[\s\S]*?<\/p>/g, '')
+      .replace(/<p class="salary-big" dir="auto">[\s\S]*?<\/p>/g, '');
+    const hits = html.match(/[\u0600-\u06FF][\u0600-\u06FF\s،.:!?0-9%()\-–]*/g);
+    if (hits) leaks.push(`${path.relative(OUT, f)}: ${hits.slice(0, 3).map((x) => x.trim()).join(' / ')}`);
+  }
+  return { pages: files.length, leaks };
+}
+const enAudit = enTextAudit();
+if (enAudit.leaks.length) {
+  console.error(`✗ ENGLISH TEXT AUDIT FAILED: ${enAudit.leaks.length} of ${enAudit.pages} pages carry Arabic`);
+  for (const l of enAudit.leaks.slice(0, 12)) console.error('   ' + l);
+  process.exitCode = 1;
+} else {
+  console.log(`✓ English text audit: ${enAudit.pages} English pages carry no Arabic outside the employer's own quoted title or pay`);
+}
+
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
 const sitemapOk = reportSitemapAudit(sitemapAudit);
 const countsOk = auditCounts();
@@ -2589,7 +2788,38 @@ if (arabicLeaks.length) {
 }
 console.log(`✓ Arabic text audit: ${AR_FORBIDDEN.length} English interface strings absent from all ${AR_PAGES.length} Arabic pages, no en-only elements`);
 const i18nUnused = Object.keys(I18N.ar).filter((k) => !i18nUsed.has(k));
-const longTitles = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).filter((rel) => { const m = fs.readFileSync(path.join(OUT, rel), 'utf8').match(/<title>(.*?)<\/title>/s); return m && m[1].length > 60; });
+const decodeEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const longTitles = fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).filter((rel) => { const m = fs.readFileSync(path.join(OUT, rel), 'utf8').match(/<title>(.*?)<\/title>/s); return m && decodeEnt(m[1]).length > 60; });
+/* hreflang must be a pair: a page that points at a twin must have a twin that points back,
+   and both files must exist. This walks the built tree and fails on a one-way link. */
+const hrefAlt = (html, code) => {
+  const m = html.match(new RegExp(`<link rel="alternate" hreflang="${code}" href="([^"]+)"`));
+  return m ? m[1].replace(site.baseUrl, '') : null;
+};
+const fileFor = (pathname) => path.join(OUT, pathname.replace(/^\//, ''), pathname.endsWith('/') ? 'index.html' : '');
+const hrefProblems = [];
+let hrefPairs = 0;
+for (const rel of fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html'))) {
+  if (rel === '404.html' || rel === 'en/404/index.html') continue;
+  const html = fs.readFileSync(path.join(OUT, rel), 'utf8');
+  const self = '/' + rel.replace(/index\.html$/, '');
+  const en = hrefAlt(html, 'en');
+  const ar = hrefAlt(html, 'ar');
+  const twinPath = rel.startsWith('en/') ? ar : en;
+  if (!twinPath) { hrefProblems.push(`${rel}: no ${rel.startsWith('en/') ? 'ar' : 'en'} alternate`); continue; }
+  const twinFile = fileFor(twinPath);
+  if (!fs.existsSync(twinFile)) { hrefProblems.push(`${rel}: alternate ${twinPath} has no file`); continue; }
+  const twinHtml = fs.readFileSync(twinFile, 'utf8');
+  const back = hrefAlt(twinHtml, rel.startsWith('en/') ? 'en' : 'ar');
+  if (!back || back.replace(/\/$/, '/') !== self.replace(/\/$/, '/')) hrefProblems.push(`${rel}: alternate ${twinPath} points back to ${back || 'nothing'}`);
+  else hrefPairs += 1;
+}
+if (hrefProblems.length) {
+  console.error(`\n✗ HREFLANG AUDIT FAILED (${hrefProblems.length}):`);
+  for (const h of hrefProblems.slice(0, 15)) console.error('    - ' + h);
+  process.exit(1);
+}
+console.log(`✓ hreflang: ${hrefPairs} page pairs point both ways, every target exists`);
 console.log(`✓ page titles: ${longTitles.length ? longTitles.length + ' still over 60 characters - ' + longTitles.join(', ') : 'all within 60 characters'}`);
 console.log(`✓ i18n: ${i18nUsed.size} keys on the page, ${Object.keys(I18N.ar).length} in the dictionary, ${i18nMissing.size} missing`);
 if (i18nMissing.size) console.log(`  MISSING: ${[...i18nMissing].join(', ')}`);
