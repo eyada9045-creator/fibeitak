@@ -1,0 +1,21 @@
+{
+  "slug": "tsmg-ai-tester-arabic-cairo",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/656b4af1-e142-4eb1-98fd-da5e1bff0459",
+      "method": "http",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/656b4af1-e142-4eb1-98fd-da5e1bff0459",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

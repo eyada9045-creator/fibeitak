@@ -1,0 +1,21 @@
+{
+  "slug": "meridial-arabic-language-specialist",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/agency/jobs/4603921101",
+      "method": "http",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/agency/jobs/4603921101",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "berlitz-remote-arabic-msa-instructor",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://berlitz.bamboohr.com/careers/122",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

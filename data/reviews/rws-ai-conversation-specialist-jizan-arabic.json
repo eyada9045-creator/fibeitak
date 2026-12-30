@@ -1,0 +1,21 @@
+{
+  "slug": "rws-ai-conversation-specialist-jizan-arabic",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/rws/7b86e1c2-9e7e-49a1-9ad3-c0e9905dfb74",
+      "method": "http",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/rws/7b86e1c2-9e7e-49a1-9ad3-c0e9905dfb74",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

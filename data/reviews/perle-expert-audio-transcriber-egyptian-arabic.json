@@ -1,0 +1,37 @@
+{
+  "slug": "perle-expert-audio-transcriber-egyptian-arabic",
+  "entries": [
+    {
+      "ts": "2026-12-30T06:00:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://ats.rippling.com/perle/jobs/4bf236d6-9b41-495d-b0ed-708f54e7522b",
+      "method": "http",
+      "note": "host refused the automated request"
+    },
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://ats.rippling.com/perle/jobs/4bf236d6-9b41-495d-b0ed-708f54e7522b",
+      "method": "reader",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://ats.rippling.com/perle/jobs/4bf236d6-9b41-495d-b0ed-708f54e7522b",
+      "method": "http",
+      "note": "HTTP 403"
+    },
+    {
+      "ts": "2026-12-30T09:36:30+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://ats.rippling.com/perle/jobs/4bf236d6-9b41-495d-b0ed-708f54e7522b",
+      "method": "reader",
+      "note": "page opened in a browser session, ad present"
+    }
+  ]
+}

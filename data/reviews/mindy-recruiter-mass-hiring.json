@@ -1,0 +1,13 @@
+{
+  "slug": "mindy-recruiter-mass-hiring",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/mindy/dd6e57c4-5cf8-4330-9ebb-823b57cef4cd",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

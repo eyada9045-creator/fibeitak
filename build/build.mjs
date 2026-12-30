@@ -229,6 +229,35 @@ const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
 /* Jobs whose ad the employer published in Arabic only. Checked by opening each ad: 162 of the
    163 open ads are in English, and this one is Arabic. The English page says so above the summary. */
 const ARABIC_ADS = new Set(readJSON(path.join(ROOT, 'data/i18n/ads-arabic.json')).arabicAds || []);
+/* One review log per job: every entry is a check that actually ran against the employer's own
+   page, with the timestamp, what was checked, the outcome and the URL that was checked. The
+   nightly passes append to these files; nothing here is derived or guessed. */
+const REVIEWS = {};
+for (const f of fs.readdirSync(path.join(ROOT, 'data/reviews'))) {
+  if (!f.endsWith('.json')) continue;
+  const rec = readJSON(path.join(ROOT, 'data/reviews', f));
+  if (rec && rec.slug) REVIEWS[rec.slug] = rec.entries || [];
+}
+const REVIEW_CHECKS = { apply_link: { ar: 'رابط التقديم', en: 'Apply link' }, ad_open: { ar: 'الإعلان ما زال مفتوحاً', en: 'Ad still open' } };
+const REVIEW_OUTCOMES = { ok: { ar: 'تم', en: 'OK' }, blocked: { ar: 'محجوب', en: 'Blocked' }, dead: { ar: 'لا يعمل', en: 'Dead' }, changed: { ar: 'تغيّر', en: 'Changed' } };
+function reviewLogHtml(j, lang) {
+  const entries = (REVIEWS[j.slug] || []).slice().sort((a, b) => b.ts.localeCompare(a.ts));
+  if (!entries.length) return '';
+  const fmt = (ts) => {
+    const d = ts.slice(0, 10), t = ts.slice(11, 16);
+    return lang === 'ar' ? `${fmtDate(d)}، ${t}` : `${enFmtDate(d)}, ${t}`;
+  };
+  const rows = entries.slice(0, 6).map((e) => {
+    const check = (REVIEW_CHECKS[e.check] || { ar: e.check, en: e.check })[lang];
+    const out = (REVIEW_OUTCOMES[e.outcome] || { ar: e.outcome, en: e.outcome })[lang];
+    const host = (() => { try { return new URL(e.url).hostname.replace(/^www\./, ''); } catch (err) { return e.url; } })();
+    return `<li><span class="rl-date">${esc(fmt(e.ts))}</span> <span class="rl-check">${esc(check)}</span> <span class="rl-out rl-${esc(e.outcome)}">${esc(out)}</span> <a class="rl-link" href="${esc(e.url)}" target="_blank" rel="nofollow noopener">${esc(host)}</a></li>`;
+  }).join('');
+  const more = entries.length > 6 ? `<p class="rl-more">${lang === 'ar' ? `و${entries.length - 6} فحصاً أقدم في السجل` : `${entries.length - 6} older checks in the record`}</p>` : '';
+  return `<h3 class="rl-title">${lang === 'ar' ? 'سجل المراجعة' : 'Review history'}</h3>
+      <p class="rl-lead">${lang === 'ar' ? 'كل سطر فحص فعلي على صفحة صاحب العمل: التاريخ والنتيجة والرابط الذي فُحص.' : 'Every line is a check that actually ran against the employer\'s own page: the date, the result, and the URL that was checked.'}</p>
+      <ul class="rl-list">${rows}</ul>${more}`;
+}
 for (const j of jobs) if (SUMMARIES_EN[j.slug]) j.summaryEn = SUMMARIES_EN[j.slug];
 /* A job ships an English page only when it has an English content block. No placeholder, no
    noindex half-page, no Arabic text on an English URL: the absence of the block is the signal,
@@ -1228,6 +1257,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
           <div class="row"><dt data-i18n="lblProblem">${esc(I18N.ar.lblProblem)}</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('بلاغ عن إعلان: ' + j.titleAr)}&amp;body=${encodeURIComponent(`رابط صفحة الوظيفة: ${url(`/jobs/${j.slug}/`)}\nرابط الإعلان الأصلي: ${j.applyUrl}\n\nالمشكلة (الرابط لا يعمل / الإعلان مغلق / طلب رسوم / معلومات غلط): `)}"><span data-i18n="reportLink">${esc(I18N.ar.reportLink)}</span></a></dd></div>
         </dl>
       </div>
+      <div class="review-log">${reviewLogHtml(j, 'ar')}</div>
     </aside>
   </div>
 </div>
@@ -2071,6 +2101,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
         <div class="row"><dt>Found a problem?</dt><dd><a class="inline-link" href="mailto:${esc(site.contactEmail)}?subject=${encodeURIComponent('Job report: ' + enTitle(j))}&amp;body=${encodeURIComponent(`Job page: ${url(enUrl)}\nOriginal ad: ${j.applyUrl}\n\nProblem (dead link / closed ad / asks for money / wrong information): `)}">Report a dead link or wrong information</a></dd></div>
       </dl>
     </div>
+    <div class="review-log">${reviewLogHtml(j, 'en')}</div>
   </aside>
 </div>
 ${sameCompany.length ? `<section class="section"><div class="wrap"><div class="section-head"><div><div class="label">Similar jobs</div><h2>More jobs at the same company</h2></div></div><div class="job-grid">${sameCompany.map(enJobCard).join('\n')}</div></div></section>` : ''}
@@ -2779,6 +2810,31 @@ const withBlock = open.filter(hasEnBlock);
 const withoutBlock = open.filter((j) => !hasEnBlock(j));
 const fullBlock = withBlock.filter((j) => Array.isArray(j.responsibilitiesEn) && j.responsibilitiesEn.length && Array.isArray(j.requirementsEn) && j.requirementsEn.length);
 console.log(`✓ English content: ${withBlock.length} of ${open.length} open jobs have an English block (${fullBlock.length} of those also carry English responsibilities and requirements); ${withoutBlock.length} have none and get no English page`);
+
+/* Review log audit: every entry needs a timestamp, a known check, a known outcome and the source
+   URL that was actually checked. Our own host in that field would mean the log recorded our page
+   instead of the employer's, which is the one thing it must never do. */
+const reviewProblems = [];
+let reviewEntries = 0;
+for (const [slug, entries] of Object.entries(REVIEWS)) {
+  if (!Array.isArray(entries) || !entries.length) { reviewProblems.push(`${slug}: no entries`); continue; }
+  for (const e of entries) {
+    reviewEntries++;
+    if (!e.ts || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(e.ts)) reviewProblems.push(`${slug}: bad timestamp ${JSON.stringify(e.ts)}`);
+    if (!REVIEW_CHECKS[e.check]) reviewProblems.push(`${slug}: unknown check ${JSON.stringify(e.check)}`);
+    if (!REVIEW_OUTCOMES[e.outcome]) reviewProblems.push(`${slug}: unknown outcome ${JSON.stringify(e.outcome)}`);
+    if (!e.url || !/^https?:\/\//.test(e.url)) reviewProblems.push(`${slug}: missing source URL`);
+    else if (e.url.includes('masar.us.ci')) reviewProblems.push(`${slug}: source URL points at our own site`);
+  }
+}
+const jobsWithLog = open.filter((j) => (REVIEWS[j.slug] || []).length).length;
+if (reviewProblems.length) {
+  console.error(`✗ REVIEW LOG AUDIT FAILED (${reviewProblems.length})`);
+  for (const x of reviewProblems.slice(0, 10)) console.error('   ' + x);
+  process.exitCode = 1;
+} else {
+  console.log(`✓ review log: ${reviewEntries} entries across ${jobsWithLog} of ${open.length} open jobs, every entry has a source URL on the employer's host`);
+}
 
 const enAudit = enTextAudit();
 if (enAudit.cut.length) {

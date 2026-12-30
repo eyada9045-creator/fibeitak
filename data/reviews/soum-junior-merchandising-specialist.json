@@ -1,0 +1,13 @@
+{
+  "slug": "soum-junior-merchandising-specialist",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/soum/6f0dcfc9-dd7b-4039-b7f0-24fa67204a60",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

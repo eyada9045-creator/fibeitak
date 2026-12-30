@@ -1,0 +1,13 @@
+{
+  "slug": "tsmg-team-coordinator-egypt",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/b5809f05-3fb5-4328-8001-1eff63dc2242",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "soum-cx-escalation-specialist",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

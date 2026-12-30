@@ -1,0 +1,13 @@
+{
+  "slug": "buffer-lead-security-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/buffer/9eed68be-5967-43e6-bb17-3dad6d966747",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

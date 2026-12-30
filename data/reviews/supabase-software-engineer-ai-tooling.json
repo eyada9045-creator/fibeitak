@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-software-engineer-ai-tooling",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

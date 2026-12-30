@@ -1,0 +1,13 @@
+{
+  "slug": "rws-search-engine-evaluator-arabic-saudi",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/rws/ef9762f2-d4ec-4c73-852a-d5f3aaae3237",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

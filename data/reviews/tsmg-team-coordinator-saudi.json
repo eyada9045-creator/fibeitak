@@ -1,0 +1,13 @@
+{
+  "slug": "tsmg-team-coordinator-saudi",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/10cdb963-4275-4a79-bf65-2381db8ef506",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

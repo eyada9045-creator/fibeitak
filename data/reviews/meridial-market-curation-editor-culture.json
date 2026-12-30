@@ -1,0 +1,13 @@
+{
+  "slug": "meridial-market-curation-editor-culture",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/agency/jobs/4971360101",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

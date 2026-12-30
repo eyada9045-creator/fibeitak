@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-talent-operations-coordinator",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/56454582-c177-4e7b-97b7-afa10b1d113a",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

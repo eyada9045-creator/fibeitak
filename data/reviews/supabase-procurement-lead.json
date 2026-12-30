@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-procurement-lead",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/603a39a9-7cbd-4a57-b27e-daae86885d82",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

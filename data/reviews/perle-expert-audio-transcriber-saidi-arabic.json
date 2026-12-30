@@ -1,0 +1,37 @@
+{
+  "slug": "perle-expert-audio-transcriber-saidi-arabic",
+  "entries": [
+    {
+      "ts": "2026-12-30T06:00:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
+      "method": "http",
+      "note": "host refused the automated request"
+    },
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
+      "method": "reader",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
+      "method": "http",
+      "note": "HTTP 403"
+    },
+    {
+      "ts": "2026-12-30T09:36:30+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
+      "method": "reader",
+      "note": "page opened in a browser session, ad present"
+    }
+  ]
+}

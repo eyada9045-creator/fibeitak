@@ -1,0 +1,21 @@
+{
+  "slug": "aspenview-language-data-analyst-arabic",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/aspenviewtech/jobs/4389817009",
+      "method": "http",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/aspenviewtech/jobs/4389817009",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

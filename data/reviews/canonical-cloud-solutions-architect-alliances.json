@@ -1,0 +1,13 @@
+{
+  "slug": "canonical-cloud-solutions-architect-alliances",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5915936",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

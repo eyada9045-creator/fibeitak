@@ -1,0 +1,13 @@
+{
+  "slug": "railway-senior-infra-engineer-observability",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/Railway/4856389c-44d8-4635-ba51-5fc1b8a49ca8",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

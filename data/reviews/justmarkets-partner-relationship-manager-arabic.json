@@ -1,0 +1,13 @@
+{
+  "slug": "justmarkets-partner-relationship-manager-arabic",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/justmarkets/jobs/4336001101",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

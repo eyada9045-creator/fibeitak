@@ -1,0 +1,21 @@
+{
+  "slug": "petroapp-senior-product-designer-design-system",
+  "entries": [
+    {
+      "ts": "2026-12-30T06:00:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://apply.workable.com/petroapp/j/CC2B9CB579/",
+      "method": "http",
+      "note": "host refused the automated request"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://apply.workable.com/petroapp/j/CC2B9CB579/",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

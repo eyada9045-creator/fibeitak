@@ -1,0 +1,13 @@
+{
+  "slug": "welocalize-english-arabic-patent-linguist",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/weloglobal/08f1c9a1-ac14-4b46-9404-719f9a724578",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

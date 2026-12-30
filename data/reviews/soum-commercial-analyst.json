@@ -1,0 +1,13 @@
+{
+  "slug": "soum-commercial-analyst",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/soum/609de7b6-2c11-4280-8c4c-d448f6d53f92",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

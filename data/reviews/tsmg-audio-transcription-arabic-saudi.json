@@ -1,0 +1,21 @@
+{
+  "slug": "tsmg-audio-transcription-arabic-saudi",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/6bff919e-d7a9-4f4e-a9fb-49a2a52715cd",
+      "method": "http",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/6bff919e-d7a9-4f4e-a9fb-49a2a52715cd",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

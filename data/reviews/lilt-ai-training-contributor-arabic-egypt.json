@@ -1,0 +1,21 @@
+{
+  "slug": "lilt-ai-training-contributor-arabic-egypt",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/lilt-production/77125cf8-9e7f-41f2-854f-86ad1412cdf1",
+      "method": "reader",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/lilt-production/77125cf8-9e7f-41f2-854f-86ad1412cdf1",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-detection-response-lead",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/b6a9e6ac-ec33-4cc6-9942-14626b80e0a2",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

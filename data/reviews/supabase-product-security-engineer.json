@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-product-security-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/62ad3b86-3a18-435a-ab29-dc62b77154e5",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

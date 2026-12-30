@@ -1,0 +1,13 @@
+{
+  "slug": "buffer-engineering-manager-growth",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/buffer/7085c73e-c2a7-4b2f-9a36-49d780e03c2a",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

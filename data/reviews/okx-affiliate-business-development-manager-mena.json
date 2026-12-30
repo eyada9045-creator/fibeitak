@@ -1,0 +1,13 @@
+{
+  "slug": "okx-affiliate-business-development-manager-mena",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/okx/jobs/7736833003",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

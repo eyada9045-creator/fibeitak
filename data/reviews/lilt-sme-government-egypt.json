@@ -1,0 +1,21 @@
+{
+  "slug": "lilt-sme-government-egypt",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/lilt-production/6618c339-47e2-4bd9-934f-a88f3d9b9b77",
+      "method": "reader",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/lilt-production/6618c339-47e2-4bd9-934f-a88f3d9b9b77",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

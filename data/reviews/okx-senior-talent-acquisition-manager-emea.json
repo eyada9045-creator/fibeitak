@@ -1,0 +1,13 @@
+{
+  "slug": "okx-senior-talent-acquisition-manager-emea",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/okx/jobs/8170129003",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

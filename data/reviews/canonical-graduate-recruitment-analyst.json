@@ -1,0 +1,13 @@
+{
+  "slug": "canonical-graduate-recruitment-analyst",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6464146",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

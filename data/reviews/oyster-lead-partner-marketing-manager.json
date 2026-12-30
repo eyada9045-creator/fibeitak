@@ -1,0 +1,13 @@
+{
+  "slug": "oyster-lead-partner-marketing-manager",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/oyster/0d6fef86-5e4b-4bca-aff7-8dd7ae2e0519",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

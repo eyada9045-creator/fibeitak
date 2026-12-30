@@ -1,0 +1,13 @@
+{
+  "slug": "eduremo-online-private-tutor-egypt",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://eduremo.com/ar/teach",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

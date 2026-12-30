@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-software-engineer-auth",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

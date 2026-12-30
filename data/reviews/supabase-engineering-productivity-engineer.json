@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-engineering-productivity-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/da282b12-4c4a-4eb1-b983-58543ed58ec5",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-database-support-engineer-emea",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/3889002e-536e-4046-a330-70e942b0cc96",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

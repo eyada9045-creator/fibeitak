@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-platform-engineer-database",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/e1880633-5d58-4f38-833e-1bdef24d0bf9",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

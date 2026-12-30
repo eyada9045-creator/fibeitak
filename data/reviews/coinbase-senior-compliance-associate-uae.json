@@ -1,0 +1,29 @@
+{
+  "slug": "coinbase-senior-compliance-associate-uae",
+  "entries": [
+    {
+      "ts": "2026-12-30T06:00:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://www.coinbase.com/careers/positions/8417743?gh_jid=8417743",
+      "method": "http",
+      "note": "host refused the automated request"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://www.coinbase.com/careers/positions/8417743?gh_jid=8417743",
+      "method": "http",
+      "note": "HTTP 403"
+    },
+    {
+      "ts": "2026-12-30T09:36:30+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://www.coinbase.com/careers/positions/8417743?gh_jid=8417743",
+      "method": "reader",
+      "note": "page opened in a browser session, ad present"
+    }
+  ]
+}

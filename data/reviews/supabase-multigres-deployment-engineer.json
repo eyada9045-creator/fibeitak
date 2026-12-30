@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-multigres-deployment-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-multigres-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

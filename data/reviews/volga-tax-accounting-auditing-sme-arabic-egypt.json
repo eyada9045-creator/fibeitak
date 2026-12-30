@@ -1,0 +1,29 @@
+{
+  "slug": "volga-tax-accounting-auditing-sme-arabic-egypt",
+  "entries": [
+    {
+      "ts": "2026-12-30T06:00:00+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://apply.workable.com/volga-partners/j/C9B266F424/",
+      "method": "http",
+      "note": "host refused the automated request"
+    },
+    {
+      "ts": "2026-12-30T09:35:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://apply.workable.com/volga-partners/j/C9B266F424/",
+      "method": "reader",
+      "note": "ad text read from the employer page"
+    },
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://apply.workable.com/volga-partners/j/C9B266F424/",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

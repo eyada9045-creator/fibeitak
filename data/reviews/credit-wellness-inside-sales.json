@@ -1,0 +1,13 @@
+{
+  "slug": "credit-wellness-inside-sales",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

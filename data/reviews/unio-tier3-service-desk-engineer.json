@@ -1,0 +1,13 @@
+{
+  "slug": "unio-tier3-service-desk-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

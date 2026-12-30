@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-senior-contracts-manager",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/da036d07-6ca2-436b-8ebd-7105d1f8f5b2",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "tsmg-qc-specialist-arabic-saudi",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/tsmg/78590a38-2891-454e-b6f4-b2f1b8bf1f5b",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

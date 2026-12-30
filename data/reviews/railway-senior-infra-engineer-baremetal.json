@@ -1,0 +1,13 @@
+{
+  "slug": "railway-senior-infra-engineer-baremetal",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/Railway/d93c8794-6058-4295-83a0-092b05664f34",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

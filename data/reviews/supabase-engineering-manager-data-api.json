@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-engineering-manager-data-api",
+  "entries": [
+    {
+      "ts": "2026-12-30T09:36:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/e734d69e-0fc4-4081-8c93-8de0f36f53bc",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
