@@ -1570,7 +1570,7 @@ const enSourceName = (j) => {
   if (cut && !/[\u0600-\u06FF]/.test(cut)) return cut;
   try { return new URL(j.sourceUrl).hostname.replace(/^www\./, ''); } catch (e) { return j.company || ''; }
 };
-const enNote = 'Job details are in Arabic for now; the original ad is in the employer\'s language.';
+const enNote = 'Every listing keeps its original application link and posting date, and opens the employer\'s own ad. Where the ad was published in Arabic only, the page says so and links to the full Arabic breakdown.';
 
 function enJobCard(j) {
   const c = enCat(j.category);
