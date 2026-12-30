@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-data-api-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-30T21:20:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/950e8ffc-79a5-4626-b1dd-115fcbcddad0",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-30T21:20:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/950e8ffc-79a5-4626-b1dd-115fcbcddad0",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, EMEA» والوظيفة دعم فني لمنطقة أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة.",
+  "slug": "supabase-support-engineer-emea-weekends",
+  "titleAr": "مهندس دعم فني — EMEA (ورديات نهاية الأسبوع)",
+  "titleEn": "Support Engineer (EMEA - Weekends)",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب قدرة تقنية على تشخيص مشاكل المطورين على منصة Postgres",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "datePosted": "2026-07-31",
+  "salary": null,
+  "salaryAr": null,
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/590a0742-97f1-47f4-81a2-567efc939ae2",
+  "summary": "Supabase بتوظف مهندس دعم فني لمنطقة EMEA بورديات نهاية الأسبوع، عن بعد. الفريق موزّع عالمياً وهدفه تقليل زمن حل المشكلة: استقبال تذاكر الدعم والرد عليها بسرعة، وفرز الحالات وتوجيه المطورين للحلول أو التوثيق أو الفرق التقنية، ومتابعة قنوات الملاحظات زي GitHub، والمساعدة في بناء أدوات داخلية للدعم. الإعلان بيطلب أساس تقني في قواعد البيانات والـAPI وقدرة على التعامل مع مطورين. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Support Engineer for EMEA on weekend shifts to answer and triage developer support cases across Postgres, Auth and the API, route issues to docs or engineering, and help build internal tooling. Remote in EMEA; salary not stated.",
+  "responsibilities": [
+    "الرد على تذاكر الدعم بسرعة وتغطية مواضيع من الفواتير للتحسين والتنفيذ",
+    "فرز الحالات وتوجيه المطورين للحلول أو التوثيق أو الفريق التقني",
+    "متابعة قنوات الملاحظات زي GitHub Issues",
+    "المساهمة في بناء أدوات داخلية تقلل وقت الحل",
+    "تغطية ورديات نهاية الأسبوع لمنطقة EMEA"
+  ],
+  "requirements": [
+    "أساس تقني في قواعد البيانات وواجهات API",
+    "قدرة على قراءة كود وأمثلة وتشخيص المشاكل",
+    "إنجليزي ممتاز في الكتابة",
+    "تنظيم وقدرة على إدارة عدة تذاكر في نفس الوقت",
+    "استعداد لتغطية نهاية الأسبوع"
+  ],
+  "skills": [
+    "دعم فني",
+    "Postgres",
+    "SQL",
+    "GitHub",
+    "توثيق"
+  ],
+  "suits": "مناسبة لمهندس أو مطور عايز ينتقل للدعم الفني بمنتج مطورين، بشرط استعداد لورديات نهاية الأسبوع وإنجليزي قوي.",
+  "tags": [
+    "دعم",
+    "EMEA",
+    "عن بعد",
+    "Postgres",
+    "مطورين"
+  ],
+  "seoTitle": "مهندس دعم فني EMEA (نهاية الأسبوع) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Answer support cases quickly across billing, optimisation and implementation topics",
+    "Triage cases and route developers to answers, docs or engineering",
+    "Monitor feedback channels such as GitHub Issues",
+    "Help build internal tooling that cuts time to fix",
+    "Cover weekend shifts for the EMEA region"
+  ],
+  "requirementsEn": [
+    "A technical base in databases and APIs",
+    "Ability to read code and diagnose problems",
+    "Excellent written English",
+    "Organisation to handle several tickets at once",
+    "Availability for weekend shifts"
+  ]
+}

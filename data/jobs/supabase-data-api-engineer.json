@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-data-api-engineer",
+  "titleAr": "مهندس واجهة بيانات (Data API)",
+  "titleEn": "Data API Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة هندسية عملية في تطوير واجهات API عالية الأداء",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "datePosted": "2026-10-24",
+  "salary": null,
+  "salaryAr": null,
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/950e8ffc-79a5-4626-b1dd-115fcbcddad0",
+  "summary": "Supabase بتوظف مهندس واجهة بيانات في فريق Data API المسؤول عن PostgREST، وبيشتغل عن بعد من أي مكان في العالم. الشغل على تحسين مجموعة الخصائص والموثوقية والأداء في واجهة الـAPI اللي المطورين بيستخدموها عشان يوصلوا لقاعدة البيانات، مع فريق موزّع وشغل غير متزامن. الإعلان بيطلب خبرة هندسية عملية وقدرة على الشغل على منتج بيستخدمه ملايين المطورين. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Data API Engineer to work on the Data API built on PostgREST: feature set, reliability and performance for a product used by millions of developers. Remote, global; salary not stated.",
+  "responsibilities": [
+    "تطوير خصائص واجهة البيانات وتحسين أدائها",
+    "تحسين موثوقية الـAPI ومعالجة الأخطاء",
+    "العمل مع فريق موزّع بأسلوب غير متزامن",
+    "مراجعة الكود وتوثيق التغييرات",
+    "متابعة مشاكل المطورين وتحويلها لإصلاحات"
+  ],
+  "requirements": [
+    "خبرة هندسية عملية في تطوير خدمات أو واجهات API",
+    "إجادة لغة خلفية (Haskell أو TypeScript أو ما يعادلها)",
+    "فهم لقواعد البيانات وPostgres",
+    "كتابة واضحة بالإنجليزية",
+    "العمل عن بعد مع فريق موزّع"
+  ],
+  "skills": [
+    "PostgREST",
+    "API",
+    "Postgres",
+    "Haskell",
+    "TypeScript"
+  ],
+  "suits": "مناسبة لمهندس خلفية عنده خبرة في APIs وقواعد بيانات وعايز يشتغل على مشروع مفتوح المصدر بيستخدمه ملايين المطورين.",
+  "tags": [
+    "هندسة",
+    "API",
+    "قواعد بيانات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس واجهة بيانات (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Build Data API features and improve their performance",
+    "Improve API reliability and error handling",
+    "Work asynchronously with a distributed team",
+    "Review code and document changes",
+    "Follow developer issues through to fixes"
+  ],
+  "requirementsEn": [
+    "Hands-on engineering experience building services or APIs",
+    "Proficiency in a backend language such as Haskell or TypeScript",
+    "Understanding of databases and Postgres",
+    "Clear written English",
+    "Comfort working remotely with a distributed team"
+  ]
+}

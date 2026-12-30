@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-support-engineer-emea-weekends",
+  "entries": [
+    {
+      "ts": "2026-12-30T21:20:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/590a0742-97f1-47f4-81a2-567efc939ae2",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-30T21:20:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/590a0742-97f1-47f4-81a2-567efc939ae2",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

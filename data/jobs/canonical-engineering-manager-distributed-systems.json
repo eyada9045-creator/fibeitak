@@ -1,0 +1,77 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "slug": "canonical-engineering-manager-distributed-systems",
+  "titleAr": "مدير هندسة — الأنظمة الموزعة (Python/Go)",
+  "titleEn": "Engineering Manager - Distributed Systems, Python / Go",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة إدارة فريق هندسي وخبرة تقنية في الأنظمة الموزعة",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا والأمريكتين — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "datePosted": "2026-10-01",
+  "salary": null,
+  "salaryAr": null,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8179506",
+  "eligibilityNote": "الإعلان بيقول إن الدور عن بعد عالمياً (globally remote) وغالباً بيقود فريقاً في منطقة زمنية كبيرة زي EMEA أو الأمريكتين.",
+  "summary": "Canonical بتوظف مدير هندسة لفريق اختبار الأنظمة الموزعة، وبيشتغل عن بعد عالمياً وغالباً بيقود فريقاً في منطقة زمنية زي EMEA أو الأمريكتين. الفريق مسؤول عن منصة هندسة الجودة اللي بتخلي نشر وتحقّق الأنظمة الموزعة ممكناً، والدور بيجمع الإدارة التقنية (تحديد الاتجاه والمعمارية) مع تطوير المهندسين ومراجعة التصميم. الإعلان بيطلب خبرة إدارة وخبرة عملية في Python أو Go والأنظمة الموزعة. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring an Engineering Manager for Distributed Systems Testing to lead the quality engineering platform that validates distributed deployments, remote globally and typically leading a team in EMEA or the Americas. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق هندسي وتحديد الاتجاه التقني والمعمارية",
+    "تطوير المهندسين ومراجعة التصميم والكود",
+    "بناء منصة اختبار وتحقّق للأنظمة الموزعة",
+    "العمل مع فرق المنتج على أولويات الجودة",
+    "التوظيف وتطوير الممارسات الهندسية"
+  ],
+  "requirements": [
+    "خبرة في إدارة فريق هندسي",
+    "خبرة عملية في Python أو Go",
+    "فهم للأنظمة الموزعة واختبارها",
+    "إنجليزي بمستوى عمل وسجل أكاديمي قوي",
+    "قدرة على العمل عن بعد مع فريق موزّع"
+  ],
+  "skills": [
+    "إدارة هندسية",
+    "Python",
+    "Go",
+    "أنظمة موزعة",
+    "اختبار"
+  ],
+  "suits": "مناسبة لقائد هندسي تقني عنده خبرة إدارة حقيقية في أنظمة موزعة وعايز يشتغل من أي مكان في EMEA.",
+  "tags": [
+    "هندسة",
+    "أنظمة موزعة",
+    "قيادة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير هندسة الأنظمة الموزعة — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead an engineering team and set technical direction and architecture",
+    "Develop engineers and review design and code",
+    "Build the testing and validation platform for distributed systems",
+    "Set quality priorities with product teams",
+    "Hire and improve engineering practice"
+  ],
+  "requirementsEn": [
+    "Experience managing an engineering team",
+    "Hands-on Python or Go experience",
+    "Understanding of distributed systems and how to test them",
+    "Business-level English and a strong academic record",
+    "Ability to work remotely with a distributed team"
+  ]
+}
