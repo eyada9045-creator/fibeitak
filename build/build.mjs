@@ -2756,6 +2756,20 @@ function enTextAudit() {
   }
   return { pages: files.length, leaks, cut };
 }
+/* Every open job needs an English summary before it ships. Without one the English page would
+   be a stub and the pair would break the hreflang rule, so the build stops and names the jobs.
+   A job whose ad is Arabic-only still needs a summary (our English account of it) plus an entry
+   in data/i18n/ads-arabic.json so the page says the ad is in Arabic. */
+const missingEn = jobs.filter((j) => j.status === 'open' && !(typeof j.summaryEn === 'string' && j.summaryEn.trim()));
+if (missingEn.length) {
+  console.error(`✗ ENGLISH SUMMARY AUDIT FAILED: ${missingEn.length} open jobs have no English summary`);
+  for (const j of missingEn.slice(0, 15)) console.error(`   ${j.slug} (${j.company})`);
+  console.error('   Write data/i18n/summaries-en.json entries for them; if the ad is Arabic only, also add the slug to data/i18n/ads-arabic.json.');
+  process.exitCode = 1;
+} else {
+  console.log(`✓ English summaries: every open job has one (${jobs.filter((j) => j.status === 'open').length} jobs)`);
+}
+
 const enAudit = enTextAudit();
 if (enAudit.cut.length) {
   console.error(`✗ TITLE AUDIT FAILED: ${enAudit.cut.length} English titles are cut with an ellipsis`);
