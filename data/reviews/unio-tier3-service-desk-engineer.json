@@ -8,6 +8,14 @@
       "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
       "method": "http",
       "note": "HTTP 200"
+    },
+    {
+      "ts": "2026-12-31T00:11:00+02:00",
+      "check": "ad_open",
+      "outcome": "changed",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "method": "http",
+      "note": "the employer's own Breezy posting names Tucson, Arizona, an on-site US role that is not open to Egypt or the Gulf"
     }
   ]
 }

@@ -8,6 +8,14 @@
       "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
       "method": "http",
       "note": "HTTP 200"
+    },
+    {
+      "ts": "2026-12-31T00:11:00+02:00",
+      "check": "ad_open",
+      "outcome": "changed",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+      "method": "http",
+      "note": "the only link was a Remotive aggregator page; Coalition Technologies' own jobs page lists a Copy Strategist role but no Freelance Copywriter posting, so there is no employer page to point at"
     }
   ]
 }
