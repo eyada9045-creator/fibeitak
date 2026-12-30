@@ -1770,7 +1770,7 @@ function enJobsIndexPage() {
   <p class="count-line" id="countLine" aria-live="polite">${enOpen.length} jobs</p>
   <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden>Clear filters and show every job</button></p>
   <div class="job-grid" id="jobGrid">
-    ${enOpen.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleEn || j.titleAr, j.company, scopeLabelEn(j), catOf(j.category).nameEn || '', levelOf(j.level).nameEn || ''].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
+    ${enOpen.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleEn || j.titleAr, j.company, scopeLabelEn(j), catOf(j.category).nameEn || '', levelOf(j.level).nameEn || '', (j.responsibilitiesEn || []).join(' '), (j.requirementsEn || [])].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
