@@ -1217,7 +1217,7 @@ ${nearby.length ? `<section class="section"><div class="wrap">
     title: jobPageTitle(j),
     description: `${j.summary}`.slice(0, 148).replace(/[\s،.]+$/, ''),
     canonical: url(`/jobs/${j.slug}/`),
-    alt: j.summaryEn ? url(`/en/jobs/${j.slug}/`) : null,
+    alt: url(`/en/jobs/${j.slug}/`),
     content: body,
     active: 'jobs',
     noindex: isClosed,
@@ -2531,8 +2531,9 @@ const enRedirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/en-redirect
    so a search result or an old share never lands on a dead page. */
 const closedJobPaths = allJobs.filter((j) => j.status === 'closed')
   .flatMap((j) => [`/jobs/${j.slug}/ /jobs/ 301`, `/jobs/${j.slug} /jobs/ 301`]);
+/* data/en-redirects.json used to send every /en/ path back to Arabic. The English tree
+   exists now, so those rules are gone; only the closed-job and host rules remain. */
 fs.writeFileSync(path.join(OUT, '_redirects'), [
-  ...enRedirects.map(([from, to]) => `${from} ${to} 301`),
   ...closedJobPaths,
   `/* ${site.baseUrl.replace(/\/$/, '')}/:splat 301`,
 ].join('\n') + '\n');
