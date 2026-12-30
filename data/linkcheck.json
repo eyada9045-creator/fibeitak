@@ -1,23 +1,13 @@
 {
   "checkedOn": "2026-12-30",
-  "openJobs": 144,
+  "openJobs": 163,
   "blocked": [
     "coinbase-manager-markets-sales-uae",
     "coinbase-mlro-adgm",
     "coinbase-senior-compliance-associate-uae",
-    "expansion-arabic-medical-interpreter",
-    "lucidya-activations-campaigns-intern",
-    "lucidya-ai-engineer",
-    "lucidya-ai-ops-engineer",
-    "lucidya-senior-devops-engineer",
     "perle-expert-audio-transcriber-egyptian-arabic",
     "perle-expert-audio-transcriber-emirati-arabic",
     "perle-expert-audio-transcriber-najdi-arabic",
-    "perle-expert-audio-transcriber-saidi-arabic",
-    "petroapp-senior-product-designer-design-system",
-    "volga-ai-language-specialist-arabic",
-    "volga-labor-payroll-sme-arabic-egypt",
-    "volga-legal-sme-arabic-egypt",
-    "volga-tax-accounting-auditing-sme-arabic-egypt"
+    "perle-expert-audio-transcriber-saidi-arabic"
   ]
 }

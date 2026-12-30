@@ -32,6 +32,14 @@
       "url": "https://ats.rippling.com/perle/jobs/bd5902d4-5872-450e-af45-77e33685a3af",
       "method": "reader",
       "note": "page opened in a browser session, ad present"
+    },
+    {
+      "ts": "2026-12-30T09:53:17+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://ats.rippling.com/perle/jobs/bd5902d4-5872-450e-af45-77e33685a3af",
+      "method": "http",
+      "note": "HTTP 403"
     }
   ]
 }
