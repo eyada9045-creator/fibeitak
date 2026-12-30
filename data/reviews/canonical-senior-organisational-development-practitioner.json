@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-senior-organisational-development-practitioner",
+  "entries": [
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8090587",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8090587",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

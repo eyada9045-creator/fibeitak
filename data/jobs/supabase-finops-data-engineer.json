@@ -1,0 +1,76 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-finops-data-engineer",
+  "titleAr": "مهندس بيانات التكلفة السحابية (FinOps)",
+  "titleEn": "FinOps Data Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة هندسية عملية في خطوط البيانات والتحليل المالي",
+  "datePosted": "2026-10-14",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
+  "summary": "Supabase بتوظف مهندس بيانات للـFinOps مسؤول عن الجانب البياناتي من ضبط التكلفة: النماذج وخطوط البيانات والتحليل اللي بيخلي أرقام التكلفة والاستخدام والهامش موثوقة. الدور هندسي وعملي مش تحليل بس: تحليل الفواتير وأنماط الاستخدام لكشف فرص التوفير على AWS وGCP (ضبط الأحجام ودورة حياة التخزين ونقل البيانات والتوسع التلقائي)، وبناء نماذج dbt وخطوط Python، ومطاردة رقم لحد ما يتطابق، وشرح حالة التوفير لفريق هندسي وللإدارة. الإعلان بيطلب خبرة هندسية في البيانات. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a FinOps Data Engineer to own the data side of cost control: models, pipelines and analysis that make cost, usage and margin trustworthy, shipping savings on AWS and GCP with dbt and Python. Remote, global; salary not stated.",
+  "responsibilities": [
+    "تحليل الفواتير والاستخدام لكشف فرص التوفير وتنفيذها",
+    "بناء نماذج dbt وخطوط بيانات بـPython",
+    "بناء تقارير التكلفة مقابل الإيراد لأسئلة الهامش",
+    "مطابقة الأرقام مع الفواتير والأنظمة المالية",
+    "شرح حالات التوفير للفرق الهندسية والإدارة"
+  ],
+  "requirements": [
+    "خبرة هندسية في البيانات (SQL وPython)",
+    "خبرة في نمذجة البيانات وأدوات زي dbt",
+    "فهم لتكاليف AWS وGCP وبنود الفواتير",
+    "قدرة على التواصل مع فرق هندسية ومالية",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "SQL",
+    "Python",
+    "dbt",
+    "AWS",
+    "GCP",
+    "FinOps"
+  ],
+  "suits": "مناسبة لمهندس بيانات بيحب الأرقام وعنده قدرة على الجمع بين التحليل الهندسي والمالي، والشغل عن بعد من أي مكان.",
+  "tags": [
+    "بيانات",
+    "تكلفة",
+    "سحابة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس بيانات FinOps (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Analyse billing and usage to find and ship savings",
+    "Build dbt models and Python pipelines",
+    "Build cost-versus-revenue reporting for margin questions",
+    "Reconcile numbers with invoices and finance systems",
+    "Explain savings cases to engineering and leadership"
+  ],
+  "requirementsEn": [
+    "Data engineering experience with SQL and Python",
+    "Data modelling and tooling such as dbt",
+    "Understanding of AWS and GCP cost structures",
+    "Ability to work with engineering and finance stakeholders",
+    "Professional English"
+  ]
+}

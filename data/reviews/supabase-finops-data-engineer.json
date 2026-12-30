@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-finops-data-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-product-manager-auth",
+  "titleAr": "مدير منتج — المصادقة والهوية",
+  "titleEn": "Product Manager - Auth",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب فهم عميق لبروتوكولات المصادقة وخبرة منتج مع مطورين",
+  "datePosted": "2026-10-07",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50",
+  "summary": "Supabase بتوظف مدير منتج لمنتج المصادقة (Auth) اللي المطورين بيستخدموه لتسجيل دخول مستخدميهم وإدارة الهوية: بريد ورقم وتسجيل اجتماعي، ومفاتيح مرور وMFA، وSSO للمؤسسات، وسيرفر OAuth 2.1، وAuth hooks، ودعم المؤسسات متعددة المستأجرين. الدور بيحدد مشاكل العملاء وأولوية خريطة الطريق مع الهندسة والتصميم والأمن، وبيشتغل مع مطورين مستقلين وشركات ناشئة ومؤسسات في مراجعات أمنية. الإعلان بيطلب فهم قوي للمصادقة والبروتوكولات. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Product Manager for Auth: login and identity, passkeys and MFA, enterprise SSO, the OAuth 2.1 server and multi-tenant organisations. You own problem statements and the Auth roadmap with engineering, design and security. Remote, global; salary not stated.",
+  "responsibilities": [
+    "ملكية مشاكل العملاء وخريطة طريق منتج المصادقة",
+    "العمل مع الهندسة والتصميم على تشكيل الحلول",
+    "فهم احتياجات المطورين الأفراد والشركات والمؤسسات",
+    "متابعة بروتوكولات المصادقة الحديثة وتطبيقها",
+    "قياس تبنّي الخصائص وتحسينها"
+  ],
+  "requirements": [
+    "فهم قوي لبروتوكولات المصادقة والهوية (OAuth وOIDC وMFA وSSO)",
+    "خبرة منتج في منتج يستخدمه المطورون",
+    "قدرة على كتابة مشاكل واضحة ومقنعة",
+    "إنجليزي احترافي وتواصل مع فرق موزعة",
+    "خبرة أمنية أو معرفة بمراجعات الأمن مفيدة"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "مصادقة",
+    "OAuth",
+    "SSO",
+    "MFA"
+  ],
+  "suits": "مناسبة لمدير منتج تقني عنده خلفية حقيقية في المصادقة والهوية، وعايز يشتغل على منتج بيستخدمه ملايين المطورين من أي مكان.",
+  "tags": [
+    "منتج",
+    "مصادقة",
+    "أمن",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير منتج المصادقة (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Own customer problem statements and the Auth roadmap",
+    "Work with engineering and design to shape solutions",
+    "Understand indie developers, startups and enterprise buyers",
+    "Track modern authentication protocols and apply them",
+    "Measure feature adoption and improve it"
+  ],
+  "requirementsEn": [
+    "Strong understanding of authentication and identity protocols (OAuth, OIDC, MFA, SSO)",
+    "Product experience on a developer-facing product",
+    "Ability to write clear, persuasive problem statements",
+    "Professional English and remote collaboration",
+    "Security background or familiarity with security reviews helps"
+  ]
+}

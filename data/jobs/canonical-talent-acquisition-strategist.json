@@ -1,0 +1,76 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "salary": null,
+  "salaryAr": null,
+  "slug": "canonical-talent-acquisition-strategist",
+  "titleAr": "استراتيجي استقطاب مواهب",
+  "titleEn": "Talent Acquisition Strategist",
+  "category": "hr",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة قيادية في وظيفة استقطاب داخل شركة تقنية أو استشارية",
+  "datePosted": "2026-08-04",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان بيحدد الموقع: الوظيفة عن بعد في منطقة EMEA.",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8105144",
+  "summary": "Canonical بتوظف استراتيجي استقطاب مواهب يشتغل عن بعد من EMEA ويقود مشروع Talent Science: إدارة أكثر من مشروع في نفس الوقت، وتصميم حلول لاختيار المواهب وربطها بأطر الكفاءة والمسارات المهنية، وبناء عمليات وأدوات تجعل الاختيار منهجياً وقابلاً للقياس. الإعلان بيطلب خبرة قيادية في وظيفة استقطاب في شركة تقنية أو استشارية، وشهادة في علم النفس أو مجال قريب، وقدرة قوية على إدارة المشاريع. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Talent Acquisition Strategist, remote in EMEA, to lead the Talent Science roadmap: selection frameworks tied to performance and career frameworks, process design and measurement. Leadership experience in a technology or consulting talent function required. Salary not stated.",
+  "responsibilities": [
+    "قيادة خريطة طريق مشاريع اختيار المواهب وإدارتها",
+    "تصميم حلول للاختيار وربطها بأطر الكفاءة والمسارات",
+    "بناء عمليات وأدوات تجعل الاختيار منهجياً وقابلاً للقياس",
+    "التأثير في أصحاب المصلحة دون سلطة مباشرة",
+    "قياس نتائج الاختيار وتحسينها"
+  ],
+  "requirements": [
+    "خبرة قيادية في وظيفة استقطاب داخل شركة تقنية أو استشارية",
+    "شهادة جامعية في علم النفس أو مجال قريب",
+    "قدرة استثنائية على إدارة عدة مشاريع",
+    "فهم عميق لاختيار المواهب مع عقلية تقنية",
+    "إنجليزي بمستوى عمل وسجل أكاديمي قوي"
+  ],
+  "skills": [
+    "استقطاب",
+    "اختيار مواهب",
+    "إدارة مشاريع",
+    "قياس"
+  ],
+  "suits": "مناسبة لأخصائي استقطاب عنده خبرة قيادية وعايز دور استراتيجي عن بعد في شركة موزعة، بيصمم الأنظمة مش بس ينفّذ.",
+  "tags": [
+    "موارد بشرية",
+    "استقطاب",
+    "EMEA",
+    "عن بعد",
+    "دوام كامل"
+  ],
+  "seoTitle": "استراتيجي استقطاب مواهب (EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead and deliver the talent selection project roadmap",
+    "Design selection solutions tied to performance and career frameworks",
+    "Build processes and tools that make selection consistent and measurable",
+    "Influence stakeholders without direct authority",
+    "Measure selection outcomes and improve them"
+  ],
+  "requirementsEn": [
+    "Team leadership in a talent function at a technology or consulting firm",
+    "A degree in psychology or a people-based subject",
+    "Exceptional project management",
+    "Deep understanding of talent selection with a technical mindset",
+    "Business-level English and a strong academic record"
+  ]
+}

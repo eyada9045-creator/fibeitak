@@ -1,0 +1,75 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-cloud-platform-engineer",
+  "titleAr": "مهندس منصة سحابية",
+  "titleEn": "Cloud Platform Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة عملية في AWS وGCP والبنية ككود",
+  "datePosted": "2026-10-09",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
+  "summary": "Supabase بتوظف مهندس منصة سحابية يشتغل على أسس البنية اللي بتخلي فرق الهندسة تبني وتشغّل بنيتها بأمان على AWS وGCP. الدور بيغطي حوكمة السحابة (تنظيم الحسابات والهوية وصلاحيات الوصول والحدود الأمنية)، وبناء مكوّنات بنية قابلة لإعادة الاستخدام بالكود، وسير عمل الخدمة الذاتية للمهندسين، وتحويل مشاكل بنية غامضة لأنظمة وأدوات ومعايير موثقة. الإعلان بيطلب خبرة عملية في السحابة والبنية ككود. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Cloud Platform Engineer to build the foundations that let teams ship and operate infrastructure safely on AWS and GCP: cloud governance, IAM, infrastructure as code and self-service workflows. Remote, global; salary not stated.",
+  "responsibilities": [
+    "تصميم وتنفيذ حوكمة السحابة على AWS وGCP",
+    "بناء مكوّنات بنية قابلة لإعادة الاستخدام بالكود",
+    "بناء سير عمل خدمة ذاتية للمهندسين",
+    "تحديد الحدود الأمنية وسياسات الوصول",
+    "كتابة معايير وأدلة موثقة للفرق"
+  ],
+  "requirements": [
+    "خبرة عملية في AWS أو GCP",
+    "إجادة البنية ككود (Terraform أو ما يعادلها)",
+    "فهم لهوية الوصول والصلاحيات (IAM)",
+    "قدرة على تحويل مشاكل غامضة لأنظمة عملية",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "AWS",
+    "GCP",
+    "Terraform",
+    "IAM",
+    "منصة سحابية"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو منصة عنده خبرة سحابية حقيقية وعايز يبني الأسس اللي بتستخدمها كل الفرق، من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "سحابة",
+    "بنية تحتية",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس منصة سحابية (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Design and run cloud governance across AWS and GCP",
+    "Build reusable infrastructure components with infrastructure as code",
+    "Build self-service workflows for engineers",
+    "Define security boundaries and access policies",
+    "Write standards and guidance for teams"
+  ],
+  "requirementsEn": [
+    "Hands-on AWS or GCP experience",
+    "Infrastructure as code skills (Terraform or similar)",
+    "Understanding of identity and access management",
+    "Ability to turn ambiguous problems into pragmatic systems",
+    "Professional English"
+  ]
+}

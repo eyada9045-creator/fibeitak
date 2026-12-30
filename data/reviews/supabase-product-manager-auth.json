@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-product-manager-auth",
+  "entries": [
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T00:14:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

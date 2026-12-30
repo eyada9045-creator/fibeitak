@@ -49,5 +49,11 @@
   "supabase-support-engineer-emea-weekends": "Support Engineer (EMEA, weekends)",
   "canonical-engineering-manager-distributed-systems": "Engineering Manager - Distributed Systems",
   "canonical-legal-counsel-commercial-technology": "Legal Counsel - Commercial & Technology",
-  "canonical-organisational-development-associate": "Organisational Development Associate"
+  "canonical-organisational-development-associate": "Organisational Development Associate",
+  "supabase-product-manager-auth": "Product Manager - Auth",
+  "supabase-cloud-platform-engineer": "Cloud Platform Engineer",
+  "supabase-finops-data-engineer": "FinOps Data Engineer",
+  "canonical-internal-auditor": "Internal Auditor",
+  "canonical-talent-acquisition-strategist": "Talent Acquisition Strategist",
+  "canonical-senior-organisational-development-practitioner": "Senior OD Practitioner"
 }
