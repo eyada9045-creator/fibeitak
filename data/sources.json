@@ -10,7 +10,8 @@
     "modal",
     "neon",
     "prefect",
-    "render"
+    "render",
+    "buffer"
   ],
   "greenhouse": [
     "agency",

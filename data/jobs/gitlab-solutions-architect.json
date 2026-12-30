@@ -1,0 +1,64 @@
+{
+  "slug": "gitlab-solutions-architect",
+  "titleAr": "مهندس حلول",
+  "titleEn": "Solutions Architect",
+  "company": "GitLab",
+  "companyUrl": "https://about.gitlab.com",
+  "category": "sales",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "mid",
+  "levelText": "الإعلان بيوصف الدور كمستوى متوسط (Intermediate) وخبرة عملية في Git وCI/CD والحاويات",
+  "datePosted": "2026-12-02",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8943104002",
+  "sourceName": "GitLab Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/gitlab",
+  "summary": "GitLab بتوظف مهندس حلول (Solutions Architect) في فريق البيع، يكون المستشار التقني المسؤول عن الفرص اللي بتبدأ من الاستخدام: بناء فرضية استخدام وأهداف تبنّي قابلة للقياس، وتصميم الحل وإدارة إثبات القيمة (POV) مع مندوب البيع، ومرافقة العميل من التثبيت للإنتاج، وتحويل المتطلبات التقنية لقيمة تجارية. الإعلان بيطلب خبرة عملية في Git وCI/CD والحاويات ومعرفة بالبيئات السحابية والمحلية، ومستعدية للسفر ٢٥٪. مهم توضيح: الإعلان نفسه بيقول إنه فرصة مستقبلية وممكن ما تكونش متاحة فوراً. الراتب المذكور في الإعلان لنطاق أمريكي فقط.",
+  "summaryEn": "GitLab is hiring an Intermediate Solutions Architect to own the technical motion from discovery to proof of value, design solutions and drive adoption. Hands-on Git, CI/CD and containers experience required; 25% travel. GitLab states this posting is a future opportunity that may not be immediately available.",
+  "responsibilities": [
+    "ملكية الجانب التقني للفرصة من الاستكشاف لإثبات القيمة",
+    "بناء فرضية استخدام وتحديد نتائج تبنّي قابلة للقياس",
+    "تصميم الحل وإدارة إثبات القيمة مع مندوب البيع",
+    "مرافقة العميل من التثبيت للإنتاج والتوسع",
+    "ربط الاستخدام التقني بالقيمة التجارية للعميل"
+  ],
+  "requirements": [
+    "خبرة عملية في Git وخطوط CI/CD والحاويات",
+    "معرفة بالبيئات السحابية والمحلية (تثبيت وإعداد وترقية وتكامل)",
+    "فهم نماذج البيع القائمة على الاستخدام أو السحابة",
+    "قدرة على شرح المقايضات التقنية لأصحاب القرار",
+    "استعداد للسفر ٢٥٪ على الأقل"
+  ],
+  "skills": [
+    "Git",
+    "CI/CD",
+    "Kubernetes",
+    "DevOps",
+    "حلول سحابية",
+    "إثبات القيمة"
+  ],
+  "suits": "مناسبة لمهندس DevOps أو دعم فني تقني عنده خبرة عملية وعايز ينتقل لدور بيعي تقني، بس لازم تعرف إن الإعلان نفسه بيقول إنه فرصة مستقبلية وممكن ما تكونش شاغرة دلوقتي.",
+  "tags": [
+    "حلول",
+    "DevOps",
+    "عن بعد",
+    "عالمي",
+    "بيع تقني"
+  ],
+  "eligibilityNote": "الإعلان مكتوب Remote، وسياسة GitLab في نفس الإعلان بتقول إنها بتوظف في دول حول العالم مع احتمال شروط موقع لبعض الأدوار.",
+  "seoTitle": "مهندس حلول (Solutions Architect) — GitLab | مَسار",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false
+}

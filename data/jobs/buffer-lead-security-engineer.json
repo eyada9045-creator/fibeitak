@@ -1,0 +1,66 @@
+{
+  "slug": "buffer-lead-security-engineer",
+  "titleAr": "مهندس أمن أول (قائد فريق الأمن)",
+  "titleEn": "Lead Security Engineer",
+  "company": "Buffer",
+  "companyUrl": "https://buffer.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان بين UTC-3 وUTC+3 — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب حد كان المسؤول الأمني الأول في شركة من غير CISO فوقه",
+  "datePosted": "2026-10-29",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "applyUrl": "https://jobs.ashbyhq.com/buffer/9eed68be-5967-43e6-bb17-3dad6d966747",
+  "sourceName": "Buffer Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/buffer",
+  "summary": "Buffer — شركة برمجيات إدارة السوشيال ميديا — بتوظف مهندس أمن أول يقود فريق الأمن تقنياً ويشتغل مع مهندس أمن تاني ومدير الهندسة. الشغل عام بطبيعته: تحديد استراتيجية الأمن وأولوياتها، وبناء أدوات وأتمتة، وتأمين واجهات API والمصادقة والصلاحيات، وقيادة الحوادث والاستجابة لها، وتأمين سطح الذكاء الاصطناعي والوكلاء، وإدارة برنامج الإفصاح عن الثغرات، والمساعدة في امتثال SOC 2. الإعلان بيقول إن الدور متاح لحد موجود بين UTC-3 وUTC+3، والراتب مش مذكور.",
+  "summaryEn": "Buffer is hiring a hands-on Lead Security Engineer to set security direction and do much of the work: application and API security, incidents, AI-surface guardrails, vulnerability disclosure, SOC 2. Open to candidates between UTC-3 and UTC+3. Salary not stated.",
+  "responsibilities": [
+    "تحديد استراتيجية الأمن وخريطة الطريق والأولويات وتنفيذها",
+    "بناء أدوات وأتمتة للأمن ودمجه في دورة التطوير",
+    "تأمين المصادقة والصلاحيات وواجهات API في بيئة متعددة المستأجرين",
+    "قيادة الحوادث الأمنية وكتابة التحديثات والمراجعات",
+    "تأمين استخدام الذكاء الاصطناعي والوكلاء ووضع الحدود",
+    "إدارة برنامج الإفصاح عن الثغرات وفرز التقارير"
+  ],
+  "requirements": [
+    "خبرة قيادية أمنية في شركة من غير CISO فوقك",
+    "عمق في أمن التطبيقات وواجهات API (OAuth وOIDC ونماذج الصلاحيات)",
+    "قدرة على كتابة كود وإصلاح المشكلة بنفسك (TypeScript)",
+    "خبرة في قيادة الحوادث من البداية للنهاية",
+    "معرفة بـAWS وKubernetes وCloudflare",
+    "إقامة في نطاق UTC-3 إلى UTC+3"
+  ],
+  "skills": [
+    "أمن تطبيقات",
+    "API Security",
+    "AWS",
+    "Kubernetes",
+    "TypeScript",
+    "SOC 2"
+  ],
+  "suits": "مناسبة لمهندس أمن عنده خبرة عملية في منتج SaaS وعايز دور قيادي تقني في شركة صغيرة موزعة، ونطاق التوقيت بيغطي مصر.",
+  "tags": [
+    "أمن",
+    "هندسة",
+    "عن بعد",
+    "عالمي",
+    "قيادة"
+  ],
+  "eligibilityNote": "الإعلان بيقول صراحةً إن الدور مفتوح لحد موجود بين UTC-3 وUTC+3 وإن الشركة بتوظف من كل العالم (we hire and work from all over the world).",
+  "seoTitle": "مهندس أمن أول — Buffer (عن بعد) | مَسار",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false
+}

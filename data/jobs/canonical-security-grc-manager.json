@@ -1,0 +1,66 @@
+{
+  "slug": "canonical-security-grc-manager",
+  "titleAr": "مدير الحوكمة والمخاطر والامتثال الأمني (GRC)",
+  "titleEn": "Security Governance, Risk and Compliance (GRC) Manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "business-ops",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "EMEA أو الأمريكتين — عن بعد (مع خيار مكتب لندن)",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في قيادة فريق GRC أو امتثال أمني في شركة تقنية",
+  "datePosted": "2026-11-20",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8352284",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "summary": "Canonical بتوظف مدير حوكمة ومخاطر وامتثال أمني (GRC) يقود الفريق اللي بيحافظ على شهادات ISO 27001 وSOC 2 ويشغّل إطار إدارة المخاطر، استعداداً لطرح الشركة في بورصة. الشغل بيشمل ملكية التدقيق الخارجي وجمع الأدلة، وسجل المخاطر ومؤشراته، وسياسات أمن المعلومات والاستثناءات، وضوابط ITGC مع المالية، وتحويل تشريعات زي EU CRA وNIS2 وDORA لبرامج عملية، ومراجعة مخاطر الموردين واستخدام الذكاء الاصطناعي. الوظيفة عن بعد من EMEA أو الأمريكتين، والراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a GRC Manager, remote in EMEA or the Americas, to lead the team behind ISO 27001 and SOC 2 certification, run the risk framework, own IT general controls ahead of a public listing, and turn EU security regulation into working programmes. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق GRC وتعيينه وتحديد أولوياته وميزانيته",
+    "ملكية شهادات ISO 27001 وSOC 2 من الاستعداد للتدقيق حتى التجديد",
+    "تشغيل إطار إدارة المخاطر وسجل المخاطر ومؤشراته وتقاريره للإدارة",
+    "ملكية إطار سياسات الأمن والاستثناءات وقبول المخاطر",
+    "ربط ضوابط ITGC مع المالية والاستعداد للطرح في بورصة",
+    "تحويل EU CRA وNIS2 وDORA وEU AI Act لبرامج مع الهندسة والقانون"
+  ],
+  "requirements": [
+    "ملكية عملية لشهادة ISO 27001 أو SOC 2 عبر دورات تدقيق خارجية",
+    "خبرة في تصميم أو تشغيل إطار إدارة مخاطر وسجل مخاطر",
+    "خبرة في ضوابط ITGC تدعم التدقيق المالي (SOX أو ما يعادله)",
+    "خبرة في قيادة فريق امتثال أو مخاطر في شركة تقنية",
+    "سجل أكاديمي قوي وإنجليزي احترافي"
+  ],
+  "skills": [
+    "ISO 27001",
+    "SOC 2",
+    "إدارة المخاطر",
+    "ITGC",
+    "SOX",
+    "NIS2",
+    "DORA"
+  ],
+  "suits": "مناسبة لخبير أمن وحوكمة عنده تاريخ مع الشهادات والتدقيق وعايز يقود الفريق كله، والدور بيرفع تقاريره لمجلس الإدارة ومدير العمليات.",
+  "tags": [
+    "أمن",
+    "امتثال",
+    "مخاطر",
+    "EMEA",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان بيحدد الموقع: EMEA أو الأمريكتين — عمل عن بعد من البيت، مع خيار مكتب لندن.",
+  "seoTitle": "مدير الحوكمة والمخاطر والامتثال الأمني — Canonical | مَسار",
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false
+}
