@@ -651,5 +651,202 @@
         ]
       }
     ]
+  },
+  "marketing-remote-jobs-guide": {
+    "title": "Remote marketing jobs: content, campaigns, growth",
+    "description": "The marketing category holds {{count:category:marketing}} open jobs. The difference between content, campaigns, product marketing and developer relations, what each is measured on, and how to start without experience.",
+    "intro": "The marketing category holds {{count:category:marketing}} open jobs, and most of them are not the same job. There is content marketing, campaigns, product marketing and developer relations. All four are advertised as \"marketing\", and then the number each one is measured on turns out to be different. This page separates them, says what each is measured on, and how to start without inventing numbers.",
+    "sections": [
+      {
+        "h2": "Four kinds under one name",
+        "paragraphs": [
+          "Content marketing: you write and publish. The work is an article, a page, an email sequence, ad copy. It is measured by how many people read it and how many acted afterwards, not by word count.",
+          "Campaigns: you run a paid campaign or a launch. The work is budget, channels and schedule, and it is measured by cost of reach and by conversion. Two examples on the site: a content marketing manager at Canonical for EMEA, and a campaigns intern at Lucidya in Egypt.",
+          "Product marketing: you explain a technical product to a specific audience and write the message it sells with. It is the closest of the four to working with engineering, and it is measured by feature adoption and awareness. Canonical's product marketing lead is a direct example.",
+          "Developer relations: you write and talk with developers. The work is documentation, demos, technical content and community. Supabase has two roles here, one of them built on an existing public presence on Twitter."
+        ]
+      },
+      {
+        "h2": "What each is actually measured on",
+        "paragraphs": [
+          "Every marketing ad will ask you for a number, and the number gives the type away. If it asks about audience growth or organic traffic, it is content. If it asks about acquisition cost or conversion rate, it is campaigns. If it asks about feature adoption, it is product marketing. If it asks about community participation or active developers, it is developer relations.",
+          "That decides what you prepare before you apply. If you have numbers from earlier work, even volunteer work, write them down. If you have none, describe what you did and how much of it, honestly."
+        ]
+      },
+      {
+        "h2": "How to start without experience",
+        "paragraphs": [
+          "The closest entry point from Egypt is writing: content, ad copy or editing. The requirement is not a certificate, it is that you have texts someone can read. Make three samples (an article, a landing page, an email sequence) and put them behind one link."
+        ],
+        "list": [
+          "Pick one kind and start there, not four. Writing is the fastest entry.",
+          "Write the three samples about products you actually use, not a made-up company.",
+          "Put real numbers in the CV: articles published, list size, open rate.",
+          "Apply only to roles marked entry level or no experience, and read the requirements line first."
+        ]
+      },
+      {
+        "h2": "Arabic marketing and English marketing",
+        "paragraphs": [
+          "In the Arab market the strongest demand is for original Arabic content: pages, articles, email, ad copy. But the ad itself is usually in English, the interview is in English, and the reporting is in English.",
+          "What separates you is not that you write Arabic, which is a given. It is that you write good Arabic, can turn a number into a result, and can explain a decision in two lines of English."
+        ]
+      },
+      {
+        "h2": "Using the job pages here",
+        "paragraphs": [
+          "Every job page states the contract type, the eligible countries, the date we last reviewed the ad, and the original application link. Start from the category page, filter by level, and read the summary and requirements before you open the employer's ad. If an ad asks for numbers in a specific area, have your number ready before the interview.",
+          "If a listing asks for money or bank details before a contract, report it. That is not marketing and not a job."
+        ]
+      }
+    ]
+  },
+  "design-remote-jobs-guide": {
+    "title": "Remote design jobs: product, systems and research",
+    "description": "The design category holds {{count:category:design}} open jobs. The difference between product design, design systems and user research, what each is measured on, and how to build a portfolio from real work.",
+    "intro": "The design category holds {{count:category:design}} open jobs, and they all ask for the same thing: show real work. The kind of work differs: product design, design systems, user research and visual design. This page separates them, says what each is measured on, and how to build a portfolio from real work rather than invented projects.",
+    "sections": [
+      {
+        "h2": "The kinds that get called \"designer\"",
+        "paragraphs": [
+          "Product design: you work on a user problem inside a product, from idea to handoff. You are judged on decisions: what you tried and what changed after it. On the site: a senior product designer at Supabase, and a senior product designer for a design system at PetroApp (six-month contract, Egypt).",
+          "Design systems: you build the components and rules a whole team works with. The work is closer to engineering: naming, versioning, documentation, agreement. Canonical's UX designer for design systems is a direct example.",
+          "User research: you design and run research, and write the finding that changes a decision. Canonical's senior design researcher is listed at senior level because it asks for experience in research design itself.",
+          "Visual design: identity, imagery, marketing and presentation material. Canonical has a visual designer and, one level up, a visual design manager in the same team."
+        ]
+      },
+      {
+        "h2": "What a portfolio is judged on",
+        "paragraphs": [
+          "Whoever reviews your portfolio asks three questions: what was the problem, what did you do, and what changed. A case study without all three reads as a nice page that convinces nobody.",
+          "For each project write one line of problem, two lines of decision, one line of result. If the project was a course exercise or volunteer work, say so plainly; honest framing strengthens a portfolio rather than weakening it."
+        ],
+        "list": [
+          "Four to six projects beat twenty. Choose the ones that show how you think.",
+          "For each: the problem, your exact role, the decision, the result.",
+          "Show work done under constraints: time, budget, technical limits.",
+          "For a design system, show the component and the documentation, not only the final screen."
+        ]
+      },
+      {
+        "h2": "Building a portfolio without experience",
+        "paragraphs": [
+          "Fastest route: take a product you actually use, pick one problem in it, and work it seriously: a small study with three users, a first version, then a version after the feedback. One complete project beats ten screens.",
+          "Second step: redesign part of a real company's site, labelled clearly as an independent exercise rather than work for them. That is accepted and honest, as long as you never imply you worked with them."
+        ]
+      },
+      {
+        "h2": "Tools and the remote way of working",
+        "paragraphs": [
+          "A remote design team works in writing more than in meetings: decisions documented in a written place, comments on the file, asynchronous reviews. Ads usually ask for Figma, clear documentation, and the ability to explain a decision to someone who is not a designer.",
+          "If you show team work, write exactly what you did. That prevents the first interview question: what was yours in this project?"
+        ]
+      },
+      {
+        "h2": "From the category page to the right job",
+        "paragraphs": [
+          "Open the design category, filter by level, and read the requirements before you open the ad. Every job page here states the contract type, the eligible countries and the last review date, and every job has an English page as well. Apply to as few as you can do carefully: five tailored portfolios beat thirty identical ones."
+        ]
+      }
+    ]
+  },
+  "sales-remote-jobs-guide": {
+    "title": "Remote sales jobs: from SDR to business development",
+    "description": "The sales category holds {{count:category:sales}} open jobs. The difference between SDR, account management, business development, partnerships and sales engineering, what each is measured on, and how to start from Egypt.",
+    "intro": "The sales category holds {{count:category:sales}} open jobs, the largest after development and business operations. Most of the ads are not \"selling\" in the traditional sense: there is sales development, account management, business development and partnerships, and technical sales engineering. What separates them is who you talk to and when, and the number you are measured on. This page separates them and says how to start.",
+    "sections": [
+      {
+        "h2": "Five kinds, each with a different first question",
+        "paragraphs": [
+          "Sales development (SDR/BDR): you start the conversation. Your job is to reach the right people and open a door. You are measured on qualified meetings, not on calls made. Examples here: a business development representative at Canonical, and an Arabic-speaking sales development representative at the same company for EMEA.",
+          "Account management: you run existing customers and grow them. You are measured on retention and on revenue from the same account. GitLab's strategic account executive for MENA is the clear example: the ad asks for account plans that connect the product to the customer's own priorities.",
+          "Business development and partnerships: you build channels. Your counterpart is a partner or distributor, not the end customer. OKX has an affiliate business development manager for MENA, and JustMarkets a partner relationship manager for Arabic speakers.",
+          "Sales engineering: the technical side of the sale. You explain, build a technical demo and answer the customer's engineers. Canonical has an entry-level Ubuntu sales engineer, and GitLab a solutions architect.",
+          "Inside sales: selling fully remotely, usually by calls and messages. Credit Wellness is hiring an inside sales contractor, and the role asks for US hours for part of the day."
+        ]
+      },
+      {
+        "h2": "What is actually measured",
+        "paragraphs": [
+          "Nearly every sales ad contains two numbers: the target and the cycle. The first is what you reach, the second is how long a sale takes from first conversation to signature. If the ad mentions a long sales cycle it is enterprise selling; if it mentions high volume it is faster selling at larger volume.",
+          "Have your number ready before the interview: meetings per month, deal size, close rate. If you are starting out, use numbers from anything similar: customers you handled in an earlier job, or partnerships you built in a community or a project."
+        ]
+      },
+      {
+        "h2": "Remote sales differs in one thing",
+        "paragraphs": [
+          "In an office, presence covers part of the follow-up. Remotely there is no presence, there is a written record. The difference between a strong and an average rep remotely is that the strong one leaves a trace for every conversation: a note, a next step, a date.",
+          "That is why the ads ask about a CRM and about discipline. Experience with any CRM counts, even from a small project or volunteer work."
+        ]
+      },
+      {
+        "h2": "Starting from Egypt or the Gulf",
+        "paragraphs": [
+          "The fastest entry is Arabic-language sales development: companies selling into the Gulf need someone to open conversations in Arabic and write clear English. That is exactly what Canonical's Arabic-speaking sales development role asks for.",
+          "The second entry is partner sales: relationships with distributors and resellers, measured by count and quality rather than calls."
+        ],
+        "list": [
+          "Start from roles marked entry level or no experience in the category.",
+          "Prepare two lines about yourself in English, written rather than translated.",
+          "If you have another language (French, German), write it; it opens whole markets.",
+          "Read the commission line before you calculate a monthly income."
+        ]
+      },
+      {
+        "h2": "From the category page to the job",
+        "paragraphs": [
+          "The category page lists every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link. Start there, read the requirements before opening the ad, and apply to fewer jobs carefully."
+        ]
+      }
+    ]
+  },
+  "business-operations-remote-jobs-guide": {
+    "title": "Remote operations jobs: accounting, analysis, contracts",
+    "description": "The business operations category holds {{count:category:business-ops}} open jobs. Accounting, financial and commercial analysis, data analysis, contracts and coordination, what each is measured on, and how to start from Egypt.",
+    "intro": "The business operations category holds {{count:category:business-ops}} open jobs, the largest after development. The name is broad on purpose: it holds accounting, financial and commercial analysis, data analysis, contracts and procurement, compliance, and team coordination. What they share is that the work runs on numbers or on process; what separates them is the number each is measured on. This page separates them and says how to enter from Egypt.",
+    "sections": [
+      {
+        "h2": "Five kinds under \"business operations\"",
+        "paragraphs": [
+          "Accounting: entries, monthly reconciliations, close, reporting. Measured on accuracy and on hitting the close date. On the site: an accountant at Canonical, an accounts receivable clerk at the same company at entry level, and a senior accountant for EMEA at Oyster.",
+          "Financial and commercial analysis: internal numbers that support a decision. A commercial analyst at Soum, and an associate director for FP&A and investor reporting at Lucidya. The first analyses pricing and inventory; the second prepares investor reporting.",
+          "Data analysis: questions on data, and the tools to answer them. Lucidya's senior product analyst, and AspenView's language data analyst, which sits under AI training because the work is evaluating model output.",
+          "Contracts, procurement and compliance: agreements, approvals and policy. Supabase has a procurement lead and a senior contracts manager, Coinbase a compliance associate, Canonical a governance, risk and compliance manager.",
+          "Coordination and operations: schedules, follow-up, correspondence. Three team coordinator roles at TSMG (Egypt, Saudi Arabia, the UAE), all at no-experience level, which makes it the fastest entry to the category."
+        ]
+      },
+      {
+        "h2": "What each is measured on",
+        "paragraphs": [
+          "Accounting is measured on how fast the close happens and how accurate it is. Analysis is measured by a decision that changed because of it. Contracts is measured by cycle time and by how few clauses end up in dispute. Coordination is measured by nothing falling through: dates, messages, handovers.",
+          "In every case the ad asks about a tool: an accounting system, advanced Excel, an ERP, a contract tool. List the tools you have actually used, and say plainly when the experience came from a course project."
+        ]
+      },
+      {
+        "h2": "Starting from Egypt",
+        "paragraphs": [
+          "The fastest entry is coordination, data entry and junior accounting: three no-experience coordinator roles at TSMG, data entry roles, and an entry-level accounts receivable clerk at Canonical. After a year of real work you are a candidate for accounting and analysis roles.",
+          "The second entry is analysis: advanced Excel and SQL are the two skills that repeat across commercial and product analysis ads. Learn them on real data (open sales datasets, or your own project) and prepare one complete analysis."
+        ],
+        "list": [
+          "Start from roles marked no experience or entry level in the category.",
+          "Prepare one Excel file with a real analysis and a written conclusion.",
+          "If accounting is the goal, say in the CV that you are studying for a professional qualification and what your plan is.",
+          "Read the eligible-countries line first: compliance and contracts roles are often limited to one country."
+        ]
+      },
+      {
+        "h2": "The difference between \"operations\" and \"finance\" in ads",
+        "paragraphs": [
+          "Some ads call a role operations when it is accounting, and some call it finance when it is data analysis. Read the tasks rather than the title: entries and reconciliations mean accounting, dashboards and reporting mean analysis, contract review means contracts."
+        ]
+      },
+      {
+        "h2": "From the category page to the job",
+        "paragraphs": [
+          "The category page gathers every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link, and every job has an English page as well. Start from the category, and read the requirements before opening the ad."
+        ]
+      }
+    ]
   }
 }
