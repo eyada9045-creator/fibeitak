@@ -230,6 +230,10 @@ const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
    163 open ads are in English, and this one is Arabic. The English page says so above the summary. */
 const ARABIC_ADS = new Set(readJSON(path.join(ROOT, 'data/i18n/ads-arabic.json')).arabicAds || []);
 for (const j of jobs) if (SUMMARIES_EN[j.slug]) j.summaryEn = SUMMARIES_EN[j.slug];
+/* A job ships an English page only when it has an English content block. No placeholder, no
+   noindex half-page, no Arabic text on an English URL: the absence of the block is the signal,
+   so the nightly pass can add jobs at the pace it can write both languages. */
+const hasEnBlock = (j) => typeof j.summaryEn === 'string' && j.summaryEn.trim().length > 0;
 /* A summary is a string, not a list or a number: a wrong type here renders as junk on the
    page and in the meta description. Thin summaries are reported, not failed, so an ingest
    run still lands and the thin ones can be rewritten. */
@@ -241,6 +245,11 @@ const thinSummaries = allJobs.filter((j) => j.status === 'open' && j.summary.tri
 if (thinSummaries.length) console.warn(`! ${thinSummaries.length} open jobs have a summary under 250 characters: ${thinSummaries.join(', ')}`);
 
 const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
+const enOpen = open.filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
+const enGap = open.length - enOpen.length;
+const countInEn = (slug) => enOpen.filter((j) => j.category === slug).length;
+const jobsForCountryEn = (slug) => jobsForCountry(slug).filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
+const jobsForLevelEn = (key) => jobsForLevel(key).filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
 /* A job has three states, not two. "verify" is a job whose apply link the last check could not
    confirm (blocked, timed out, 5xx): it is not closed, and it is not honestly "open" either.
    data/linkcheck.json carries the slugs; MASAR_FORCE_VERIFY builds a preview of the state. */
@@ -464,7 +473,7 @@ const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/f
 const EN_PATHS = new Set([
   '/en/', '/en/jobs/', '/en/categories/', '/en/countries/', '/en/companies/', '/en/guides/', '/en/faq/', '/en/domains/', '/en/404/',
   '/en/about/', '/en/contact/', '/en/privacy/', '/en/terms/', '/en/editorial-policy/', '/en/how-we-verify/', '/en/employers/',
-  ...open.map((j) => `/en/jobs/${j.slug}/`),
+  ...enOpen.map((j) => `/en/jobs/${j.slug}/`),
   ...categories.filter((c) => countIn(c.slug) > 0).map((c) => `/en/categories/${c.slug}/`),
   ...countries.filter((c) => c.built).map((c) => `/en/countries/${c.slug}/`),
   ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `/en/levels/${l.slug}/`),
@@ -491,11 +500,11 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   const moreHtml = NAV_MORE.map(([href, key]) => `<a href="${href}" data-i18n="${key}">${esc(tr(key))}</a>`).join('');
   /* With a real English tree the switch is a link to the twin page; the label toggle stays
      only for a page that has no twin. */
+  /* No twin means no English page exists for this URL, so the page shows no language switch
+     rather than offering a machine-swapped version of itself. */
   const enSlot = alt
     ? `<a class="lang-toggle" href="${esc(alt)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" aria-label="${lang === 'ar' ? 'English version' : 'Switch to Arabic'}">${lang === 'ar' ? 'EN' : 'AR'}</a>`
-    : (site.enNavHref
-      ? `<a class="lang-toggle" href="${esc(site.enNavHref)}" hreflang="en">EN</a>`
-      : `<button class="lang-toggle" type="button" id="langToggle" aria-pressed="false" aria-label="${esc(I18N.ar.langToEn)}" data-i18n-aria="langToEn"><span id="langToggleLabel">EN</span></button>`);
+    : '';
   const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
   const ga = /^G-[A-Z0-9]+$/i.test(gaId)
@@ -1682,7 +1691,7 @@ function enHomePage() {
   const feat = featured.slice(0, 4);
   const body = `
 <section class="hero hero-center"><div class="wrap hero-inner">
-  <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${open.length} ${h.openJobsLabel || 'open jobs'}</span>
+  <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${enOpen.length} ${h.openJobsLabel || 'open jobs'}</span>
   <h1>${esc(h.h1)}</h1>
   <p class="lead">${esc(h.lead)}</p>
   <form class="search" action="/en/jobs/" method="get" role="search">
@@ -1697,14 +1706,14 @@ function enHomePage() {
     <a class="qf" href="/en/jobs/?fresh=1">Added recently</a>
   </div>
   <div class="stats">
-    <span><b>${open.length}</b> open jobs</span>
-    <span><b>${new Set(open.map((j) => j.company)).size}</b> companies</span>
-    <span><b>${open.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
+    <span><b>${enOpen.length}</b> open jobs</span>
+    <span><b>${new Set(enOpen.map((j) => j.company)).size}</b> companies</span>
+    <span><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
   </div>
 </div></section>
 
 ${subscribeBand('en')}
-<section class="section"><div class="wrap"><div class="strip">${['development','ai-training','support','design','marketing','sales'].map((slug) => { const c = categories.find((x) => x.slug === slug); return c && countIn(slug) > 0 ? `<a class="strip-chip" href="/en/categories/${slug}/">${esc(enCat(slug).name)} (${countIn(slug)})</a>` : ''; }).join('')}<a class="strip-chip" href="/en/categories/">All categories</a></div></div></section>
+<section class="section"><div class="wrap"><div class="strip">${['development','ai-training','support','design','marketing','sales'].map((slug) => { const c = categories.find((x) => x.slug === slug); return c && countInEn(slug) > 0 ? `<a class="strip-chip" href="/en/categories/${slug}/">${esc(enCat(slug).name)} (${countInEn(slug)})</a>` : ''; }).join('')}<a class="strip-chip" href="/en/categories/">All categories</a></div></div></section>
 ${feat.length ? `<section class="section"><div class="wrap">
   <div class="section-head">
     <div><div class="label">${esc(h.featuredLabel)}</div><h2>${esc(h.featuredTitle)}</h2><p>${esc(h.featuredNote)}</p></div>
@@ -1719,7 +1728,7 @@ ${feat.length ? `<section class="section"><div class="wrap">
     <a class="link-more" href="/en/jobs/">${esc(h.allJobs)} ${icon('arrow')}</a>
   </div>
   <div class="job-grid">${newest.map(enJobCard).join('\n')}</div>
-  <div style="margin-top:22px"><a class="btn btn-ghost" href="/en/jobs/">${esc(h.browseAllJobs)} (${open.length})</a></div>
+  <div style="margin-top:22px"><a class="btn btn-ghost" href="/en/jobs/">${esc(h.browseAllJobs)} (${enOpen.length})</a></div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -1754,14 +1763,14 @@ function enJobsIndexPage() {
 <div class="wrap">
   <div class="page-head">
     <h1>Open remote jobs</h1>
-    <p>${open.length} remote jobs open now, newest first. Use the filters to narrow the list.</p>
+    <p>${enOpen.length} remote jobs open now, newest first. Use the filters to narrow the list.</p>
     <p class="muted-note" style="margin-top:10px">${esc(enNote)} Closed ads are marked rather than removed, so a link you saved keeps working.</p>
   </div>
   ${enFilterBar()}
-  <p class="count-line" id="countLine" aria-live="polite">${open.length} jobs</p>
+  <p class="count-line" id="countLine" aria-live="polite">${enOpen.length} jobs</p>
   <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden>Clear filters and show every job</button></p>
   <div class="job-grid" id="jobGrid">
-    ${open.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleEn || j.titleAr, j.company, scopeLabelEn(j), catOf(j.category).nameEn || '', levelOf(j.level).nameEn || ''].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
+    ${enOpen.map((j) => `<div class="job-item" data-slug="${esc(j.slug)}" data-cat="${esc(j.category)}" data-country="${esc(countrySlugsOf(j).join(' '))}" data-level="${esc(j.level)}" data-type="${esc(j.employmentType)}" data-salary="${j.salary ? '1' : '0'}" data-date="${esc(j.datePosted)}" data-search="${esc([j.titleEn || j.titleAr, j.company, scopeLabelEn(j), catOf(j.category).nameEn || '', levelOf(j.level).nameEn || ''].join(' ').toLowerCase())}">${enJobCard(j)}</div>`).join('\n')}
   </div>
   <div class="empty" id="emptyState" hidden>
     <span class="empty-icon">${icon('search')}</span>
@@ -1785,7 +1794,7 @@ function enJobsIndexPage() {
     active: 'jobs',
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All jobs', url: url('/en/jobs/'), inLanguage: 'en',
-        mainEntity: { '@type': 'ItemList', numberOfItems: open.length, itemListElement: open.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: enTitle(j) })) } },
+        mainEntity: { '@type': 'ItemList', numberOfItems: enOpen.length, itemListElement: enOpen.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: enTitle(j) })) } },
     ],
   });
 }
@@ -1793,14 +1802,14 @@ function enJobsIndexPage() {
 
 
 function enCategoriesPage() {
-  const visible = categories.filter((c) => countIn(c.slug) > 0);
+  const visible = categories.filter((c) => countInEn(c.slug) > 0);
   const body = `
 <div class="wrap">
   <div class="page-head">
     <h1>Browse remote jobs by category</h1>
     <p>Every open remote job on Remotik, grouped by the kind of work, so you can start from your field instead of a search box.</p>
   </div>
-  <div class="cat-grid">${visible.map((c) => `<a class="cat-card" href="/en/categories/${c.slug}/"><span class="cat-icon">${icon(c.icon)}</span><b>${esc(enCat(c.slug).name)}</b><span>${enJobsCount(countIn(c.slug))}</span></a>`).join('\n')}</div>
+  <div class="cat-grid">${visible.map((c) => `<a class="cat-card" href="/en/categories/${c.slug}/"><span class="cat-icon">${icon(c.icon)}</span><b>${esc(enCat(c.slug).name)}</b><span>${enJobsCount(countInEn(c.slug))}</span></a>`).join('\n')}</div>
 </div>`;
   return layout({
     lang: 'en', alt: url('/categories/'),
@@ -1812,7 +1821,7 @@ function enCategoriesPage() {
 }
 
 function enCategoryPage(c) {
-  const jobs = open.filter((j) => j.category === c.slug);
+  const jobs = enOpen.filter((j) => j.category === c.slug);
   const info = enCat(c.slug);
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.name]])}
@@ -1829,7 +1838,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
   </div>` : ''}
   <div class="section">
     <div class="section-head"><div><div class="label">More</div><h2>Other categories</h2></div><a class="link-more" href="/en/categories/">All categories ${icon('arrow')}</a></div>
-    <div class="cat-grid">${categories.filter((x) => x.slug !== c.slug && countIn(x.slug) > 0).slice(0, 8).map((x) => `<a class="cat-card" href="/en/categories/${x.slug}/"><span class="cat-icon">${icon(x.icon)}</span><b>${esc(enCat(x.slug).name)}</b><span>${countIn(x.slug)} open</span></a>`).join('')}</div>
+    <div class="cat-grid">${categories.filter((x) => x.slug !== c.slug && countInEn(x.slug) > 0).slice(0, 8).map((x) => `<a class="cat-card" href="/en/categories/${x.slug}/"><span class="cat-icon">${icon(x.icon)}</span><b>${esc(enCat(x.slug).name)}</b><span>${countInEn(x.slug)} open</span></a>`).join('')}</div>
   </div>
 </div>`;
   return layout({
@@ -1851,7 +1860,7 @@ function enCountriesPage() {
     <h1>Remote jobs by country</h1>
     <p>Listings grouped by the country they accept applicants from, with worldwide roles listed separately.</p>
   </div>
-  <div class="country-grid">${built.map((c) => `<a class="country-card" href="/en/countries/${c.slug}/"><b>${esc(en.countries[c.slug] || c.name)}</b><span>${jobsForCountry(c.slug).length} open</span></a>`).join('\n')}</div>
+  <div class="country-grid">${built.map((c) => `<a class="country-card" href="/en/countries/${c.slug}/"><b>${esc(en.countries[c.slug] || c.name)}</b><span>${jobsForCountryEn(c.slug).length} open</span></a>`).join('\n')}</div>
 </div>`;
   return layout({
     lang: 'en', alt: url('/countries/'),
@@ -1863,7 +1872,7 @@ function enCountriesPage() {
 }
 
 function enCountryPage(c) {
-  const jobs = jobsForCountry(c.slug);
+  const jobs = jobsForCountryEn(c.slug);
   const name = en.countries[c.slug] || c.name;
   const intro = (en.countriesIntro && en.countriesIntro[c.slug]) || '';
   const body = `
@@ -1881,7 +1890,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/countries/', 'Countries'], [null, name]])
   </div>` : ''}
   <div class="section">
     <div class="section-head"><div><div class="label">More</div><h2>Other countries</h2></div><a class="link-more" href="/en/countries/">All countries ${icon('arrow')}</a></div>
-    <div class="country-grid">${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="country-card" href="/en/countries/${x.slug}/"><b>${esc(en.countries[x.slug] || x.name)}</b><span>${jobsForCountry(x.slug).length} open</span></a>`).join('')}</div>
+    <div class="country-grid">${countries.filter((x) => x.built && x.slug !== c.slug).map((x) => `<a class="country-card" href="/en/countries/${x.slug}/"><b>${esc(en.countries[x.slug] || x.name)}</b><span>${jobsForCountryEn(x.slug).length} open</span></a>`).join('')}</div>
   </div>
 </div>`;
   return layout({
@@ -1901,7 +1910,7 @@ function enLevelsPage() {
     <h1>Remote jobs by experience level</h1>
     <p>Choose the level that matches what employers ask for, from roles that need no previous experience to senior roles.</p>
   </div>
-  <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/en/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(enLevel(l.key).name)}</b><span>${jobsForLevel(l.key).length} open</span></a>`).join('\n')}</div>
+  <div class="cat-grid">${levels.map((l) => `<a class="cat-card" href="/en/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(enLevel(l.key).name)}</b><span>${jobsForLevelEn(l.key).length} open</span></a>`).join('\n')}</div>
 </div>`;
   return layout({
     lang: 'en', alt: url('/levels/'),
@@ -1913,7 +1922,7 @@ function enLevelsPage() {
 }
 
 function enLevelPage(l) {
-  const jobs = jobsForLevel(l.key);
+  const jobs = jobsForLevelEn(l.key);
   const info = enLevel(l.key);
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/levels/', 'Levels'], [null, info.name]])}
@@ -1996,8 +2005,8 @@ function enJobPage(j) {
      page keeps the employer's own English title, says the ad is Arabic-only, and links to the
      Arabic page that carries the full breakdown. */
   const enSummary = typeof j.summaryEn === 'string' && j.summaryEn.trim() ? j.summaryEn : null;
-  const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug && x.summaryEn).slice(0, 3);
-  const related = open.filter((x) => x.category === j.category && x.slug !== j.slug && x.summaryEn && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
+  const sameCompany = enOpen.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
+  const related = enOpen.filter((x) => x.category === j.category && x.slug !== j.slug && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])}
 <div class="wrap">
@@ -2337,13 +2346,13 @@ function sitemap() {
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
     /* English twin tree */
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
-    ...categories.filter((c) => countIn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(open.filter((j) => j.category === c.slug)), '0.7']),
-    ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
-    ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
-    ...open.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
+    ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountryEn(c.slug)), '0.6']),
+    ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
+    ...enOpen.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
-    ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
+    ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
     ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
@@ -2519,7 +2528,7 @@ function en404() {
   <div class="nf-code" aria-hidden="true">404</div>
   <h1>Page not found</h1>
   <p>The page you asked for does not exist or has moved. The open jobs are all here:</p>
-  <div class="nf-links"><a class="btn btn-primary" href="/en/jobs/">Open remote jobs (${open.length})</a><a class="btn btn-ghost" href="/en/">Home</a></div>
+  <div class="nf-links"><a class="btn btn-primary" href="/en/jobs/">Open remote jobs (${enOpen.length})</a><a class="btn btn-ghost" href="/en/">Home</a></div>
   <p class="muted-note">Looking for the Arabic site? <a class="inline-link" href="/">masar.us.ci</a></p>
 </div></section>`,
   });
@@ -2599,12 +2608,12 @@ const write = (rel, html) => {
 /* ---- English tree: one twin per Arabic page, same paths under /en/ ---- */
 write('en/index.html', enHomePage());
 write('en/jobs/index.html', enJobsIndexPage());
-for (const j of open) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
+for (const j of enOpen) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
 write('en/categories/index.html', enCategoriesPage());
-for (const c of categories.filter((x) => countIn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
+for (const c of categories.filter((x) => countInEn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('en/countries/index.html', enCountriesPage());
 for (const c of countries.filter((x) => x.built)) write(`en/countries/${c.slug}/index.html`, enCountryPage(c));
-for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
+for (const l of levels.filter((x) => jobsForLevelEn(x.key).length > 0)) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
 write('en/guides/index.html', enGuidesIndex());
 for (const g of guides) if (en.guides[g.slug]) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
 write('en/companies/index.html', enCompaniesPage());
