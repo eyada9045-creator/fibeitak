@@ -89,6 +89,18 @@ const guides = fs.existsSync(guidesDir)
   ? fs.readdirSync(guidesDir).filter((f) => f.endsWith('.json')).map((f) => readJSON(path.join(guidesDir, f)))
     .sort((a, c) => c.updated.localeCompare(a.updated))
   : [];
+/* The field guide for each category. A guide that declares exactly one related category is
+   that field's guide (development, marketing, design, sales, business-ops, support); the AI
+   guide predates that convention, so it is named here. Every job page and every category page
+   links to its field's guide, and the guide links back to the category and to live jobs. */
+const FIELD_GUIDE = {};
+for (const g of [...guides].sort((a, b) => a.slug.localeCompare(b.slug))) {
+  const rc = g.relatedCategories || [];
+  if (rc.length === 1 && !FIELD_GUIDE[rc[0]]) FIELD_GUIDE[rc[0]] = g;
+}
+const AI_FIELD_GUIDE = guides.find((g) => g.slug === 'ai-training-jobs-arabic');
+if (AI_FIELD_GUIDE) FIELD_GUIDE['ai-training'] = AI_FIELD_GUIDE;
+const fieldGuide = (slug) => FIELD_GUIDE[slug] || null;
 const jobsDir = path.join(ROOT, 'data/jobs');
 const allJobs = fs.readdirSync(jobsDir).filter((f) => f.endsWith('.json'))
   .map((f) => readJSON(path.join(jobsDir, f)));
@@ -563,7 +575,7 @@ const CHROME = {
     brandSmall: 'Remote jobs',
     navAria: 'Main navigation',
     cta: 'Browse', ctaHref: '/en/jobs/',
-    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/trust/', 'Verification', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
+    nav: [['/en/jobs/', 'Jobs', 'jobs'], ['/en/categories/', 'Categories', 'categories'], ['/en/countries/', 'Countries', 'countries'], ['/en/guides/', 'Guides', 'guides'], ['/en/about/', 'About', 'about'], ['/en/how-we-verify/', 'Verification', 'trust'], ['/en/editorial/', 'Editorial policy', 'editorial'], ['/en/contact/', 'Contact', 'contact']],
     theme: 'Switch theme', menu: 'Menu', contact: 'Contact',
     footer: {
       browse: 'Browse', info: 'Information',
@@ -716,15 +728,34 @@ ${content}
         <p class="footer-tag" data-i18n="heroLabel">${esc(I18N.ar.heroLabel)}</p>
         <p data-i18n="siteDesc">${esc(I18N.ar.siteDesc)}</p>
       </div>
-      <div class="footer-col">
+      ${lang === 'en' ? `<div class="footer-col">
+        <b>Browse</b>
+        <a href="/en/jobs/">All jobs</a>
+        <a href="/en/categories/">Categories</a>
+        <a href="/en/countries/">Countries</a>
+        <a href="/en/levels/">Experience levels</a>
+        <a href="/en/guides/">Remote work guides</a>
+        <a href="/en/jobs/?fresh=1">Added this month</a>
+      </div>` : `<div class="footer-col">
         <b data-i18n="footBrowse">${esc(I18N.ar.footBrowse)}</b>
         <a href="/jobs/" data-i18n="footAllJobs">${esc(I18N.ar.footAllJobs)}</a>
         <a href="/categories/" data-i18n="footCategories">${esc(I18N.ar.footCategories)}</a>
         <a href="/countries/" data-i18n="footCountries">${esc(I18N.ar.footCountries)}</a>
         <a href="/jobs/?fresh=1" data-i18n="footFresh">${esc(I18N.ar.footFresh)}</a>
         <a href="/levels/no-experience/" data-i18n="footNoExp">${esc(I18N.ar.footNoExp)}</a>
-      </div>
-      <div class="footer-col">
+      </div>`}
+      ${lang === 'en' ? `<div class="footer-col">
+        <b>Information</b>
+        <a href="/en/about/">About</a>
+        <a href="/en/how-we-verify/">How we verify jobs</a>
+        <a href="/en/editorial-policy/">Editorial policy</a>
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/employers/">For employers</a>
+        <a href="/en/companies/">Companies</a>
+        <a href="/en/contact/">Contact</a>
+        <a href="/en/privacy/">Privacy policy</a>
+        <a href="/en/terms/">Terms of use</a>
+      </div>` : `<div class="footer-col">
         <b data-i18n="footInfo">${esc(I18N.ar.footInfo)}</b>
         <a href="/guides/" data-i18n="footGuides">${esc(I18N.ar.footGuides)}</a>
         <a href="/about/" data-i18n="footAbout">${esc(I18N.ar.footAbout)}</a>
@@ -736,7 +767,7 @@ ${content}
         <a href="/contact/" data-i18n="footContact">${esc(I18N.ar.footContact)}</a>
         <a href="/privacy/" data-i18n="footPrivacy">${esc(I18N.ar.footPrivacy)}</a>
         <a href="/terms/" data-i18n="footTerms">${esc(I18N.ar.footTerms)}</a>
-      </div>
+      </div>`}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(lang === 'en' ? (site.nameEn || 'MASAR') : site.name)} — <span data-i18n="footRights">${esc(I18N.ar.footRights)}</span></span>
@@ -1313,6 +1344,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
         <li><a href="/levels/${lv.slug}/">وظائف ${esc(lv.name)} عن بعد</a></li>
         ${countrySlugsOf(j).filter((s) => s !== 'worldwide').map((s) => { const cc = countries.find((x) => x.slug === s); return (cc && cc.built) ? `<li><a href="/countries/${s}/">وظائف عن بعد تقبل التقديم من ${esc(cc.name)}</a></li>` : ''; }).join('')}
         ${(j.level === 'none' || j.level === 'junior') ? '<li><a href="/guides/online-jobs-students-egypt/">شغل أونلاين للطلاب: اللي ينفع مع الدراسة</a></li>' : ''}
+        ${fieldGuide(c.slug) ? `<li><a href="/guides/${fieldGuide(c.slug).slug}/">${esc(fieldGuide(c.slug).title)}</a></li>` : ''}
         <li><a href="/guides/spot-fake-remote-jobs/">كيف تعرف أن إعلان الوظيفة حقيقي</a></li>
         <li><a href="/guides/remote-cv-guide/">كيف تكتب سيرة ذاتية للعمل عن بعد</a></li>
       </ul>
@@ -1429,6 +1461,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
       ${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter${x.slug === c.slug ? ' is-active' : ''}" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
   </div>
+  ${fieldGuide(c.slug) ? `<p class="muted-note" style="margin:0 0 16px">دليل هذا المجال على الموقع: <a class="inline-link" href="/guides/${fieldGuide(c.slug).slug}/">${esc(fieldGuide(c.slug).title)}</a></p>` : ''}
   <p class="count-line" data-count="cat:${c.slug}" data-count-n="${list.length}">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
@@ -1440,6 +1473,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
   <div class="section"><div class="section-head"><div><div class="label">تصفح بطريقة أخرى</div><h2>الدول ومستويات الخبرة</h2></div></div>
     <div class="filters">
       ${countries.filter((x) => x.built && x.slug !== 'worldwide').map((x) => `<a class="filter" href="/countries/${x.slug}/">${esc(x.name)}</a>`).join('')}
+      <a class="filter" href="/levels/">مستويات الخبرة</a>
       ${levels.map((x) => `<a class="filter" href="/levels/${x.slug}/">${esc(x.name)}</a>`).join('')}
     </div>
     ${guides.length ? `<p class="muted-note" style="margin-top:14px">قبل التقديم: <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a> · <a href="/guides/remote-cv-guide/" class="inline-link">كيف تكتب سيرتك</a> · <a href="/guides/remote-interview-questions/" class="inline-link">أسئلة المقابلة</a></p>` : ''}
@@ -1543,6 +1577,36 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
       { '@context':'https://schema.org', '@type':'CollectionPage', name:`وظائف عن بعد تقبل التقديم من ${countryFrom(c)}`, url: url(`/countries/${c.slug}/`), inLanguage:'ar',
         mainEntity: { '@type':'ItemList', numberOfItems: list.length, itemListElement: list.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
       breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول'], [`/countries/${c.slug}/`, c.name]]),
+    ],
+  });
+}
+
+/* Hub for the four experience levels. Every English page needs an Arabic twin for hreflang,
+   and the level pages were reachable only one by one from category and job pages. */
+function levelsPage() {
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/levels/', 'مستويات الخبرة', 'Levels']])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>وظائف عن بعد حسب مستوى الخبرة</h1>
+    <p>اختار المستوى اللي يناسب اللي بتدور عليه: وظائف بدون خبرة سابقة، أو مبتدئ، أو متوسط، أو خبير. المستوى على كل وظيفة تقديرنا من المتطلبات المكتوبة في الإعلان الأصلي، مش تصنيف رسمي من الشركة.</p>
+  </div>
+  <div class="cat-grid">${levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `<a class="cat-card" href="/levels/${l.slug}/"><span class="cat-icon">${icon('clock')}</span><b>${esc(l.name)}</b><span>${jobsCountAr(jobsForLevel(l.key).length)}</span></a>`).join('\n')}</div>
+  <div class="section"><div class="section-head"><div><div class="label">تصفح بطريقة أخرى</div><h2>الأقسام</h2></div><a class="link-more" href="/categories/">كل الأقسام ${icon('arrow')}</a></div>
+    <div class="filters">${categories.filter((x) => countIn(x.slug) > 0).map((x) => `<a class="filter" href="/categories/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>
+  </div>
+</div>`;
+  return layout({
+    title: `وظائف عن بعد حسب مستوى الخبرة | ${site.name}`,
+    description: 'وظائف العمل عن بعد مقسمة حسب مستوى الخبرة: بدون خبرة، مبتدئ، متوسط، وخبير. كل وظيفة لها رابط تقديم أصلي وتاريخ آخر مراجعة.',
+    canonical: url('/levels/'),
+    alt: url('/en/levels/'),
+    content: body,
+    active: 'jobs',
+    jsonLd: [
+      { '@context':'https://schema.org', '@type':'CollectionPage', name:'وظائف عن بعد حسب مستوى الخبرة', url: url('/levels/'), inLanguage:'ar',
+        mainEntity: { '@type':'ItemList', numberOfItems: levels.filter((l) => jobsForLevel(l.key).length > 0).length, itemListElement: levels.filter((l) => jobsForLevel(l.key).length > 0).map((l,i)=>({ '@type':'ListItem', position:i+1, url:url(`/levels/${l.slug}/`), name:`وظائف ${l.name} عن بعد` })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/levels/', 'مستويات الخبرة']]),
     ],
   });
 }
@@ -1851,7 +1915,7 @@ ${feat.length ? `<section class="section"><div class="wrap">
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><div><div class="label">Before you apply</div><h2>How we choose jobs</h2><p>Three steps before any listing appears on the site.</p></div><a class="link-more" href="/en/trust/">Details ${icon('arrow')}</a></div>
+  <div class="section-head"><div><div class="label">Before you apply</div><h2>How we choose jobs</h2><p>Three steps before any listing appears on the site.</p></div><a class="link-more" href="/en/how-we-verify/">Details ${icon('arrow')}</a></div>
   <div class="steps">
     ${h.steps.map((st, i) => `<div class="step"><div class="num">${i + 1}</div><b>${esc(st.title)}</b><p>${esc(st.body)}</p></div>`).join('\n')}
   </div>
@@ -1949,6 +2013,8 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
     <h1>Remote ${esc(info.name)} jobs</h1>
     <p>${esc(info.intro || info.desc || '')}</p>
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} in this category. ${esc(enNote)}</p>
+    ${(() => { const fg2 = fieldGuide(c.slug); return (fg2 && en.guides && en.guides[fg2.slug]) ? `<p class="muted-note" style="margin-top:6px">Field guide: <a class="inline-link" href="/en/guides/${fg2.slug}/">${esc(en.guides[fg2.slug].title)}</a></p>` : ''; })()}
+    <div class="filters">${levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => `<a class="filter" href="/en/levels/${l.slug}/">${esc(enLevel(l.key).name)}</a>`).join('')}</div>
   </div>
   <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
   ${info.body && info.body.length ? `<div class="section">
@@ -2095,7 +2161,14 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/guides/', 'Guides'], [null, t.title]])}
   <p class="updated">Last updated: ${enFmtDate(g.updated)}</p>
   <p class="lede">${rich(fillInventory(t.intro, 'en'))}</p>
   ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((para) => `<p>${rich(fillInventory(para, 'en'))}</p>`).join('\n')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(fillInventory(li, 'en'))}</li>`).join('')}</ul>` : ''}`).join('\n')}
-  <div class="callout"><b>Looking for work now?</b><p><a class="inline-link" href="/en/jobs/">Browse the open remote jobs</a> - every listing has an English summary and the original application link.</p></div>
+  ${(() => {
+    const rel = (g.relatedCategories || []).filter((slug) => enOpen.some((j) => j.category === slug));
+    if (!rel.length) return '';
+    const picked = enOpen.filter((j) => rel.includes(j.category)).slice(0, 6);
+    const cats = rel.map((slug) => categories.find((c) => c.slug === slug)).filter(Boolean);
+    return `<h2>Open jobs in this field</h2><ul class="linklist">${picked.map((j) => `<li><a href="/en/jobs/${j.slug}/">${esc(enTitle(j))}</a> <span class="muted-note">${esc(j.company)}</span></li>`).join('')}</ul>${cats.length ? `<p class="muted-note">${cats.map((c) => `<a class="inline-link" href="/en/categories/${c.slug}/">Every open ${esc(enCat(c.slug).name)} job</a>`).join(' · ')} · <a class="inline-link" href="/en/levels/">Jobs by experience level</a></p>` : ''}`;
+  })()}
+  <div class="callout"><b>Looking for work now?</b><p><a class="inline-link" href="/en/jobs/">Browse the open remote jobs</a> - every listing has an English summary and the original application link. <a class="inline-link" href="/en/how-we-verify/">How we verify an ad</a> · <a class="inline-link" href="/en/guides/remote-cv-guide/">Writing the CV</a></p></div>
 </div></div>`;
   return layout({
     lang: 'en', alt: url(`/guides/${g.slug}/`),
@@ -2124,6 +2197,8 @@ function enJobPage(j) {
      page keeps the employer's own English title, says the ad is Arabic-only, and links to the
      Arabic page that carries the full breakdown. */
   const enSummary = typeof j.summaryEn === 'string' && j.summaryEn.trim() ? j.summaryEn : null;
+  const fg = fieldGuide(j.category);
+  const enField = (fg && en.guides && en.guides[fg.slug]) ? fg.slug : null;
   const sameCompany = enOpen.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
   const related = enOpen.filter((x) => x.category === j.category && x.slug !== j.slug && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
   const body = `
@@ -2166,6 +2241,14 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
       <li>Read the pay terms and the contract type in the ad before you apply, especially for contract or hourly roles.</li>
       <li>If the link is dead or the ad has closed, write to <a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> and we will review it and remove the listing.</li>
     </ol>
+    <h2>Before you apply</h2>
+    <ul class="linklist">
+      ${enField ? `<li><a href="/en/guides/${enField}/">${esc(en.guides[enField].title)}</a></li>` : ''}
+      <li><a href="/en/categories/${j.category}/">Every open ${esc(c.name.toLowerCase())} job we list</a></li>
+      <li><a href="/en/levels/${(levels.find((x) => x.key === j.level) || {}).slug}/">${esc(lv.name)} remote jobs</a></li>
+      <li><a href="/en/how-we-verify/">How we verify a job ad</a></li>
+      <li><a href="/en/guides/remote-cv-guide/">How to write a CV for a remote role</a></li>
+    </ul>
     ${j.companyUrl ? `<h2>About ${esc(j.company)}</h2><div class="company-box">${companyMark(j.company)}<div><b>${esc(j.company)}</b><p><a href="${esc(j.companyUrl)}" target="_blank" rel="nofollow noopener" class="inline-link">Company website ${icon('external')}</a></p></div></div>` : ''}
   </div>
   <aside class="side">
@@ -2460,6 +2543,7 @@ function sitemap() {
     ['/domains/', JOBS_NEWEST, '0.6'],
     ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']),
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
+    ['/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
@@ -2469,6 +2553,7 @@ function sitemap() {
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
     ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountryEn(c.slug)), '0.6']),
+    ['/en/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
     ...enOpen.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
@@ -2583,7 +2668,7 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'FAQ']])}
 <div class="wrap">
   <div class="page-head"><h1>Frequently asked questions</h1><p>Direct answers about how the listings are checked, what we do not guarantee, and how to report a problem.</p></div>
   <div class="section doc">${qa.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}
-  <p class="muted-note"><a class="inline-link" href="/en/contact/">Contact us</a> · <a class="inline-link" href="/en/trust/">How we verify jobs</a></p></div>
+  <p class="muted-note"><a class="inline-link" href="/en/contact/">Contact us</a> · <a class="inline-link" href="/en/how-we-verify/">How we verify jobs</a></p></div>
 </div>`,
     jsonLd: [{ '@context':'https://schema.org', '@type':'FAQPage', inLanguage:'en', mainEntity: qa.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) },
       breadcrumbLd([['/en/', 'Home'], ['/en/faq/', 'FAQ']])],
@@ -2734,6 +2819,7 @@ write('en/categories/index.html', enCategoriesPage());
 for (const c of categories.filter((x) => countInEn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('en/countries/index.html', enCountriesPage());
 for (const c of countries.filter((x) => x.built)) write(`en/countries/${c.slug}/index.html`, enCountryPage(c));
+write('en/levels/index.html', enLevelsPage());
 for (const l of levels.filter((x) => jobsForLevelEn(x.key).length > 0)) write(`en/levels/${l.slug}/index.html`, enLevelPage(l));
 write('en/guides/index.html', enGuidesIndex());
 for (const g of guides) if (en.guides[g.slug]) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
@@ -2757,6 +2843,7 @@ for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) wr
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
 write('countries/index.html', countriesPage());
 for (const c of countries.filter((x) => x.built)) write(`countries/${c.slug}/index.html`, countryPage(c));
+write('levels/index.html', levelsPage());
 for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`levels/${l.slug}/index.html`, levelPage(l));
 const editorialHtml = `
 <p>توضح هذه الصفحة من يكتب المحتوى على ${site.name}، وما نكتبه بأنفسنا وما يأتي من صاحب الوظيفة، وكيف نتحقق قبل النشر، وكيف نصحّح عند الخطأ.</p>
