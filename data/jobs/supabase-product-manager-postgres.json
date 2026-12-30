@@ -1,0 +1,76 @@
+{
+  "slug": "supabase-product-manager-postgres",
+  "titleAr": "مدير منتج — Postgres",
+  "titleEn": "Product Manager - Postgres",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة منتج أو هندسة عميقة في قواعد البيانات وPostgres",
+  "datePosted": "2026-11-10",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "status": "open",
+  "featured": false,
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/a9ad80ae-4514-41c0-8062-35963d33748e",
+  "summary": "Supabase بتوظف مدير منتج يملك تجربة قاعدة Postgres نفسها، وبيشتغل عن بعد من أي مكان في العالم. الدور مسؤول عن إصدارات Postgres والترقيات ونهاية دعم النسخ القديمة، وجعل الصيانة متوقعة، والملاحظة والتتبع، والإضافات والأمان، وتحديد المتطلبات اللي لازم المعمارية تحققها للعملاء. الإعلان بيطلب حد بيفهم Postgres بعمق ويهتم بالتفاصيل اللي بتخلي قاعدة البيانات موثوقة. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Product Manager to own Postgres itself: versions, upgrades and end-of-life, predictable maintenance, observability, extensions and security, and the requirements architecture must meet. Remote, global. Salary not stated.",
+  "responsibilities": [
+    "ملكية إصدارات Postgres والترقيات ونهاية دعم النسخ القديمة",
+    "جعل الصيانة الدورية متوقعة بدل ما تكون مخاطرة",
+    "تحديد متطلبات الملاحظة والتتبع والإضافات والأمان",
+    "العمل مع فرق هندسة Postgres وقائد منتج قواعد البيانات",
+    "تحسين تجربة قاعدة البيانات لملايين المطورين"
+  ],
+  "requirements": [
+    "فهم عميق لـPostgres وإدارة قواعد البيانات",
+    "خبرة منتج أو هندسة في منتج تقني يستخدمه المطورون",
+    "قدرة على تحديد المتطلبات والتفاوض عليها مع الهندسة",
+    "كتابة واضحة بالإنجليزية",
+    "العمل عن بعد مع فريق موزّع"
+  ],
+  "skills": [
+    "Postgres",
+    "إدارة منتج",
+    "قواعد بيانات",
+    "ملاحظة وتتبع"
+  ],
+  "suits": "مناسبة لمهندس قواعد بيانات أو مدير منتج تقني عنده خبرة حقيقية في Postgres وعايز يشتغل على منتج بيستخدمه ملايين المطورين.",
+  "tags": [
+    "منتج",
+    "قواعد بيانات",
+    "Postgres",
+    "عن بعد",
+    "عالمي"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "seoTitle": "مدير منتج Postgres (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Own Postgres versions, upgrades and end-of-life",
+    "Make maintenance predictable rather than risky",
+    "Define observability, extension and security requirements",
+    "Work with the Postgres engineering teams and the Databases PM lead",
+    "Improve the database experience for millions of developers"
+  ],
+  "requirementsEn": [
+    "Deep understanding of Postgres and database operations",
+    "Product or engineering experience on a developer-facing product",
+    "Ability to define requirements and negotiate them with engineering",
+    "Clear written English",
+    "Comfort working remotely with a distributed team"
+  ]
+}

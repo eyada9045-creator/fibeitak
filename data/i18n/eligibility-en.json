@@ -1,5 +1,5 @@
 {
-  "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.": "The ad reads \"Remote, Global\" and Supabase says it hires from anywhere in the world.",
+  "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.": "The ad reads \"Remote, Global\" and Supabase hires from anywhere in the world.",
   "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.": "The ad reads \"Home based - Worldwide\", meaning work from home from anywhere in the world.",
   "الإعلان مكتوب «Home based - EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.": "The ad reads \"Home based - EMEA\", meaning Europe, the Middle East and Africa, and Egypt is inside that region.",
   "الإعلان مكتوب «World Wide - Remote» أي عن بعد من أي مكان في العالم.": "The ad reads \"World Wide - Remote\", meaning remote from anywhere in the world.",
@@ -87,5 +87,8 @@
   "الإعلان مكتوب فيه «درّس من أي مكان، بدون تنقل» ونموذج التقديم بيقبل أرقام مصر (+20) والسعودية (+966) ودول عربية تانية، وما بيطلبش إقامة في بلد معين، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.": "The ad says \"teach from anywhere, no commuting\" and the application form accepts Egyptian (+20), Saudi (+966) and other Arab numbers; it requires no residency in a particular country. We also list it for applicants in Egypt and the region.",
   "الإعلان بيحدد «Middle East & Other Eligible Countries» في التسعير، وبيذكر مصر والأردن والمغرب ضمن أسواق العمل، والأجر ١٣–١٥ دولاراً في الساعة.": "The ad prices the role for the Middle East and other eligible countries, names Egypt, Jordan and Morocco as work markets, and states $13-$15 per hour.",
   "الإعلان مكتوب «Arabic (Egypt)» وبيحدد مصر والأردن وتونس كأسواق العمل المؤهلة.": "The ad is written for Arabic (Egypt) and names Egypt, Jordan and Tunisia as the eligible work markets.",
-  "الإعلان بيحدد الموقع: Remote (AMER and EMEA)، أي عمل عن بعد من الأمريكتين أو أوروبا والشرق الأوسط وأفريقيا.": "The ad states the location as Remote (AMER and EMEA), meaning remote from the Americas or from Europe, the Middle East and Africa."
+  "الإعلان بيحدد الموقع: Remote (AMER and EMEA)، أي عمل عن بعد من الأمريكتين أو أوروبا والشرق الأوسط وأفريقيا.": "The ad states the location as Remote (AMER and EMEA), meaning remote from the Americas or from Europe, the Middle East and Africa.",
+  "الإعلان بيحدد «Middle East & Other Eligible Countries» وبيذكر مصر والأردن والمغرب ضمن أسواق العمل المؤهلة.": "The ad prices the role for the Middle East and other eligible countries and names Egypt, Jordan and Morocco as eligible work markets.",
+  "الإعلان مكتوب لدور EMEA (Community & Belonging Partner for EMEA) والوظيفة Remote، ومصر داخلة في المنطقة دي.": "The ad is written for the EMEA role (Community & Belonging Partner for EMEA) and the job is remote; Egypt falls inside that region.",
+  "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم؛ السوق المستهدف للبيع هو جنوب شرق آسيا وده هدف تجاري مش شرط إقامة.": "The ad reads \"Remote, Global\" and Supabase hires from anywhere in the world; the ASEAN market is the sales target, not a residence requirement."
 }

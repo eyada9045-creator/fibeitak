@@ -1,0 +1,84 @@
+{
+  "company": "Volga Partners",
+  "companyUrl": "https://volgapartners.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Volga Partners Careers",
+  "sourceUrl": "https://apply.workable.com/volga-partners/",
+  "locationAr": "مصر والأردن والمغرب — عن بعد",
+  "countries": [
+    "Egypt",
+    "Jordan",
+    "Morocco"
+  ],
+  "scope": "countries",
+  "eligibilityNote": "الإعلان بيحدد «Middle East & Other Eligible Countries» وبيذكر مصر والأردن والمغرب ضمن أسواق العمل المؤهلة.",
+  "slug": "volga-ai-evaluator-musicologists-middle-east",
+  "titleAr": "مقيّم ذكاء اصطناعي — علماء موسيقى وباحثون (٣–٧ سنوات)",
+  "titleEn": "AI Evaluator - Musicologists, Music Theorists, Research (3-7 Yrs) | Middle East",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة من ٣ لـ٧ سنين في علم الموسيقى أو نظرية الموسيقى أو البحث الموسيقي",
+  "datePosted": "2026-12-21",
+  "salary": {
+    "text": "من ١٣ إلى ١٥ دولاراً في الساعة حسب الدولة والخبرة (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 13,
+    "max": 15
+  },
+  "salaryAr": "من ١٣ إلى ١٥ دولاراً في الساعة بحسب الدولة والخبرة",
+  "applyUrl": "https://apply.workable.com/volga-partners/j/06CF52DFCA/",
+  "summary": "Volga Partners بتوظف باحثين وعلماء موسيقى ونظرية موسيقية بخبرة ٣–٧ سنين لتقييم موسيقى مولّدة بالذكاء الاصطناعي في مشروع تقييم. الشغل على فهم البنية والتاريخ والنظرية والسياق الثقافي ورا الموسيقى، والحكم على مدى صحة تفسير النموذج للأنماط والاتفاقيات الموسيقية، وكتابة ملاحظات موضوعية بمعايير المشروع. الشغل حر وعن بعد، والأجر من ١٣ لـ١٥ دولاراً في الساعة حسب الدولة والخبرة، ولغة الشغل إنجليزي.",
+  "summaryEn": "Volga Partners is recruiting musicologists, music theorists and researchers with 3-7 years of experience to evaluate AI-generated music: judging how the model handles musical structure, genre conventions and cultural context, and writing objective feedback. Freelance, remote, $13-$15/hour.",
+  "responsibilities": [
+    "تقييم موسيقى مولّدة بالذكاء الاصطناعي من زاوية البنية والنظرية والتاريخ",
+    "الحكم على دقة تفسير النموذج للأنماط والاتفاقيات الموسيقية",
+    "رصد الأخطاء الثقافية أو النظرية وتوثيقها",
+    "كتابة ملاحظات موضوعية حسب معايير المشروع",
+    "الالتزام بتعليمات المشروع ومعايير الجودة"
+  ],
+  "requirements": [
+    "خبرة ٣–٧ سنين في علم الموسيقى أو النظرية أو البحث الموسيقي",
+    "فهم للسياق الثقافي للأنماط الموسيقية",
+    "قدرة على التحليل والكتابة الدقيقة",
+    "إنجليزي للقراءة والكتابة (لغة المشروع)",
+    "إقامة في مصر أو الأردن أو المغرب"
+  ],
+  "skills": [
+    "علم موسيقى",
+    "نظرية موسيقية",
+    "بحث",
+    "تحليل ثقافي"
+  ],
+  "suits": "مناسبة لحد دارس موسيقى أو باحث فيها وعنده خبرة سنين، وعايز دخل بالساعة من البيت بشرط إنجليزي جيد وكتابة دقيقة.",
+  "tags": [
+    "موسيقى",
+    "بحث",
+    "ذكاء اصطناعي",
+    "عن بعد",
+    "عمل حر"
+  ],
+  "seoTitle": "مقيّم ذكاء اصطناعي — علماء موسيقى | مَسار",
+  "responsibilitiesEn": [
+    "Evaluate AI-generated music through structure, theory and history",
+    "Judge how accurately the model handles musical conventions and genres",
+    "Catch cultural or theoretical errors and document them",
+    "Write objective feedback against the project criteria",
+    "Follow project instructions and quality standards"
+  ],
+  "requirementsEn": [
+    "3-7 years in musicology, music theory or music research",
+    "Understanding of the cultural context of musical styles",
+    "Strong analysis and precise writing",
+    "English for reading and writing, the project language",
+    "Residence in Egypt, Jordan or Morocco"
+  ]
+}

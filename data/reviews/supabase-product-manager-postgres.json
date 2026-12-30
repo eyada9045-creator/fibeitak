@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-product-manager-postgres",
+  "entries": [
+    {
+      "ts": "2026-12-30T17:18:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/a9ad80ae-4514-41c0-8062-35963d33748e",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

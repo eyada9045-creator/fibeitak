@@ -1,0 +1,13 @@
+{
+  "slug": "supabase-account-executive-asean",
+  "entries": [
+    {
+      "ts": "2026-12-30T17:18:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/9a48e441-16c8-488d-a056-0e132f09d65d",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

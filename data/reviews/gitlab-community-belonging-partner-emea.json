@@ -1,0 +1,13 @@
+{
+  "slug": "gitlab-community-belonging-partner-emea",
+  "entries": [
+    {
+      "ts": "2026-12-30T17:18:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8974434002",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

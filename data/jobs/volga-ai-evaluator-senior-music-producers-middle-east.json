@@ -1,0 +1,84 @@
+{
+  "company": "Volga Partners",
+  "companyUrl": "https://volgapartners.com",
+  "category": "ai-training",
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "sourceName": "Volga Partners Careers",
+  "sourceUrl": "https://apply.workable.com/volga-partners/",
+  "locationAr": "مصر والأردن والمغرب — عن بعد",
+  "countries": [
+    "Egypt",
+    "Jordan",
+    "Morocco"
+  ],
+  "scope": "countries",
+  "eligibilityNote": "الإعلان بيحدد «Middle East & Other Eligible Countries» وبيذكر مصر والأردن والمغرب ضمن أسواق العمل المؤهلة.",
+  "slug": "volga-ai-evaluator-senior-music-producers-middle-east",
+  "titleAr": "مقيّم ذكاء اصطناعي — منتجو موسيقى ومهندسو صوت (٧+ سنوات)",
+  "titleEn": "AI Evaluator - Senior Music Producers & Audio Engineers (7+Yrs) | Middle East",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٧ سنين خبرة أو أكتر في الإنتاج الموسيقي أو هندسة الصوت",
+  "datePosted": "2026-12-21",
+  "salary": {
+    "text": "من ١٣ إلى ١٥ دولاراً في الساعة حسب الدولة والخبرة (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 13,
+    "max": 15
+  },
+  "salaryAr": "من ١٣ إلى ١٥ دولاراً في الساعة بحسب الدولة والخبرة",
+  "applyUrl": "https://apply.workable.com/volga-partners/j/924EA92DBF/",
+  "summary": "Volga Partners بتوظف منتجين موسيقيين ومهندسي صوت بخبرة ٧ سنين أو أكتر لتقييم جودة إنتاج موسيقى مولّدة بالذكاء الاصطناعي. الشغل على تمييز الفروق التقنية والفنية الدقيقة اللي بتحدد جودة التسجيل الاحترافي: وضوح الصوت، والتوازن، والإنتاج، والتركيب الموسيقي، والحكم على مدى قرب المقطع من مستوى إنتاج احترافي حقيقي. الشغل حر وعن بعد، والأجر من ١٣ لـ١٥ دولاراً في الساعة حسب الدولة والخبرة، ولغة الشغل إنجليزي.",
+  "summaryEn": "Volga Partners is recruiting experienced producers, composers and audio engineers with 7+ years to evaluate the production quality of AI-generated music: audio clarity, balance, composition and whether it reaches a professional standard. Freelance, remote, $13-$15/hour.",
+  "responsibilities": [
+    "تقييم جودة الإنتاج الصوتي لموسيقى مولّدة بالذكاء الاصطناعي",
+    "الحكم على وضوح الصوت والتوازن والتركيب",
+    "تمييز الفروق الفنية الدقيقة بين الإنتاج الاحترافي والمتوسط",
+    "كتابة ملاحظات تقنية موضوعية",
+    "الالتزام بمعايير المشروع ومعايير الجودة"
+  ],
+  "requirements": [
+    "٧ سنين خبرة أو أكتر في الإنتاج الموسيقي أو هندسة الصوت",
+    "أذن تقنية لتمييز جودة التسجيل والمزج",
+    "قدرة على شرح الملاحظات الفنية كتابةً",
+    "إنجليزي للقراءة والكتابة (لغة المشروع)",
+    "إقامة في مصر أو الأردن أو المغرب"
+  ],
+  "skills": [
+    "إنتاج موسيقي",
+    "هندسة صوت",
+    "مزج وتسجيل",
+    "تقييم جودة"
+  ],
+  "suits": "مناسبة لمنتج أو مهندس صوت محترف عايز شغل إضافي بالساعة من البيت، والخبرة المطلوبة عالية (٧ سنين+).",
+  "tags": [
+    "موسيقى",
+    "صوت",
+    "ذكاء اصطناعي",
+    "عن بعد",
+    "عمل حر"
+  ],
+  "seoTitle": "مقيّم ذكاء اصطناعي — منتجو موسيقى | مَسار",
+  "responsibilitiesEn": [
+    "Evaluate the production quality of AI-generated music",
+    "Judge audio clarity, balance and composition",
+    "Distinguish professional production from average output",
+    "Write objective technical feedback",
+    "Follow project instructions and quality standards"
+  ],
+  "requirementsEn": [
+    "7+ years in music production or audio engineering",
+    "A technical ear for recording and mixing quality",
+    "Ability to explain technical notes in writing",
+    "English for reading and writing, the project language",
+    "Residence in Egypt, Jordan or Morocco"
+  ]
+}
