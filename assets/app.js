@@ -215,7 +215,9 @@
     if (state.fresh) p.set('fresh', '1');
     if (state.saved) p.set('saved', '1');
     var qs = p.toString();
-    history.replaceState(null, '', qs ? '/jobs/?' + qs : '/jobs/');
+    /* keep the page we are on: the English tree filters at /en/jobs/ and must not lose its prefix */
+    var base = location.pathname || '/jobs/';
+    history.replaceState(null, '', qs ? base + '?' + qs : base);
   }
 
   function syncControls() {
