@@ -654,48 +654,68 @@
   },
   "marketing-remote-jobs-guide": {
     "title": "Remote marketing jobs: content, campaigns, growth",
-    "description": "The marketing category holds {{count:category:marketing}} open jobs. The difference between content, campaigns, product marketing and developer relations, what each is measured on, and how to start without experience.",
-    "intro": "The marketing category holds {{count:category:marketing}} open jobs, and most of them are not the same job. There is content marketing, campaigns, product marketing and developer relations. All four are advertised as \"marketing\", and then the number each one is measured on turns out to be different. This page separates them, says what each is measured on, and how to start without inventing numbers.",
+    "description": "The marketing category holds {{count:category:marketing}} open jobs. Content, campaigns, product marketing and developer relations: what each is measured on, the tools the ads ask for, and how to start from Egypt.",
+    "intro": "The marketing category holds {{count:category:marketing}} open jobs, and most of them are not the same job. There is content marketing, campaigns, product marketing and developer relations. All four are advertised as \"marketing\", and then the number each one is measured on turns out to be different. This page separates them, says what each is measured on, which tools the ads actually name, and how to start without inventing numbers.",
     "sections": [
       {
         "h2": "Four kinds under one name",
         "paragraphs": [
           "Content marketing: you write and publish. The work is an article, a page, an email sequence, ad copy. It is measured by how many people read it and how many acted afterwards, not by word count.",
           "Campaigns: you run a paid campaign or a launch. The work is budget, channels and schedule, and it is measured by cost of reach and by conversion. Two examples on the site: a content marketing manager at Canonical for EMEA, and a campaigns intern at Lucidya in Egypt.",
-          "Product marketing: you explain a technical product to a specific audience and write the message it sells with. It is the closest of the four to working with engineering, and it is measured by feature adoption and awareness. Canonical's product marketing lead is a direct example.",
-          "Developer relations: you write and talk with developers. The work is documentation, demos, technical content and community. Supabase has two roles here, one of them built on an existing public presence on Twitter."
+          "Product marketing: you explain a technical product to a specific audience and write the message it sells with. It is the closest of the four to working with engineering, and it is measured by feature adoption and awareness. Canonical's product marketing lead is a direct example, and the ad names B2B and SaaS explicitly.",
+          "Developer relations: you write and talk with developers. The work is documentation, demos, technical content and community. Supabase has two roles here, one of them built on an existing public presence on Twitter.",
+          "The practical difference is the day: a content writer sits with one piece until it is done, a campaign person moves between two platforms and a numbers report, a product marketer works with the product team on a launch, and a developer relations person answers a community and writes docs and code samples."
         ]
       },
       {
         "h2": "What each is actually measured on",
         "paragraphs": [
           "Every marketing ad will ask you for a number, and the number gives the type away. If it asks about audience growth or organic traffic, it is content. If it asks about acquisition cost or conversion rate, it is campaigns. If it asks about feature adoption, it is product marketing. If it asks about community participation or active developers, it is developer relations.",
-          "That decides what you prepare before you apply. If you have numbers from earlier work, even volunteer work, write them down. If you have none, describe what you did and how much of it, honestly."
+          "In the interview the question that repeats is \"what number were you responsible for?\". The weak answer is \"I wrote content\". The strong answer is \"I wrote a sequence, the open rate was this, and subscriptions rose after it\". If you have no number, give the size: pieces published, list size, months of work. An honest size beats an invented percentage, and any hiring manager will ask again about a number that feels off.",
+          "For campaign roles the number splits into cost of reach and cost of conversion, and both are reviewed weekly. That means weekly review and constant adjustment, not a plan written once and executed to the end of the month."
         ]
       },
       {
         "h2": "How to start without experience",
         "paragraphs": [
-          "The closest entry point from Egypt is writing: content, ad copy or editing. The requirement is not a certificate, it is that you have texts someone can read. Make three samples (an article, a landing page, an email sequence) and put them behind one link."
-        ],
-        "list": [
-          "Pick one kind and start there, not four. Writing is the fastest entry.",
-          "Write the three samples about products you actually use, not a made-up company.",
-          "Put real numbers in the CV: articles published, list size, open rate.",
-          "Apply only to roles marked entry level or no experience, and read the requirements line first."
+          "The closest entry point from Egypt is writing: content, ad copy or editing. The requirement is not a certificate, it is that you have texts someone can read. Make three samples (an article, a landing page, an email sequence) and put them behind one link.",
+          "Publish the samples in one open place: a personal blog, a simple page, or an account dedicated to writing. What matters is that the link opens without a login, because the person reading your CV opens it on a phone in under a minute.",
+          "If nothing is published yet, start with a small project on your own account: three articles on one subject, or a landing page for a product you use. Work on your own account counts, provided it is published and well written.",
+          "Then write two lines about yourself in English: who you are, what you write, what you like about the work. Those two lines repeat in every application, so have them ready."
         ]
       },
       {
         "h2": "Arabic marketing and English marketing",
         "paragraphs": [
           "In the Arab market the strongest demand is for original Arabic content: pages, articles, email, ad copy. But the ad itself is usually in English, the interview is in English, and the reporting is in English.",
-          "What separates you is not that you write Arabic, which is a given. It is that you write good Arabic, can turn a number into a result, and can explain a decision in two lines of English."
+          "What separates you is not that you write Arabic, which is a given. It is that you write good Arabic, can turn a number into a result, and can explain a decision in two lines of English.",
+          "The interview will test your English. Answer honestly and show a text, because a ten-minute practical test reveals the level, and any exaggeration in the CV is exposed in that same test.",
+          "Companies hiring from Egypt also ask about writing for the Gulf and Egyptian audiences at once. Learn the vocabulary difference: the same product is described with different words in Cairo and Riyadh, and noticing that reads as knowing the market rather than translating it."
+        ]
+      },
+      {
+        "h2": "The tools the ads actually ask for",
+        "paragraphs": [
+          "Read the marketing ads on the site and the requests repeat: good written English, Excel, paid advertising tools, publishing platforms. Canonical's campaign manager ad asks for paid campaigns, A/B testing and LinkedIn. The storytelling lead ad at the same company asks for SEO and Excel. The product marketing ad names B2B and SaaS.",
+          "You are not expected to know every tool. You are expected to know one well and to say what you did with it. If you ran a page on a small budget, write the budget and the result.",
+          "If content is the target, learn the basics of SEO: title, description, heading structure, internal links. You do not need paid tools; you need to understand how people search and how a page gets read. That is what content ads asking about traffic growth are testing.",
+          "Whatever the role, prepare one file with your work: a link, a short description, and the number if there is one. That file gets opened before the CV."
+        ]
+      },
+      {
+        "h2": "Building the work sample before you apply",
+        "paragraphs": [
+          "Marketing ads ask for writing samples in most cases. Prepare three: an article, a landing page and one email. Make one of them English, because half the ads in this category ask for written English.",
+          "Give every sample one goal. The article's goal is understanding, the page's goal is a signup or a purchase, the email's goal is an open and a click. A sample without a goal is obvious to the reader.",
+          "Write about a product you actually use, and state the audience, the goal and the result for each sample. A sample with a real number is stronger than ten without, and when there is no number, write what you learned from the attempt.",
+          "Before you send, read the sample aloud. The sentence you stumble over is the sentence to rewrite."
         ]
       },
       {
         "h2": "Using the job pages here",
         "paragraphs": [
           "Every job page states the contract type, the eligible countries, the date we last reviewed the ad, and the original application link. Start from the category page, filter by level, and read the summary and requirements before you open the employer's ad. If an ad asks for numbers in a specific area, have your number ready before the interview.",
+          "Before applying, look at the similar roles at the same company on the job page. When a company has more than one job open in this category, applying to the one that matches your level raises your chances, because the screening happens in the same team.",
           "If a listing asks for money or bank details before a contract, report it. That is not marketing and not a job."
         ]
       }
@@ -703,8 +723,8 @@
   },
   "design-remote-jobs-guide": {
     "title": "Remote design jobs: product, systems and research",
-    "description": "The design category holds {{count:category:design}} open jobs. The difference between product design, design systems and user research, what each is measured on, and how to build a portfolio from real work.",
-    "intro": "The design category holds {{count:category:design}} open jobs, and they all ask for the same thing: show real work. The kind of work differs: product design, design systems, user research and visual design. This page separates them, says what each is measured on, and how to build a portfolio from real work rather than invented projects.",
+    "description": "The design category holds {{count:category:design}} open jobs. Product design, design systems, user research and visual design: what each is measured on, the tools the ads name, and how to build a portfolio from real work.",
+    "intro": "The design category holds {{count:category:design}} open jobs, and they all ask for the same thing: show real work. The kind of work differs: product design, design systems, user research and visual design. This page separates them, says what each is measured on, which tools the ads actually name, and how to build a portfolio from real work rather than invented projects.",
     "sections": [
       {
         "h2": "The kinds that get called \"designer\"",
@@ -712,48 +732,70 @@
           "Product design: you work on a user problem inside a product, from idea to handoff. You are judged on decisions: what you tried and what changed after it. On the site: a senior product designer at Supabase, and a senior product designer for a design system at PetroApp (six-month contract, Egypt).",
           "Design systems: you build the components and rules a whole team works with. The work is closer to engineering: naming, versioning, documentation, agreement. Canonical's UX designer for design systems is a direct example.",
           "User research: you design and run research, and write the finding that changes a decision. Canonical's senior design researcher is listed at senior level because it asks for experience in research design itself.",
-          "Visual design: identity, imagery, marketing and presentation material. Canonical has a visual designer and, one level up, a visual design manager in the same team."
+          "Visual design: identity, imagery, marketing and presentation material. Canonical has a visual designer and, one level up, a visual design manager in the same team.",
+          "In small companies one person often does two of these: a product designer who also does brand. Read the tasks, because in a small company the role is wider than its title."
         ]
       },
       {
         "h2": "What a portfolio is judged on",
         "paragraphs": [
           "Whoever reviews your portfolio asks three questions: what was the problem, what did you do, and what changed. A case study without all three reads as a nice page that convinces nobody.",
-          "For each project write one line of problem, two lines of decision, one line of result. If the project was a course exercise or volunteer work, say so plainly; honest framing strengthens a portfolio rather than weakening it."
-        ],
-        "list": [
-          "Four to six projects beat twenty. Choose the ones that show how you think.",
-          "For each: the problem, your exact role, the decision, the result.",
-          "Show work done under constraints: time, budget, technical limits.",
-          "For a design system, show the component and the documentation, not only the final screen."
+          "For each project write one line of problem, two lines of decision, one line of result. If the project was a course exercise or volunteer work, say so plainly; honest framing strengthens a portfolio rather than weakening it.",
+          "The detail that gets left out is the constraint: time, budget, technical limit, who approved. A project with written constraints reads as real; a project without them reads as an exercise.",
+          "If a project stopped or was rejected, write that too. Rejecting a direction is part of the work, and someone who can explain why a decision was rejected reads as more senior than someone who only shows successes.",
+          "The reviewer reads the first two projects and stops. Put the two you are proudest of first rather than ordering by date, and order them by relevance to the job you are applying for, not by when you made them.",
+          "One rule of thumb: if a page needs you explaining it out loud, it needs rewriting. Write the text next to the images, and check the page on a phone before you send it."
         ]
       },
       {
         "h2": "Building a portfolio without experience",
         "paragraphs": [
           "Fastest route: take a product you actually use, pick one problem in it, and work it seriously: a small study with three users, a first version, then a version after the feedback. One complete project beats ten screens.",
-          "Second step: redesign part of a real company's site, labelled clearly as an independent exercise rather than work for them. That is accepted and honest, as long as you never imply you worked with them."
+          "Pick a small, specific problem: one step in an app, a signup form, a pricing page. Make a first version, show it to three people who use the app, write down what they said, then make the second version. The difference between an ordinary project and an accepted one is that second step: it shows you revise on feedback, which matters more than how the first screen looks.",
+          "Second step: redesign part of a real company's site, labelled clearly as an independent exercise rather than work for them. That is accepted and honest, as long as you never imply you worked with them.",
+          "If the work came from a course, name the course and the duration. That honesty prevents the awkward question in the interview."
         ]
       },
       {
-        "h2": "Tools and the remote way of working",
+        "h2": "Tools and how remote teams work",
         "paragraphs": [
           "A remote design team works in writing more than in meetings: decisions documented in a written place, comments on the file, asynchronous reviews. Ads usually ask for Figma, clear documentation, and the ability to explain a decision to someone who is not a designer.",
-          "If you show team work, write exactly what you did. That prevents the first interview question: what was yours in this project?"
+          "In design system roles the requirement goes further: agreement. Component naming, versioning, and how the team takes a new release. Learn to read an existing system file and find the gap in it, because that is the first week's work.",
+          "If you show team work, write exactly what you did. That prevents the first interview question: what was yours in this project?",
+          "If the team works asynchronously, images alone are not enough: a short video or a written walkthrough of the interaction is expected."
+        ]
+      },
+      {
+        "h2": "Figma and the tools the ads actually ask for",
+        "paragraphs": [
+          "In the design ads on the site, Figma repeats more than any other tool: in the design systems role at Canonical, the visual designer role at the same company, and the senior product designer for a design system at PetroApp. The visual designer ad adds Adobe.",
+          "What separates candidates is not the tool but the file you hand over: named components, organised pages, variables for colour and type. A tidy file shows in the interview before any conversation starts.",
+          "Design systems work is not only drawing: it is documenting the component, naming it, versioning it, and writing the decision that explains why it is built that way. If you have a component in Figma, write the rules next to it: when to use it and when not to.",
+          "If you apply for a visual role, add one identity sample: a logo, a palette, and the application on one template. Visual ads ask for Adobe, so name whichever tool you actually used."
+        ]
+      },
+      {
+        "h2": "The interview: presenting your work in twenty minutes",
+        "paragraphs": [
+          "Remote design interviews revolve around one project in detail. Start with the problem, then your decision specifically, then what changed. If the project was a team effort, say clearly what you did and what someone else did.",
+          "Divide the time: two minutes for the problem, ten for the decisions, three for the result, the rest for questions. A long presentation loses because the panel interrupts at the first unclear part.",
+          "Prepare an answer to \"what would you do differently next time\", and prepare a question about how the team works: who approves design, how feedback is collected, whether there is a weekly review.",
+          "A question that repeats: \"what would you do if there were no time?\" Have one honest answer that says what you would cut and what you would not."
         ]
       },
       {
         "h2": "From the category page to the right job",
         "paragraphs": [
-          "Open the design category, filter by level, and read the requirements before you open the ad. Every job page here states the contract type, the eligible countries and the last review date, and every job has an English page as well. Apply to as few as you can do carefully: five tailored portfolios beat thirty identical ones."
+          "Open the design category, filter by level, and read the requirements before you open the ad. Every job page here states the contract type, the eligible countries and the last review date, and every job has an English page as well. Apply to as few as you can do carefully: five tailored portfolios beat thirty identical ones.",
+          "If the role is a fixed-term contract, ask about ownership of the files after it ends: do they return to the company, and may you show the work in your portfolio? That is in the contract, and asking shows you read the role properly."
         ]
       }
     ]
   },
   "sales-remote-jobs-guide": {
     "title": "Remote sales jobs: from SDR to business development",
-    "description": "The sales category holds {{count:category:sales}} open jobs. The difference between SDR, account management, business development, partnerships and sales engineering, what each is measured on, and how to start from Egypt.",
-    "intro": "The sales category holds {{count:category:sales}} open jobs, the largest after development and business operations. Most of the ads are not \"selling\" in the traditional sense: there is sales development, account management, business development and partnerships, and technical sales engineering. What separates them is who you talk to and when, and the number you are measured on. This page separates them and says how to start.",
+    "description": "The sales category holds {{count:category:sales}} open jobs. Sales development, account management, business development, sales engineering and inside sales: what each is measured on, and how to start from Egypt.",
+    "intro": "The sales category holds {{count:category:sales}} open jobs, the largest after development and business operations. Most of the ads are not \"selling\" in the traditional sense: there is sales development, account management, business development and partnerships, and technical sales engineering. What separates them is who you talk to and when, and the number you are measured on. This page separates them, says what each is measured on, and how to start.",
     "sections": [
       {
         "h2": "Five kinds, each with a different first question",
@@ -762,28 +804,38 @@
           "Account management: you run existing customers and grow them. You are measured on retention and on revenue from the same account. GitLab's strategic account executive for MENA is the clear example: the ad asks for account plans that connect the product to the customer's own priorities.",
           "Business development and partnerships: you build channels. Your counterpart is a partner or distributor, not the end customer. OKX has an affiliate business development manager for MENA, and JustMarkets a partner relationship manager for Arabic speakers.",
           "Sales engineering: the technical side of the sale. You explain, build a technical demo and answer the customer's engineers. Canonical has an entry-level Ubuntu sales engineer, and GitLab a solutions architect.",
-          "Inside sales: selling fully remotely, usually by calls and messages. Credit Wellness is hiring an inside sales contractor, and the role asks for US hours for part of the day."
+          "Inside sales: selling fully remotely, usually by calls and messages. Credit Wellness is hiring an inside sales contractor, and the role asks for US hours for part of the day.",
+          "If you are unsure which one an ad is, read its first sentence: \"build a pipeline\" means sales development, \"own accounts\" means account management, \"open partnerships\" means business development."
         ]
       },
       {
         "h2": "What is actually measured",
         "paragraphs": [
           "Nearly every sales ad contains two numbers: the target and the cycle. The first is what you reach, the second is how long a sale takes from first conversation to signature. If the ad mentions a long sales cycle it is enterprise selling; if it mentions high volume it is faster selling at larger volume.",
-          "Have your number ready before the interview: meetings per month, deal size, close rate. If you are starting out, use numbers from anything similar: customers you handled in an earlier job, or partnerships you built in a community or a project."
+          "Have your number ready before the interview: meetings per month, deal size, close rate. If you are starting out, use numbers from anything similar: customers you handled in an earlier job, or partnerships you built in a community or a project.",
+          "In the interview, ask what the role is measured on in the first ninety days. The answer separates a job that opens doors from one that closes deals; both are respectable, but the paths differ.",
+          "Before you calculate commission, read the trigger: is it measured on the signed contract, on collection, or on the qualified meeting? The same number arrives at a very different time.",
+          "Also ask how coverage is split: by region, by segment, or alphabetically. That decides how many accounts you carry, and it sets the rhythm of the month.",
+          "If the role involves travel or events, count that before you accept, because it changes how many days you actually work from home."
         ]
       },
       {
         "h2": "Remote sales differs in one thing",
         "paragraphs": [
           "In an office, presence covers part of the follow-up. Remotely there is no presence, there is a written record. The difference between a strong and an average rep remotely is that the strong one leaves a trace for every conversation: a note, a next step, a date.",
-          "That is why the ads ask about a CRM and about discipline. Experience with any CRM counts, even from a small project or volunteer work."
+          "That is why the ads ask about a CRM and about discipline. Experience with any CRM counts, even from a small project or volunteer work.",
+          "The second difference is that training arrives recorded or written rather than from someone sitting next to you. Ask what onboarding looks like in the first month, because it decides how fast you learn more than anything else.",
+          "If the company works across time zones, ask about coverage hours. One inside sales ad on the site states US hours explicitly, and that reshapes the working day."
         ]
       },
       {
         "h2": "Starting from Egypt or the Gulf",
         "paragraphs": [
           "The fastest entry is Arabic-language sales development: companies selling into the Gulf need someone to open conversations in Arabic and write clear English. That is exactly what Canonical's Arabic-speaking sales development role asks for.",
-          "The second entry is partner sales: relationships with distributors and resellers, measured by count and quality rather than calls."
+          "The second entry is partner sales: relationships with distributors and resellers, measured by count and quality rather than calls.",
+          "What helps you start is language and region together: a company selling into the Gulf needs someone who talks Arabic with customers and partners and writes clear English at the same time. That is visible in the ads in this category that ask for Arabic explicitly.",
+          "A practical step: pick one sector and learn its language. Technology and finance companies talk about tools and metrics; other sectors talk about service and price. Sharing the vocabulary makes you convincing faster.",
+          "If you have a third language, put it first in the CV. In sales, languages are not a detail; they are the market you can open."
         ],
         "list": [
           "Start from roles marked entry level or no experience in the category.",
@@ -793,16 +845,35 @@
         ]
       },
       {
+        "h2": "The tools and numbers that repeat in the ads",
+        "paragraphs": [
+          "The core tool is a CRM, and any system you have used counts. If you tracked customers in a simple spreadsheet in an earlier job, say so plainly and add that you have since learned a proper system.",
+          "Numbers are written as size rather than ratio: number of customers, size of the book, meetings per month. That gives a manager a picture of your pace.",
+          "The ads in this category talk about CRM, about a target, and about the length of the sales cycle. GitLab's strategic account role asks for an account plan that ties the product to the customer's priorities. OKX's business development ad talks about partners and affiliates. JustMarkets' partner role asks for an Arabic speaker for the market."
+        ]
+      },
+      {
+        "h2": "The first month as a sales development rep",
+        "paragraphs": [
+          "The first month is measured by how fast you understand, not by deals: understand the product, understand who the right customer is, and write the first message that lands. Ask in the interview how they define a \"qualified meeting\", because every company defines it differently and it is what you are measured on.",
+          "A practical plan for month one: a week understanding the product and the customer, a week listening to recorded calls, and two weeks sending your first messages and measuring replies. That is what makes you useful quickly.",
+          "Ask your manager to review your first ten messages before you send them. That is the fastest way to learn the company's voice, and better than trying alone for a whole month.",
+          "Ask for the list of their ten best customers and read their history. Someone who understands why people buy writes a better message than any template."
+        ]
+      },
+      {
         "h2": "From the category page to the job",
         "paragraphs": [
-          "The category page lists every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link. Start there, read the requirements before opening the ad, and apply to fewer jobs carefully."
+          "The category page lists every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link. Start there, read the requirements before opening the ad, and apply to fewer jobs carefully.",
+          "Before applying, check whether the same company has other jobs open in the category. Applying to two roles at one company is fine when the levels differ; applying twice to the same role hurts.",
+          "If an ad asks for coverage of a specific market, confirm your country is eligible before preparing anything. Some roles in this category are open to Egypt and the Gulf only, and others are worldwide."
         ]
       }
     ]
   },
   "business-operations-remote-jobs-guide": {
     "title": "Remote operations jobs: accounting, analysis, contracts",
-    "description": "The business operations category holds {{count:category:business-ops}} open jobs. Accounting, financial and commercial analysis, data analysis, contracts and coordination, what each is measured on, and how to start from Egypt.",
+    "description": "The business operations category holds {{count:category:business-ops}} open jobs. Accounting, financial and commercial analysis, data analysis, contracts and coordination: what each is measured on, and how to start from Egypt.",
     "intro": "The business operations category holds {{count:category:business-ops}} open jobs, the largest after development. The name is broad on purpose: it holds accounting, financial and commercial analysis, data analysis, contracts and procurement, compliance, and team coordination. What they share is that the work runs on numbers or on process; what separates them is the number each is measured on. This page separates them and says how to enter from Egypt.",
     "sections": [
       {
@@ -812,13 +883,15 @@
           "Financial and commercial analysis: internal numbers that support a decision. A commercial analyst at Soum, and an associate director for FP&A and investor reporting at Lucidya. The first analyses pricing and inventory; the second prepares investor reporting.",
           "Data analysis: questions on data, and the tools to answer them. Lucidya's senior product analyst, and AspenView's language data analyst, which sits under AI training because the work is evaluating model output.",
           "Contracts, procurement and compliance: agreements, approvals and policy. Supabase has a procurement lead and a senior contracts manager, Coinbase a compliance associate, Canonical a governance, risk and compliance manager.",
-          "Coordination and operations: schedules, follow-up, correspondence. Three team coordinator roles at TSMG (Egypt, Saudi Arabia, the UAE), all at no-experience level, which makes it the fastest entry to the category."
+          "Coordination and operations: schedules, follow-up, correspondence. Three team coordinator roles at TSMG (Egypt, Saudi Arabia, the UAE), all at no-experience level, which makes it the fastest entry to the category.",
+          "The practical difference is who uses your output: the accountant's output goes to management and auditors, the analyst's output is a decision, the contracts person's output is a signed agreement, compliance produces a policy, and the coordinator produces a schedule and a date."
         ]
       },
       {
         "h2": "What each is measured on",
         "paragraphs": [
-          "Accounting is measured on how fast the close happens and how accurate it is. Analysis is measured by a decision that changed because of it. Contracts is measured by cycle time and by how few clauses end up in dispute. Coordination is measured by nothing falling through: dates, messages, handovers.",
+          "Accounting is measured on how fast the close happens and how accurate it is. If you close the month with fewer manual reconciliations, you are improving. Analysis is measured by one question: which decision changed because of this report?",
+          "Contracts is measured by cycle time: how many days from request to signature, and how many clauses came back for edits. Compliance is measured by the audit result, and coordination by whether anything slipped.",
           "In every case the ad asks about a tool: an accounting system, advanced Excel, an ERP, a contract tool. List the tools you have actually used, and say plainly when the experience came from a course project."
         ]
       },
@@ -826,7 +899,9 @@
         "h2": "Starting from Egypt",
         "paragraphs": [
           "The fastest entry is coordination, data entry and junior accounting: three no-experience coordinator roles at TSMG, data entry roles, and an entry-level accounts receivable clerk at Canonical. After a year of real work you are a candidate for accounting and analysis roles.",
-          "The second entry is analysis: advanced Excel and SQL are the two skills that repeat across commercial and product analysis ads. Learn them on real data (open sales datasets, or your own project) and prepare one complete analysis."
+          "The second entry is analysis: advanced Excel and SQL are the two skills that repeat across commercial and product analysis ads. Learn them on real data (open sales datasets, or your own project) and prepare one complete analysis.",
+          "If accounting is the goal, start a professional qualification or a clear plan for one, and say in the CV that you are studying. That matters more in the first screen than any short course, and a set exam date makes the plan credible in the interview.",
+          "A step that helps: learn one accounting system on trial data. Every system works the same way (entry, account, report), and someone who knows one learns the next quickly."
         ],
         "list": [
           "Start from roles marked no experience or entry level in the category.",
@@ -836,15 +911,191 @@
         ]
       },
       {
-        "h2": "The difference between \"operations\" and \"finance\" in ads",
+        "h2": "The tools the ads actually name",
         "paragraphs": [
-          "Some ads call a role operations when it is accounting, and some call it finance when it is data analysis. Read the tasks rather than the title: entries and reconciliations mean accounting, dashboards and reporting mean analysis, contract review means contracts."
+          "The ads in this category name specific tools: ERP in accounting and analysis roles at Lucidya and Oyster, IFRS in Canonical's senior tax role and Lucidya's financial analysis role, and SQL with Looker, Tableau or Power BI in the senior product analyst role. The financial analysis ad asks for advanced Excel and a CPA.",
+          "You do not need all of it. Pick the path: accounting (ERP and IFRS), analysis (Excel, SQL and a visualisation tool), or contracts (clause review and drafting). Then write in the CV the tools you used on real work.",
+          "If you do not know where to start, start with advanced Excel: lookup functions, pivot tables, cleaning. It repeats in almost every ad here, and SQL comes next on the analysis path.",
+          "The tool list also maps the career: ERP and IFRS take you into accounting, SQL and a dashboard tool take you into product or commercial analysis."
+        ]
+      },
+      {
+        "h2": "Getting ready for an analysis role",
+        "paragraphs": [
+          "The closest route: take open data (sales, prices, inventory), clean it, and write three conclusions. An analysis that gets accepted says \"this is what happened, and this is what I recommend\", not one that only shows a table.",
+          "Prepare one complete analysis: a question, the data, the cleaning, the result and the recommendation. Write it in two pages, and include the chart that carries the idea rather than every chart you can make.",
+          "Learn SQL at query level: filtering, grouping, joining two tables. That is what the first interview for a product or commercial analyst asks about.",
+          "If the company sells online, add one analysis about pricing or inventory. Analysis about a commercial decision gets read more than theory.",
+          "For a product analyst role, add a measurement section: which metric is tracked, what counts as success, and how you would tell that the change caused it. That is the difference between an analyst and a senior analyst."
+        ]
+      },
+      {
+        "h2": "Operations or finance: reading the ad",
+        "paragraphs": [
+          "A quick rule for telling the roles apart: entries, reconciliations and close mean accounting; dashboards, reports and variance analysis mean analysis; clause review and drafting mean contracts. Read the tasks before the title, because some companies title a role by team rather than by work.",
+          "If you are still unsure, ask one question before applying: who signs off the output of this role? The answer tells you whether the job is financial or operational, and it improves your application because you are applying to work you understand.",
+          "Some ads call a role operations when it is accounting, and some call it finance when it is data analysis. That is not deception, it is how teams are organised: in some companies the analysis sits inside finance, in others inside operations or product.",
+          "The tasks decide. Entries and reconciliations mean accounting, dashboards and reporting mean analysis, contract review means contracts, and scheduling and follow-up mean coordination. Read the task list twice before you write the application, because it tells you what you will actually do all day."
         ]
       },
       {
         "h2": "From the category page to the job",
         "paragraphs": [
-          "The category page gathers every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link, and every job has an English page as well. Start from the category, and read the requirements before opening the ad."
+          "The category page gathers every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link, and every job has an English page as well. Start from the category, and read the requirements before opening the ad.",
+          "If the role is in compliance or contracts, read the eligible-countries line first. Those roles usually open to one country, because they depend on local regulation.",
+          "If two jobs in the category look similar, compare the tasks rather than the titles: the tasks decide what you learn in the first year, and titles vary by company."
+        ]
+      }
+    ]
+  },
+  "writing-translation-remote-jobs-guide": {
+    "title": "Remote writing and translation jobs: docs, medical, patents",
+    "description": "The writing and translation category holds {{count:category:writing-translation}} open jobs. Technical writing, medical interpreting, market editing and patent translation: what each is measured on, and how to start from Egypt.",
+    "intro": "The writing and translation category holds {{count:category:writing-translation}} open jobs, and it is one of those categories people assume is easy when it is not. The name gathers very different work: technical documentation in English, medical interpreting on camera, daily news editing, and patent translation. What they share is that the word is the product; what separates them is the kind of accuracy required. This page separates them and says how to start from Egypt.",
+    "sections": [
+      {
+        "h2": "Five kinds under one name",
+        "paragraphs": [
+          "Technical writing: writing documentation for a software product. On the site, a technical author at Canonical asks for strong technical writing in English, understanding of topics like Linux and the cloud, and working with engineers.",
+          "Medical interpreting: spoken translation between English and Arabic in medical sessions on camera. Expansion International's medical interpreter role is marked junior, open from Egypt, and asks for spoken fluency in both languages and availability for US-time shifts.",
+          "Market editing: reviewing automatically generated news or market items before a daily deadline. Three market curation editor roles at Meridial (culture, politics, sports), open from anywhere, asking for current knowledge of the US field and excellent written and edited English.",
+          "Patent translation: translating and reviewing technical legal text. Welocalize's English-to-Arabic patent linguist role is open from Egypt, asks for two years of experience in the field, and names computer-assisted translation tools including XTM.",
+          "Marketing writing: articles, pages and emails. Those jobs sit in the marketing category rather than here, because companies classify by output rather than by medium. If that is your goal, start from marketing.",
+          "The category also holds editing and proofreading roles, which are closer to editing than to translation: reading an existing text and fixing it without changing its voice. If you like that work, start there, because the test is shorter."
+        ]
+      },
+      {
+        "h2": "What each is measured on",
+        "paragraphs": [
+          "Technical writing is measured on accuracy and consistency: does the page match the product the reader is using today, and is the terminology the same from page to page? Consistency is part of the work, not a detail.",
+          "Interpreting is measured on fidelity: no addition, no omission, no change of meaning. That is written literally in the job ad, and it matters more than speed of speech.",
+          "Market editing is measured on hitting the daily deadline and on the number of corrections. The work has a daily queue and a fixed deadline, and a delay affects publication, not just your own review.",
+          "Patent translation is measured on terminological accuracy and on following the client's style. One wrong term in a patent changes the scope of protection, which is why experience is required.",
+          "In every kind, speed is part of the assessment but not the core. Someone who delivers fast and wrong is removed; someone who delivers on time and accurately stays."
+        ]
+      },
+      {
+        "h2": "Starting from Egypt",
+        "paragraphs": [
+          "The fastest entry is medical interpreting: the role is marked junior, open from Egypt, and asks for spoken fluency, US-shift availability and training before starting. No translation degree is required, but you must pass the training.",
+          "The second entry is market editing: the work is open from anywhere, and it asks for knowledge of one field and strong written English. If you follow American sports or politics regularly, this is the closest job to what you already know.",
+          "Patent translation is the specialist entry: two years of experience are required, so it is not a starting point, but it is a realistic target after two years in legal or technical translation.",
+          "Technical writing needs a habit of writing in English and technical understanding. If you write documentation for an open source project or explain tools to developers, that is the closest evidence you can offer.",
+          "A practical step: start a small terminology list in your field. Every good translator keeps one, it shows in the test, and it shows in the interview too."
+        ],
+        "list": [
+          "Start from a role marked junior or no experience in the category.",
+          "Prepare two samples: one translation and one original piece of writing, both behind a link that opens.",
+          "If technical writing is the goal, pick an open source product and write one page about it in clear English.",
+          "Read the eligible-countries line: interpreting and patent roles are limited to Egypt here, the rest are worldwide."
+        ]
+      },
+      {
+        "h2": "The tools the ads actually name",
+        "paragraphs": [
+          "Computer-assisted translation tools are named explicitly in the patent role: XTM and Jira. The point is that you work on a translation memory and term bases, not on a Word file. If you have used a similar tool, name it.",
+          "In technical writing the tool is usually a content system or text files in a repository. What matters is that you can write Markdown and work across versions without losing someone else's edits.",
+          "In market editing the tool is an editing queue and a tracking board. You do not need a specific tool before applying, but you need to show you work quickly and accurately on a queue.",
+          "Whatever the role, keep a terminology file. It later becomes a term base in the translation tool, and it is the first thing built in any organised translation project."
+        ]
+      },
+      {
+        "h2": "Arabic and English: one direction or two",
+        "paragraphs": [
+          "Most jobs here ask for strong English, and translation jobs ask for Arabic as a native language. That means the direction is mostly English into Arabic, except in technical writing, where the text is written in English in the first place.",
+          "If your English is good but not excellent, start with idiomatic translation: understand the meaning and write it in your own style, then review it word by word against the source. Literal translation is caught quickly in a test; idiomatic translation passes when the meaning holds.",
+          "In the interview you will be asked how you handle a term that has no Arabic equivalent. Answer with an example: how you translated it, whether you kept the original in brackets, and whether you recorded the choice in a term list."
+        ]
+      },
+      {
+        "h2": "The translation test: how to pass it",
+        "paragraphs": [
+          "Most of these jobs give a short test before the interview. The test measures three things: fidelity to the meaning, consistency of terminology, and following instructions (length, formatting, and whether you were asked to edit an existing text).",
+          "A common mistake is improving the text instead of translating it. If the source is incomplete, note the gap; do not add information of your own, because an addition in a medical or legal text changes the meaning.",
+          "Before you submit, read your translation once without looking at the source. A sentence that is not clear on that read needs rewriting, even when it matches the source exactly.",
+          "If the test is a paid job in disguise, refuse. A short test is normally part of assessment and unpaid, but translating a full document for a real project for little or nothing is work, not a test."
+        ]
+      },
+      {
+        "h2": "From the category page to the job",
+        "paragraphs": [
+          "The category page lists every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link, and every job has an English page as well. Start from the category, and read the requirements before opening the ad."
+        ]
+      }
+    ]
+  },
+  "hr-remote-jobs-guide": {
+    "title": "Remote HR jobs: recruiting, coordination, payroll, analysis",
+    "description": "The human resources category holds {{count:category:hr}} open jobs. Recruiting, talent coordination, payroll and recruitment analysis: what each is measured on, the tools the ads name, and how to start from Egypt.",
+    "intro": "The human resources category holds {{count:category:hr}} open jobs, and most of them are not HR in the old administrative sense. There is recruiting, talent operations coordination, recruitment data analysis, global payroll, and engineering enablement. What they share is that the work runs on people and their numbers; what separates them is who uses the output: a manager, a candidate, or an auditor. This page separates them and says how to enter from Egypt.",
+    "sections": [
+      {
+        "h2": "Five kinds in the category",
+        "paragraphs": [
+          "Recruiting: running a hiring process from posting to hire. On the site, a recruiter at Soum (Egypt, Sunday to Thursday on Saudi hours), an Arabic-speaking talent acquisition specialist at JustMarkets (Egypt, Saudi Arabia, the UAE), and a recruiter for mass hiring at Mindy Support (anywhere, junior level).",
+          "Talent operations coordination: scheduling interviews across time zones and keeping candidate data accurate. Supabase's talent operations coordinator role is open in EMEA and asks for organisation, data accuracy, and tools such as Ashby and Notion.",
+          "Recruitment analysis: questions on people data. Canonical's graduate recruitment analyst role is marked no experience and asks for SQL, a visualisation tool, and a background close to organisational psychology.",
+          "Global payroll: running payroll across countries and staying compliant on tax. Canonical's global payroll manager role is open in EMEA and asks for multi-country payroll experience, HRIS and Excel, and team leadership.",
+          "Enablement and training: building learning paths for technical teams. GitLab's engineering and product enablement partner role is open anywhere and asks for experience running enablement programmes, designing curricula and labs.",
+          "The category also holds a senior talent acquisition manager role at OKX for EMEA, which is a leadership job measured on senior hires and offer negotiation rather than on daily volume."
+        ]
+      },
+      {
+        "h2": "What each is measured on",
+        "paragraphs": [
+          "Recruiting is measured on time to hire and on offer acceptance. The clock does not start at the posting; it starts at the first serious candidate, and that is what the interview will ask about.",
+          "Coordination is measured by nothing going missing: no lost interview, no cancelled slot by mistake, and accurate candidate data. That work is invisible when it succeeds and very visible when it fails.",
+          "Recruitment analysis is measured by one question: which decision changed because of this report? A report nobody used is not an achievement.",
+          "Payroll is measured on accuracy and timing: paid on the day, at the right amount, in every country. A mistake here is not forgiven, it becomes a compliance issue.",
+          "Enablement is measured by adoption: are teams using the path you built, and does onboarding take less time? Not by the number of workshops.",
+          "In every kind the work is also measured on confidentiality: candidate data is not discussed outside the team, and files are not shared in public channels. A lapse harms the candidate and the company, and it is the first item in any recruiting training."
+        ]
+      },
+      {
+        "h2": "Starting from Egypt",
+        "paragraphs": [
+          "The fastest entry is mass-hiring recruiting: the Mindy Support role is marked junior, open from anywhere, and asks for strong English and organisation in a candidate system. The work includes short English interviews and daily follow-up.",
+          "The second entry is recruiting for the Arabic market: the Soum role is open from Egypt and asks for fluent Arabic and C1 English, and the JustMarkets role asks for an Arabic speaker for the Gulf. If your Arabic is strong and your English is clear, that is the closest starting point.",
+          "A third entry is less obvious: Canonical's graduate recruitment analyst is marked no experience and asks for SQL and a visualisation tool instead of recruiting experience. If you have an analysis background, that is an HR job with a data logic.",
+          "Payroll and enablement are experienced roles: the first asks for multi-country payroll, the second for a record running enablement programmes. Those are targets after some years, not entry points."
+        ],
+        "list": [
+          "Start from roles marked junior or no experience in the category.",
+          "Prepare two lines about yourself in English: first interviews in recruiting happen in English.",
+          "If recruitment analysis is the goal, build one report on open data and write one recommendation from it.",
+          "Read the eligible-countries line: EMEA roles are open to people in the region, and some are limited to Egypt or the Gulf."
+        ]
+      },
+      {
+        "h2": "The tools the ads actually name",
+        "paragraphs": [
+          "An applicant tracking system is the core recruiting tool, and the Supabase role names it: Ashby. Any similar system you have used counts, and what matters is that you can keep candidate records without duplicates.",
+          "In payroll, the tools named are payroll systems, HRIS and Excel. Excel here is not optional: audit and reconciliation between systems happen in it.",
+          "In recruitment analysis, the tools are SQL and a visualisation tool. The Supabase coordination role adds Notion for documentation, which is part of working asynchronously.",
+          "If you are entering the field, learn one applicant tracking system on trial data: add a candidate, move the stage, export a report. The logic is the same in every system, and knowing one makes the next quick to learn."
+        ]
+      },
+      {
+        "h2": "Arabic and English in HR work",
+        "paragraphs": [
+          "Recruiting in the Gulf needs Arabic to talk to candidates and English for reports and managers. That is written explicitly in two roles on the site, and OKX's senior talent acquisition role says Arabic is an advantage.",
+          "For a global role, English is the whole working language: interviews, reports, messages to candidates. State your level honestly, because the first interview shows it.",
+          "A practical piece of advice: learn to write three messages in English (a polite rejection, an interview invitation, and a status update to a manager). Those three repeat in daily work more than any other."
+        ]
+      },
+      {
+        "h2": "Getting past the first screen",
+        "paragraphs": [
+          "Read the ad and pull three keywords from it, then write one line at the top of your CV that ties your experience to them. The first screen in recruiting is fast, and the first line is what gets read.",
+          "If your experience comes from a project or an internship, write the size: how many candidates you handled, or how many interviews you scheduled. Size shows you have worked at real volume.",
+          "Before the interview, prepare one question about how success is defined in the role: number of hires, time to hire, or candidate quality? The answer tells you whether the pace suits you.",
+          "Confidentiality is worth mentioning in your own answers. Candidates' data is not discussed outside the team, and showing that you know it reads as maturity in a first interview."
+        ]
+      },
+      {
+        "h2": "From the category page to the job",
+        "paragraphs": [
+          "The category page lists every open job with filters for level and country. Every job page states the contract type, the eligible countries, the last review date and the original application link, and every job has an English page as well. Start from the category, and read the requirements before opening the ad."
         ]
       }
     ]
