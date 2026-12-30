@@ -2695,7 +2695,7 @@ const notFoundHtml = `
 write('404.html', layout({
   title: `الصفحة غير موجودة | ${site.name}`,
   description: 'الصفحة التي تبحث عنها غير موجودة.',
-  canonical: url('/404.html'), noindex: true,
+  canonical: url('/404.html'), noindex: true, alt: url('/en/404/'),
   content: notFoundHtml,
 }));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
