@@ -74,13 +74,37 @@
     }
   ],
   "links": [
-    { "href": "/guides/remote-cv-guide/", "label": "سيرة ذاتية للعمل عن بعد: القالب والأخطاء" },
-    { "href": "/guides/remote-job-platforms-guide/", "label": "منصات البحث عن وظائف عن بعد" },
-    { "href": "/guides/remote-interview-questions/", "label": "أسئلة المقابلة عن بعد وإزاي تجاوبها" },
-    { "href": "/guides/spot-fake-remote-jobs/", "label": "إزاي تتحقق من إعلان الوظيفة" },
-    { "href": "/jobs/", "label": "الوظائف المفتوحة الآن (117)" },
-    { "href": "/categories/hr/", "label": "وظائف الموارد البشرية والتوظيف" },
-    { "href": "/jobs/soum-recruiter/", "label": "مسؤول توظيف في Soum — مثال إعلان توظيف عن بعد" }
+    {
+      "href": "/guides/remote-cv-guide/",
+      "label": "سيرة ذاتية للعمل عن بعد: القالب والأخطاء"
+    },
+    {
+      "href": "/guides/remote-job-platforms-guide/",
+      "label": "منصات البحث عن وظائف عن بعد"
+    },
+    {
+      "href": "/guides/remote-interview-questions/",
+      "label": "أسئلة المقابلة عن بعد وإزاي تجاوبها"
+    },
+    {
+      "href": "/guides/spot-fake-remote-jobs/",
+      "label": "إزاي تتحقق من إعلان الوظيفة"
+    },
+    {
+      "href": "/jobs/",
+      "label": "الوظائف المفتوحة الآن ({{count:jobs}})"
+    },
+    {
+      "href": "/categories/hr/",
+      "label": "وظائف الموارد البشرية والتوظيف"
+    },
+    {
+      "href": "/jobs/soum-recruiter/",
+      "label": "مسؤول توظيف في Soum — مثال إعلان توظيف عن بعد"
+    }
   ],
-  "relatedCategories": ["hr", "marketing"]
+  "relatedCategories": [
+    "hr",
+    "marketing"
+  ]
 }

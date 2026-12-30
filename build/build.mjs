@@ -224,6 +224,91 @@ const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
    version on this site yet. They override the job record so every English page, card and
    JobPosting block reads the same text. */
 const SUMMARIES_EN = readJSON(path.join(ROOT, 'data/i18n/summaries-en.json'));
+/* Skills, responsibilities and requirements come from hand-written records, so they arrive with
+   stray punctuation, duplicates and skills that merely repeat a longer one. Normalise once, here,
+   so every job page and every language renders the same clean lists. */
+const tidyList = (arr, max = 12) => {
+  if (!Array.isArray(arr)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of arr) {
+    let t = String(raw || '').replace(/\s+/g, ' ').trim();
+    t = t.replace(/[\s.،,;:]+$/u, '');
+    if (!t) continue;
+    const k = t.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(t);
+    if (out.length >= max) break;
+  }
+  return out;
+};
+const tidySkills = (arr, max = 8) => {
+  const list = tidyList(arr, 40);
+  const kept = list.filter((t) => !list.some((o) => o !== t && o.toLowerCase().includes(t.toLowerCase())));
+  return kept.slice(0, max);
+};
+for (const j of jobs) {
+  j.responsibilities = tidyList(j.responsibilities);
+  j.requirements = tidyList(j.requirements);
+  j.skills = tidySkills(j.skills);
+  if (Array.isArray(j.responsibilitiesEn)) j.responsibilitiesEn = tidyList(j.responsibilitiesEn);
+  if (Array.isArray(j.requirementsEn)) j.requirementsEn = tidyList(j.requirementsEn);
+}
+
+const inventoryProblems = [];
+/* Any number a page states about our own inventory is computed here, never typed in the copy.
+   Guide text carries tokens such as {{count:jobs}} or {{platforms}}; the build fills them. */
+const platformCounts = () => {
+  const bucket = (j) => {
+    const h = (() => { try { return new URL(j.applyUrl).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
+    if (/greenhouse\.io$/.test(h)) return 'Greenhouse';
+    if (/ashbyhq\.com$/.test(h)) return 'Ashby';
+    if (/lever\.co$/.test(h)) return 'Lever';
+    if (/workable\.com$/.test(h)) return 'Workable';
+    if (/rippling\.com$/.test(h)) return 'Rippling';
+    if (/remotive\.com$/.test(h)) return 'Remotive';
+    if (/bamboohr\.com$/.test(h)) return 'BambooHR';
+    if (/applytojob\.com$/.test(h)) return 'ApplyToJob';
+    return 'direct';
+  };
+  const c = {};
+  for (const j of open) { const b = bucket(j); c[b] = (c[b] || 0) + 1; }
+  return c;
+};
+const platformsSentence = (lang) => {
+  const c = platformCounts();
+  const order = ['Greenhouse', 'Ashby', 'Lever', 'Workable', 'Remotive', 'Rippling', 'BambooHR', 'ApplyToJob', 'direct'];
+  const parts = order.filter((k) => c[k]).map((k) => {
+    if (k === 'direct') return lang === 'ar' ? `${c[k]} على صفحات الشركات مباشرة` : `${c[k]} on company careers pages`;
+    return lang === 'ar' ? `${c[k]} على ${k}` : `${c[k]} on ${k}`;
+  });
+  const total = open.length;
+  if (lang === 'ar') return `عندنا على مَسار الـ${total} وظيفة المفتوحة موزعة كده: ${parts.join('، و')}. الرقم ده مش إحصائية للعرض، هو نفسه اللي بيحدد إنت هتضغط على إيه لما تقرأ إعلان.`;
+  return `Across the ${total} open jobs here, the applications sit on these platforms: ${parts.join(', ')}. The split matters because it tells you what you will click when you read an ad.`;
+};
+const inventoryValue = (key, lang) => {
+  if (key === 'jobs') return String(open.length);
+  if (key === 'companies') return String(new Set(open.map((j) => j.company)).size);
+  if (key === 'guides') return String(guides.length);
+  if (key === 'countries') return String(new Set(open.flatMap((j) => j.countries || [])).size);
+  if (key === 'categories') return String(categories.filter((c) => open.some((j) => j.category === c.slug)).length);
+  const mCat = key.match(/^category:(.+)$/);
+  if (mCat) return String(open.filter((j) => j.category === mCat[1]).length);
+  const mCo = key.match(/^company:(.+)$/);
+  if (mCo) return String(open.filter((j) => j.company === mCo[1].trim()).length);
+  return null;
+};
+function fillInventory(text, lang = 'ar') {
+  let out = String(text == null ? '' : text);
+  out = out.replace(/\{\{platforms\}\}/g, platformsSentence(lang));
+  out = out.replace(/\{\{count:([a-zA-Z0-9:_-]+)\}\}/g, (m, key) => {
+    const v = inventoryValue(key, lang);
+    if (v == null) { inventoryProblems.push(`unknown inventory token ${m}`); return m; }
+    return v;
+  });
+  return out;
+}
 /* Short titles for English job pages, so the <title> is a real title rather than a cut one. */
 const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
 /* Jobs whose ad the employer published in Arabic only. Checked by opening each ad: 162 of the
@@ -1547,10 +1632,10 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/guides/', 'الأدلة', '
   <article class="doc guide">
     <h1>${esc(g.title)}</h1>
     <p class="updated">آخر تحديث: ${fmtDate(g.updated)} · بقلم ${esc(site.authorName)}</p>
-    <p class="lede">${esc(g.intro)}</p>
+    <p class="lede">${rich(fillInventory(g.intro, 'ar'))}</p>
     <nav class="toc" aria-label="محتويات الدليل"><b data-i18n="guideTocTitle">${esc(I18N.ar.guideTocTitle)}</b><ol>${toc}</ol></nav>
-    ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${rich(p)}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
-    <div class="guide-links"><b data-i18n="guideLinksTitle">${esc(I18N.ar.guideLinksTitle)}</b><ul>${(g.links || []).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></div>
+    ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${rich(fillInventory(p, 'ar'))}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${rich(fillInventory(li, 'ar'))}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
+    <div class="guide-links"><b data-i18n="guideLinksTitle">${esc(I18N.ar.guideLinksTitle)}</b><ul>${(g.links || []).map((l) => `<li><a href="${esc(l.href)}">${esc(fillInventory(l.label, 'ar'))}</a></li>`).join('')}</ul></div>
     <div class="callout"><b>تصفح الوظائف المفتوحة</b><p>كل وظيفة على الموقع مراجعة يدوياً ولها رابط تقديم أصلي وتاريخ آخر مراجعة. <a href="/jobs/">ابدأ من هنا</a>.</p></div>
   </article>
   <aside class="side">
@@ -2004,8 +2089,8 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/guides/', 'Guides'], [null, t.title]])}
 <div class="wrap"><div class="doc">
   <h1>${esc(t.title)}</h1>
   <p class="updated">Last updated: ${enFmtDate(g.updated)}</p>
-  <p class="lede">${esc(t.intro)}</p>
-  ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((para) => `<p>${rich(para)}</p>`).join('\n')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}`).join('\n')}
+  <p class="lede">${rich(fillInventory(t.intro, 'en'))}</p>
+  ${t.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((para) => `<p>${rich(fillInventory(para, 'en'))}</p>`).join('\n')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(fillInventory(li, 'en'))}</li>`).join('')}</ul>` : ''}`).join('\n')}
   <div class="callout"><b>Looking for work now?</b><p><a class="inline-link" href="/en/jobs/">Browse the open remote jobs</a> - every listing has an English summary and the original application link.</p></div>
 </div></div>`;
   return layout({
@@ -2810,6 +2895,28 @@ const withBlock = open.filter(hasEnBlock);
 const withoutBlock = open.filter((j) => !hasEnBlock(j));
 const fullBlock = withBlock.filter((j) => Array.isArray(j.responsibilitiesEn) && j.responsibilitiesEn.length && Array.isArray(j.requirementsEn) && j.requirementsEn.length);
 console.log(`✓ English content: ${withBlock.length} of ${open.length} open jobs have an English block (${fullBlock.length} of those also carry English responsibilities and requirements); ${withoutBlock.length} have none and get no English page`);
+
+/* Inventory audit: guide copy must not type a number about our own site. A number that can change
+   belongs in a token ({{count:jobs}}, {{count:category:development}}, {{platforms}}), and the build
+   fills it from data. Advice numbers ("apply to 8 to 12 jobs a week") are not inventory and pass. */
+const INVENTORY_CLAIM = /(?:عندنا|على الموقع|في القسم|على مَسار|على مسار|on the site|we have|our site|here, the|across the)\D{0,80}?\d{1,4}\s*(?:وظيفة|وظائف|شركة|شركات|منصة|منصات|دولة|دول|jobs?|companies|platforms?|countries)/i;
+const typedNumbers = [];
+for (const g of guides) {
+  const parts = [g.intro || '', ...(g.sections || []).flatMap((sec) => [sec.h2 || '', ...(sec.paragraphs || []), ...(sec.list || [])]), ...(g.links || []).map((l) => l.label || '')];
+  for (const t of parts) if (INVENTORY_CLAIM.test(t)) typedNumbers.push(`${g.slug}: ${String(t).slice(0, 90)}`);
+}
+for (const [slug, t] of Object.entries(en.guides || {})) {
+  const parts = [t.intro || '', ...(t.sections || []).flatMap((sec) => [sec.h2 || '', ...(sec.paragraphs || []), ...(sec.list || [])])];
+  for (const x of parts) if (INVENTORY_CLAIM.test(x)) typedNumbers.push(`en ${slug}: ${String(x).slice(0, 90)}`);
+}
+if (typedNumbers.length || inventoryProblems.length) {
+  console.error(`✗ INVENTORY AUDIT FAILED: ${typedNumbers.length} typed numbers, ${inventoryProblems.length} bad tokens`);
+  for (const t of typedNumbers.slice(0, 10)) console.error('   typed: ' + t);
+  for (const t of inventoryProblems.slice(0, 10)) console.error('   token: ' + t);
+  process.exitCode = 1;
+} else {
+  console.log('✓ inventory: no guide states a typed number about the site; every figure comes from data (' + open.length + ' jobs, ' + new Set(open.map((j) => j.company)).size + ' companies, ' + guides.length + ' guides)');
+}
 
 /* Review log audit: every entry needs a timestamp, a known check, a known outcome and the source
    URL that was actually checked. Our own host in that field would mean the log recorded our page
