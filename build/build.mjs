@@ -2718,8 +2718,16 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 const enRedirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/en-redirects.json'), 'utf8'));
 /* Closed ads are deleted from the site, and every old URL redirects to /jobs/ instead of 404ing,
    so a search result or an old share never lands on a dead page. */
+/* A closed job's page is deleted in both languages, so both URL pairs 301 to the open list:
+   the Arabic pair to /jobs/ and the English pair to /en/jobs/. Without the English pair an
+   /en/jobs/<slug>/ URL would 404 once the twin is gone. */
 const closedJobPaths = allJobs.filter((j) => j.status === 'closed')
-  .flatMap((j) => [`/jobs/${j.slug}/ /jobs/ 301`, `/jobs/${j.slug} /jobs/ 301`]);
+  .flatMap((j) => [
+    `/jobs/${j.slug}/ /jobs/ 301`,
+    `/jobs/${j.slug} /jobs/ 301`,
+    `/en/jobs/${j.slug}/ /en/jobs/ 301`,
+    `/en/jobs/${j.slug} /en/jobs/ 301`,
+  ]);
 /* data/en-redirects.json used to send every /en/ path back to Arabic. The English tree
    exists now, so those rules are gone; only the closed-job and host rules remain. */
 fs.writeFileSync(path.join(OUT, '_redirects'), [
