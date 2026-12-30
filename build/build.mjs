@@ -226,6 +226,9 @@ const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
 const SUMMARIES_EN = readJSON(path.join(ROOT, 'data/i18n/summaries-en.json'));
 /* Short titles for English job pages, so the <title> is a real title rather than a cut one. */
 const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
+/* Jobs whose ad the employer published in Arabic only. Checked by opening each ad: 162 of the
+   163 open ads are in English, and this one is Arabic. The English page says so above the summary. */
+const ARABIC_ADS = new Set(readJSON(path.join(ROOT, 'data/i18n/ads-arabic.json')).arabicAds || []);
 for (const j of jobs) if (SUMMARIES_EN[j.slug]) j.summaryEn = SUMMARIES_EN[j.slug];
 /* A summary is a string, not a list or a number: a wrong type here renders as junk on the
    page and in the meta description. Thin summaries are reported, not failed, so an ingest
@@ -2019,6 +2022,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
 </div>
 <div class="job-body">
   <div class="prose">
+    ${ARABIC_ADS.has(j.slug) ? '<p class="ad-lang-note">The employer published this ad in Arabic. The summary below is our English account of it; the original ad is the reference.</p>' : ''}
     ${enSummary ? `<p class="lede">${esc(enSummary)}</p>` : `<p class="lede">The employer published this ad in Arabic only. This page keeps the ad's own title, company and apply link; the full breakdown we wrote (tasks, requirements, eligible countries) is on the <a class="inline-link" href="/jobs/${j.slug}/">Arabic page for this job</a>.</p>`}
     ${(j.responsibilitiesEn && j.responsibilitiesEn.length) ? `<h2>What you will do</h2><ul>${j.responsibilitiesEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${(j.requirementsEn && j.requirementsEn.length) ? `<h2>Requirements</h2><ul>${j.requirementsEn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
