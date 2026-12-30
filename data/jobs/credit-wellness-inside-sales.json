@@ -9,24 +9,7 @@
   "typeAr": "عقد حر — عمولة",
   "locationAr": "عن بعد — من أي مكان في العالم",
   "countries": [
-    "Egypt",
-    "Saudi Arabia",
-    "United Arab Emirates",
-    "Jordan",
-    "Morocco",
-    "Algeria",
-    "Tunisia",
-    "Qatar",
-    "Kuwait",
-    "Oman",
-    "Bahrain",
-    "Lebanon",
-    "Iraq",
-    "Libya",
-    "Sudan",
-    "Yemen",
-    "Palestine",
-    "Syria"
+    "Worldwide"
   ],
   "datePosted": "2026-12-08",
   "validThrough": null,
@@ -78,7 +61,7 @@
   ],
   "companySlug": null,
   "scope": "worldwide",
-  "eligibilityNote": "الإعلان متاح من أي مكان في العالم، لكن الورديات ثابتة بتوقيت EST (بعد العصر لحد منتصف الليل بتوقيت القاهرة) وبيطلب سنة خبرة في المبيعات.",
+  "eligibilityNote": "الإعلان متاح من أي مكان في العالم، لكن الورديات ثابتة بتوقيت EST (بعد العصر لحد منتصف الليل بتوقيت القاهرة) وبيطلب سنة خبرة في المبيعات، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
   "summaryEn": "Phone sales for a US financial services company that helps clients improve their credit profile. Pay is commission only, the ad states expected earnings of 25,000 to 35,000 USD a year depending on performance, and there is paid training at the start.",
   "domain": "finance"
 }

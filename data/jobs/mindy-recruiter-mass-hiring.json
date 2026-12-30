@@ -9,24 +9,7 @@
   "typeAr": "عمل بعقد",
   "locationAr": "عن بعد — من أي مكان في العالم",
   "countries": [
-    "Egypt",
-    "Saudi Arabia",
-    "United Arab Emirates",
-    "Jordan",
-    "Morocco",
-    "Algeria",
-    "Tunisia",
-    "Qatar",
-    "Kuwait",
-    "Oman",
-    "Bahrain",
-    "Lebanon",
-    "Iraq",
-    "Libya",
-    "Sudan",
-    "Yemen",
-    "Palestine",
-    "Syria"
+    "Worldwide"
   ],
   "datePosted": "2026-12-11",
   "validThrough": null,
@@ -72,7 +55,7 @@
   ],
   "companySlug": null,
   "scope": "worldwide",
-  "eligibilityNote": "الإعلان مكتوب «Remote (Worldwide)».",
+  "eligibilityNote": "الإعلان مكتوب «Remote (Worldwide)»، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
   "summaryEn": "High-volume recruiting for AI training data projects: handling applicant flow, running short interviews in English, and following each candidate through to onboarding. The role is remote from anywhere in the world and asks for strong English, organisation in an applicant tracking system, and the ability to work at volume without losing detail.",
   "domain": "hr"
 }

@@ -9,24 +9,7 @@
   "typeAr": "دوام كامل",
   "locationAr": "عن بعد — من أي مكان في العالم",
   "countries": [
-    "Egypt",
-    "Saudi Arabia",
-    "United Arab Emirates",
-    "Jordan",
-    "Morocco",
-    "Algeria",
-    "Tunisia",
-    "Qatar",
-    "Kuwait",
-    "Oman",
-    "Bahrain",
-    "Lebanon",
-    "Iraq",
-    "Libya",
-    "Sudan",
-    "Yemen",
-    "Palestine",
-    "Syria"
+    "Worldwide"
   ],
   "datePosted": "2025-02-10",
   "validThrough": null,
@@ -77,6 +60,6 @@
   "lastReviewed": "2026-12-12",
   "companySlug": null,
   "scope": "worldwide",
-  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» ولا يذكر شرط إقامة؛ كانونيكال توظف من أكثر من 75 دولة.",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» ولا يذكر شرط إقامة؛ كانونيكال توظف من أكثر من 75 دولة، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
   "summaryEn": "Supporting Ubuntu and open-source software customers: diagnosing system, networking and storage problems, and resolving tickets alongside engineers at a company that works entirely remotely across more than 75 countries."
 }

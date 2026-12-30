@@ -9,24 +9,7 @@
   "typeAr": "دوام كامل",
   "locationAr": "عن بعد — من أي مكان في العالم",
   "countries": [
-    "Egypt",
-    "Saudi Arabia",
-    "United Arab Emirates",
-    "Jordan",
-    "Morocco",
-    "Algeria",
-    "Tunisia",
-    "Qatar",
-    "Kuwait",
-    "Oman",
-    "Bahrain",
-    "Lebanon",
-    "Iraq",
-    "Libya",
-    "Sudan",
-    "Yemen",
-    "Palestine",
-    "Syria"
+    "Worldwide"
   ],
   "datePosted": "2026-12-07",
   "validThrough": null,
@@ -72,6 +55,6 @@
   ],
   "companySlug": null,
   "scope": "worldwide",
-  "eligibilityNote": "مصدر الإعلان يصنّفه متاحاً من أي مكان في العالم، والإعلان ما بيذكرش شرط إقامة.",
+  "eligibilityNote": "مصدر الإعلان يصنّفه متاحاً من أي مكان في العالم، والإعلان ما بيذكرش شرط إقامة، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
   "summaryEn": "The escalation point in the support team of a US technology services provider: solving complex problems for business clients and leading client onboarding and small projects. The ad asks for advanced technical support experience with Windows systems and networks, comfort working directly with business clients, strong English, and disciplined documentation and follow-up."
 }

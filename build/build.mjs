@@ -311,6 +311,10 @@ function fillInventory(text, lang = 'ar') {
 }
 /* Short titles for English job pages, so the <title> is a real title rather than a cut one. */
 const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
+/* The eligibility note is our own writing, so the English page carries its own English version.
+   Keyed by the Arabic note, so a note edited in the job record must get a matching English line. */
+const ELIG_EN = readJSON(path.join(ROOT, 'data/i18n/eligibility-en.json'));
+const eligibilityNoteEn = (j) => ELIG_EN[String(j.eligibilityNote || '').trim()] || '';
 /* Jobs whose ad the employer published in Arabic only. Checked by opening each ad: 162 of the
    163 open ads are in English, and this one is Arabic. The English page says so above the summary. */
 const ARABIC_ADS = new Set(readJSON(path.join(ROOT, 'data/i18n/ads-arabic.json')).arabicAds || []);
@@ -2178,6 +2182,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
         <div class="row"><dt>Experience level</dt><dd>${esc(lv.name)}</dd></div>
         <div class="row"><dt>Location</dt><dd>${esc(scopeLabelEn(j))}</dd></div>
         <div class="row"><dt>Eligible countries</dt><dd>${esc(countryTxt)}</dd></div>
+        ${eligibilityNoteEn(j) ? `<div class="row"><dt>Eligibility</dt><dd>${esc(eligibilityNoteEn(j))}</dd></div>` : ''}
         <div class="row"><dt>Posted</dt><dd>${enFmtDate(j.datePosted)}</dd></div>
         <div class="row"><dt>Added</dt><dd>${enFmtDate(j.addedOn)}</dd></div>
         <div class="row"><dt>Last reviewed</dt><dd>${enFmtDate(j.lastReviewed)}</dd></div>
@@ -2916,6 +2921,24 @@ if (typedNumbers.length || inventoryProblems.length) {
   process.exitCode = 1;
 } else {
   console.log('✓ inventory: no guide states a typed number about the site; every figure comes from data (' + open.length + ' jobs, ' + new Set(open.map((j) => j.company)).size + ' companies, ' + guides.length + ' guides)');
+}
+
+/* Eligibility audit: an English job page must never fall back to the Arabic note. Every job with
+   a note needs an English version, and the English version must contain no Arabic. */
+const eligProblems = [];
+for (const j of enOpen) {
+  const ar = String(j.eligibilityNote || '').trim();
+  if (!ar) continue;
+  const en = eligibilityNoteEn(j);
+  if (!en) eligProblems.push(`${j.slug}: no English eligibility note`);
+  else if (/[\u0600-\u06FF]/.test(en)) eligProblems.push(`${j.slug}: English eligibility note contains Arabic`);
+}
+if (eligProblems.length) {
+  console.error(`✗ ELIGIBILITY AUDIT FAILED: ${eligProblems.length}`);
+  for (const x of eligProblems.slice(0, 10)) console.error('   ' + x);
+  process.exitCode = 1;
+} else {
+  console.log(`✓ eligibility: ${enOpen.filter((j) => String(j.eligibilityNote || '').trim()).length} English job pages carry an English eligibility note, none in Arabic`);
 }
 
 /* Review log audit: every entry needs a timestamp, a known check, a known outcome and the source
