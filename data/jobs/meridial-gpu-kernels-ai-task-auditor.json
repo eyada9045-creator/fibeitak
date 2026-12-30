@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether GPU kernel tasks are accurate and runnable",
+    "Check parallelism, memory use and kernel performance",
+    "Catch hardware-level programming errors and document them",
+    "Recommend improvements to evaluation criteria and tests"
+  ],
+  "requirementsEn": [
+    "Demonstrable professional experience with GPU kernels (CUDA or Triton)",
+    "Understanding of parallel computing and performance optimisation",
+    "Ability to diagnose hardware-level problems",
+    "Clear technical writing in English"
+  ]
 }

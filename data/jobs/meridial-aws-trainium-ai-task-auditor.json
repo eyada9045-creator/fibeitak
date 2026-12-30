@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether Trainium tasks are accurate and runnable",
+    "Review model compilation and accelerator optimisation work",
+    "Catch performance and compatibility errors and document them",
+    "Judge evaluation criteria and the attached tests"
+  ],
+  "requirementsEn": [
+    "Professional experience with Trainium architecture or comparable accelerators",
+    "Knowledge of model compilation and NKI",
+    "Understanding of hardware-level performance optimisation",
+    "Clear technical writing in English"
+  ]
 }

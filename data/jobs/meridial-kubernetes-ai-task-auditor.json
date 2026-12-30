@@ -62,5 +62,17 @@
   "verifiedOn": "2026-12-30",
   "status": "open",
   "featured": false,
-  "validThrough": null
+  "validThrough": null,
+  "responsibilitiesEn": [
+    "Assess whether Kubernetes tasks are accurate, realistic, solvable and reproducible",
+    "Test cluster configurations and deployment scenarios and catch setup errors",
+    "Write actionable technical feedback on orchestration issues and task logic",
+    "Judge the evaluation criteria and tests attached to each task"
+  ],
+  "requirementsEn": [
+    "Demonstrable professional experience and deep Kubernetes knowledge",
+    "Strong analytical and troubleshooting skills on complex scenarios",
+    "Clear technical writing in English",
+    "A secure computer and high-speed internet at your own cost"
+  ]
 }

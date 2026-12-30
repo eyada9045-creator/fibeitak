@@ -62,5 +62,21 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Set security strategy, roadmap and priorities and drive execution",
+    "Build tooling and automation and put security into the development loop",
+    "Secure authentication, authorisation and APIs in a multi-tenant SaaS",
+    "Lead security incidents, customer comms and postmortems",
+    "Threat-model the AI surface and set guardrails for agents and connectors",
+    "Run the vulnerability disclosure programme and triage reports"
+  ],
+  "requirementsEn": [
+    "Been the senior security person somewhere without a CISO above you",
+    "Hands-on application and API security depth (OAuth, OIDC, authorisation models)",
+    "Ability to write and ship code, including a TypeScript codebase",
+    "Experience leading incidents end to end",
+    "Working knowledge of AWS, Kubernetes and Cloudflare",
+    "Based between UTC-3 and UTC+3"
+  ]
 }

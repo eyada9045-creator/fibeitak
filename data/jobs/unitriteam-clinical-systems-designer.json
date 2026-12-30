@@ -60,5 +60,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Build e-source templates, visit schedules and procedures in CRIO",
+    "Set up and maintain electronic regulatory binders and QC uploads",
+    "Map study procedures to budgets and financial tracking in CTMS",
+    "Run QC checks and keep build documentation and version control",
+    "Train and support coordinators and site staff on the systems"
+  ],
+  "requirementsEn": [
+    "At least one year building e-source and e-regulatory in CRIO",
+    "Understanding of trial protocols, regulatory compliance and site operations",
+    "Experience mapping procedures to budgets in CTMS platforms",
+    "Strong English and organised documentation",
+    "Availability during PST, CST or EST business hours"
+  ]
 }

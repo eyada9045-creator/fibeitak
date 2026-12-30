@@ -60,5 +60,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Enter clinical trial data into EDC systems following the study protocol and GCP",
+    "Validate data completeness and accuracy and run quality checks",
+    "Resolve discrepancies with clinical research coordinators and site staff",
+    "Produce data reports and summaries for the study team",
+    "Complete study-required training and keep up with system updates"
+  ],
+  "requirementsEn": [
+    "Medical background: a degree or relevant professional experience",
+    "High attention to detail and accuracy under deadlines",
+    "Proficiency with Microsoft Office (Word, Excel, Outlook)",
+    "English strong enough to work with US teams",
+    "Availability during PST, CST or EST business hours"
+  ]
 }

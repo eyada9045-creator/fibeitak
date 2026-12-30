@@ -59,5 +59,19 @@
   "lastReviewed": "2026-12-30",
   "verifiedOn": "2026-12-30",
   "status": "open",
-  "featured": false
+  "featured": false,
+  "responsibilitiesEn": [
+    "Lead a growth engineering team, coach engineers and give clear feedback",
+    "Set priorities with product, design and marketing",
+    "Stay close to technical decisions and product details",
+    "Connect customer insight, product changes and measurement",
+    "Contribute to hiring and shared engineering practices"
+  ],
+  "requirementsEn": [
+    "Experience managing engineers, including performance conversations",
+    "Strong engineering background and hands-on with the team",
+    "Care for how software feels to use",
+    "Understanding of how a product grows from discovery to paid use",
+    "Clear written communication across time zones"
+  ]
 }
