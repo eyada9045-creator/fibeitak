@@ -1737,7 +1737,7 @@ function enJobsIndexPage() {
   <div class="page-head">
     <h1>Open remote jobs</h1>
     <p>${open.length} remote jobs open now, newest first. Use the filters to narrow the list.</p>
-    <p class="muted-note" style="margin-top:10px">${esc(enNote)} Each listing keeps its original application link, its posting date and its last review date, and closed ads are marked instead of disappearing.</p>
+    <p class="muted-note" style="margin-top:10px">${esc(enNote)} Closed ads are marked rather than removed, so a link you saved keeps working.</p>
   </div>
   ${enFilterBar()}
   <p class="count-line" id="countLine" aria-live="polite">${open.length} jobs</p>
