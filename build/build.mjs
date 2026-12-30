@@ -75,8 +75,7 @@ en.pages = Object.assign({}, en.pages, PAGES_EN);
 /* English guide texts written against the current Arabic guides, overriding the older drafts. */
 const GUIDES_EN = readJSON(path.join(ROOT, 'data/i18n/guides-en.json'));
 en.guides = Object.assign({}, en.guides, GUIDES_EN);
-const GUIDES_EN_2 = readJSON(path.join(ROOT, 'data/i18n/guides-en-2.json'));
-en.guides = Object.assign({}, en.guides, GUIDES_EN_2);
+
 const EN = '/en';
 // تاريخ آخر فحص فعلي لروابط التقديم (يكتبه build/verify-links.mjs)
 const linkcheck = fs.existsSync(path.join(ROOT, 'data/linkcheck.json')) ? readJSON(path.join(ROOT, 'data/linkcheck.json')) : null;
@@ -221,6 +220,13 @@ if (CHECK_ONLY) {
 
 /* ---------------- derived ---------------- */
 const jobs = allJobs.filter((j) => j.status !== 'draft' || PREVIEW);
+/* English summaries written from each employer's own ad, for jobs whose ad has no English
+   version on this site yet. They override the job record so every English page, card and
+   JobPosting block reads the same text. */
+const SUMMARIES_EN = readJSON(path.join(ROOT, 'data/i18n/summaries-en.json'));
+/* Short titles for English job pages, so the <title> is a real title rather than a cut one. */
+const TITLES_EN = readJSON(path.join(ROOT, 'data/i18n/titles-en.json'));
+for (const j of jobs) if (SUMMARIES_EN[j.slug]) j.summaryEn = SUMMARIES_EN[j.slug];
 /* A summary is a string, not a list or a number: a wrong type here renders as junk on the
    page and in the meta description. Thin summaries are reported, not failed, so an ingest
    run still lands and the thin ones can be rewritten. */
@@ -1563,6 +1569,15 @@ const enCat = (slug) => (en.categories[slug] || { name: slug, desc: '' });
 const enLevel = (key) => (en.levels[key] || { name: key, desc: '' });
 const enCountry = (j) => (j.scope === 'worldwide' ? en.countries.worldwide : (en.countries[countrySlugsOf(j)[0]] || j.locationAr));
 const enTitle = (j) => j.titleEn || j.titleAr;
+const enShortTitle = (j) => TITLES_EN[j.slug] || enTitle(j);
+/* The <title> a search result shows: the longest of three shapes that still fits 60 characters. */
+const enJobMetaTitle = (j) => {
+  const brand = site.nameEn || 'MASAR';
+  const full = enTitle(j), short = enShortTitle(j);
+  const shapes = [`${full} - ${j.company} | ${brand}`, `${full} | ${brand}`, `${short} - ${j.company} | ${brand}`, `${short} | ${brand}`];
+  const fit = shapes.find((x) => x.length <= 60);
+  return fit || shapes.reduce((a, b) => (a.length <= b.length ? a : b));
+};
 /* A source name is often the Arabic title of the page the ad came from ("Yalla English — انضم كمعلم").
    The English page shows the site part only, and falls back to the domain. */
 const enSourceName = (j) => {
@@ -2051,7 +2066,7 @@ ${related.length ? `<section class="section"><div class="wrap"><div class="secti
   return layout({
     lang: 'en',
     alt: url(`/jobs/${j.slug}/`),
-    title: `${enTitle(j)} - ${j.company} | ${site.nameEn || site.name}`,
+    title: enJobMetaTitle(j),
     description: `${j.summaryEn}`.slice(0, 158),
     canonical: url(enUrl),
     content: body,
@@ -2724,6 +2739,7 @@ function enTextAudit() {
   if (!fs.existsSync(enDir)) return { pages: 0, leaks: [] };
   walk(enDir);
   const leaks = [];
+  const cut = [];
   for (const f of files) {
     const html = fs.readFileSync(f, 'utf8')
       .replace(/<script[\s\S]*?<\/script>/g, '')
@@ -2731,10 +2747,19 @@ function enTextAudit() {
       .replace(/<p class="salary-big" dir="auto">[\s\S]*?<\/p>/g, '');
     const hits = html.match(/[\u0600-\u06FF][\u0600-\u06FF\s،.:!?0-9%()\-–]*/g);
     if (hits) leaks.push(`${path.relative(OUT, f)}: ${hits.slice(0, 3).map((x) => x.trim()).join(' / ')}`);
+    const t = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+    if (t.endsWith('…')) cut.push(`${path.relative(OUT, f)}: ${t}`);
   }
-  return { pages: files.length, leaks };
+  return { pages: files.length, leaks, cut };
 }
 const enAudit = enTextAudit();
+if (enAudit.cut.length) {
+  console.error(`✗ TITLE AUDIT FAILED: ${enAudit.cut.length} English titles are cut with an ellipsis`);
+  for (const l of enAudit.cut.slice(0, 12)) console.error('   ' + l);
+  process.exitCode = 1;
+} else {
+  console.log(`✓ English titles: no <title> is cut with an ellipsis`);
+}
 if (enAudit.leaks.length) {
   console.error(`✗ ENGLISH TEXT AUDIT FAILED: ${enAudit.leaks.length} of ${enAudit.pages} pages carry Arabic`);
   for (const l of enAudit.leaks.slice(0, 12)) console.error('   ' + l);
