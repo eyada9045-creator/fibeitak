@@ -2765,19 +2765,12 @@ function enTextAudit() {
   }
   return { pages: files.length, leaks, cut };
 }
-/* Every open job needs an English summary before it ships. Without one the English page would
-   be a stub and the pair would break the hreflang rule, so the build stops and names the jobs.
-   A job whose ad is Arabic-only still needs a summary (our English account of it) plus an entry
-   in data/i18n/ads-arabic.json so the page says the ad is in Arabic. */
-const missingEn = jobs.filter((j) => j.status === 'open' && !(typeof j.summaryEn === 'string' && j.summaryEn.trim()));
-if (missingEn.length) {
-  console.error(`✗ ENGLISH SUMMARY AUDIT FAILED: ${missingEn.length} open jobs have no English summary`);
-  for (const j of missingEn.slice(0, 15)) console.error(`   ${j.slug} (${j.company})`);
-  console.error('   Write data/i18n/summaries-en.json entries for them; if the ad is Arabic only, also add the slug to data/i18n/ads-arabic.json.');
-  process.exitCode = 1;
-} else {
-  console.log(`✓ English summaries: every open job has one (${jobs.filter((j) => j.status === 'open').length} jobs)`);
-}
+/* English content is the gate for the English tree, not an audit failure: a job with no English
+   block gets no English page at all, and the build reports the gap so it stays visible. */
+const withBlock = open.filter(hasEnBlock);
+const withoutBlock = open.filter((j) => !hasEnBlock(j));
+const fullBlock = withBlock.filter((j) => Array.isArray(j.responsibilitiesEn) && j.responsibilitiesEn.length && Array.isArray(j.requirementsEn) && j.requirementsEn.length);
+console.log(`✓ English content: ${withBlock.length} of ${open.length} open jobs have an English block (${fullBlock.length} of those also carry English responsibilities and requirements); ${withoutBlock.length} have none and get no English page`);
 
 const enAudit = enTextAudit();
 if (enAudit.cut.length) {
