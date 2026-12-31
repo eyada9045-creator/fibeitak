@@ -11,7 +11,9 @@
     "neon",
     "prefect",
     "render",
-    "buffer"
+    "buffer",
+    "clickhouse",
+    "rain"
   ],
   "greenhouse": [
     "agency",
@@ -29,10 +31,14 @@
     "stripe",
     "tamara",
     "twilio",
-    "unitriteam"
+    "unitriteam",
+    "netlify",
+    "bitwarden",
+    "planetscale"
   ],
   "lever": [
-    "binance"
+    "binance",
+    "metabase"
   ],
   "workable": [
     "petroapp",
