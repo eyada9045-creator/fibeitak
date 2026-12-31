@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-technical-product-lead",
+  "entries": [
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/428505ba-d14f-4675-832f-385af863093e",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/428505ba-d14f-4675-832f-385af863093e",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

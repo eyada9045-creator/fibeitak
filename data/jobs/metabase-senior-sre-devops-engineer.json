@@ -1,0 +1,77 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-senior-sre-devops-engineer",
+  "titleAr": "مهندس SRE/DevOps أول",
+  "titleEn": "Senior SRE/DevOps Engineer",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٥ سنين خبرة على الأقل في بناء وتشغيل بنية إنتاجية",
+  "datePosted": "2020-05-11",
+  "applyUrl": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
+  "summary": "Metabase بتوظف مهندس SRE/DevOps أول عن بعد من أي مكان في العالم، مسؤول عن تشغيل وتطوير بنية التطبيق على AWS وإدارة نسخ Metabase المستضافة للعملاء، وتشخيص مشاكل التشغيل على كل طبقات المنصة، وبناء أدوات وأتمتة داخلية وتوثيقها. الإعلان بيطلب ٥ سنين خبرة على الأقل في بناء وتشغيل بنية إنتاجية، ويفضّل خبرة سحابية عامة وKubernetes. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring a senior SRE/DevOps engineer, global remote, to run its AWS infrastructure and hosted customer instances, debug runtime issues across the stack, and build internal automation. 5+ years of production infrastructure experience required. Salary not stated.",
+  "responsibilities": [
+    "تشغيل بنية التطبيق على AWS وإدارة النسخ المستضافة",
+    "تشخيص مشاكل التشغيل عبر طبقات المنصة",
+    "بناء أدوات وأتمتة داخلية وتوثيقها",
+    "تحسين الموثوقية والتكلفة",
+    "المشاركة في الاستجابة للأعطال"
+  ],
+  "requirements": [
+    "٥ سنين خبرة على الأقل في بناء وتشغيل بنية إنتاجية",
+    "خبرة قوية في AWS وKubernetes",
+    "أتمتة شاملة وتوثيق",
+    "قدرة على اتخاذ قرارات تقنية والدفاع عنها",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "أتمتة",
+    "SRE"
+  ],
+  "suits": "مناسبة لمهندس تشغيل عنده خبرة سحابية حقيقية وعايز يشتغل في شركة صغيرة موزعة بالكامل، من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "SRE",
+    "سحابة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس SRE/DevOps أول (عن بعد) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Run the AWS infrastructure and hosted customer instances",
+    "Debug runtime issues across the stack",
+    "Build and document internal automation",
+    "Improve reliability and cost",
+    "Take part in incident response"
+  ],
+  "requirementsEn": [
+    "5+ years building and operating production infrastructure",
+    "Strong AWS and Kubernetes experience",
+    "Committed automation and documentation",
+    "Ability to make technical judgements and defend them",
+    "Professional English"
+  ]
+}

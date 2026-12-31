@@ -72,5 +72,10 @@
   "metabase-software-engineer-backend": "Software Engineer (Backend)",
   "metabase-success-engineer": "Success Engineer (Global)",
   "clickhouse-technical-support-engineer-emea": "Technical Support Engineer (EMEA)",
-  "clickhouse-qa-engineer-core-database": "QA Engineer - Core Database"
+  "clickhouse-qa-engineer-core-database": "QA Engineer - Core Database",
+  "metabase-software-engineer-frontend": "Software Engineer (Frontend)",
+  "metabase-senior-sre-devops-engineer": "Senior SRE/DevOps Engineer",
+  "metabase-technical-product-lead": "Technical Product Lead",
+  "metabase-head-of-partnerships": "Head of Partnerships",
+  "metabase-open-source-community-advocate": "Open Source Community Advocate"
 }

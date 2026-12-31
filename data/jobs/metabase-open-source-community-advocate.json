@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-open-source-community-advocate",
+  "titleAr": "مدافع عن مجتمع المصادر المفتوحة",
+  "titleEn": "Open Source Community Advocate",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٣–٥ سنين خبرة في كتابة كود إنتاجي أو إدارة أنظمة",
+  "datePosted": "2023-07-12",
+  "applyUrl": "https://jobs.lever.co/metabase/0a585401-4d13-4313-9614-1888153bfddc",
+  "summary": "Metabase بتوظف مدافعاً عن مجتمع المصادر المفتوحة، عن بعد من أي مكان في العالم، يساعد المستخدمين ويحل مشاكلهم التقنية في المنتدى والقنوات المجتمعية، ويكتب محتوى تقنياً ويوثّق الحلول، ويشتغل مع فريق المنتج على تحسين التجربة بناءً على ما يسمعه من المجتمع. الإعلان بيطلب خلفية تقنية قوية (٣–٥ سنين كتابة كود إنتاجي أو إدارة أنظمة) وخبرة بأدوات تحليل البيانات. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring an Open Source Community Advocate, global remote, to help users solve technical problems in community channels, write technical content and feed what the community says back to the product team. 3-5 years of technical background required. Salary not stated.",
+  "responsibilities": [
+    "مساعدة المستخدمين في القنوات المجتمعية والمنتدى",
+    "حل المشاكل التقنية وتوثيق الحلول",
+    "كتابة محتوى تقني وأدلة",
+    "نقل ملاحظات المجتمع لفريق المنتج",
+    "المساهمة في مشروع مفتوح المصدر"
+  ],
+  "requirements": [
+    "٣–٥ سنين خبرة في كتابة كود إنتاجي أو إدارة أنظمة",
+    "خبرة بأدوات تحليل البيانات أو التصور البصري",
+    "مهارات تواصل وكتابة قوية بالإنجليزية",
+    "صبر وقدرة على التعامل مع أسئلة متنوعة",
+    "العمل عن بعد"
+  ],
+  "skills": [
+    "مجتمع",
+    "دعم تقني",
+    "كتابة تقنية",
+    "SQL"
+  ],
+  "suits": "مناسبة لمهندس أو مدير أنظمة بيحب مساعدة الناس والكتابة التقنية، والدور عن بعد من أي مكان في العالم.",
+  "tags": [
+    "مجتمع",
+    "دعم",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدافع مجتمع المصادر المفتوحة — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Help users in community channels and the forum",
+    "Solve technical problems and document the answers",
+    "Write technical content and guides",
+    "Carry community feedback back to the product team",
+    "Contribute to the open source project"
+  ],
+  "requirementsEn": [
+    "3-5 years writing production code or administering systems",
+    "Experience with data analytics or visualisation tools",
+    "Strong English writing and communication",
+    "Patience with a wide range of questions",
+    "Comfort working remotely"
+  ]
+}

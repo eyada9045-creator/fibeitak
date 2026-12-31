@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-technical-product-lead",
+  "titleAr": "قائد منتج تقني",
+  "titleEn": "Technical Product Lead",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في تعريف المشاكل وقيادة أولويات المنتج مع القيادة",
+  "datePosted": "2026-04-21",
+  "applyUrl": "https://jobs.lever.co/metabase/428505ba-d14f-4675-832f-385af863093e",
+  "summary": "Metabase بتوظف قائد منتج تقني عن بعد من أي مكان في العالم. الدور على التحدث المباشر مع العملاء لفهم طريقة استخدامهم للمنتج وأين يقصّر، وبناء فهم عميق لسير العمل في بيئات كثيفة البيانات، وتحديد المشاكل الأهم وتعريفها بوضوح، وتحويلها لمقترحات ومبادرات. المنتج عند Metabase بيقوده الـCEO مباشرة، والدور بيشتغل معه ومع قيادة الهندسة والتصميم على الاتجاه والأولويات. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring a Technical Product Lead, global remote, to talk to customers, understand data-heavy workflows, define the most important problems clearly and turn them into proposals alongside the CEO, engineering and design leadership. Salary not stated.",
+  "responsibilities": [
+    "التحدث مع العملاء وفهم استخدامهم للمنتج",
+    "تعريف المشاكل الأهم بوضوح",
+    "تحويل الرؤى لمقترحات ومبادرات",
+    "المشاركة في مناقشات خريطة الطريق مع القيادة",
+    "العمل مع الهندسة والتصميم على الأولويات"
+  ],
+  "requirements": [
+    "خبرة في تعريف المشاكل وقيادة أولويات منتج",
+    "فهم تقني للمنتجات وبيئات البيانات",
+    "قدرة على التحدث مع العملاء والمهندسين",
+    "كتابة واضحة بالإنجليزية",
+    "العمل عن بعد"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "تعريف المشاكل",
+    "أبحاث عملاء",
+    "بيانات"
+  ],
+  "suits": "مناسبة لشخص بيجمع بين الفهم التقني والقدرة على تعريف المشاكل، وعايز يشتغل قريب من الـCEO في شركة موزعة بالكامل.",
+  "tags": [
+    "منتج",
+    "تقني",
+    "عن بعد",
+    "عالمي",
+    "دوام كامل"
+  ],
+  "seoTitle": "قائد منتج تقني (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Talk to customers and understand how they use the product",
+    "Define the most important problems clearly",
+    "Turn insight into proposals and initiatives",
+    "Join roadmap discussions with leadership",
+    "Work with engineering and design on priorities"
+  ],
+  "requirementsEn": [
+    "Experience defining problems and leading product priorities",
+    "Technical understanding of products and data environments",
+    "Ability to talk with customers and engineers",
+    "Clear written English",
+    "Comfort working remotely"
+  ]
+}

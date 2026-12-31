@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-software-engineer-frontend",
+  "titleAr": "مهندس برمجيات — واجهات أمامية",
+  "titleEn": "Software Engineer (Frontend)",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في شحن واجهات إنتاجية واهتمام حقيقي بتجربة المستخدم",
+  "datePosted": "2020-05-11",
+  "applyUrl": "https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9",
+  "summary": "Metabase بتوظف مهندس واجهات أمامية عن بعد من أي مكان في العالم، للعمل على أدوات تحليل بيانات بيستخدمها ناس في شغلهم الحقيقي. الدور بيشمل بناء واجهات بتجربة استخدام ممتعة، والاهتمام بالتفاصيل والنصوص زي الكود، والعمل في مشروع مفتوح المصدر بياخد ملاحظات المستخدمين مباشرة. الإعلان بيقول صراحةً إن التركيز على الكود لوحده مش مناسب للدور ده. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring a frontend software engineer, global remote, to build delightful data-analysis interfaces in an open source product where details and copy matter as much as code. Salary not stated.",
+  "responsibilities": [
+    "بناء واجهات أمامية بتجربة استخدام واضحة وممتعة",
+    "الاهتمام بالتفاصيل والنصوص في الواجهة",
+    "العمل على كودبيس مفتوح المصدر مع ملاحظات المستخدمين",
+    "مراجعة الكود والتصميم مع الفريق",
+    "تحسين الأداء وسهولة الاستخدام"
+  ],
+  "requirements": [
+    "خبرة في شحن واجهات إنتاجية",
+    "إجادة JavaScript/TypeScript وإطار واجهات حديث",
+    "اهتمام حقيقي بتجربة المستخدم والتفاصيل",
+    "قدرة على العمل عن بعد مع فريق موزّع",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "تجربة مستخدم"
+  ],
+  "suits": "مناسبة لمهندس واجهات بيحب التفاصيل وتجربة المستخدم وعايز يشتغل على منتج مفتوح المصدر من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "واجهات",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس واجهات أمامية (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Build frontend interfaces with a clear, delightful user experience",
+    "Care about details and interface copy",
+    "Work in an open source codebase with direct user feedback",
+    "Review code and design with the team",
+    "Improve performance and usability"
+  ],
+  "requirementsEn": [
+    "Experience shipping production frontend code",
+    "Strong JavaScript/TypeScript and a modern framework",
+    "Genuine care for user experience and detail",
+    "Comfort working remotely in a distributed team",
+    "Professional English"
+  ]
+}

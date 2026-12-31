@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-head-of-partnerships",
+  "entries": [
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/771f4955-3ae9-4849-b5e4-f79d5c481342",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/771f4955-3ae9-4849-b5e4-f79d5c481342",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

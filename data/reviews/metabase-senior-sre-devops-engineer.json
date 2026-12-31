@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-senior-sre-devops-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T13:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
