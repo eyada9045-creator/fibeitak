@@ -1,0 +1,84 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-manager-people-analytics",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير تحليلات الموظفين",
+  "titleEn": "Manager, People Analytics",
+  "category": "hr",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خلفية في علم البيانات أو الرياضيات أو الهندسة وخبرة في قيادة فريق",
+  "datePosted": "2026-07-17",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7836561",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical بتوظف مديراً لتحليلات الموظفين، عن بعد داخل منطقة EMEA، ويتبع مباشرة للمسؤول العالمي عن هندسة بيئة العمل. الدور بيقود فريقاً متعدد التخصصات من علماء بيانات ومهندسي برمجيات ومصممي تجربة، ويحوّل بيانات القوى العاملة إلى منتجات داخلية تدعم القرار، وينتقل من المقاييس الوصفية لتوقعات مثل مخاطر الاستقالة، ويبني وكلاء ذكاء اصطناعي تعرض الرؤى للمديرين، ويضمن أمن بيانات الموظفين وامتثالها للخصوصية. الإعلان بيطلب خلفية في علم البيانات أو الرياضيات أو الهندسة، وقوة في Python أو R وSQL وأدوات التصور، وخبرة في قيادة الآخرين، وسفراً دولياً ٢–٤ مرات في السنة. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Manager for People Analytics, remote in EMEA, reporting to the Global Head of Workplace Engineering. Lead a squad of data scientists, software engineers and UX designers, turn workforce data into people products, move from descriptive metrics to predictive insight, build AI agents that surface insight to managers, and keep people data secure and privacy-compliant. Salary not stated.",
+  "responsibilities": [
+    "قيادة وتوجيه فريق من علماء البيانات ومهندسي البرمجيات ومصممي التجربة",
+    "امتلاك منتجات تحليلات الموظفين من الفكرة للقياس",
+    "الانتقال من المقاييس الوصفية للتحليل التنبؤي والتوجيهي",
+    "بناء وكلاء ذكاء اصطناعي تعرض الرؤى للمديرين في الوقت المناسب",
+    "ضمان أمن بيانات الموظفين وامتثالها للخصوصية",
+    "ترجمة الأسئلة التجارية لأهداف بحثية وأساليب مناسبة",
+    "رفع الوعي بالبيانات لدى الفرق الأخرى"
+  ],
+  "requirements": [
+    "خلفية في علم البيانات أو الرياضيات أو الهندسة",
+    "إحصاء متقدم ومعالجة بيانات وقواعد بيانات SQL",
+    "قوة في Python أو R أو JavaScript وأدوات التصور والأتمتة",
+    "قدرة على ترجمة أسئلة العمل لأهداف بحثية",
+    "خبرة في قيادة الآخرين وتوجيههم",
+    "إنجليزية على مستوى العمل",
+    "سفر دولي ٢–٤ مرات في السنة"
+  ],
+  "skills": [
+    "تحليلات",
+    "SQL",
+    "Python",
+    "تصور بيانات",
+    "قيادة"
+  ],
+  "suits": "مناسبة لمدير تحليلات أو عالم بيانات عنده خبرة في بيانات الموظفين أو المنتجات الداخلية، وعايز يقود فريقاً عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "موارد بشرية",
+    "تحليلات",
+    "بيانات",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير تحليلات الموظفين (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead a squad of data scientists, software engineers and UX designers",
+    "Own people-analytics products from idea to measurement",
+    "Move from descriptive metrics to predictive and prescriptive insight",
+    "Build AI agents that surface insight to managers in real time",
+    "Keep people data secure and privacy-compliant",
+    "Translate business questions into research objectives",
+    "Raise data literacy across teams"
+  ],
+  "requirementsEn": [
+    "Background in data science, mathematics or engineering",
+    "Advanced statistics, data wrangling and SQL",
+    "Python, R or JavaScript plus visualisation and automation",
+    "Ability to turn business questions into research objectives",
+    "Experience leading and mentoring others",
+    "Business-level English",
+    "International travel two to four times a year"
+  ]
+}

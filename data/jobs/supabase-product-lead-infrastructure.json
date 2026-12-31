@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "supabase-product-lead-infrastructure",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "قائد منتج — البنية التحتية",
+  "titleEn": "Product Lead - Infrastructure",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٨ سنين خبرة على الأقل في إدارة منتج لأدوات المطورين أو البنية التحتية",
+  "datePosted": "2026-06-01",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
+  "summary": "Supabase بتوظف قائد منتج للبنية التحتية، عن بعد من أي مكان في العالم، لقيادة منتج المنصة اللي كل منتجات Supabase قاعدة فوقها: الحوسبة والأقراص والشبكة وبوابة الـAPI والسعة والمناطق، وكمان ما تبنيه المؤسسات عليها من نسخ قراءة ونطاقات مخصصة وPrivateLink وBring Your Own Cloud وضوابط الأمن والامتثال. الدور بيقود فريق مديري المنتج ويوظّفهم ويطوّرهم، ويحدد ما يُبنى وما يُؤجل وما يُلغى كل ربع، ويملك الموثوقية والأمن كسطح منتج، ويشتغل مع الهندسة والتصميم والقيادة. الإعلان بيطلب ٨ سنين خبرة على الأقل في إدارة منتج لأدوات مطورين أو بنية تحتية، وخبرة في قيادة مديري منتج. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Product Lead for Infrastructure, remote worldwide, to own the platform product under every Supabase product: compute, disks, networking, the API gateway, capacity and regions, plus the enterprise layer (read replicas, custom domains, PrivateLink, BYOC, security and compliance). Lead and hire product managers, set quarterly priorities, own reliability and security as product surfaces. 8+ years in product for developer tools or infrastructure. Salary not stated.",
+  "responsibilities": [
+    "بناء وقيادة فريق منتج المنصة وتوظيف مديري المنتج وتطويرهم",
+    "تحديد ما يُبنى وما يُؤجل وما يُلغى كل ربع والدفاع عن الأولويات",
+    "امتلاك الموثوقية والأمن كسطح منتج ومستويات الخدمة",
+    "التحدث مع العملاء من المطور الفرد للمؤسسة الكبيرة",
+    "إدارة تخطيط المنصة: بيانات المشكلة والمتطلبات ومقاييس الإطلاق",
+    "إبقاء الهندسة والتصميم والقيادة متوافقين ورفع التبعيات مبكراً"
+  ],
+  "requirements": [
+    "٨ سنين خبرة على الأقل في إدارة منتج لأدوات مطورين أو بنية تحتية",
+    "خبرة في بناء وقيادة فريق مديري منتج",
+    "تجربة في شحن بنية تحتية سحابية كمنتج: حوسبة أو شبكة أو تخزين أو تعدد المناطق",
+    "قدرة على قراءة مستند معمارية والمساهمة في نقاش تصميم",
+    "عمل غير متزامن وكتابة القرارات",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "بنية تحتية",
+    "سحابة",
+    "قيادة",
+    "Postgres"
+  ],
+  "suits": "مناسبة لقائد منتج في البنية التحتية أو أدوات المطورين، عنده خبرة في قيادة مديري منتج، وعايز يشتغل من أي مكان في العالم.",
+  "tags": [
+    "منتج",
+    "بنية تحتية",
+    "سحابة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "قائد منتج للبنية التحتية (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Build and lead the platform product team and hire product managers",
+    "Decide what gets built, deferred or cut each quarter and defend it",
+    "Own reliability and security as product surfaces and service levels",
+    "Talk to customers from single developers to enterprise architects",
+    "Run platform planning with problem statements, requirements and launch metrics",
+    "Keep engineering, design and leadership aligned and raise dependencies early"
+  ],
+  "requirementsEn": [
+    "8+ years of product management on developer tools or infrastructure",
+    "Experience building and leading a team of product managers",
+    "Shipped cloud infrastructure as a product: compute, networking, storage or multi-region",
+    "Able to read an architecture doc and hold a design discussion",
+    "Async work and written decisions",
+    "Strong English"
+  ]
+}

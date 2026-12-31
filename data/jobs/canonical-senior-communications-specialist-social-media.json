@@ -1,0 +1,82 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-senior-communications-specialist-social-media",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "أخصائي اتصالات أول — التواصل الاجتماعي",
+  "titleEn": "Senior Communications Specialist - Social Media",
+  "category": "marketing",
+  "level": "senior",
+  "levelText": "الإعلان بيقول إنه دور أول ويطلب خبرة عميقة في منصات التواصل وأدواتها",
+  "datePosted": "2026-04-01",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7771226",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical، الشركة اللي بتطوّر Ubuntu، بتوظف أخصائياً أول في الاتصالات للتواصل الاجتماعي، عن بعد داخل منطقة EMEA. الدور بيطوّر ويملك استراتيجية الاتصالات على قنوات متعددة، ويقدّم تحليلاً وتقارير دورية عن أداء المحتوى والحملات، ويبني جمهور المؤسسات ويوسّعه، ويكتب نصوصاً ويصنع أصولاً بصرية متوافقة مع هوية العلامة، ويستخدم أدوات حديثة لفهم اتجاهات السوق، ويشتغل مع فرق متعددة على الحملات وإطلاق المنتجات والندوات. الإعلان بيطلب خبرة عميقة في منصات التواصل الاجتماعي وأدوات إدارتها وتحليلاتها، وقدرة على بناء أطر قياس، وسفراً حتى ٤ مرات في السنة. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a senior communications specialist for social media, remote in EMEA, to own cross-channel communications strategy, report on content and campaign performance, grow the enterprise audience, write copy and create assets, and use modern tools to read market sentiment. Deep experience across social platforms and their analytics required; travel up to four times a year. Salary not stated.",
+  "responsibilities": [
+    "تطوير وامتلاك استراتيجية الاتصالات على قنوات متعددة",
+    "تحليل وتقارير دورية عن أداء القنوات والمحتوى والحملات",
+    "بناء وتوسيع جمهور المؤسسات وزيادة تبنّي المنتجات",
+    "كتابة النصوص وصنع الأصول بما يوافق هوية العلامة",
+    "استخدام أدوات حديثة لفهم اتجاهات السوق",
+    "قيادة التخطيط والتوزيع على القنوات كمالك للعملية",
+    "تنسيق الحملات وإطلاق المنتجات والندوات مع الفرق"
+  ],
+  "requirements": [
+    "فهم لأفضل ممارسات الاتصالات في التقنية",
+    "خبرة عميقة في منصات التواصل الاجتماعي الكبرى وحكم إبداعي قوي",
+    "معرفة عملية بأدوات إدارة التواصل وتحليلاته",
+    "قدرة على بناء أطر قياس تفيد القرار",
+    "مهارات تواصل وكتابة ممتازة بالإنجليزية",
+    "سفر حتى ٤ مرات في السنة"
+  ],
+  "skills": [
+    "تواصل اجتماعي",
+    "كتابة",
+    "تحليلات",
+    "تسويق",
+    "محتوى"
+  ],
+  "suits": "مناسبة لأخصائي تواصل اجتماعي في شركات تقنية، عنده حس إبداعي وتحليلي، وعايز يشتغل عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "تسويق",
+    "تواصل اجتماعي",
+    "محتوى",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "أخصائي اتصالات أول للتواصل الاجتماعي (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Develop and own cross-channel communications strategy",
+    "Analyse and report on channel, content and campaign performance",
+    "Grow the enterprise audience and product adoption",
+    "Write copy and create on-brand assets",
+    "Use modern tools to understand market sentiment",
+    "Own organic social planning and distribution",
+    "Coordinate campaigns, launches and webinars with other teams"
+  ],
+  "requirementsEn": [
+    "Understanding of communications best practice in tech",
+    "Deep experience with major social platforms and strong creative judgement",
+    "Hands-on knowledge of social management and analytics tools",
+    "Ability to build measurement frameworks",
+    "Excellent English communication and writing",
+    "Willing to travel up to four times a year"
+  ]
+}

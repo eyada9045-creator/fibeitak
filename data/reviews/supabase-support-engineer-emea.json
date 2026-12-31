@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-support-engineer-emea",
+  "entries": [
+    {
+      "ts": "2027-01-01T00:14:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/c01f7436-1fdd-4a3e-8b96-8cadc33b006e",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T00:14:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/c01f7436-1fdd-4a3e-8b96-8cadc33b006e",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

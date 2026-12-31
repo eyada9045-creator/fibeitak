@@ -1,0 +1,82 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "supabase-head-of-ai-native-operations",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "رئيس العمليات المدعومة بالذكاء الاصطناعي",
+  "titleEn": "Head of AI Native Operations",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب بناء أنظمة وكلاء ذكاء اصطناعي شغّالة في الإنتاج وقيادة بنّائين أولين",
+  "datePosted": "2026-10-05",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/9c04bc60-78a1-4529-950d-4704ab475764",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
+  "summary": "Supabase بتوظف رئيساً لعمليات الذكاء الاصطناعي، عن بعد من أي مكان في العالم، لبناء نظام تشغيل داخلي يعتمد على وكلاء ذكاء اصطناعي بيشتغلوا لوحدهم. الدور بيقود فريقاً جديداً، وهو دور عملي: تصميم معمارية منصة الوكلاء (التنسيق والاتصال بأنظمة الشركة والذاكرة والسياق)، وبناء التقييمات اللي بتمنع أي تغيير في النموذج أو الأدوات من الإطلاق قبل ما يعديها، وجعل كل تشغيل قابلاً للتتبع بالتكلفة والجودة، وتصميم الضوابط الأمنية من صلاحيات محدودة وحدود سياسة وسجلات تدقيق وحماية من حقن التعليمات. الإعلان بيطلب أن تكون بنيت بنفسك أنظمة وكلاء أو LLM شغّالة في الإنتاج واعتمد عليها غيرك، وخبرة في قيادة بنّائين أولين. الراتب مش مذكور، والشركة بتعطي أسهماً وتأميناً صحياً.",
+  "summaryEn": "Supabase is hiring a Head of AI Native Operations, remote worldwide, to build the agent platform that runs the company: orchestration and connectors, shared context and memory, eval gates before model or tool changes ship, full tracing of every run, and the security controls (least privilege, policy limits, audit logs, sandboxing, prompt-injection defences). Hands-on agent building in production required. Salary not stated.",
+  "responsibilities": [
+    "امتلاك معمارية منصة الوكلاء من النموذج الأولي للإنتاج",
+    "بناء التقييمات ومنع أي تغيير لا يعديها من الإطلاق",
+    "جعل كل تشغيل قابلاً للتتبع: ماذا فعل ولماذا وبأي تكلفة وجودة",
+    "تصميم الضوابط الأمنية: صلاحيات محدودة وحدود سياسة وسجلات تدقيق وحماية من حقن التعليمات",
+    "اختيار سير العمل اللي الوكلاء يملكوه بالكامل وتحويله للإنتاج",
+    "تحويل النجاحات لمكوّنات وقوالب قابلة لإعادة الاستخدام",
+    "توظيف وقيادة بنّائين أولين ومراجعة تصاميمهم وكودهم"
+  ],
+  "requirements": [
+    "بناء شخصي لأنظمة وكلاء أو LLM شغّالة في الإنتاج واعتمد عليها آخرون",
+    "عمق معماري في التنسيق والوصول للبيانات والذاكرة والتتبع والتقييمات والضوابط",
+    "حكم أمني: وكلاء بصلاحيات حقيقية وضوابط تجعل ذلك آمناً",
+    "رأي مبني على تجربة في أين ينجح الأتمتة وأين لا ينجح بعد",
+    "خبرة في قيادة بنّائين أولين ورفع سقف الجودة",
+    "إنجليزية قوية وكتابة واضحة"
+  ],
+  "skills": [
+    "وكلاء ذكاء اصطناعي",
+    "LLM",
+    "تقييمات",
+    "أمن",
+    "قيادة"
+  ],
+  "suits": "مناسبة لمن بنى أنظمة وكلاء حقيقية في الإنتاج ويقدر يقود فريقاً هندسياً صغيراً، من أي مكان في العالم.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "هندسة",
+    "قيادة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "رئيس العمليات المدعومة بالذكاء الاصطناعي (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Own the agent platform architecture from prototype to production",
+    "Build the evals that gate every model and tool change",
+    "Make every run traceable: what it did, why, what it cost, how quality trends",
+    "Design the safety controls: least privilege, policy limits, audit logs, sandboxing, injection defences",
+    "Pick workflows agents can fully own and take them to production",
+    "Package what works into reusable components and templates",
+    "Hire and lead senior builders and review their designs and code"
+  ],
+  "requirementsEn": [
+    "Personally built autonomous agent or LLM systems running in production",
+    "Architecture depth across orchestration, data access, memory, tracing, evals, guardrails",
+    "Security judgement from shipping agents with real permissions",
+    "A tested point of view on where automation creates leverage",
+    "Experience leading senior builders",
+    "Strong English and clear writing"
+  ]
+}

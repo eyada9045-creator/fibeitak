@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "supabase-support-engineer-emea",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "مهندس دعم فني — EMEA",
+  "titleEn": "Support Engineer (EMEA)",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٣ سنين خبرة على الأقل في دعم فني لعملاء تقنيين",
+  "datePosted": "2025-05-30",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/c01f7436-1fdd-4a3e-8b96-8cadc33b006e",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب EMEA ويشترط العمل في منطقة زمنية أوروبية، ومصر على نفس التوقيت (UTC+2).",
+  "summary": "Supabase بتوظف مهندس دعم فني لمنطقة EMEA، عن بعد، لتقديم دعم للمطورين اللي بيستخدموا المنصة: الرد الأولي والسريع على كل الحالات من الفواتير والأسئلة قبل البيع لأسئلة التحسين والتنفيذ، وفرز الحالات وتوجيه المستخدمين لإجابات سابقة أو أمثلة كود أو توثيق أو تصعيدها للفريق التقني المناسب، ومتابعة قنوات الملاحظات زي Issues وDiscussions على GitHub، وإعادة إنتاج المشاكل وكتابة حالات اختبار. الإعلان بيطلب ٣ سنين خبرة على الأقل في دعم عملاء تقنيين، وإجادة SQL وخصوصاً PostgreSQL، وإنجليزية ممتازة، وخبرة بـLinux وسطر الأوامر. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Support Engineer for EMEA, remote, to support developers using the platform: first responses on every case from billing to optimisation, triage and escalation, watching GitHub Issues and Discussions, reproducing issues and writing test cases. 3+ years supporting technical customers, strong SQL (PostgreSQL) and Linux required. Salary not stated.",
+  "responsibilities": [
+    "الرد الأولي والسريع على حالات الدعم المتنوعة",
+    "فرز الحالات والتوجيه لإجابات أو أمثلة كود أو توثيق أو تصعيد",
+    "متابعة قنوات الملاحظات على GitHub",
+    "إعادة إنتاج المشاكل وكتابة حالات اختبار وتحسين التغطية",
+    "اقتراح أدوات داخلية ترفع كفاءة الدعم",
+    "العمل مع فرق الهندسة والنمو"
+  ],
+  "requirements": [
+    "٣ سنين خبرة على الأقل في دعم عملاء تقنيين",
+    "إجادة SQL وخصوصاً PostgreSQL",
+    "إنجليزية ممتازة كتابةً وتحدثاً",
+    "خبرة بـLinux وسطر الأوامر",
+    "تعامل مع Issues وDiscussions على GitHub",
+    "معرفة بأطر JavaScript ميزة إضافية"
+  ],
+  "skills": [
+    "دعم فني",
+    "SQL",
+    "PostgreSQL",
+    "Linux",
+    "GitHub"
+  ],
+  "suits": "مناسبة لمهندس دعم أو مطوّر عنده صبر وذكاء تقني في قواعد البيانات، وعايز يشتغل عن بعد في منطقة EMEA.",
+  "tags": [
+    "دعم",
+    "قواعد بيانات",
+    "عن بعد",
+    "EMEA",
+    "Postgres"
+  ],
+  "seoTitle": "مهندس دعم فني EMEA (عن بعد) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Give first and timely responses on support cases",
+    "Triage cases and route to answers, code examples, docs or escalation",
+    "Monitor feedback channels such as GitHub Issues and Discussions",
+    "Reproduce issues, write test cases and improve coverage",
+    "Suggest internal tooling that improves support efficiency",
+    "Work with engineering and growth teams"
+  ],
+  "requirementsEn": [
+    "3+ years supporting technical customers",
+    "Strong SQL, ideally PostgreSQL",
+    "Excellent English",
+    "Linux and command line skills",
+    "Experience with GitHub Issues and Discussions",
+    "JavaScript framework familiarity is a plus"
+  ]
+}

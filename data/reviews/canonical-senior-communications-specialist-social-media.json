@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-senior-communications-specialist-social-media",
+  "entries": [
+    {
+      "ts": "2027-01-01T00:14:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7771226",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T00:14:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7771226",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

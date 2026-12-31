@@ -1,0 +1,82 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-sales-enablement-manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير تمكين المبيعات",
+  "titleEn": "Sales Enablement Manager",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في تدريب قادة مبيعات وتشخيص مشاكل الأعمال وبناء برامج تمكين",
+  "datePosted": "2026-06-05",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7963009",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الأدوار عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical بتوظف مدير تمكين مبيعات، عن بعد داخل منطقة EMEA، لبناء رحلة نمو لتنظيم المبيعات العالمي: برامج تمكين ترفع الإنتاجية وتقلّل وقت التأهيل، وتصميم وتنفيذ استراتيجية تمكين عالمية، وتدريب وتوجيه يدمج الاستراتيجية والعمليات والمنهجية، وبناء مواد تنافسية وقصص قيمة للمؤسسات، وامتلاك تجربة تأهيل الموظفين الجدد، وإدارة حزمة أدوات التمكين من CRM وLMS، وتسهيل تدريبات مباشرة وافتراضية، وتنسيق لوجستيات أحداث التدريب العالمي وأسابيع Sprint مرتين في السنة. الإعلان بيطلب خبرة في تدريب قادة مبيعات ومنهجية مثل MEDDPICC، وسجلاً في بناء برامج تمكين من الصفر. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Sales Enablement Manager, remote in EMEA, to architect the growth journey for a global sales organisation: enablement programmes that cut ramp time and lift productivity, global enablement strategy, coaching on a modern methodology such as MEDDPICC, competitive and value-based sales assets, onboarding, the enablement tech stack, and training events. Salary not stated.",
+  "responsibilities": [
+    "قيادة برامج تمكين ترفع إنتاجية المبيعات وتقلّل وقت التأهيل",
+    "تصميم وتنفيذ استراتيجية تمكين عالمية",
+    "تدريب وتوجيه يدمج الاستراتيجية والعمليات والمنهجية",
+    "بناء مواد تنافسية وقصص قيمة للمؤسسات",
+    "امتلاك تجربة تأهيل الموظفين الجدد حتى الإنتاجية",
+    "إدارة حزمة أدوات التمكين مثل CRM وLMS",
+    "تسهيل تدريبات مباشرة وافتراضية وتنسيق أحداث التدريب"
+  ],
+  "requirements": [
+    "خبرة في تدريب قادة مبيعات وتشخيص مشاكل الأعمال",
+    "إجادة منهجية مبيعات حديثة مثل MEDDPICC",
+    "خبرة في بناء برامج تمكين من الصفر",
+    "قدرة على التأثير وبناء التوافق والتنفيذ",
+    "سجل أكاديمي قوي",
+    "إنجليزية ممتازة"
+  ],
+  "skills": [
+    "تمكين المبيعات",
+    "MEDDPICC",
+    "تدريب",
+    "CRM",
+    "استراتيجية"
+  ],
+  "suits": "مناسبة لمدير تمكين مبيعات أو قائد مبيعات عنده خبرة في التدريب والمنهجيات، وعايز يشتغل عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "مبيعات",
+    "تدريب",
+    "عن بعد",
+    "EMEA",
+    "استراتيجية"
+  ],
+  "seoTitle": "مدير تمكين المبيعات (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead enablement programmes that cut ramp time and lift productivity",
+    "Design and execute global enablement strategy",
+    "Coach sellers and leaders on strategy, process and methodology",
+    "Build competitive intelligence and value-based sales plays",
+    "Own the sales onboarding experience",
+    "Manage the enablement tech stack such as CRM and LMS",
+    "Facilitate live and virtual training and coordinate training events"
+  ],
+  "requirementsEn": [
+    "Experience coaching sales leaders and diagnosing business challenges",
+    "Proficiency in a modern sales methodology such as MEDDPICC",
+    "Experience building enablement programmes from the ground up",
+    "Ability to align, influence and execute",
+    "Strong academic record",
+    "Excellent English"
+  ]
+}

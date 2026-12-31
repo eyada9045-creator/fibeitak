@@ -1,0 +1,79 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "metabase-enterprise-account-manager",
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "titleAr": "مدير حسابات مؤسسات",
+  "titleEn": "Enterprise Account Manager",
+  "category": "sales",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في إدارة خط فرص نشط وقيادة إثبات قيمة تقني مع العملاء",
+  "datePosted": "2025-12-18",
+  "applyUrl": "https://jobs.lever.co/metabase/5c6ef24f-8f66-4085-b9c9-5aa7c95b8612",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "summary": "Metabase بتوظف مدير حسابات مؤسسات، عن بعد من أي مكان في العالم، مسؤول عن تحديد وبناء خطط الحسابات المستهدفة، وبناء وتطوير تموضع المنتج، وإدارة خط الفرص من إنشائه لحد الإغلاق، ومساعدة العملاء في إثبات القيمة التقني. الإعلان بيطلب خبرة في أن تكون أول من يشغل دوراً من نوعه في شركة، وقدرة على تطوير رسائل منتج تقنية، وإدارة خط فرص نشط، ومعرفة بأدوات مثل Salesforce. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring an Enterprise Account Manager, global remote, to build target account plans, refine product positioning, manage pipeline from creation to close and help customers through technical proofs of concept. Experience as the first person in a role of its kind and with tools such as Salesforce required. Salary not stated.",
+  "responsibilities": [
+    "تحديد وبناء خطط الحسابات المستهدفة",
+    "بناء وتطوير تموضع المنتج",
+    "إدارة خط الفرص من الإنشاء للإغلاق",
+    "مساعدة العملاء في إثبات القيمة التقني",
+    "العمل مع الفرق التقنية على متطلبات العملاء",
+    "استخدام أدوات مثل Salesforce وClay في المتابعة"
+  ],
+  "requirements": [
+    "خبرة في أن تكون أول من يشغل دوراً من نوعه",
+    "قدرة على تطوير رسائل منتج تقنية",
+    "خبرة في إدارة خط فرص نشط",
+    "خبرة في مساعدة العملاء في إثبات القيمة التقني",
+    "معرفة بأدوات مثل Salesforce",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "مبيعات",
+    "إدارة حسابات",
+    "Salesforce",
+    "إثبات القيمة"
+  ],
+  "suits": "مناسبة لمدير حسابات أو مسؤول مبيعات تقني عنده خبرة في البيع للمؤسسات، وعايز يشتغل من أي مكان في العالم.",
+  "tags": [
+    "مبيعات",
+    "حسابات",
+    "عن بعد",
+    "عالمي",
+    "مؤسسات"
+  ],
+  "seoTitle": "مدير حسابات مؤسسات (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Define and build target account plans",
+    "Build and refine product positioning",
+    "Manage pipeline from creation to close",
+    "Help customers through technical proofs of concept",
+    "Work with technical teams on customer requirements",
+    "Use tooling such as Salesforce and Clay to follow up"
+  ],
+  "requirementsEn": [
+    "Experience as the first person in a role of its kind",
+    "Ability to iterate on technical product messaging",
+    "Experience managing an active pipeline",
+    "Experience assisting customers with technical proofs of concept",
+    "Familiarity with Salesforce and similar tooling",
+    "Strong English"
+  ]
+}
