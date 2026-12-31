@@ -16,6 +16,22 @@
       "url": "https://apply.workable.com/volga-partners/j/BEEF8E41A7/",
       "method": "http",
       "note": "HTTP 429"
+    },
+    {
+      "ts": "2027-01-01T00:23:38+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://apply.workable.com/volga-partners/j/BEEF8E41A7/",
+      "method": "http",
+      "note": "host throttled this run (429 earlier), not re-requested"
+    },
+    {
+      "ts": "2027-01-01T00:25:10+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://apply.workable.com/volga-partners/j/BEEF8E41A7/",
+      "method": "http",
+      "note": "HTTP 429 on the posting page; listing confirmed live on the employer board"
     }
   ]
 }

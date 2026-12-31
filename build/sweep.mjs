@@ -49,16 +49,43 @@ function logReview(slug, check, outcome, url, note) {
   fs.writeFileSync(file, JSON.stringify(rec, null, 2) + '\n');
 }
 
+// تنظيم الطلبات لكل مضيف: مهلة بين أي طلبين لنفس المضيف، ولو المضيف ردّ 429 نوقف ضربه
+// لبقية التشغيل ونسجّل الباقي محجوباً (مش ميتاً). Workable على وجه الخصوص بيرفض الدفعات السريعة.
+// المضيفات اللي بترفض الدفعات السريعة بتاخد مهلة أطول. باقي المضيفات مهلة قصيرة عشان الكنس
+// كله يخلص في أقل من دقيقتين (وإلا التشغيل بيتقطع).
+const HOST_GAP_MS = 250;
+const HOST_GAP_OVERRIDE = new Map([['apply.workable.com', 1500], ['ats.rippling.com', 1500]]);
+const gapFor = (host) => HOST_GAP_OVERRIDE.get(host) || HOST_GAP_MS;
+const lastHit = new Map();
+const throttled = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const hostOf = (u) => { try { return new URL(u).host; } catch { return 'invalid'; } };
+async function pacedGet(url) {
+  const host = hostOf(url);
+  if (throttled.has(host)) return { status: 429, body: '', skipped: true };
+  const gap = gapFor(host);
+  const since = Date.now() - (lastHit.get(host) || 0);
+  if (since < gap) await sleep(gap - since);
+  lastHit.set(host, Date.now());
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow' });
+    const body = (await res.text()).slice(0, 300000);
+    if (res.status === 429) throttled.set(host, Date.now());
+    return { status: res.status, body };
+  } catch {
+    return { status: 0, body: '' };
+  }
+}
+
 const dead = []; const blocked = [];
 for (const j of jobs) {
-  let status = 0, body = '';
+  let status = 0, body = '', skipped = false;
   for (let i = 0; i < 2; i++) {
-    try {
-      const res = await fetch(j.applyUrl, { headers: { 'user-agent': UA }, redirect: 'follow' });
-      status = res.status; body = (await res.text()).slice(0, 300000);
-    } catch { status = 0; }
+    const r = await pacedGet(j.applyUrl);
+    status = r.status; body = r.body; skipped = Boolean(r.skipped);
+    if (status === 429 || skipped) break;
     if (!(status === 0 || status >= 500) || i === 1) break;
-    await new Promise((r) => setTimeout(r, 2000));
+    await sleep(2000);
   }
   if (status === 404 || status === 410) {
     dead.push(j.slug);
@@ -68,7 +95,8 @@ for (const j of jobs) {
   if (status === 0 || status === 401 || status === 403 || status === 405 || status === 429 || status >= 500) {
     blocked.push(j.slug);
     logReview(j.slug, 'apply_link', 'blocked', j.applyUrl,
-      status === 0 ? 'host refused the automated request' : `HTTP ${status}`);
+      skipped ? 'host throttled this run (429 earlier), not re-requested'
+        : status === 0 ? 'host refused the automated request' : `HTTP ${status}`);
     continue;
   }
   const low = body.toLowerCase();
@@ -76,6 +104,45 @@ for (const j of jobs) {
   if (closedNotice) {
     dead.push(j.slug);
     logReview(j.slug, 'apply_link', 'dead', j.applyUrl, 'ad page says the role is closed');
+  }
+}
+
+// Workable بيرفض طلبات الصفحة من غير متصفح (429 دايم)، فبنراجع الوظائف المحجوبة عليه من لوحة
+// الشركة نفسها: لو الكود موجود في قائمة الوظائف المنشورة، يبقى الإعلان حيّ ونسجّله ok بالملاحظة.
+const workableBlocked = [];
+for (const slug of [...blocked]) {
+  const j = jobs.find((x) => x.slug === slug);
+  if (!j) continue;
+  let host = '';
+  try { host = new URL(j.applyUrl).host; } catch { continue; }
+  if (host !== 'apply.workable.com') continue;
+  const seg = (u) => { try { return new URL(u).pathname.split('/').filter(Boolean); } catch { return []; } };
+  let parts2 = seg(j.applyUrl);
+  let account = parts2[0] === 'j' ? '' : parts2[0];
+  if (!account) { const s2 = seg(j.sourceUrl || ''); account = s2[0] || ''; }
+  const shortcode = (parts2[parts2.indexOf('j') + 1] || '').toUpperCase();
+  if (!account || !shortcode) continue;
+  workableBlocked.push({ slug, account, shortcode, j });
+}
+if (workableBlocked.length) {
+  const boards = new Map();
+  for (const account of new Set(workableBlocked.map((w) => w.account))) {
+    try {
+      const res = await fetch(`https://apply.workable.com/api/v1/widget/accounts/${account}?details=true`,
+        { headers: { 'user-agent': UA }, redirect: 'follow' });
+      if (!res.ok) { boards.set(account, null); continue; }
+      const data = await res.json();
+      boards.set(account, new Set((data.jobs || []).map((x) => String(x.shortcode || '').toUpperCase())));
+    } catch { boards.set(account, null); }
+    await sleep(gapFor('apply.workable.com'));
+  }
+  for (const w of workableBlocked) {
+    const set = boards.get(w.account);
+    if (!set || !set.has(w.shortcode)) continue;
+    const idx = blocked.indexOf(w.slug);
+    if (idx >= 0) blocked.splice(idx, 1);
+    logReview(w.slug, 'apply_link', 'ok', w.j.applyUrl,
+      'HTTP 429 on the posting page; listing confirmed live on the employer board');
   }
 }
 
@@ -87,7 +154,10 @@ try {
   console.error('تعذر تحديث data/linkcheck.json:', e.message);
 }
 
-console.log(JSON.stringify({ checked: jobs.length, dead, blocked: blocked.length, checkedOn: DAY }, null, 1));
+console.log(JSON.stringify({
+  checked: jobs.length, dead, blocked: blocked.length,
+  throttledHosts: [...throttled.keys()], checkedOn: DAY,
+}, null, 1));
 if (DO_CLOSE && dead.length) {
   for (const slug of dead) execFileSync('node', [path.join(ROOT, 'admin/admin.mjs'), 'close', slug], { stdio: 'inherit' });
 }
