@@ -1,13 +1,31 @@
 {
-  "checkedOn": "2026-12-31",
-  "openJobs": 209,
+  "checkedOn": "2027-01-01",
+  "openJobs": 216,
   "blocked": [
     "coinbase-manager-markets-sales-uae",
     "coinbase-mlro-adgm",
     "coinbase-senior-compliance-associate-uae",
+    "expansion-arabic-medical-interpreter",
+    "lucidya-activations-campaigns-intern",
+    "lucidya-ai-engineer",
+    "lucidya-ai-ops-engineer",
+    "lucidya-associate-director-fpa-investor-reporting",
+    "lucidya-senior-devops-engineer",
+    "lucidya-senior-product-analyst",
     "perle-expert-audio-transcriber-egyptian-arabic",
     "perle-expert-audio-transcriber-emirati-arabic",
     "perle-expert-audio-transcriber-najdi-arabic",
-    "perle-expert-audio-transcriber-saidi-arabic"
+    "perle-expert-audio-transcriber-saidi-arabic",
+    "petroapp-senior-product-designer-design-system",
+    "volga-ai-evaluator-hr-payroll-sme-arabic-egypt",
+    "volga-ai-evaluator-legal-sme-arabic-egypt",
+    "volga-ai-evaluator-music-middle-east",
+    "volga-ai-evaluator-musicologists-middle-east",
+    "volga-ai-evaluator-senior-music-producers-middle-east",
+    "volga-ai-evaluator-tax-accounting-sme-arabic-egypt",
+    "volga-ai-language-specialist-arabic",
+    "volga-labor-payroll-sme-arabic-egypt",
+    "volga-legal-sme-arabic-egypt",
+    "volga-tax-accounting-auditing-sme-arabic-egypt"
   ]
 }
