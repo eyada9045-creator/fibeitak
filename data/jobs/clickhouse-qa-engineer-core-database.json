@@ -1,0 +1,77 @@
+{
+  "company": "ClickHouse",
+  "companyUrl": "https://clickhouse.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "ClickHouse Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/clickhouse",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «EMEA» وبينص إن التوظيف متاح في أي دولة لشركة ClickHouse حضور توظيف فيها.",
+  "slug": "clickhouse-qa-engineer-core-database",
+  "titleAr": "مهندس جودة — قاعدة البيانات الأساسية",
+  "titleEn": "QA Engineer - Core Database (remote)",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مهندس جودة برمجيات أول بخبرة في الأتمتة",
+  "datePosted": "2025-10-06",
+  "applyUrl": "https://jobs.ashbyhq.com/clickhouse/cbbb4347-341f-4100-8241-2d317ae7effe",
+  "summary": "ClickHouse بتوظف مهندس جودة برمجيات أول لقاعدة البيانات الأساسية، عن بعد من EMEA. الفريق مسؤول عن مشروع ClickHouse مفتوح المصدر وخدمة السحابة، والدور على تحسين كفاءة وجودة الاتنين: بناء أتمتة للوظائف التشغيلية الحرجة اللي بتخلي الخدمة السحابية شغالة على نطاق واسع، وتوسيع التغطية الاختبارية، والعمل مع فرق الهندسة والمنتج. الإعلان بيطلب خبرة قوية في أتمتة الاختبار وقواعد البيانات. الراتب مش مذكور.",
+  "summaryEn": "ClickHouse is hiring a senior software quality engineer for its core database, remote in EMEA, to automate critical operational functions and raise test coverage for the open source project and ClickHouse Cloud. Strong test automation and database experience required. Salary not stated.",
+  "responsibilities": [
+    "بناء أتمتة للوظائف التشغيلية الحرجة",
+    "توسيع تغطية الاختبار للمشروع مفتوح المصدر والسحابة",
+    "تحليل الأعطال وتوثيق المشاكل",
+    "العمل مع فرق الهندسة والمنتج على الجودة",
+    "تحسين عمليات الإصدار"
+  ],
+  "requirements": [
+    "خبرة قوية في أتمتة الاختبار",
+    "معرفة بقواعد البيانات وSQL",
+    "قدرة على قراءة كود وكتابة سكربتات (Python أو Go)",
+    "خبرة في بيئات CI/CD",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "أتمتة اختبار",
+    "SQL",
+    "Python",
+    "CI/CD",
+    "قواعد بيانات"
+  ],
+  "suits": "مناسبة لمهندس جودة أو اختبار عنده خبرة في أنظمة البيانات وعايز يشتغل على قاعدة بيانات مفتوحة المصدر بتكبر بسرعة.",
+  "tags": [
+    "جودة",
+    "اختبار",
+    "قواعد بيانات",
+    "EMEA",
+    "عن بعد"
+  ],
+  "seoTitle": "مهندس جودة — قاعدة بيانات (EMEA) — ClickHouse | مَسار",
+  "responsibilitiesEn": [
+    "Build automation for critical operational functions",
+    "Expand test coverage for the open source project and the cloud",
+    "Analyse failures and document problems",
+    "Work with engineering and product on quality",
+    "Improve release processes"
+  ],
+  "requirementsEn": [
+    "Strong test automation experience",
+    "Database and SQL knowledge",
+    "Ability to read code and script (Python or Go)",
+    "Experience with CI/CD environments",
+    "Professional English"
+  ]
+}

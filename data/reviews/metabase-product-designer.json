@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-product-designer",
+  "entries": [
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/b6ab96a1-5d3f-4e5b-a611-5a79d333d62f",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/b6ab96a1-5d3f-4e5b-a611-5a79d333d62f",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

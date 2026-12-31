@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-success-engineer",
+  "titleAr": "مهندس نجاح عملاء",
+  "titleEn": "Success Engineer (Global)",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٣ سنين خبرة على الأقل في كتابة كود إنتاجي أو إدارة أنظمة أو قواعد بيانات",
+  "datePosted": "2020-05-19",
+  "applyUrl": "https://jobs.lever.co/metabase/20d0af01-5532-4c22-bf64-474f15b1df05",
+  "summary": "Metabase بتوظف مهندس نجاح عملاء عن بعد من أي مكان في العالم، يشتغل مع عملاء من مهندسي البرمجيات والبيانات والمحللين. الدور على فهم أهداف العملاء ومساعدتهم في تصميم وتحسين تنفيذ Metabase عندهم، وتوجيههم في سحب البيانات من مصادرها المختلفة وتحويلها لأشكال مفيدة واستعلامات قابلة للتنفيذ، وحل مشاكلهم التقنية. الإعلان بيطلب خلفية تقنية قوية (٣ سنين+) ومهارات SQL وقواعد بيانات قوية. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring a Success Engineer, global remote, to help technical customers design and optimise their Metabase setup, shape their data into usable queries, and solve their technical problems. 3+ years of technical background and strong SQL required. Salary not stated.",
+  "responsibilities": [
+    "فهم أهداف العملاء وتحدياتهم",
+    "مساعدة العملاء في تصميم وتحسين تنفيذ Metabase",
+    "توجيه العملاء في سحب البيانات وتحويلها لاستعلامات",
+    "حل المشاكل التقنية مع فرق البيانات والهندسة",
+    "توثيق الحلول ومشاركة المعرفة داخلياً"
+  ],
+  "requirements": [
+    "٣ سنين خبرة على الأقل في كتابة كود إنتاجي أو إدارة أنظمة أو قواعد بيانات",
+    "مهارات قوية في SQL وقواعد البيانات",
+    "خبرة تقنية في مجالين على الأقل من مجالات المنتج",
+    "قدرة على التواصل مع عملاء تقنيين",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "SQL",
+    "قواعد بيانات",
+    "دعم عملاء",
+    "BI"
+  ],
+  "suits": "مناسبة لمهندس أو محلل بيانات بيحب التعامل مع الناس وعنده أساس تقني قوي، والدور عن بعد من أي مكان في العالم.",
+  "tags": [
+    "دعم",
+    "بيانات",
+    "SQL",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس نجاح عملاء (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Understand customer goals and challenges",
+    "Help customers design and optimise their Metabase implementation",
+    "Guide customers in shaping data into executable queries",
+    "Solve technical problems with data and engineering teams",
+    "Document solutions and share knowledge internally"
+  ],
+  "requirementsEn": [
+    "3+ years writing production code, administering systems or managing databases",
+    "Strong SQL and database skills",
+    "Technical depth in at least two product areas",
+    "Ability to communicate with technical customers",
+    "Professional English"
+  ]
+}

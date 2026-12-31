@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-product-designer",
+  "titleAr": "مصمم منتج",
+  "titleEn": "Product Designer",
+  "category": "design",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب مصممي منتج محترفين بيشتغلوا على النتائج مش التسليمات",
+  "datePosted": "2021-05-21",
+  "applyUrl": "https://jobs.lever.co/metabase/b6ab96a1-5d3f-4e5b-a611-5a79d333d62f",
+  "summary": "Metabase بتوظف مصممي منتج للعمل عن بعد من أي مكان في العالم. التصميم عندهم هو سبب اختيار العملاء للمنتج: فريق تصميم مركزي بيشتغل مع فرق هندسية صغيرة لتصميم وتسليم حلول بسيطة وجميلة من أوله لآخره، مع تركيز على حل المشكلة من جذرها مش تجميل السطح، والاهتمام بإن الحل «يحس» صح، والتسليم التدريجي وقياس النتائج. من مشاريعهم الأخيرة: ميزة مستندات جديدة، وطريقة جديدة لعرض ومقارنة المؤشرات، وأنماط للاستعلام بالعربي الطبيعي والوكلاء. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring product designers, global remote, to design and ship simple, elegant solutions with small engineering teams: solving root problems, iterating, and measuring real outcomes. Salary not stated.",
+  "responsibilities": [
+    "تصميم حلول من البداية للنهاية مع فرق هندسية صغيرة",
+    "حل المشكلة من جذرها بدل تجميل السطح",
+    "التسليم التدريجي وقياس النتائج الحقيقية",
+    "بناء أنماط لواجهات الاستعلام والوكلاء والمستندات",
+    "الدفاع عن قرارات التصميم أمام الفريق"
+  ],
+  "requirements": [
+    "خبرة تصميم منتج في منتج رقمي حقيقي",
+    "بورتفوليو يوضح قرارات التصميم ونتائجها",
+    "قدرة على العمل مع مهندسين عن بعد",
+    "حس عالٍ بالتفاصيل والبساطة",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "تصميم منتج",
+    "UX",
+    "Figma",
+    "بحث المستخدم"
+  ],
+  "suits": "مناسبة لمصمم منتج عنده بورتفوليو قوي وعايز يشتغل في فريق تصميم مركزي بيأثر في المنتج مباشرة، من أي مكان.",
+  "tags": [
+    "تصميم",
+    "منتج",
+    "عن بعد",
+    "عالمي",
+    "دوام كامل"
+  ],
+  "seoTitle": "مصمم منتج (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Design end-to-end solutions with small engineering teams",
+    "Solve root problems rather than applying surface fixes",
+    "Ship iteratively and measure real outcomes",
+    "Build patterns for query, document and agent interfaces",
+    "Defend design decisions with the team"
+  ],
+  "requirementsEn": [
+    "Product design experience on a real digital product",
+    "A portfolio showing design decisions and their outcomes",
+    "Ability to work with engineers remotely",
+    "Strong eye for detail and simplicity",
+    "Professional English"
+  ]
+}

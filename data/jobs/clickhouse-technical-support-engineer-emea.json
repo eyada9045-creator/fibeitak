@@ -1,0 +1,77 @@
+{
+  "company": "ClickHouse",
+  "companyUrl": "https://clickhouse.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "ClickHouse Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/clickhouse",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «EMEA» وبينص إن التوظيف متاح في أي دولة لشركة ClickHouse حضور توظيف فيها.",
+  "slug": "clickhouse-technical-support-engineer-emea",
+  "titleAr": "مهندس دعم فني — EMEA",
+  "titleEn": "Technical Support Engineer - EMEA",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة تقنية في قواعد البيانات والدعم للعملاء",
+  "datePosted": "2026-12-17",
+  "applyUrl": "https://jobs.ashbyhq.com/clickhouse/fd8daa96-8c56-4f15-9817-ce55e97a8964",
+  "summary": "ClickHouse — قاعدة البيانات التحليلية مفتوحة المصدر — بتوظف مهندس دعم فني لمنطقة EMEA، عن بعد. الدور في فريق دعم عالمي بيتعامل مع العملاء عبر المحادثات والمكالمات وSlack والاجتماعات: فرز تذاكر الدعم، ودعم مجتمع المستخدمين، والمساعدة في أنشطة ما قبل البيع وبعده، والتشخيص التقني لمشاكل قواعد البيانات والاستعلامات. الإعلان بيطلب أساس تقني قوي في قواعد البيانات واللينكس. الراتب مش مذكور.",
+  "summaryEn": "ClickHouse is hiring a Technical Support Engineer for EMEA to triage tickets, support the user community and help customers with database and query problems across chat, calls and Slack. Strong database and Linux fundamentals required. Salary not stated.",
+  "responsibilities": [
+    "فرز تذاكر الدعم والرد على العملاء عبر المحادثات والمكالمات",
+    "دعم مجتمع المستخدمين والمساهمة في التوثيق",
+    "تشخيص مشاكل قواعد البيانات والاستعلامات",
+    "المساعدة في أنشطة ما قبل البيع وبعده",
+    "التعاون مع فرق الهندسة على حلول دائمة"
+  ],
+  "requirements": [
+    "أساس تقني قوي في قواعد البيانات وSQL",
+    "معرفة بلينكس وتشغيل الأنظمة",
+    "قدرة على التشخيص وحل المشاكل",
+    "إنجليزي ممتاز في الكتابة والتحدث",
+    "العمل عن بعد ضمن فريق في مناطق زمنية مختلفة"
+  ],
+  "skills": [
+    "ClickHouse",
+    "SQL",
+    "Linux",
+    "دعم فني",
+    "تشخيص"
+  ],
+  "suits": "مناسبة لمهندس دعم أو DBA عنده خبرة في قواعد البيانات التحليلية وعايز يشتغل مع عملاء عالميين من أي مكان في EMEA.",
+  "tags": [
+    "دعم",
+    "قواعد بيانات",
+    "EMEA",
+    "عن بعد",
+    "ClickHouse"
+  ],
+  "seoTitle": "مهندس دعم فني EMEA — ClickHouse | مَسار",
+  "responsibilitiesEn": [
+    "Triage support tickets and answer customers over chat, calls and Slack",
+    "Support the user community and contribute to documentation",
+    "Diagnose database and query problems",
+    "Help with pre-sales and post-sales activities",
+    "Work with engineering on permanent fixes"
+  ],
+  "requirementsEn": [
+    "Strong database and SQL fundamentals",
+    "Linux and systems operations knowledge",
+    "Diagnostic and problem-solving ability",
+    "Excellent written and spoken English",
+    "Remote work across time zones"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-security-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/a0196239-ed3e-4bb0-9760-a52c2fcc0e21",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/a0196239-ed3e-4bb0-9760-a52c2fcc0e21",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-software-engineer-backend",
+  "titleAr": "مهندس برمجيات — خلفية",
+  "titleEn": "Software Engineer (Backend)",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في شحن كود إنتاجي بلغات زي Clojure أو JavaScript",
+  "datePosted": "2020-05-19",
+  "applyUrl": "https://jobs.lever.co/metabase/85f454d8-e795-4978-8a2b-4b8bfa7d7c37",
+  "summary": "Metabase بتوظف مهندسي برمجيات للخلفية، عن بعد من أي مكان في العالم، وبتوظف أكثر من شخص في الدور ده. الكودبيس مبني على Clojure وJavaScript/TypeScript، والدور بيشمل شحن خصائص كبيرة من البداية للنهاية ومعالجة مشاكل الخلفية الأصعب، مع حس منتج قوي واهتمام بتجربة المستخدم. الإعلان بيطلب خبرة في Clojure أو رغبة قوية في تعلمها، وسجل في شحن منتجات معقدة. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring backend software engineers, global remote, to ship major features end to end across a Clojure and JavaScript/TypeScript codebase and handle the harder backend problems. Clojure experience or a strong desire to learn it required. Salary not stated.",
+  "responsibilities": [
+    "شحن خصائص كبيرة من البداية للنهاية",
+    "معالجة مشاكل الخلفية المعقدة",
+    "العمل على كودبيس Clojure وJavaScript/TypeScript",
+    "مراجعة الكود والتصميم مع الفريق",
+    "الاهتمام بتجربة المستخدم في القرارات التقنية"
+  ],
+  "requirements": [
+    "خبرة في Clojure أو رغبة قوية في تعلمها",
+    "سجل في شحن منتجات معقدة",
+    "أساس قوي في علوم الحاسب أو خبرة إنتاجية معادلة",
+    "قدرة على اتخاذ قرارات تقنية والدفاع عنها",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "Clojure",
+    "JavaScript",
+    "TypeScript",
+    "قواعد بيانات"
+  ],
+  "suits": "مناسبة لمهندس خلفية عنده خبرة إنتاجية وعايز يشتغل بلغة غير شائعة (Clojure) في منتج مفتوح المصدر، من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "Clojure",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس برمجيات خلفية (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Ship major features end to end",
+    "Handle the harder backend problems",
+    "Work across a Clojure and JavaScript/TypeScript codebase",
+    "Review code and design with the team",
+    "Keep the end user experience in technical decisions"
+  ],
+  "requirementsEn": [
+    "Clojure experience or a strong desire to learn it",
+    "A track record of shipping complex products",
+    "Solid computer science background or equivalent production experience",
+    "Ability to make technical judgements and explain them",
+    "Professional English"
+  ]
+}

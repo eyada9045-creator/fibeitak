@@ -66,5 +66,11 @@
   "supabase-platform-engineer-edge-networking": "Platform Engineer - Edge & Networking",
   "supabase-performance-engineer-analysis-tuning": "Performance Engineer - Analysis & Tuning",
   "canonical-financial-planning-analysis-manager": "FP&A Manager",
-  "canonical-general-counsel": "General Counsel"
+  "canonical-general-counsel": "General Counsel",
+  "metabase-security-engineer": "Security Engineer",
+  "metabase-product-designer": "Product Designer",
+  "metabase-software-engineer-backend": "Software Engineer (Backend)",
+  "metabase-success-engineer": "Success Engineer (Global)",
+  "clickhouse-technical-support-engineer-emea": "Technical Support Engineer (EMEA)",
+  "clickhouse-qa-engineer-core-database": "QA Engineer - Core Database"
 }

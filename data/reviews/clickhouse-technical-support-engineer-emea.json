@@ -1,0 +1,21 @@
+{
+  "slug": "clickhouse-technical-support-engineer-emea",
+  "entries": [
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/clickhouse/fd8daa96-8c56-4f15-9817-ce55e97a8964",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/clickhouse/fd8daa96-8c56-4f15-9817-ce55e97a8964",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "slug": "metabase-security-engineer",
+  "titleAr": "مهندس أمن",
+  "titleEn": "Security Engineer",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة عميقة في تحليل الكود المصدري وأبحاث أمن المنتجات",
+  "datePosted": "2026-10-14",
+  "applyUrl": "https://jobs.lever.co/metabase/a0196239-ed3e-4bb0-9760-a52c2fcc0e21",
+  "summary": "Metabase — أداة تحليل بيانات مفتوحة المصدر بيستخدمها آلاف الشركات — بتوظف مهندس أمن عن بعد من أي مكان في العالم. الدور على تحليل الكود المصدري وأبحاث أمن المنتجات: تتبّع سلوك الكود وقت التشغيل، واكتشاف الثغرات الدقيقة، ومعالجة الأسباب الجذرية مش الأعراض، والعمل مع المهندسين في التصميم والتنفيذ والإطلاق، وبناء خصائص أمنية وتحسينات على مستوى الكودبيس، واستخدام أدوات ذكاء اصطناعي متقدمة في البحث الأمني. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring a Security Engineer, global remote, with deep source-code analysis and offensive product security skills: tracing runtime behaviour, finding subtle vulnerabilities, fixing root causes and building security features with the engineering teams. Salary not stated.",
+  "responsibilities": [
+    "تحليل الكود المصدري واكتشاف الثغرات الدقيقة",
+    "تتبّع سلوك الكود وقت التشغيل وفهم المعمارية",
+    "معالجة الأسباب الجذرية للمشاكل الأمنية",
+    "العمل مع المهندسين من التصميم للإطلاق",
+    "بناء خصائص أمنية وتحسينات على مستوى الكودبيس",
+    "استخدام أدوات ذكاء اصطناعي في البحث الأمني"
+  ],
+  "requirements": [
+    "سجل مثبت في اكتشاف الثغرات في منتجات حقيقية",
+    "خبرة عميقة في تحليل الكود المصدري",
+    "فهم لأمن التطبيقات والـAPI",
+    "قدرة على كتابة كود وإصلاح المشكلة",
+    "إنجليزي احترافي وعمل عن بعد"
+  ],
+  "skills": [
+    "أمن تطبيقات",
+    "تحليل كود",
+    "Source Code Review",
+    "ثغرات",
+    "Clojure"
+  ],
+  "suits": "مناسبة لمهندس أمن عنده خبرة بحثية حقيقية في الكود وعايز يشتغل من أي مكان في العالم على منتج مفتوح المصدر بيستخدمه آلاف الشركات.",
+  "tags": [
+    "أمن",
+    "هندسة",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس أمن (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Analyse source code and find subtle vulnerabilities",
+    "Trace runtime behaviour and understand architecture",
+    "Fix root causes rather than symptoms",
+    "Work with engineers from design through release",
+    "Build security features and codebase-wide improvements",
+    "Use advanced AI tools in security research"
+  ],
+  "requirementsEn": [
+    "A demonstrated track record of finding vulnerabilities in real products",
+    "Deep source code analysis expertise",
+    "Understanding of application and API security",
+    "Ability to write code and ship the fix",
+    "Professional English and remote work"
+  ]
+}

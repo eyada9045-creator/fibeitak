@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-software-engineer-backend",
+  "entries": [
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/85f454d8-e795-4978-8a2b-4b8bfa7d7c37",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T09:05:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/85f454d8-e795-4978-8a2b-4b8bfa7d7c37",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
