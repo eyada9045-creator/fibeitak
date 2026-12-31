@@ -1,0 +1,21 @@
+{
+  "slug": "circle-lead-engineer-growth",
+  "entries": [
+    {
+      "ts": "2026-12-31T21:16:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/circle/c5813a45-dc1d-452c-9961-a303d902b69c",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T21:16:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/circle/c5813a45-dc1d-452c-9961-a303d902b69c",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

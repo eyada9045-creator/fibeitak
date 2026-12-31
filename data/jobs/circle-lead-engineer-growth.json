@@ -1,0 +1,82 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "circle-lead-engineer-growth",
+  "company": "Circle",
+  "companyUrl": "https://circle.so",
+  "titleAr": "قائد هندسي — فريق النمو",
+  "titleEn": "Lead Engineer, Growth",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٧ سنين خبرة على الأقل في بناء تطبيقات ويب إنتاجية وخبرة في قيادة مهندسين",
+  "datePosted": "2026-12-14",
+  "applyUrl": "https://jobs.ashbyhq.com/circle/c5813a45-dc1d-452c-9961-a303d902b69c",
+  "sourceName": "Circle Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/circle",
+  "eligibilityNote": "الإعلان مكتوب «Anywhere»، والشركة بتقول إنها عن بعد بالكامل وفريقها من أكثر من ٣٠ دولة.",
+  "summary": "Circle، منصة المجتمعات والمنتجات الرقمية للشركات والمبدعين، بتوظف قائداً هندسياً لفريق النمو، عن بعد من أي مكان في العالم. الدور بيقود فريقاً صغيراً من المهندسين مع كتابة ومراجعة كود يومية، ويملك استراتيجية ومعمارية التحليلات في المنصة: رسوم بيانات تفاعلية وبنية ClickHouse وتجارب مدعومة بنماذج اللغة تخلي صاحب العمل يسأل عن بياناته بلغة طبيعية. كمان بيملك خريطة طريق نمو الأعضاء من التسجيل للتفاعل، وتصميم تجارب A/B لقياس التغييرات، والتوظيف وتطوير المهندسين. الإعلان بيطلب ٧ سنين خبرة على الأقل في بناء تطبيقات ويب إنتاجية بـRuby on Rails وMySQL/PostgreSQL وReact وTypeScript، وخبرة في قيادة فريق هندسي. الراتب مش مذكور.",
+  "summaryEn": "Circle is hiring a Lead Engineer for its Growth team, remote from anywhere in the world. Lead a small engineering team while shipping code daily, own the analytics stack (interactive data visualisation, ClickHouse, LLM-powered experiences) and the member-growth roadmap, run A/B tests, and hire and develop engineers. 7+ years shipping production web software with Ruby on Rails, MySQL/PostgreSQL, React and TypeScript, plus team leadership. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق هندسي في التحليلات ونمو الأعضاء مع كتابة ومراجعة كود يومية",
+    "امتلاك استراتيجية ومعمارية التحليلات وبنية ClickHouse",
+    "بناء تجارب مدعومة بنماذج اللغة للأسئلة عن البيانات",
+    "امتلاك خريطة طريق نمو الأعضاء: التسجيل والتفعيل وتقليل الاحتكاك",
+    "تصميم وإدارة تجارب A/B لقياس الأثر",
+    "التوظيف وتطوير المهندسين وإدارة الأداء",
+    "العمل مع المنتج والتصميم والبيانات والقيادة"
+  ],
+  "requirements": [
+    "٧ سنين خبرة على الأقل في بناء برمجيات إنتاجية لتطبيقات ويب معقدة",
+    "خبرة بـRuby on Rails وMySQL/PostgreSQL وReact وTypeScript",
+    "خبرة في قيادة أو إدارة فريق هندسي والبقاء من أقوى البناة فيه",
+    "سجل في بنية التحليلات أو هندسة منتج النمو",
+    "تفكير منتجي وقدرة على اتخاذ قرارات سريعة",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "Ruby on Rails",
+    "React",
+    "TypeScript",
+    "ClickHouse",
+    "قيادة فرق"
+  ],
+  "suits": "مناسبة لمهندس أول أو قائد فريق بيحب الشغل اليدوي مع القيادة، وعنده خبرة في التحليلات أو النمو، وعايز يشتغل من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "نمو",
+    "تحليلات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "قائد هندسي لفريق النمو (عن بعد عالمي) — Circle | مَسار",
+  "responsibilitiesEn": [
+    "Lead an engineering team across Analytics and Member Growth while shipping code daily",
+    "Own the analytics technical strategy and the ClickHouse infrastructure",
+    "Build LLM-powered experiences for asking questions about data",
+    "Own the member-growth roadmap: onboarding, activation, less friction",
+    "Design and oversee A/B tests to measure impact",
+    "Hire, mentor and run performance for engineers",
+    "Partner with product, design, data and leadership"
+  ],
+  "requirementsEn": [
+    "7+ years shipping production software on complex web applications",
+    "Ruby on Rails, MySQL/PostgreSQL, React and TypeScript",
+    "Experience leading or managing engineers while staying a strong builder",
+    "Track record in data/analytics infrastructure or growth product engineering",
+    "Product mindset and fast, independent decisions",
+    "Strong English"
+  ]
+}

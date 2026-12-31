@@ -13,7 +13,9 @@
     "render",
     "buffer",
     "clickhouse",
-    "rain"
+    "rain",
+    "circle",
+    "deepgram"
   ],
   "greenhouse": [
     "agency",

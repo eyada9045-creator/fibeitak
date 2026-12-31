@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "deepgram-director-ai-ml-research-tts",
+  "company": "Deepgram",
+  "companyUrl": "https://deepgram.com",
+  "titleAr": "مدير أبحاث الذكاء الاصطناعي — تحويل النص إلى كلام",
+  "titleEn": "Director of AI/ML Research, Text-to-Speech",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة عميقة في تحويل النص إلى كلام أو نماذج الصوت التوليدية وسجل في قيادة باحثين",
+  "datePosted": "2026-12-01",
+  "applyUrl": "https://jobs.ashbyhq.com/Deepgram/a0678103-1b9c-44a4-92c0-f705850a8fa1",
+  "sourceName": "Deepgram Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/Deepgram",
+  "eligibilityNote": "الإعلان مكتوب «EMEA - Remote»، ومصر داخل المنطقة.",
+  "summary": "Deepgram، شركة نماذج الصوت والكلام للذكاء الاصطناعي، بتوظف مديراً لأبحاث تحويل النص إلى كلام، عن بعد من منطقة EMEA. الدور بيملك برنامج البحث والنماذج من أوله لآخره: تحديد الاتجاهات التقنية اللي تستحق الاستثمار، وتطوير النماذج عبر النمذجة الصوتية العصبية والنبرة والتعبير والتحكم والكلام متعدد اللغات وثبات هوية الصوت واستراتيجية البيانات والتدريب وتحسين الاستدلال، وبناء التقييم والمقاييس، وقيادة فريق من الباحثين ومديري الفرق التقنية. الإعلان بيطلب خبرة عميقة في تحويل النص إلى كلام أو النماذج الصوتية التوليدية وسجلاً في قيادة باحثين. الراتب مش مذكور.",
+  "summaryEn": "Deepgram is hiring a Director of AI/ML Research for Text-to-Speech, remote in EMEA, to own the TTS research and model roadmap end to end: research strategy, neural audio modelling, prosody, controllability, multilingual speech, voice identity, data and training strategy, inference performance, evaluation, and leading researchers and tech-lead managers. Deep TTS or audio generative modelling expertise required. Salary not stated.",
+  "responsibilities": [
+    "امتلاك خريطة البحث والنماذج لتحويل النص إلى كلام",
+    "تحديد الاتجاهات التقنية اللي تستحق الاستثمار ومتى يتغيّر الاتجاه",
+    "قيادة التقدم في النمذجة الصوتية والنبرة والتحكم والكلام متعدد اللغات",
+    "البقاء تقنياً: مراجعة البحث وتصميم التجارب وتشخيص فشل النماذج",
+    "بناء التقييم والمقاييس مع الحكم البشري",
+    "قيادة الباحثين ومديري الفرق وتطويرهم",
+    "الشراكة مع الهندسة والمنتج في جاهزية الإطلاق"
+  ],
+  "requirements": [
+    "خبرة عميقة في تحويل النص إلى كلام أو توليد الصوت أو النماذج الصوتية التوليدية",
+    "سجل في قيادة برامج بحثية وتسليم نماذج للإنتاج",
+    "خبرة في قيادة باحثين ومديري فرق تقنية",
+    "قدرة على تصميم التجارب وتشخيص فشل النماذج",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "TTS",
+    "تعلم عميق",
+    "أبحاث",
+    "قيادة",
+    "معالجة الكلام"
+  ],
+  "suits": "مناسبة لباحث أول أو قائد فريق أبحاث في الصوت والكلام، عنده سجل في تسليم نماذج إنتاجية وعايز يملك برنامجاً كاملاً.",
+  "tags": [
+    "أبحاث",
+    "ذكاء اصطناعي",
+    "صوت",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير أبحاث تحويل النص إلى كلام (عن بعد EMEA) — Deepgram | مَسار",
+  "responsibilitiesEn": [
+    "Own the TTS research and model roadmap",
+    "Decide which technical directions are worth the investment and when to change course",
+    "Drive advances in audio modelling, prosody, controllability, multilingual speech",
+    "Stay technical: review research, design experiments, diagnose failures",
+    "Build evaluation and benchmarking with human perceptual assessment",
+    "Lead and develop researchers and tech-lead managers",
+    "Partner with engineering and product on ship-readiness"
+  ],
+  "requirementsEn": [
+    "Deep expertise in modern TTS, speech generation or audio generative modelling",
+    "Track record leading research programmes that shipped production models",
+    "Experience leading researchers and technical managers",
+    "Ability to design experiments and diagnose model failures",
+    "Strong English"
+  ]
+}

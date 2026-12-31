@@ -2,7 +2,15 @@
   "slug": "oyster-senior-director-product-eor",
   "entries": [
     {
-      "ts": "2026-12-30T09:36:00+02:00",
+      "ts": "2026-12-31T21:16:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/oyster/7835b377-7646-43a1-b917-b63f1e579869",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T21:16:00+02:00",
       "check": "apply_link",
       "outcome": "ok",
       "url": "https://jobs.ashbyhq.com/oyster/7835b377-7646-43a1-b917-b63f1e579869",

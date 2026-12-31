@@ -1,58 +1,82 @@
 {
-  "titleAr": "محاسب أول — EMEA",
-  "titleEn": "Senior Accountant (EMEA)",
-  "company": "Oyster",
-  "companyUrl": "https://www.oysterhr.com",
-  "category": "business-ops",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "scope": "region",
   "countries": [
     "EMEA"
   ],
-  "scope": "region",
-  "level": "senior",
-  "levelText": "الإعلان بيطلب خبرة محاسبية بمستوى أول",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "oyster-senior-accountant-emea",
+  "company": "Oyster",
+  "companyUrl": "https://www.oysterhr.com",
+  "titleAr": "محاسب أول — EMEA",
+  "titleEn": "Senior Accountant (EMEA)",
+  "category": "business-ops",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٥ سنين خبرة محاسبية منها سنة على الأقل في نطاق محاسب أول",
   "datePosted": "2026-10-08",
-  "addedOn": "2026-12-29",
-  "lastReviewed": "2026-12-29",
-  "verifiedOn": "2026-12-29",
   "applyUrl": "https://jobs.ashbyhq.com/oyster/094ead64-8a8b-45a1-b37d-0c09953a4f98",
   "sourceName": "Oyster Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/oyster",
-  "summary": "Oyster منصة توظيف عالمية بتخلي الشركات توظف وتدفع لمحترفين في أي مكان، وشغالة عن بعد بالكامل من 2020 وفريقها موزع على أكثر من 60 دولة. بتوظف محاسب أول (Senior Accountant) في فريق المالية، والمسؤولية الأساسية إنه يمسك المحاسبة اليومية بنفسه: القيود والتسويات وإقفال الشهر ومطابقات الحسابات، مع مراجعة أرقام الشركة والتأكد إنها مضبوطة في نظام محاسبي بيغطي عملات ودول كتير. الوظيفة دوام كامل وعن بعد من البيت، لكن الشركة بتشترط إن اللي يتعين يكون مقيم في نطاق 4 ساعات قبل أو بعد توقيت UTC عشان يشتغل مع الفريق. الإعلان منشور لمنطقة EMEA ومحدد فيه رومانيا والبرتغال وإسبانيا وبولندا وجنوب أفريقيا كأماكن إقامة مقبولة، والراتب مش مذكور.",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ويشترط الإقامة بين UTC+4 وUTC-4، ومصر (UTC+2) داخل النطاق.",
+  "summary": "Oyster بتوظف محاسباً أول لتغطية منطقة EMEA، عن بعد بشرط الإقامة بين UTC+4 وUTC-4. الدور على المحاسبة اليومية والتقارير الشهرية وأنشطة الـERP لكيانات الشركة حول العالم: محاسبة كاملة الدورة والمعاملات بين الشركات، وإعداد ومراجعة القوائم المالية ومطابقات الميزانية، وقيادة إقفال الشهر والسنة، وتنسيق الإقفالات النظامية المحلية، والإشراف على المراجعات النظامية، وتحليل الفروقات وتحسين الضوابط والأتمتة. الإعلان بيطلب ٥ سنين خبرة محاسبية منها سنة على الأقل في نطاق محاسب أول، ومؤهل محاسبي مهني مثل CPA أو ما يعادله. الراتب مش مذكور.",
+  "summaryEn": "Oyster is hiring a Senior Accountant covering EMEA, remote within UTC+4 to UTC-4: full-cycle accounting and intercompany transactions for global entities, financial statements and reconciliations, month and year-end close, local statutory filings, audit support, discrepancy analysis and better controls. 5+ years of accounting, one at senior scope, and a CPA or equivalent. Salary not stated.",
   "responsibilities": [
-    "إقفال الحسابات الشهرية والسنوية",
-    "إعداد التقارير المالية",
-    "الامتثال للمعايير المحاسبية المحلية",
-    "التعاون مع المراجعين الخارجيين"
+    "إدارة المحاسبة كاملة الدورة والمعاملات بين الشركات",
+    "إعداد ومراجعة القوائم المالية ومطابقات الميزانية",
+    "قيادة إقفال الشهر والسنة وتوثيق قوائم التحقق",
+    "تنسيق الإقفالات النظامية المحلية وتجهيز حزم الدعم",
+    "الإشراف على المراجعات النظامية وحل أسئلة المراجعين",
+    "تحليل مالي وتحديد الفروقات والاتجاهات",
+    "تحسين المعايير والضوابط والأتمتة في الـERP"
   ],
   "requirements": [
-    "خبرة محاسبية بمستوى أول",
-    "معرفة بمعايير محاسبة دولية",
-    "إجادة إكسل وأدوات ERP",
-    "إتقان الإنجليزية"
+    "٥ سنين خبرة محاسبية منها سنة على الأقل في نطاق محاسب أول",
+    "مؤهل محاسبي مهني مثل CPA أو ما يعادله (أو جزء منه)",
+    "معرفة قوية بمحاسبة الكيانات المتعددة والمعاملات بين الشركات",
+    "إجادة متقدمة لإكسل والجداول المحورية والتعامل مع بيانات كبيرة",
+    "دقة عالية وأسلوب حل مشكلات مبني على الأدلة",
+    "إنجليزية قوية كتابةً وتحدثاً"
   ],
   "skills": [
     "محاسبة",
-    "تقارير مالية",
     "ERP",
-    "إقفال حسابات"
+    "إقفال مالي",
+    "مراجعة",
+    "Excel"
   ],
-  "suits": "مناسبة لمحاسب عنده خبرة عملية في المحاسبة اليومية وإقفال الشهر، ومقيم في نطاق ±4 ساعات من UTC، وعايز شغل عن بعد بالكامل في شركة موزعة على عشرات الدول. الراتب مش مذكور في الإعلان، والوظيفة دوام كامل.",
+  "suits": "مناسبة لمحاسب عنده خبرة في كيانات متعددة ومراجعات نظامية، ومؤهل مهني، وعايز يشتغل عن بعد من مصر أو أي دولة في النطاق الزمني.",
   "tags": [
     "محاسبة",
     "مالية",
+    "عن بعد",
     "EMEA",
-    "عن بعد"
+    "ERP"
   ],
-  "eligibilityNote": "الإعلان مكتوب «EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
-  "slug": "oyster-senior-accountant-emea",
-  "status": "open",
-  "featured": false,
-  "salary": null,
-  "salaryAr": null,
-  "validThrough": null,
-  "benefits": [],
-  "domain": "finance"
+  "seoTitle": "محاسب أول EMEA (عن بعد) — Oyster | مَسار",
+  "responsibilitiesEn": [
+    "Manage full-cycle accounting and intercompany transactions",
+    "Prepare and review financial statements and reconciliations",
+    "Lead month-end and year-end close with clear checklists",
+    "Coordinate local statutory filings and support packages",
+    "Oversee local statutory audits and auditor questions",
+    "Analyse results, trends and discrepancies",
+    "Improve standards, controls, documentation and automation"
+  ],
+  "requirementsEn": [
+    "5+ years of accounting, at least 1 at senior-accountant scope",
+    "CPA or equivalent professional qualification, or part-qualified",
+    "Strong multi-entity, intercompany and reporting knowledge",
+    "Advanced Excel with pivot tables and large datasets",
+    "Meticulous and evidence-based problem solving",
+    "Strong written and spoken English"
+  ]
 }

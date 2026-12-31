@@ -1,57 +1,78 @@
 {
-  "titleAr": "مدير منتج أول — خدمة التوظيف الدولي",
-  "titleEn": "Senior Director, Product (Employer of Record)",
-  "company": "Oyster",
-  "companyUrl": "https://www.oysterhr.com",
-  "category": "business-ops",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "scope": "region",
   "countries": [
     "EMEA"
   ],
-  "scope": "region",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "oyster-senior-director-product-eor",
+  "company": "Oyster",
+  "companyUrl": "https://www.oysterhr.com",
+  "titleAr": "مدير منتج أول — التوظيف الدولي (EOR)",
+  "titleEn": "Senior Director, Product (Employer of Record)",
+  "category": "business-ops",
   "level": "senior",
-  "levelText": "الإعلان بيطلب مستوى إداري أول في إدارة المنتج",
+  "levelText": "الإعلان بيطلب ١٠ سنين في إدارة المنتج منها ٥–٧ سنين في قيادة مديري منتج",
   "datePosted": "2026-10-02",
-  "addedOn": "2026-12-29",
-  "lastReviewed": "2026-12-29",
-  "verifiedOn": "2026-12-29",
   "applyUrl": "https://jobs.ashbyhq.com/oyster/7835b377-7646-43a1-b917-b63f1e579869",
   "sourceName": "Oyster Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/oyster",
-  "summary": "Oyster منصة توظيف عالمية بتخلي الشركات توظف وتدفع وتدير الناس في أي مكان، وفيها 600 إلى 700 موظف موزعين على أكتر من 50 دولة. بتوظف مدير منتج أول (Senior Director, Product) لمنتج Employer of Record، وهو المنتج اللي بتعتمد عليه الشركات في تعيين موظفين في دول مش عندها كيان قانوني فيها. الدور قيادي: تحديد استراتيجية المنتج وخريطة الطريق، وقيادة فريق منتج، وربط شغل الهندسة والتصميم والتشغيل والامتثال، مع فهم عميق لتعقيدات التوظيف الدولي والرواتب والضرائب في كل سوق. الوظيفة دوام كامل وعن بعد، ومنشورة لمنطقة EMEA وكندا وأيرلندا والبرتغال والمملكة المتحدة وإسبانيا، والراتب مش مذكور.",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ويشترط الإقامة بين UTC-5 وUTC+3، ومصر (UTC+2) داخل النطاق.",
+  "summary": "Oyster، منصة التوظيف العالمية، بتوظف مدير منتج أول لمنتج التوظيف الدولي (EOR)، عن بعد من منطقة EMEA بشرط الإقامة بين UTC-5 وUTC+3. الدور بيملك رؤية المنتج واستراتيجيته وتنفيذه على كل دورة حياة التوظيف: التسجيل والتوثيق والإجازات والمزايا والرواتب وإنهاء الخدمة، بما فيها أدوات العملاء الداخلية وتجربة الموظفين. وبيحوّل الأنظمة المحلية المعقدة إلى تدفقات آلية قابلة للتوسع بدل حلول يدوية، ويقود فريقاً من مديري المنتج، ويشتغل مع الهندسة والتصميم والعمليات والقانون والمالية. الإعلان بيطلب ١٠ سنين في إدارة المنتج منها ٥–٧ سنين في قيادة مديري منتج، وخبرة في بيئة B2B أو Fintech معقدة تشغيلياً أو قانونياً. الراتب مش مذكور.",
+  "summaryEn": "Oyster is hiring a Senior Director of Product for its Employer of Record offering, remote in EMEA within UTC-5 to UTC+3. Own the EOR product vision, strategy and execution across the employment lifecycle, turn localised regulation into automated workflows, lead product managers, and partner with engineering, design, operations, legal and finance. 10+ years in product, 5-7 leading PMs. Salary not stated.",
   "responsibilities": [
-    "قيادة استراتيجية منتج التوظيف الدولي",
-    "إدارة فريق مديري منتج",
-    "العمل مع الهندسة والتصميم والتسويق",
-    "قياس النتائج وتحسين المنتج"
+    "امتلاك رؤية واستراتيجية وخريطة طريق منتج EOR",
+    "تحويل الأنظمة المحلية المعقدة إلى تدفقات آلية قابلة للتوسع",
+    "المسؤولية عن أداء المنصة نهاية إلى نهاية بما فيه الواقع التشغيلي",
+    "ترتيب الأولويات بين القدرات الجديدة والمتطلبات التنظيمية والدين التقني",
+    "قيادة وتطوير فريق من مديري المنتج",
+    "الشراكة مع الهندسة والتصميم والعمليات والقانون والمالية"
   ],
   "requirements": [
-    "خبرة إدارية في إدارة المنتج",
-    "خبرة في منتجات B2B أو خدمات التوظيف",
-    "إتقان الإنجليزية",
-    "قدرة على العمل مع فريق موزّع"
+    "١٠ سنين في إدارة المنتج منها ٥–٧ في قيادة مديري منتج",
+    "خبرة في بيئة B2B أو Fintech معقدة تشغيلياً أو قانونياً",
+    "تفكير نظمي وبدء من المبادئ الأولى قبل اقتراح الحل",
+    "خبرة عملية في استخدام الذكاء الاصطناعي لتغيير طريقة عمل الفريق",
+    "إنجليزية قوية وتواصل مع القيادة"
   ],
   "skills": [
     "إدارة منتج",
-    "استراتيجية",
     "قيادة",
+    "EOR",
+    "امتثال",
     "B2B"
   ],
-  "suits": "مناسبة لمدير منتج عنده خبرة قيادة منتجات B2B معقدة أو منتجات موارد بشرية أو دفع، وبيتعامل مع امتثال وتشغيل في دول متعددة. الراتب مش مذكور في الإعلان.",
+  "suits": "مناسبة لمدير منتج أول عنده خبرة في منتجات معقدة تشغيلياً وقانونياً، وعايز يقود منتجاً أساسياً في شركة توظيف عالمية.",
   "tags": [
-    "إدارة منتج",
+    "منتج",
     "قيادة",
-    "EMEA",
-    "عن بعد"
+    "موارد بشرية",
+    "عن بعد",
+    "EMEA"
   ],
-  "eligibilityNote": "الإعلان مكتوب «EMEA» أي أوروبا والشرق الأوسط وأفريقيا، ومصر داخلة في المنطقة دي.",
-  "slug": "oyster-senior-director-product-eor",
-  "status": "open",
-  "featured": false,
-  "salary": null,
-  "salaryAr": null,
-  "validThrough": null,
-  "benefits": []
+  "seoTitle": "مدير منتج أول للتوظيف الدولي (عن بعد EMEA) — Oyster | مَسار",
+  "responsibilitiesEn": [
+    "Own the EOR product vision, strategy and roadmap",
+    "Turn localised regulation into scalable automated workflows",
+    "Be accountable for end-to-end platform performance including operations",
+    "Prioritise across new capability, regulation and technical debt",
+    "Coach and grow a team of product managers",
+    "Partner with engineering, design, operations, legal and finance"
+  ],
+  "requirementsEn": [
+    "10+ years in product management including 5-7 leading product managers",
+    "Experience in operationally or legally complex B2B or fintech",
+    "Systems thinker who diagnoses before proposing",
+    "Hands-on experience using AI to change how a team works",
+    "Strong English and leadership communication"
+  ]
 }

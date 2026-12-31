@@ -1,0 +1,21 @@
+{
+  "slug": "deepgram-director-ai-ml-research-tts",
+  "entries": [
+    {
+      "ts": "2026-12-31T21:16:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/Deepgram/a0678103-1b9c-44a4-92c0-f705850a8fa1",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T21:16:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/Deepgram/a0678103-1b9c-44a4-92c0-f705850a8fa1",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

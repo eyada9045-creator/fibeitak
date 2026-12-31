@@ -110,5 +110,10 @@
   "الإعلان مكتوب Home based - Worldwide، ويقول إن أدوار المبيعات عن بعد في كل المناطق: EMEA وAPAC والأمريكتين.": "The ad reads \"Home based - Worldwide\" and says the sales roles are remote across EMEA, APAC and the Americas.",
   "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.": "The ad reads \"Home based - Worldwide\" and says the remote roles are open in every time zone.",
   "الإعلان مكتوب «Global Remote» ويقول إن الوظيفة عن بعد بالكامل ومن أي منطقة زمنية.": "The ad reads \"Global Remote\" and says the role is fully remote from any time zone.",
-  "الإعلان يشترط الإقامة داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad requires the candidate to be based within EMEA, and Egypt is inside the region."
+  "الإعلان يشترط الإقامة داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad requires the candidate to be based within EMEA, and Egypt is inside the region.",
+  "الإعلان مكتوب «Anywhere»، والشركة بتقول إنها عن بعد بالكامل وفريقها من أكثر من ٣٠ دولة.": "The ad location reads \"Anywhere\", and the company says it is fully remote with a team in 30+ countries.",
+  "الإعلان مكتوب «EMEA - Remote»، ومصر داخل المنطقة.": "The ad location reads \"EMEA - Remote\", and Egypt is inside the region.",
+  "الإعلان مكتوب EMEA، ويشترط الإقامة بين UTC-5 وUTC+3، ومصر (UTC+2) داخل النطاق.": "The ad is EMEA and requires residence between UTC-5 and UTC+3; Egypt (UTC+2) is inside the range.",
+  "الإعلان مكتوب Global، ويشترط الإقامة بين UTC-6 وUTC+3، ومصر (UTC+2) داخل النطاق.": "The ad is Global and requires residence between UTC-6 and UTC+3; Egypt (UTC+2) is inside the range.",
+  "الإعلان مكتوب EMEA، ويشترط الإقامة بين UTC+4 وUTC-4، ومصر (UTC+2) داخل النطاق.": "The ad is EMEA and requires residence between UTC+4 and UTC-4; Egypt (UTC+2) is inside the range."
 }

@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "circle-senior-events-manager",
+  "company": "Circle",
+  "companyUrl": "https://circle.so",
+  "titleAr": "مدير فعاليات أول",
+  "titleEn": "Senior Events Manager",
+  "category": "marketing",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في إدارة برامج فعاليات من التخطيط للتنفيذ والقياس",
+  "datePosted": "2026-12-22",
+  "applyUrl": "https://jobs.ashbyhq.com/circle/e6884bd5-e1a3-4772-bd86-f6b878c18bbc",
+  "sourceName": "Circle Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/circle",
+  "eligibilityNote": "الإعلان مكتوب «Anywhere»، والشركة بتقول إنها عن بعد بالكامل وفريقها من أكثر من ٣٠ دولة.",
+  "summary": "Circle بتوظف مدير فعاليات أول، عن بعد من أي مكان في العالم، يملك استراتيجية الفعاليات الحضورية للشركة من أولها لآخرها: عشاء بدعوات خاصة لأفضل العملاء والمبدعين، وشبكة لقاءات مجتمعية في أمريكا وكندا وبريطانيا، وبرنامج الفعاليات المدعومة والشراكات مع تحديد معايير الاستثمار والتفاوض على شروط الرعاية. الدور بيشمل تقديم كلمات رئيسية وورش وعقد جلسات نقاش، وربط الفعاليات بالعملاء المحتملين والشراكات وقياس العائد. الإعلان بيطلب خبرة في إدارة برامج فعاليات أو تسويق فعاليات، وقدرة على السفر، وتواصل قوي بالإنجليزية. الراتب مش مذكور.",
+  "summaryEn": "Circle is hiring a Senior Events Manager, remote from anywhere in the world, to own the in-person events strategy end to end: invite-only customer and creator dinners, community meetups across the US, Canada and the UK, and the sponsored and partner events programme with investment criteria and sponsorship terms. Keynotes, workshops, panels and ROI measurement included. Salary not stated.",
+  "responsibilities": [
+    "امتلاك استراتيجية الفعاليات الحضورية والتقويم السنوي",
+    "إنتاج فعاليات بدعوات خاصة لكبار العملاء والمبدعين",
+    "إدارة برنامج الفعاليات المدعومة والشراكات والتفاوض على الرعاية",
+    "تقديم كلمات رئيسية وإدارة ورش وجلسات نقاش",
+    "تحديد الأولويات والموازنة بين ما يستحق الاستثمار وما لا يستحق",
+    "قياس العائد من العملاء المحتملين والشراكات ونمو المجتمع"
+  ],
+  "requirements": [
+    "خبرة في إدارة برامج فعاليات أو تسويق فعاليات",
+    "قدرة على إدارة ميزانية فعاليات والتفاوض على الرعاية",
+    "مهارات عرض وتقديم أمام جمهور",
+    "قدرة على السفر للفعاليات",
+    "تواصل قوي بالإنجليزية وكتابة واضحة",
+    "العمل باستقلالية في بيئة موزعة وغير متزامنة"
+  ],
+  "skills": [
+    "فعاليات",
+    "تسويق",
+    "إدارة ميزانية",
+    "تفاوض",
+    "شراكات"
+  ],
+  "suits": "مناسبة لمدير فعاليات أو مسوّق عنده خبرة في تنظيم أحداث حضورية وشراكات، وعايز يشتغل من أي مكان في العالم.",
+  "tags": [
+    "تسويق",
+    "فعاليات",
+    "شراكات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير فعاليات أول (عن بعد عالمي) — Circle | مَسار",
+  "responsibilitiesEn": [
+    "Own the in-person events strategy and annual calendar",
+    "Produce invite-only experiences for top customers and creators",
+    "Run the sponsored and partner events programme and negotiate sponsorship",
+    "Deliver keynotes, workshops and panels",
+    "Prioritise what earns investment and what does not",
+    "Measure ROI through leads, partnerships and community growth"
+  ],
+  "requirementsEn": [
+    "Experience running event programmes or event marketing",
+    "Ability to manage an events budget and negotiate sponsorship",
+    "Strong presentation and public-speaking skills",
+    "Willingness to travel for events",
+    "Strong English communication and clear writing",
+    "Comfort working independently in a distributed async team"
+  ]
+}
