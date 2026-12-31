@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-account-executive-german-speaking",
+  "entries": [
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/a069c886-1107-408e-88b4-e1aa8d33d4bc",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/a069c886-1107-408e-88b4-e1aa8d33d4bc",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

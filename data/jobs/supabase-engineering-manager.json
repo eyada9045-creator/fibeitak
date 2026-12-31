@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "supabase-engineering-manager",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "مدير هندسي",
+  "titleEn": "Engineering Manager",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في إدارة المهندسين وقيادة فرق في بيئة موزعة",
+  "datePosted": "2026-06-22",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/99a80436-89ec-412b-b782-1dd462bd16dc",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
+  "summary": "Supabase بتوظف مديرين هندسيين عن بعد من أي مكان في العالم، لقيادة فرق هندسية في مجالات مختلفة من واجهات المطورين للخدمات الخلفية الأساسية للمنصة وقواعد البيانات. الإعلان بيقول إنها قناة توظيف واحدة، وبيتم مطابقة خبرتك مع الفريق الأنسب. الدور بيجمع بين إدارة الناس والتسليم والعمق التقني: اجتماعات فردية وإدارة أداء وتطوير مهني وتأهيل، وامتلاك خطة التوظيف، والمشاركة في نقاشات التصميم ورفع سقف الجودة، والعمل مع المنتج على خريطة الطريق. الإعلان بيطلب خبرة سابقة في إدارة المهندسين، وتواصل مكتوب قوي، وخلفية تقنية في أحد مجالات المنصة. الراتب مش مذكور، والشركة بتعطي أسهماً وتأميناً صحياً.",
+  "summaryEn": "Supabase is hiring Engineering Managers, remote worldwide, to lead engineering teams across developer surfaces, core backend services, platform and databases. People, delivery and technical work: 1:1s, performance and career development, hiring plans, design discussions and quality bar, working with product on the roadmap. Prior engineering management experience required. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق هندسي وتمكينه من تسليم ميزات تخدم المستخدمين",
+    "اجتماعات فردية وإدارة أداء وتطوير مهني وتأهيل",
+    "امتلاك خطة التوظيف والاختيار والانضمام",
+    "المشاركة في نقاشات التصميم ورفع سقف الجودة الهندسية",
+    "العمل مع المنتج والتصميم على خريطة الطريق",
+    "إزالة العوائق وتحسين سرعة التكرار"
+  ],
+  "requirements": [
+    "خبرة سابقة في إدارة مهندسين أو ما يعادلها",
+    "قدرة على تشخيص تنفيذ المشاريع وتحديد المشكلة في الناس أو العملية أو النطاق",
+    "حس منتجي قوي وقدرة على ترجمة المقترحات لمتطلبات هندسية",
+    "خلفية تقنية قوية في أحد مجالات المنصة",
+    "تواصل مكتوب قوي بالإنجليزية ودعم العمل غير المتزامن"
+  ],
+  "skills": [
+    "قيادة",
+    "إدارة هندسية",
+    "توظيف",
+    "Postgres",
+    "عمل غير متزامن"
+  ],
+  "suits": "مناسبة لمهندس أول أو مدير هندسي عنده خبرة في قيادة الناس، وعايز يشتغل في شركة موزعة بالكامل من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "قيادة",
+    "عن بعد",
+    "عالمي",
+    "إدارة"
+  ],
+  "seoTitle": "مدير هندسي (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Lead an engineering team and help it ship features users love",
+    "Run 1:1s, performance management, career development and onboarding",
+    "Own the hiring plan, selection and onboarding",
+    "Join design discussions and set the engineering quality bar",
+    "Work with product and design on the roadmap",
+    "Remove obstacles and improve the pace of iteration"
+  ],
+  "requirementsEn": [
+    "Prior engineering management experience or equivalent",
+    "Able to debug project execution across people, process and scope",
+    "Strong product sensibilities and engineering requirements translation",
+    "Strong technical background in one of the platform areas",
+    "Strong written English for async work"
+  ]
+}

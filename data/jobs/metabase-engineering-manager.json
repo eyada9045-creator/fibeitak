@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "metabase-engineering-manager",
+  "company": "Metabase",
+  "companyUrl": "https://www.metabase.com",
+  "titleAr": "مدير هندسي",
+  "titleEn": "Engineering Manager",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب سنتين خبرة على الأقل في إدارة الهندسة أو ما يعادلها",
+  "datePosted": "2021-06-17",
+  "applyUrl": "https://jobs.lever.co/metabase/5bf3233d-a162-47b2-8d85-d3650b176c6e",
+  "sourceName": "Metabase Careers",
+  "sourceUrl": "https://jobs.lever.co/metabase",
+  "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
+  "summary": "Metabase بتوظف مديراً هندسياً عن بعد من أي مكان في العالم، لإدارة فريق من المهندسين ومساعدتهم على تسليم ميزات تفيد مستخدمي المنتج. الدور بيشمل العمل مع المنتج والتصميم والنجاح لتنفيذ خريطة الطريق، وتدريب الأفراد وتحسين العمليات وإزالة العوائق، والبقاء تقنياً وفهماً عميقاً للمشاكل، والتوظيف والتأهيل. الإعلان بيطلب سنتين خبرة على الأقل في إدارة الهندسة أو ما يعادلها، وخلفية تقنية قوية في Clojure أو واجهات React وTypeScript، وتواصل مكتوب قوي. الراتب مش مذكور.",
+  "summaryEn": "Metabase is hiring an Engineering Manager, global remote, to lead a team of engineers shipping features for its users: plan and execute the roadmap with product, design and success, coach people and tune process, stay technical, and hire and onboard engineers. 2+ years of engineering management and a strong Clojure or React/TypeScript background. Salary not stated.",
+  "responsibilities": [
+    "إدارة فريق مهندسين ومساعدتهم على تسليم الميزات",
+    "العمل مع المنتج والتصميم والنجاح على خريطة الطريق",
+    "تدريب الأفراد وتحسين العمليات وإزالة العوائق",
+    "البقاء تقنياً وفهم المشاكل واتخاذ القرارات في سياقها",
+    "التوظيف والتأهيل ورعاية المواهب"
+  ],
+  "requirements": [
+    "سنتان خبرة على الأقل في إدارة الهندسة أو ما يعادلها",
+    "خلفية تقنية قوية في Clojure أو React وTypeScript",
+    "حس منتجي قوي وقدرة على قراءة مقترحات المنتج وتصاميم Figma",
+    "قدرة على تشخيص تنفيذ المشاريع",
+    "تواصل مكتوب قوي بالإنجليزية لدعم العمل غير المتزامن"
+  ],
+  "skills": [
+    "Clojure",
+    "React",
+    "TypeScript",
+    "قيادة",
+    "إدارة هندسية"
+  ],
+  "suits": "مناسبة لمهندس أول أو مدير هندسي عنده خبرة في قيادة فريق، وعايز يشتغل في مشروع مفتوح المصدر من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "قيادة",
+    "عن بعد",
+    "عالمي",
+    "مفتوح المصدر"
+  ],
+  "seoTitle": "مدير هندسي (عن بعد عالمي) — Metabase | مَسار",
+  "responsibilitiesEn": [
+    "Manage a team of engineers and help them ship features",
+    "Plan and execute the roadmap with product, design and success",
+    "Coach individuals, tune process and remove obstacles",
+    "Stay technical and decide with deep context",
+    "Hire, onboard and nurture engineers"
+  ],
+  "requirementsEn": [
+    "2+ years of engineering management or equivalent",
+    "Strong technical background in Clojure or React and TypeScript",
+    "Strong product sensibilities across product docs and Figma designs",
+    "Ability to debug project execution",
+    "Strong written English for async work"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-software-engineer-automotive-industrial-architecture",
+  "entries": [
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7785136",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7785136",
+      "method": "http",
+      "note": "HTTP 403 on the posting page; job confirmed live on the employer Greenhouse API"
+    }
+  ]
+}

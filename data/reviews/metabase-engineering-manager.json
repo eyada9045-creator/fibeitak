@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-engineering-manager",
+  "entries": [
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/5bf3233d-a162-47b2-8d85-d3650b176c6e",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T01:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/5bf3233d-a162-47b2-8d85-d3650b176c6e",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-software-engineer-automotive-industrial-architecture",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس برمجيات — معمارية السيارات والصناعة",
+  "titleEn": "Software Engineer, Automotive and Industrial Architecture",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيقول إنهم بيوظفوا من مهندسين في بداية المسار لمعماريين ذوي خبرة",
+  "datePosted": "2026-04-15",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7785136",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical بتوظف مهندسي برمجيات لمعمارية السيارات والصناعة، عن بعد داخل منطقة EMEA، ضمن فريق بيحوّل Ubuntu لمنصة معتمدة للأنظمة الحرجة في السيارات والصناعة. الدور بيشمل ترجمة معايير الأمن والجودة والسلامة الوظيفية لمتطلبات هندسية وتحليل الفجوات، وإنشاء وثائق هندسية من متطلبات ونماذج تتبع وتحليل مخاطر واستراتيجيات اختبار ووثائق اعتماد، وتنفيذ أنشطة التحقق والتحقق الصالح لتأهيل Ubuntu في بيئات منظّمة، وتطوير الأتمتة والأدوات لتوسيع الأدلة والاختبار والتقارير، والتعامل مع الشركاء الصناعيين والتدقيقات. الإعلان بيطلب أساساً قوياً في هندسة البرمجيات على Linux، وخبرة بـC وC++ وPython، وخبرة في بيئات منظّمة بمعايير مثل ISO 26262 أو ISO/SAE 21434 أو IEC 61508 أو IEC 62443. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring software engineers for automotive and industrial architecture, remote in EMEA, to turn Ubuntu into a certifiable platform for mission-critical systems: translate safety, security and quality standards into engineering requirements, produce traceability and certification artefacts, run verification and validation, build automation for compliance evidence, and work with industrial partners and audits. C, C++ and Python on Linux required. Salary not stated.",
+  "responsibilities": [
+    "ترجمة معايير الأمن والجودة والسلامة لمتطلبات هندسية وتحليل فجوات",
+    "إنشاء وثائق هندسية: متطلبات ونماذج تتبع وتحليل مخاطر واستراتيجيات اختبار",
+    "تنفيذ أنشطة التحقق والتأهيل لبيئات منظّمة",
+    "تطوير الأتمتة والأدوات لتوسيع التتبع والاختبار وتوليد الأدلة",
+    "التعامل مع الشركاء الصناعيين ودعم التدقيقات والمراجعات التقنية",
+    "المساهمة في تحسين العمليات والمعايير مع توسّع الفريق"
+  ],
+  "requirements": [
+    "أساس قوي في هندسة البرمجيات وتطوير أنظمة معقدة على Linux",
+    "خبرة عملية بـC وC++ وPython في بيئة إنتاج",
+    "خبرة في بيئات منظّمة بمعايير سلامة أو أمن أو جودة مثل ISO 26262 أو IEC 62443",
+    "خبرة في معمارية الأنظمة أو تنفيذها أو التحقق منها",
+    "كتابة تقنية دقيقة وإنجليزية قوية",
+    "عمل تعاوني في فريق موزّع"
+  ],
+  "skills": [
+    "C",
+    "C++",
+    "Python",
+    "Linux",
+    "ISO 26262"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو برمجيات مدمجة عنده خبرة في البيئات المنظّمة أو حابب يبنيها، وعايز يشتغل من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "هندسة",
+    "أنظمة مدمجة",
+    "سيارات",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس برمجيات لمعمارية السيارات والصناعة (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Translate security, quality and safety standards into engineering requirements and gap analyses",
+    "Produce requirements, traceability models, risk analysis, test strategies and certification artefacts",
+    "Run verification and validation for regulated environments",
+    "Build automation for traceability, testing and compliance evidence",
+    "Work with industrial partners and support audits",
+    "Improve processes and standards as the team scales"
+  ],
+  "requirementsEn": [
+    "Strong software engineering foundation on Linux",
+    "Professional C, C++ and Python experience",
+    "Experience in regulated environments under ISO 26262, IEC 61508, IEC 62443 or similar",
+    "System or software architecture, implementation or verification experience",
+    "Precise technical writing and strong English",
+    "Collaborative work in a distributed team"
+  ]
+}

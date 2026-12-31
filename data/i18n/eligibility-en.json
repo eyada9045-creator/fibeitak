@@ -118,5 +118,7 @@
   "الإعلان مكتوب EMEA، ويشترط الإقامة بين UTC+4 وUTC-4، ومصر (UTC+2) داخل النطاق.": "The ad is EMEA and requires residence between UTC+4 and UTC-4; Egypt (UTC+2) is inside the range.",
   "الإعلان مكتوب EMEA ويشترط العمل في منطقة زمنية أوروبية، ومصر على نفس التوقيت (UTC+2).": "The ad is EMEA and requires working in a European time zone; Egypt is on the same clock (UTC+2).",
   "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad says the role is remote inside the EMEA region, and Egypt is inside the region.",
-  "الإعلان مكتوب إن الأدوار عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad says the roles are remote inside the EMEA region, and Egypt is inside the region."
+  "الإعلان مكتوب إن الأدوار عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad says the roles are remote inside the EMEA region, and Egypt is inside the region.",
+  "الإعلان مكتوب EMEA، ومصر داخل المنطقة. الوظيفة بتشترط إجادة الألمانية على مستوى العمل.": "The ad is EMEA, and Egypt is inside the region. The role requires business-level German.",
+  "الإعلان مكتوب Home based - EMEA مع خيار مكتب في لندن، ومصر داخل منطقة EMEA.": "The ad is home based in EMEA with a London office option, and Egypt is inside EMEA."
 }

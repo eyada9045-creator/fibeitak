@@ -146,6 +146,40 @@ if (workableBlocked.length) {
   }
 }
 
+// نفس المعالجة لصفحات Greenhouse: صفحات الوظائف بترفض العملاء الآليين بـ403، لكن الـAPI بيرجّع
+// الوظيفة نفسها. لو الـAPI أكّد إن الوظيفة موجودة، الإعلان حيّ ونسجّله ok بالملاحظة.
+const ghBlocked = [];
+for (const slug of [...blocked]) {
+  const j = jobs.find((x) => x.slug === slug);
+  if (!j) continue;
+  let u = null;
+  try { u = new URL(j.applyUrl); } catch { continue; }
+  if (!/greenhouse\.io$/.test(u.host)) continue;
+  const m = u.pathname.match(/\/([^/]+)\/jobs\/(\d+)/);
+  if (!m) continue;
+  ghBlocked.push({ slug, board: m[1], id: m[2], j });
+}
+if (ghBlocked.length) {
+  const seen = new Set();
+  for (const g of ghBlocked) {
+    const key = g.board + '|' + g.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let ok = false;
+    try {
+      const res = await fetch(`https://boards-api.greenhouse.io/v1/boards/${g.board}/jobs/${g.id}`,
+        { headers: { 'user-agent': UA }, redirect: 'follow' });
+      ok = res.ok;
+    } catch { ok = false; }
+    await sleep(gapFor('boards-api.greenhouse.io'));
+    if (!ok) continue;
+    const idx = blocked.indexOf(g.slug);
+    if (idx >= 0) blocked.splice(idx, 1);
+    logReview(g.slug, 'apply_link', 'ok', g.j.applyUrl,
+      'HTTP 403 on the posting page; job confirmed live on the employer Greenhouse API');
+  }
+}
+
 // تاريخ آخر فحص للروابط بيتحدّث كل تشغيل، حتى لو مفيش وظيفة اتقفلت ولا اتسجل سطر.
 try {
   fs.writeFileSync(path.join(ROOT, 'data/linkcheck.json'),

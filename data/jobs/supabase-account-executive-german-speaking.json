@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "supabase-account-executive-german-speaking",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "مدير حسابات تنفيذي — يتكلم ألماني",
+  "titleEn": "Account Executive (German-Speaking)",
+  "category": "sales",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٢–٥ سنين خبرة في دور مبيعات تقنية مشابه",
+  "datePosted": "2026-10-31",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/a069c886-1107-408e-88b4-e1aa8d33d4bc",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ومصر داخل المنطقة. الوظيفة بتشترط إجادة الألمانية على مستوى العمل.",
+  "summary": "Supabase بتوظف مدير حسابات تنفيذي بيتكلم ألماني، عن بعد في منطقة EMEA، لتنمية قاعدة عملاء من الشركات الناشئة اللي بتبني على أدوات المطورين. الدور بيملك دورة البيع كاملة من العميل المحتمل للإغلاق، ويقود الاكتشاف التقني ويوافق على النتائج التجارية، ويشتغل مع مهندسي المبيعات والمنتج على العروض، ويبني خط الفرص ويحقق الأهداف. الإعلان بيطلب ٢–٥ سنين خبرة في دور مبيعات تقنية مشابه، وفهم لسير عمل المطورين أو منتجات البنية التحتية، وإجادة الألمانية على مستوى العمل. الراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a German-speaking Commercial Account Executive, remote in EMEA, to grow a developer-first startup customer base: own the full sales cycle, run technical discovery, partner with sales engineers and product, build pipeline and hit targets. 2-5 years in a similar technical sales role and business-level German required. Salary not stated.",
+  "responsibilities": [
+    "امتلاك دورة البيع كاملة من العميل المحتمل للإغلاق",
+    "قيادة الاكتشاف التقني والاتفاق على النتائج التجارية",
+    "العمل مع مهندسي المبيعات والمنتج على العروض التوضيحية",
+    "تعليم العملاء مكان Supabase في منظومتهم",
+    "بناء خط الفرص وتحقيق أهداف الإيراد"
+  ],
+  "requirements": [
+    "٢–٥ سنين خبرة في دور مبيعات تقنية مشابه",
+    "فهم قوي لسير عمل المطورين أو منتجات البنية التحتية",
+    "إجادة الألمانية على مستوى العمل",
+    "إنجليزية قوية",
+    "قدرة على العمل باستقلالية في بيئة سريعة وغير واضحة المعالم"
+  ],
+  "skills": [
+    "مبيعات",
+    "مبيعات تقنية",
+    "ألمانية",
+    "قواعد بيانات",
+    "SaaS"
+  ],
+  "suits": "مناسبة لمدير حسابات أو مسؤول مبيعات تقنية بيتكلم ألماني وعنده خبرة في منتجات المطورين، وعايز يشتغل عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "مبيعات",
+    "ألمانية",
+    "عن بعد",
+    "EMEA",
+    "تقنية"
+  ],
+  "seoTitle": "مدير حسابات تنفيذي يتكلم ألماني (عن بعد EMEA) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Own the full sales cycle from lead to close",
+    "Run technical discovery and align on business outcomes",
+    "Partner with sales engineers and product on demos",
+    "Educate customers on where Supabase fits their stack",
+    "Build pipeline and hit revenue targets"
+  ],
+  "requirementsEn": [
+    "2-5 years in a similar technical sales role",
+    "Strong understanding of developer workflows or infrastructure products",
+    "Business-level German",
+    "Strong English",
+    "Self-starter comfortable with ambiguity"
+  ]
+}

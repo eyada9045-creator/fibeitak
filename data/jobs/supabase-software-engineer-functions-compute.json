@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "supabase-software-engineer-functions-compute",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "مهندس برمجيات — منصة الحوسبة (Functions)",
+  "titleEn": "Software Engineer - Functions (Compute)",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في بناء خدمات موزعة والتشغيل في بيئة إنتاج",
+  "datePosted": "2026-05-13",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
+  "summary": "Supabase بتوظف مهندس برمجيات لمنصة الحوسبة، عن بعد من أي مكان في العالم. المنصة مبنية على Firecracker microVMs وبتشغّل أحمال الوكلاء جنب خدمة Edge Functions اللي بتوزّع دوال TypeScript عالمياً على الحافة. الدور بيشمل المساعدة في بناء ومعمارية المنصة، وبناء المراقبة والتنبيهات وتتبع OpenTelemetry عبر وقت التشغيل، واستخدام هذه الرؤية لتحسين الاستجابة والموثوقية، والعمل مع فرق Firecracker وDeno والمصادر المفتوحة والمساهمة فيها، والمشاركة في المناوبة لبقاء الخدمة سليمة. الراتب مش مذكور، والشركة بتعطي أسهماً وتأميناً صحياً.",
+  "summaryEn": "Supabase is hiring a Software Engineer for its Compute platform, remote worldwide: help build and architect the Firecracker microVM platform, implement monitoring, alerting and OpenTelemetry tracing, drive latency and reliability improvements, contribute upstream with the Firecracker and Deno teams, and join the on-call rotation. Salary not stated.",
+  "responsibilities": [
+    "بناء ومعمارية منصة الحوسبة المبنية على Firecracker microVMs",
+    "بناء المراقبة والتنبيهات وتتبع OpenTelemetry عبر وقت التشغيل",
+    "تحسين الاستجابة والموثوقية بناءً على بيانات التتبع",
+    "المساهمة في مشاريع المصادر المفتوحة مع فرق Firecracker وDeno",
+    "المشاركة في المناوبة للحفاظ على استقرار الخدمة",
+    "العمل على توزيع الحوسبة والبيانات عالمياً"
+  ],
+  "requirements": [
+    "خبرة في بناء خدمات موزعة وتشغيلها في الإنتاج",
+    "إجادة لغة أنظمة مثل Rust أو Go أو TypeScript",
+    "فهم للأنظمة الافتراضية والحاويات وأداء وقت التشغيل",
+    "خبرة في المراقبة والتتبع",
+    "إنجليزية قوية وعمل غير متزامن"
+  ],
+  "skills": [
+    "Rust",
+    "Go",
+    "TypeScript",
+    "Firecracker",
+    "Observability"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو بنية تحتية عنده خبرة في التشغيل والإنتاج، وعايز يشتغل على منصة حوسبة حديثة من أي مكان في العالم.",
+  "tags": [
+    "هندسة",
+    "حوسبة",
+    "بنية تحتية",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس برمجيات لمنصة الحوسبة (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Build and architect the Firecracker microVM compute platform",
+    "Implement monitoring, alerting and OpenTelemetry tracing across the runtime",
+    "Drive latency and reliability improvements from that telemetry",
+    "Contribute upstream with the Firecracker and Deno teams",
+    "Join the on-call rotation to keep the service healthy",
+    "Work on distributing compute and data globally"
+  ],
+  "requirementsEn": [
+    "Experience building and running distributed services in production",
+    "Systems language skills such as Rust, Go or TypeScript",
+    "Understanding of virtualisation, containers and runtime performance",
+    "Experience with monitoring and tracing",
+    "Strong English and async work"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-accounts-payable-clerk",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "كاتب حسابات دائنة",
+  "titleEn": "Accounts Payable Clerk",
+  "category": "business-ops",
+  "level": "junior",
+  "levelText": "الإعلان موجّه لمن يبدأ مساره في المالية ويطلب تفوقاً دراسياً في المحاسبة أو المالية",
+  "datePosted": "2026-05-31",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7971310",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب Home based - EMEA مع خيار مكتب في لندن، ومصر داخل منطقة EMEA.",
+  "summary": "Canonical بتوظف كاتب حسابات دائنة، عن بعد من المنزل داخل منطقة EMEA (أو من مكتب لندن)، كبداية مسار في المالية. الدور على دقة دفتر الحسابات الدائنة ومطابقة الحسابات، وإدارة بيانات الموردين والتحقق منها والحصول على الموافقات وحفظ سجل التدقيق، وإدخال فواتير الموردين في الأنظمة في وقتها، وتجهيز المدفوعات حسب الجدول وعرضها للاعتماد، والمساعدة في إقفال الشهر من مصروفات مقدمة ومستحقة ومطابقات بنكية، والتعامل مع الاستفسارات. الإعلان بيطلب تفوقاً دراسياً في المحاسبة أو المالية، ومهارات إكسل قوية، ودقة عالية، ويوفر دعماً لاستكمال شهادات المحاسبة. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring an Accounts Payable Clerk, home based in EMEA or in the London office, as a start in finance: keep the A/P ledgers accurate, manage vendor data and approvals, enter supplier invoices, prepare payments for approval, help with month-end prepayments, accruals and reconciliations, and answer queries. Strong academic record in accounting or finance and strong spreadsheets required. Salary not stated.",
+  "responsibilities": [
+    "الحفاظ على دقة دفتر الحسابات الدائنة ومطابقة الحسابات",
+    "إدارة بيانات الموردين والتحقق منها وحفظ سجل التدقيق",
+    "إدخال فواتير الموردين في الأنظمة المالية بدقة وفي وقتها",
+    "تجهيز مدفوعات الموردين حسب الجدول وعرضها للاعتماد",
+    "المساعدة في إقفال الشهر: مصروفات مقدمة ومستحقة ومطابقات بنكية",
+    "معالجة الاستفسارات والتصعيد في الوقت المناسب"
+  ],
+  "requirements": [
+    "تفوق دراسي في المحاسبة أو المالية",
+    "مهارات إكسل قوية تشمل الجداول المحورية والدوال",
+    "دقة عالية وتنظيم والقدرة على الالتزام بالمواعيد",
+    "مهارات تواصل جيدة بالإنجليزية",
+    "طموح للتقدم في مجال المالية",
+    "خبرة في نظام محاسبي مؤسسي ميزة"
+  ],
+  "skills": [
+    "محاسبة",
+    "الحسابات الدائنة",
+    "Excel",
+    "مطابقات",
+    "دقة"
+  ],
+  "suits": "مناسبة لحد بدري في مساره المالي، عنده تفوق في المحاسبة أو المالية، وعايز يبدأ من وظيفة حقيقية عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "محاسبة",
+    "مالية",
+    "مبتدئ",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "كاتب حسابات دائنة (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Keep the A/P ledgers accurate and reconcile accounts",
+    "Manage vendor data, approvals and the audit record",
+    "Enter supplier invoices accurately and on time",
+    "Prepare supplier payments for approval on schedule",
+    "Help with month-end prepayments, accruals and bank reconciliations",
+    "Handle queries and escalate when appropriate"
+  ],
+  "requirementsEn": [
+    "Exceptional academic record in accounting or finance",
+    "Strong spreadsheet skills including pivots and lookups",
+    "High attention to detail and organisation",
+    "Good English communication",
+    "Ambition to grow a finance career",
+    "Enterprise accounting system experience is a plus"
+  ]
+}
