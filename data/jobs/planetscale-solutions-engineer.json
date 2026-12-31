@@ -1,0 +1,83 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "slug": "planetscale-solutions-engineer",
+  "company": "PlanetScale",
+  "companyUrl": "https://planetscale.com",
+  "titleAr": "مهندس حلول (قواعد بيانات)",
+  "titleEn": "Solutions Engineer",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٥ سنين خبرة على الأقل في MySQL أو PostgreSQL في بيئة إنتاج",
+  "datePosted": "2025-10-29",
+  "applyUrl": "https://job-boards.greenhouse.io/planetscale/jobs/4052805009",
+  "sourceName": "PlanetScale Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/planetscale",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا وأمريكا الشمالية — عن بعد",
+  "countries": [
+    "EMEA",
+    "North America"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان متاح عن بعد لمن يقيم في منطقة EMEA (ومنها مصر) أو في أمريكا الشمالية.",
+  "summary": "PlanetScale بتوظف مهندس حلول عن بعد من منطقة EMEA أو أمريكا الشمالية، يشتغل مع المبيعات والهندسة قبل وبعد البيع كخبير تقني في قواعد البيانات. الدور بيشمل قيادة الاكتشاف التقني مع العملاء، وتصميم وتنفيذ خطط إثبات القيمة، وتخطيط وترحيل قواعد البيانات إلى منصات Postgres وVitess، وتقييم الأحمال والتوصية بالمعمارية والمقاسات، وبناء أدوات وسكربتات تسرّع الترحيل، وإنشاء محتوى تعليمي من توثيق وأدلة ومقالات وورش وفيديو. الإعلان بيطلب ٥ سنين خبرة على الأقل في MySQL أو PostgreSQL في بيئة إنتاج، وخبرة مع مزوّد سحابي كبير، وسفر أقل من ٢٠٪. الراتب مش مذكور.",
+  "summaryEn": "PlanetScale is hiring a Solutions Engineer, remote from EMEA or North America, as the technical expert alongside sales through pre- and post-sales: technical discovery, proofs of value, database migration strategies to Postgres and Vitess, workload assessment and architecture guidance, migration tooling, and technical content. 5+ years of MySQL or PostgreSQL production experience required; travel under 20%. Salary not stated.",
+  "responsibilities": [
+    "قيادة الاكتشاف التقني وربط أهداف العميل بالحلول",
+    "تصميم وتنفيذ خطط إثبات القيمة بمقاييس نجاح واضحة",
+    "تخطيط وترحيل قواعد البيانات إلى Postgres وVitess مع العميل",
+    "تقييم الأحمال وتحليل الأداء والتوصية بالمعمارية والمقاسات",
+    "بناء أدوات وسكربتات تسرّع الترحيل وتسهّل الإعداد",
+    "إنشاء محتوى تعليمي: توثيق وأدلة ومقالات وورش وفيديو",
+    "العمل مع المنتج والهندسة لنقل احتياجات العملاء"
+  ],
+  "requirements": [
+    "٥ سنين خبرة على الأقل في MySQL أو PostgreSQL في بيئة إنتاج، أو دعم عملاء بهذه الأحمال",
+    "خبرة عملية مع مزوّد سحابي كبير (AWS أو GCP أو Azure أو OCI)",
+    "خبرة في أدوار تقنية مواجهة للعميل مثل Solutions Architect أو Sales Engineer",
+    "فهم قوي لاستراتيجيات وأدوات ترحيل قواعد البيانات",
+    "قدرة على كتابة سكربتات بـPython أو Go أو JavaScript",
+    "سفر أقل من ٢٠٪"
+  ],
+  "skills": [
+    "PostgreSQL",
+    "MySQL",
+    "Vitess",
+    "AWS",
+    "Python"
+  ],
+  "suits": "مناسبة لمهندس قواعد بيانات أو Sales Engineer عنده خبرة إنتاجية حقيقية وعايز يشتغل مع العملاء في شركة بنية تحتية، عن بعد من EMEA.",
+  "tags": [
+    "قواعد بيانات",
+    "مبيعات تقنية",
+    "عن بعد",
+    "EMEA",
+    "بنية تحتية"
+  ],
+  "seoTitle": "مهندس حلول قواعد بيانات (عن بعد EMEA) — PlanetScale | مَسار",
+  "responsibilitiesEn": [
+    "Lead technical discovery and match customer goals to the platform",
+    "Design and run proofs of value with agreed success criteria",
+    "Plan and execute database migrations to Postgres and Vitess with the customer",
+    "Assess workloads, analyse performance and recommend architecture and sizing",
+    "Build tools and scripts that speed up migrations and onboarding",
+    "Create technical content: docs, guides, posts, workshops and videos",
+    "Work with product and engineering to carry customer needs"
+  ],
+  "requirementsEn": [
+    "5+ years with MySQL or PostgreSQL in production, or supporting customers on those workloads",
+    "Hands-on experience with a major cloud provider (AWS, GCP, Azure or OCI)",
+    "Experience in customer-facing technical roles such as Solutions Architect or Sales Engineer",
+    "Strong grasp of database migration strategies and tooling",
+    "Ability to write scripts in Python, Go or JavaScript",
+    "Travel under 20%"
+  ]
+}

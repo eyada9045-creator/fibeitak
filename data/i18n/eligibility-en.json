@@ -104,5 +104,11 @@
   "الإعلان بيحدد الموقع: الوظيفة من البيت في منطقة EMEA أو من مكتب لندن.": "The ad states the location: home-based in EMEA or office-based in London.",
   "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.": "The ad reads \"Global Remote\", meaning work from anywhere in the world.",
   "الإعلان مكتوب «EMEA» وبينص إن التوظيف متاح في أي دولة لشركة ClickHouse حضور توظيف فيها.": "The ad is for EMEA and says ClickHouse hires in any country where it has a hiring presence.",
-  "الإعلان مكتوب «EMEA» ونوع العمل عن بعد، من غير ما يحدد دولة معينة في نص الإعلان.": "The ad is for EMEA and the role is remote, with no specific country named in the posting."
+  "الإعلان مكتوب «EMEA» ونوع العمل عن بعد، من غير ما يحدد دولة معينة في نص الإعلان.": "The ad is for EMEA and the role is remote, with no specific country named in the posting.",
+  "الإعلان متاح عن بعد لمن يقيم في منطقة EMEA (ومنها مصر) أو في أمريكا الشمالية.": "The ad is remote for candidates based in EMEA (Egypt included) or North America.",
+  "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.": "The ad reads \"Remote, Global\" and states the company hires from anywhere in the world.",
+  "الإعلان مكتوب Home based - Worldwide، ويقول إن أدوار المبيعات عن بعد في كل المناطق: EMEA وAPAC والأمريكتين.": "The ad reads \"Home based - Worldwide\" and says the sales roles are remote across EMEA, APAC and the Americas.",
+  "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.": "The ad reads \"Home based - Worldwide\" and says the remote roles are open in every time zone.",
+  "الإعلان مكتوب «Global Remote» ويقول إن الوظيفة عن بعد بالكامل ومن أي منطقة زمنية.": "The ad reads \"Global Remote\" and says the role is fully remote from any time zone.",
+  "الإعلان يشترط الإقامة داخل منطقة EMEA، ومصر داخل المنطقة.": "The ad requires the candidate to be based within EMEA, and Egypt is inside the region."
 }

@@ -1,0 +1,80 @@
+{
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد مؤقت بدوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "slug": "oyster-payroll-specialist-france",
+  "company": "Oyster",
+  "companyUrl": "https://www.oysterhr.com",
+  "titleAr": "أخصائي رواتب — فرنسا",
+  "titleEn": "Payroll Specialist (France)",
+  "category": "hr",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب ٣ سنين خبرة على الأقل في رواتب فرنسا",
+  "datePosted": "2026-12-17",
+  "applyUrl": "https://jobs.ashbyhq.com/oyster/6aac1272-c8a4-49d2-b390-b31e5e6985b2",
+  "sourceName": "Oyster Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/oyster",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان يشترط الإقامة داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Oyster، منصة التوظيف العالمية، بتوظف أخصائي رواتب لفرنسا بعقد ١٢ شهراً، عن بعد بشرط الإقامة داخل منطقة EMEA. الدور على تنفيذ أنشطة الرواتب الفرنسية في مواعيدها، واستخدام الضوابط للتحقق من مخرجات gross-to-net والاستقطاعات وتكاليف صاحب العمل والمطابقات، ومعالجة حالات الدخول والخروج والإجازات والمزايا والأجر المتغير، ومتابعة التقارير النظامية مع مزوّد الرواتب، والرد على استفسارات الموظفين عبر Zendesk، وتحديث أدلة العمل والتوثيق. الإعلان بيطلب ٣ سنين خبرة على الأقل في رواتب فرنسا وإجادة الفرنسية والإنجليزية. الراتب مش مذكور، والشركة بتذكر ٤٠ يوم إجازة في السنة وبدل تجهيز منزل.",
+  "summaryEn": "Oyster is hiring a France payroll specialist on a 12-month contract, remote within EMEA. Run French payroll to the agreed calendar, validate gross-to-net outputs and employer costs with established controls, handle joiners, leavers, absences, benefits and variable pay, track statutory reporting with the provider, answer employee queries in Zendesk and keep the runbooks current. 3+ years of French payroll experience and fluent French and English required. Salary not stated.",
+  "responsibilities": [
+    "تنفيذ أنشطة الرواتب الفرنسية في مواعيدها",
+    "التحقق من مخرجات الرواتب والاستقطاعات وتكاليف صاحب العمل",
+    "معالجة حالات الدخول والخروج والإجازات والمزايا والأجر المتغير",
+    "متابعة التقارير النظامية والتصحيحات مع مزوّد الرواتب",
+    "الرد على استفسارات الموظفين عبر Zendesk",
+    "تحديث أدلة العمل والضوابط والتوثيق"
+  ],
+  "requirements": [
+    "٣ سنين خبرة على الأقل في رواتب فرنسا",
+    "إجادة الفرنسية والإنجليزية كتابةً وتحدثاً",
+    "خبرة في التحقق من مدخلات ومخرجات الرواتب ومعالجة الفروقات",
+    "معرفة بأساسيات الرواتب الفرنسية: الاشتراكات والتأمين والاستقطاع والتقارير النظامية",
+    "مهارات جيدة في جداول البيانات للمطابقات",
+    "قدرة على العمل باستقلالية وإدارة المواعيد"
+  ],
+  "skills": [
+    "الرواتب",
+    "فرنسا",
+    "Zendesk",
+    "Excel",
+    "الامتثال"
+  ],
+  "suits": "مناسبة لشخص عنده خبرة رواتب فرنسية وعايز يشتغل عن بعد من مصر أو أي دولة في EMEA بعقد ١٢ شهراً.",
+  "tags": [
+    "رواتب",
+    "موارد بشرية",
+    "عن بعد",
+    "EMEA",
+    "عقد"
+  ],
+  "seoTitle": "أخصائي رواتب فرنسا (عن بعد EMEA) — Oyster | مَسار",
+  "responsibilitiesEn": [
+    "Run the French payroll activities to the agreed calendar",
+    "Validate payroll outputs, deductions and employer costs",
+    "Handle joiners, leavers, absences, benefits and variable pay",
+    "Track statutory reporting and corrections with the provider",
+    "Answer employee payroll queries in Zendesk",
+    "Keep runbooks, controls and documentation current"
+  ],
+  "requirementsEn": [
+    "3+ years of professional French payroll experience",
+    "Fluent French and English, written and spoken",
+    "Experience validating payroll inputs and outputs and resolving discrepancies",
+    "Knowledge of French payroll fundamentals: contributions, withholding, statutory reporting",
+    "Solid spreadsheet skills for reconciliations",
+    "Able to manage workstreams independently"
+  ]
+}

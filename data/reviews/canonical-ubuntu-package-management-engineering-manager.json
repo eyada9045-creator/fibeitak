@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-ubuntu-package-management-engineering-manager",
+  "entries": [
+    {
+      "ts": "2026-12-31T17:07:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7732724",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T17:07:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7732724",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

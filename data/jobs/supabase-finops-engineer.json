@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "slug": "supabase-finops-engineer",
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "titleAr": "مهندس FinOps — تحسين تكاليف السحابة",
+  "titleEn": "FinOps Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة سابقة في FinOps أو إدارة تكاليف السحابة",
+  "datePosted": "2026-09-16",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/fab1525f-3d89-4d1c-9094-84d21647415e",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
+  "summary": "Supabase بتوظف مهندس FinOps عن بعد من أي مكان في العالم، مسؤول عن خفض وضبط تكاليف السحابة على AWS وGCP: تحليل الفواتير والاستخدام، وإيجاد فرص التوفير وتنفيذها فعلياً بكتابة Terraform أو Lambda، وبناء تتبّع التكاليف والوسوم والتوزيع على الفرق، وأتمتة تقارير التكلفة وكشف الشذوذ والتنبيهات، والعمل مع الهندسة والمالية في التوقعات والموازنات. الإعلان بيقول صراحةً إنه دور هندسي عملي مش دور محلل. الراتب مش مذكور، والشركة بتعطي أسهماً لكل موظف وتأميناً صحياً كاملاً.",
+  "summaryEn": "Supabase is hiring a FinOps Engineer, fully remote worldwide, to cut and govern cloud cost across AWS and GCP: analysing billing and usage, shipping the savings in Terraform or Lambda, building cost attribution and tagging, automating cost reporting and anomaly alerts, and partnering with engineering and finance on forecasts. Hands-on engineering, not an analyst seat. Salary not stated; equity and full health cover.",
+  "responsibilities": [
+    "إيجاد فرص التوفير وتنفيذها حتى تظهر في الفاتورة",
+    "بناء تتبّع التكاليف والوسوم والتوزيع على الفرق",
+    "أتمتة تقارير التكلفة وكشف الشذوذ والتنبيهات",
+    "المشاركة في قرارات المعمارية من ناحية التكلفة",
+    "دعم المالية في التوقعات ومؤشرات الأداء",
+    "بناء لوحات يفهمها المهندسون والمالية معاً"
+  ],
+  "requirements": [
+    "خبرة قوية في AWS ومعرفة عملية بـGCP ونماذج التسعير والفواتير",
+    "مهارات أتمتة وسكربتات: Python وTerraform أو Pulumi وLambda أو Bash",
+    "تعامل مع أدوات التكلفة: AWS Cost Explorer وتقارير الاستخدام ولوحات BI",
+    "خبرة سابقة في FinOps أو إدارة تكاليف السحابة",
+    "قدرة على شرح التكلفة لجمهور تقني وغير تقني",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "AWS",
+    "GCP",
+    "Terraform",
+    "Python",
+    "FinOps"
+  ],
+  "suits": "مناسبة لمهندس تشغيل أو بنية تحتية عنده حس تجاري وعايز يشتغل على التكلفة كتخصص هندسي في شركة موزعة بالكامل.",
+  "tags": [
+    "FinOps",
+    "سحابة",
+    "تكاليف",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس FinOps (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Find savings and ship them through to a realised invoice figure",
+    "Build cost attribution, tagging and chargeback for teams",
+    "Automate cost reporting, anomaly detection and alerts",
+    "Bring cost into architecture decisions early",
+    "Support finance on forecasts and financial KPIs",
+    "Build dashboards engineers and finance can both read"
+  ],
+  "requirementsEn": [
+    "Strong AWS expertise and working GCP knowledge, pricing and billing included",
+    "Automation and scripting: Python, Terraform or Pulumi, Lambda or Bash",
+    "Comfort with cost tooling: AWS Cost Explorer, usage reports and BI dashboards",
+    "Prior FinOps, cloud cost management or governance experience",
+    "Ability to explain cost to technical and non-technical audiences",
+    "Strong English"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "slug": "canonical-embedded-devices-sales-account-manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير حسابات مبيعات — حلول الأجهزة المدمجة",
+  "titleEn": "Embedded Devices Software Solution Sales Account Manager",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة مبيعات ميدانية وحصة سنوية وسجل تحقيق أهداف",
+  "datePosted": "2026-05-09",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7911753",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن أدوار المبيعات عن بعد في كل المناطق: EMEA وAPAC والأمريكتين.",
+  "summary": "Canonical، الشركة اللي بتطوّر Ubuntu، بتوظف مدير حسابات مبيعات لحلول الأجهزة المدمجة، عن بعد من المنزل من أي مكان في العالم، ضمن فريق بيغطي EMEA وAPAC والأمريكتين. الدور على بناء خطة مبيعات للمنطقة، واستهداف الشركات المصنّعة للأجهزة والمعدات الصناعية والسيارات والروبوتات، وتطوير الـpipeline عبر التواصل والفعاليات، وإغلاق العقود لتحقيق الحصة السنوية، وإدارة العلاقة بالعملاء مع مهندسي الحلول، وتحديث التوقعات على Salesforce. الإعلان بيطلب خبرة مبيعات ميدانية في Linux المدمج أو البرمجيات المؤسسية، ودرجة جامعية تقنية، وسفراً حتى ٥٠٪ للقاءات العملاء وسفرين دوليين في السنة لاجتماعات الشركة. الراتب مش مذكور؛ الشركة بتقول إن التعويض بيتحدد حسب الموقع والخبرة والأداء، مع عمولة سنوية.",
+  "summaryEn": "Canonical, the company behind Ubuntu, is hiring an account manager for Embedded Devices software sales, home based anywhere in the world, in a team covering EMEA, APAC and the Americas. Own a territory sales plan, prospect manufacturers of appliances, industrial electronics, automotive and robotics, build pipeline, close against an annual bookings quota and forecast in Salesforce. Field sales experience in embedded Linux or enterprise software required; travel up to 50%. Salary not stated.",
+  "responsibilities": [
+    "بناء وتنفيذ خطة مبيعات للمنطقة تستهدف المصنّعين",
+    "تطوير الـpipeline بالتواصل المباشر والتسويق والفعاليات",
+    "إغلاق العقود وتحقيق الحصة الربعية والسنوية",
+    "إدارة العلاقة بالعميل في كل مراحل البيع",
+    "العمل مع مهندسي الحلول لفهم المتطلبات",
+    "تحديث البيانات والتوقعات على Salesforce"
+  ],
+  "requirements": [
+    "خبرة مبيعات ميدانية في Linux المدمج أو البرمجيات المؤسسية",
+    "سجل في تحقيق أهداف مبيعات وكسب حسابات كبيرة",
+    "درجة جامعية في تخصص تقني وسجل أكاديمي قوي",
+    "إنجليزية احترافية مع مهارات عرض قوية",
+    "خبرة عملية بـLinux (Debian أو Ubuntu يُفضّل)",
+    "استعداد للسفر حتى ٥٠٪ وسفر دولي مرتين في السنة"
+  ],
+  "skills": [
+    "مبيعات",
+    "Linux",
+    "IoT",
+    "إدارة حسابات",
+    "Salesforce"
+  ],
+  "suits": "مناسبة لمدير مبيعات تقني عنده خبرة في البرمجيات المدمجة أو المؤسسية وعايز يشتغل من البيت في سوق عالمي.",
+  "tags": [
+    "مبيعات",
+    "Linux",
+    "IoT",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير حسابات مبيعات حلول الأجهزة المدمجة (عن بعد) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Build and execute a territory sales plan targeting manufacturers",
+    "Develop pipeline through outreach, marketing and industry events",
+    "Close contracts against quarterly and annual bookings targets",
+    "Manage customer relationships through the sales cycle",
+    "Work with field engineers on customer requirements",
+    "Keep Salesforce data and forecasts accurate"
+  ],
+  "requirementsEn": [
+    "Field sales experience in embedded Linux or enterprise software",
+    "Track record of hitting sales targets and winning large accounts",
+    "Undergraduate degree in a technical subject with a strong academic record",
+    "Professional English with strong presentation skills",
+    "Hands-on Linux experience, Debian or Ubuntu preferred",
+    "Willing to travel up to 50% and internationally twice a year"
+  ]
+}

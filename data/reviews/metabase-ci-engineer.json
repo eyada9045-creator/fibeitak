@@ -1,0 +1,21 @@
+{
+  "slug": "metabase-ci-engineer",
+  "entries": [
+    {
+      "ts": "2026-12-31T17:07:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/ee8203b5-2cf7-4eae-afd6-3f9724761ad9",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T17:07:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/ee8203b5-2cf7-4eae-afd6-3f9724761ad9",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

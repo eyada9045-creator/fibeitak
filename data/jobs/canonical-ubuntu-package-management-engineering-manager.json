@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "salary": null,
+  "slug": "canonical-ubuntu-package-management-engineering-manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسي — فريق إدارة حزم Ubuntu",
+  "titleEn": "Ubuntu Package Management - Engineering Manager",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في قيادة فرق هندسية وإدارة الناس والتطوير",
+  "datePosted": "2026-03-18",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7732724",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.",
+  "summary": "Canonical بتوظف مديراً هندسياً لفريق Ubuntu Foundations Package Management، عن بعد من أي منطقة زمنية. الفريق مسؤول عن APT وdpkg وإدارة التعريفات والـfirmware والتحديثات والترقيات في Ubuntu. الدور بيجمع بين إدارة الناس والمشاركة الهندسية: تحديد الرؤية التقنية وخريطة الطريق، ومراجعة التصاميم والقرارات التقنية، وقيادة الفريق وتطويره، والتخطيط والتسليم عبر دورات إصدار Ubuntu، وتحسين أتمتة الاختبار وجودة الإصدار، والعمل مع فرق Ubuntu الأخرى ومع Debian والمجتمع. الإعلان بيطلب سجل أكاديمي قوياً ودرجة في علوم الحاسب أو STEM، وخبرة في قيادة فرق هندسية، وخبرة في تطوير أو تشغيل تقنيات توزيعات Linux أو أنظمة إدارة الحزم. الراتب مش ذكور؛ الشركة بتقول إن التعويض بيتحدد حسب الموقع والخبرة والأداء.",
+  "summaryEn": "Canonical is hiring an engineering manager for the Ubuntu Foundations Package Management team, remote from any time zone. The team owns APT, dpkg, driver and firmware management and the upgrade path of Ubuntu. The role mixes people leadership with active engineering: technical direction and roadmap, design reviews, mentoring, delivery across Ubuntu release cycles, better test automation and release quality, and work with Debian and the wider community. Salary not stated.",
+  "responsibilities": [
+    "تحديد الرؤية التقنية وخريطة طريق إدارة الحزم",
+    "المشاركة في مراجعات التصميم والقرارات التقنية",
+    "قيادة الفريق وتطوير المهندسين",
+    "التخطيط والتسليم عبر دورات إصدار Ubuntu",
+    "تحسين أتمتة الاختبار وجودة الإصدار والموثوقية",
+    "بناء شراكات مع فرق Ubuntu الأخرى ومع Debian والمجتمع"
+  ],
+  "requirements": [
+    "سجل أكاديمي قوي ودرجة في علوم الحاسب أو STEM",
+    "خلفية قوية في هندسة البرمجيات وتصميم الأنظمة",
+    "خبرة في قيادة فرق هندسية وإدارة الناس والتطوير",
+    "خبرة في تطوير أو تشغيل تقنيات توزيعات Linux أو أنظمة الحزم",
+    "إنجليزية احترافية"
+  ],
+  "skills": [
+    "Linux",
+    "APT",
+    "dpkg",
+    "قيادة فرق",
+    "Debian"
+  ],
+  "suits": "مناسبة لمهندس أول أو مدير هندسي عنده خبرة في توزيعات Linux وعايز يقود فريقاً تقنياً عن بعد من أي منطقة زمنية.",
+  "tags": [
+    "هندسة",
+    "Linux",
+    "قيادة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير هندسي لفريق إدارة حزم Ubuntu (عن بعد) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Set the technical vision and roadmap for package management",
+    "Take part in design reviews and key technical decisions",
+    "Lead the team and grow its engineers",
+    "Plan and deliver across Ubuntu release cycles",
+    "Improve test automation, release quality and reliability",
+    "Build partnerships with other Ubuntu teams, Debian and the community"
+  ],
+  "requirementsEn": [
+    "Strong academic record and a degree in computer science or STEM",
+    "Strong software engineering and system design background",
+    "Experience leading engineering teams, people management included",
+    "Experience developing or operating Linux distribution or package management technology",
+    "Professional English"
+  ]
+}
