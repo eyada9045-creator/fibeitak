@@ -1,0 +1,77 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "salary": null,
+  "salaryAr": null,
+  "slug": "canonical-general-counsel",
+  "titleAr": "المستشار القانوني العام",
+  "titleEn": "General Counsel (remote)",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب قيادة وظيفة قانونية وامتثال في شركة برمجيات عالمية",
+  "datePosted": "2026-10-02",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد (مع خيار مكتب لندن)",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان بيحدد الموقع: الوظيفة من البيت في منطقة EMEA أو من مكتب لندن.",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8249298",
+  "summary": "Canonical بتوظف مستشاراً قانونياً عاماً (General Counsel) يقود وظيفة القانون والامتثال عالمياً ويبني البنية القانونية اللي بتحتاجها شركة عامة: التعاقد التجاري، وحوكمة الشركات، والملكية الفكرية، والامتثال، في شركة برمجيات بتعمل حاجات مالهاش سابقة في الصناعة. الدور بيقدم تقاريره لمدير العمليات ويستشير الـCEO والـCFO ومجلس الإدارة مباشرة. الوظيفة من البيت في EMEA أو من مكتب لندن، والراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a General Counsel to lead its global legal and compliance function and build the legal architecture a public company needs: commercial contracting, governance, IP and compliance. Home-based in EMEA or London. Salary not stated.",
+  "responsibilities": [
+    "قيادة وظيفة القانون والامتثال عالمياً",
+    "بناء البنية القانونية للتعاقد التجاري والحوكمة والملكية الفكرية",
+    "تقديم المشورة للـCEO والـCFO ومجلس الإدارة",
+    "إدارة المخاطر القانونية في أعمال جديدة مالهاش سابقة",
+    "قيادة فريق القانون والميزانية والموردين"
+  ],
+  "requirements": [
+    "مؤهل قانوني وخبرة قيادية في وظيفة قانونية",
+    "خبرة في التعاقد التجاري والتقني والحوكمة",
+    "خبرة في بيئة شركة عامة أو الاستعداد لها",
+    "إنجليزي قانوني ممتاز وسجل أكاديمي قوي",
+    "قدرة على العمل عن بعد"
+  ],
+  "skills": [
+    "قانون",
+    "حوكمة",
+    "تعاقد",
+    "امتثال",
+    "ملكية فكرية"
+  ],
+  "suits": "مناسبة لمستشار قانوني أول أو نائب مستشار عنده خبرة في شركات تقنية وعايز يقود الوظيفة كلها من البيت في EMEA.",
+  "tags": [
+    "قانون",
+    "قيادة",
+    "EMEA",
+    "عن بعد",
+    "دوام كامل"
+  ],
+  "seoTitle": "المستشار القانوني العام (EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead the global legal and compliance function",
+    "Build the legal architecture for commercial contracting, governance, IP and compliance",
+    "Advise the CEO, CFO and Board directly",
+    "Manage legal risk in novel business areas",
+    "Lead the legal team, budget and vendors"
+  ],
+  "requirementsEn": [
+    "A legal qualification and leadership experience in a legal function",
+    "Commercial and technology contracting and governance experience",
+    "Public company experience or readiness for it",
+    "Excellent legal English and a strong academic record",
+    "Ability to work remotely"
+  ]
+}

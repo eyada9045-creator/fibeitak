@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-performance-engineer-analysis-tuning",
+  "entries": [
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

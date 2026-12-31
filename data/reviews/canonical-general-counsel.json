@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-general-counsel",
+  "entries": [
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8249298",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8249298",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

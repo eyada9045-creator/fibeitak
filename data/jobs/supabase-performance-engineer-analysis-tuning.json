@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-performance-engineer-analysis-tuning",
+  "titleAr": "مهندس أداء — التحليل والضبط",
+  "titleEn": "Performance Engineer - Performance Analysis & Tuning",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب مهندسي أداء ذوي خبرة في تحسين قواعد البيانات والمنصة",
+  "datePosted": "2026-07-28",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3",
+  "summary": "Supabase بتوظف مهندس أداء في فريق أداء جديد، ودوره تنفيذي: تحسينات مقاسة على قاعدة البيانات والمنصة والـAPI، من مُحسّن الاستعلامات لحد مستوى جهاز التخزين والمسارات الشبكية والبنية السحابية. الشغل على إيجاد مكاسب أداء حقيقية وتنفيذها مع فرق المنتج والبنية، وبناء الأدوات والمنهجيات اللي تضاعف التسليم. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Performance Engineer to find and land measured performance wins across the database, platform and APIs, from the query optimiser down to storage and networking. Remote, global; salary not stated.",
+  "responsibilities": [
+    "إيجاد مكاسب أداء حقيقية وتنفيذها في قاعدة البيانات والمنصة",
+    "تحليل مسارات الاستعلام والتخزين والشبكة",
+    "العمل مع فرق المنتج والبنية على التحسينات",
+    "بناء أدوات قياس ومنهجيات قابلة للتكرار",
+    "نشر النتائج وتوثيقها"
+  ],
+  "requirements": [
+    "خبرة عملية في تحسين أداء الأنظمة أو قواعد البيانات",
+    "فهم لمُحسّن الاستعلامات والتحليل",
+    "قدرة على كتابة كود (Python أو Go أو Rust)",
+    "معرفة بأدوات التتبع والقياس",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "أداء",
+    "قواعد بيانات",
+    "Profiling",
+    "Python",
+    "Go"
+  ],
+  "suits": "مناسبة لمهندس أداء أو قواعد بيانات عنده خبرة في التحسين العملي وعايز يشتغل على منصة بتخدم ملايين المطورين.",
+  "tags": [
+    "أداء",
+    "هندسة",
+    "قواعد بيانات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس أداء — التحليل والضبط — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Find and land measured performance wins across the database and platform",
+    "Analyse query, storage and network paths",
+    "Work with product and infrastructure teams on improvements",
+    "Build measurement tooling and repeatable methods",
+    "Publish and document results"
+  ],
+  "requirementsEn": [
+    "Hands-on performance engineering on systems or databases",
+    "Understanding of query optimisation and profiling",
+    "Coding skills (Python, Go or Rust)",
+    "Familiarity with tracing and measurement tools",
+    "Professional English"
+  ]
+}

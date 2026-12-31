@@ -1,0 +1,21 @@
+{
+  "slug": "supabase-platform-engineer-edge-networking",
+  "entries": [
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2026-12-31T05:03:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}

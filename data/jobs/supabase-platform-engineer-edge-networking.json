@@ -1,0 +1,77 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-platform-engineer-edge-networking",
+  "titleAr": "مهندس منصة — الحافة والشبكات",
+  "titleEn": "Platform Engineer, Edge & Networking",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة عملية في الشبكات وتوزيع الحمل",
+  "datePosted": "2026-09-14",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
+  "summary": "Supabase بتوظف مهندس منصة في فريق الحافة والشبكات، المسؤول عن كل اللي بيحصل على محيط الشبكة: بوابة الـAPI والتوجيه وتوزيع الحمل وDNS وتوزيع الترافيك الآمن عالمياً. الدور بيصمم ويبني ويشغّل أنظمة مؤتمتة بتحافظ على زمن استجابة منخفض وتوافر عالٍ، والعمل مع فرق البنية والمنتج على التكامل والمراقبة. الإعلان بيطلب خبرة عملية في الشبكات وتشغيل الأنظمة. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Platform Engineer for its Edge & Networking squad to build the API gateway, routing, load balancing, DNS and secure global traffic distribution behind Supabase Cloud. Remote, global; salary not stated.",
+  "responsibilities": [
+    "بناء وصيانة عرض Supabase السحابي",
+    "تصميم وتنفيذ منصة التوجيه العالمية",
+    "إدارة توزيع الحمل وDNS والترافيك الآمن",
+    "بناء المراقبة وضمان زمن استجابة منخفض",
+    "العمل مع فرق البنية والمنتج على التكامل"
+  ],
+  "requirements": [
+    "خبرة عملية في الشبكات وتشغيل الأنظمة الموزعة",
+    "معرفة ببوابات API وتوزيع الحمل وDNS",
+    "قدرة على الأتمتة وكتابة كود (Go أو ما يعادله)",
+    "فهم لمراقبة الأنظمة",
+    "إنجليزي احترافي"
+  ],
+  "skills": [
+    "شبكات",
+    "DNS",
+    "Load Balancing",
+    "Go",
+    "أتمتة"
+  ],
+  "suits": "مناسبة لمهندس شبكات أو بنية تحتية عنده خبرة في أنظمة الترافيك العالمية وعايز يشتغل من أي مكان.",
+  "tags": [
+    "هندسة",
+    "شبكات",
+    "بنية تحتية",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس منصة الحافة والشبكات — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Build and maintain the Supabase Cloud offering",
+    "Design and implement the global edge router platform",
+    "Manage load balancing, DNS and secure traffic distribution",
+    "Build observability and keep latency low",
+    "Work with infrastructure and product teams on integration"
+  ],
+  "requirementsEn": [
+    "Hands-on networking and distributed systems operations",
+    "Knowledge of API gateways, load balancing and DNS",
+    "Automation and coding skills (Go or similar)",
+    "Understanding of systems observability",
+    "Professional English"
+  ]
+}

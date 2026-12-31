@@ -1,0 +1,76 @@
+{
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "salary": null,
+  "salaryAr": null,
+  "slug": "canonical-financial-planning-analysis-manager",
+  "titleAr": "مدير التخطيط والتحليل المالي",
+  "titleEn": "Financial Planning & Analysis Manager",
+  "category": "business-ops",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في التخطيط والتحليل المالي وتقارير الإدارة",
+  "datePosted": "2026-10-23",
+  "locationAr": "EMEA والأمريكتين — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان بيحدد الموقع: وظيفة عن بعد في مناطق AMER أو EMEA.",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8318769",
+  "summary": "Canonical بتوظف مدير تخطيط وتحليل مالي يشتغل عن بعد من EMEA أو الأمريكتين. الدور بيبني تقارير الإدارة والوثائق التنفيذية، ويحلل النتائج الشهرية والمؤشرات القائدة لدعم التوقعات والخطة السنوية، ويعمل تحليلاً تجارياً ويحدد أهداف النمو ويقيّم المبادرات الاستراتيجية، ويتعاون مع فرق المنتج والهندسة والتجارة على اقتصاديات المنتج. الإعلان بيطلب خبرة عملية في FP&A ونمذجة مالية قوية. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring an FP&A Manager, remote in AMER or EMEA, to build executive reporting, analyse monthly results and KPIs, support forecasting and the annual plan, and run commercial analysis. FP&A experience and strong modelling required. Salary not stated.",
+  "responsibilities": [
+    "بناء تقارير الإدارة والوثائق التنفيذية",
+    "تحليل النتائج الشهرية والمؤشرات القائدة",
+    "دعم التوقعات والخطة السنوية",
+    "التحليل التجاري وتحديد أهداف النمو وتقييم المبادرات",
+    "العمل مع فرق المنتج والهندسة والتجارة"
+  ],
+  "requirements": [
+    "خبرة عملية في التخطيط والتحليل المالي",
+    "نمذجة مالية متقدمة وExcel",
+    "فهم للقوائم المالية والمؤشرات",
+    "سجل أكاديمي قوي وإنجليزي بمستوى عمل",
+    "قدرة على العمل عن بعد"
+  ],
+  "skills": [
+    "FP&A",
+    "نمذجة مالية",
+    "تقارير إدارة",
+    "تحليل تجاري"
+  ],
+  "suits": "مناسبة لمحلل مالي عنده خبرة عملية في FP&A وعايز دوراً أوسع في شركة برمجيات موزعة، مع مرونة العمل من أي مكان في EMEA.",
+  "tags": [
+    "مالية",
+    "تخطيط",
+    "EMEA",
+    "عن بعد",
+    "دوام كامل"
+  ],
+  "seoTitle": "مدير التخطيط والتحليل المالي (EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Build executive reporting and management documents",
+    "Analyse monthly results and leading indicators",
+    "Support forecasting and the annual plan",
+    "Run commercial analysis, set growth targets and evaluate initiatives",
+    "Work with product, engineering and commercial teams"
+  ],
+  "requirementsEn": [
+    "Hands-on FP&A experience",
+    "Advanced financial modelling and Excel",
+    "Understanding of financial statements and KPIs",
+    "Strong academic record and business-level English",
+    "Ability to work remotely"
+  ]
+}

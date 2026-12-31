@@ -1,0 +1,76 @@
+{
+  "company": "Supabase",
+  "companyUrl": "https://supabase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2026-12-31",
+  "lastReviewed": "2026-12-31",
+  "verifiedOn": "2026-12-31",
+  "sourceName": "Supabase Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "countries": [
+    "Worldwide"
+  ],
+  "scope": "worldwide",
+  "salary": null,
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "slug": "supabase-product-manager-spark",
+  "titleAr": "مدير منتج — مشاريع Spark",
+  "titleEn": "Product Manager - Spark",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة منتج مع مطورين وفهم للبنية التحتية",
+  "datePosted": "2026-10-31",
+  "applyUrl": "https://jobs.ashbyhq.com/supabase/85f4d148-4602-4139-802a-962705133892",
+  "summary": "Supabase بتوظف مدير منتج لمشاريع Spark، نوع مشروع جديد مبني على طريقة استخدام الوكلاء للبنية التحتية: مشروع بيتجهز في ثانية، وبيتصغّر لما يكون خامل، ورخيص كفاية للاستخدام بحرية، وبنفس واجهة Supabase اللي الوكلاء عارفينها. الدور بيملك تأسيس Spark كنقطة البداية الافتراضية للبرمجيات اللي بيبنيها الوكلاء، وكيف المشاريع بتكبر وتنتقل لموارد أكبر. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summaryEn": "Supabase is hiring a Product Manager for Spark projects, a new project type built for how agents use infrastructure: provisioned in a second, cheap when idle, and the default starting point for agent-built software. Remote, global; salary not stated.",
+  "responsibilities": [
+    "تأسيس Spark كنقطة البداية الافتراضية للبرمجيات المبنية بالوكلاء",
+    "تحديد تجربة إنشاء المشروع وتصغيره وترقيته",
+    "العمل مع الهندسة والتصميم على المنتج",
+    "قياس التبنّي والتكلفة وتجربة المطورين",
+    "تحديد أولويات خريطة الطريق"
+  ],
+  "requirements": [
+    "خبرة منتج في منتج يستخدمه المطورون",
+    "فهم للبنية التحتية السحابية والتسعير القائم على الاستخدام",
+    "قدرة على كتابة مشاكل واضحة",
+    "إنجليزي احترافي وعمل عن بعد",
+    "تجربة مع منصات المطورين مفيدة"
+  ],
+  "skills": [
+    "إدارة منتج",
+    "بنية تحتية",
+    "تسعير",
+    "مطورون"
+  ],
+  "suits": "مناسبة لمدير منتج تقني عنده خبرة في منتجات المطورين وعايز يبني منتج جديد من أوله مع فريق صغير.",
+  "tags": [
+    "منتج",
+    "بنية تحتية",
+    "وكلاء",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير منتج Spark (عن بعد عالمي) — Supabase | مَسار",
+  "responsibilitiesEn": [
+    "Establish Spark as the default starting point for agent-built software",
+    "Define project creation, scale-down and graduation",
+    "Work with engineering and design on the product",
+    "Measure adoption, cost and developer experience",
+    "Set the roadmap priorities"
+  ],
+  "requirementsEn": [
+    "Product experience on a developer-facing product",
+    "Understanding of cloud infrastructure and usage-based pricing",
+    "Ability to write clear problem statements",
+    "Professional English and remote work",
+    "Developer platform experience helps"
+  ]
+}
