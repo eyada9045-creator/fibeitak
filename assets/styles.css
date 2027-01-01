@@ -1009,3 +1009,7 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
   .hero-media .hero-grid{display:block}
   .hero-media .hero-photo{max-width:100%;margin-top:24px}
 }
+/* company tiles: the name must never be cut off; the count sits on its own line */
+.co-tile{flex-wrap:wrap}
+.co-name{white-space:normal;overflow:visible;text-overflow:clip;flex:1 1 auto}
+.co-tile small{margin-inline-start:0;order:3;flex-basis:100%;padding-inline-start:50px}
