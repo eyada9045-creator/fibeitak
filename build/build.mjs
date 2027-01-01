@@ -928,12 +928,13 @@ function breadcrumbLd(items) {
     itemListElement: items.map(([href, label], i) => ({ '@type':'ListItem', position:i+1, name:label, item:url(href) })) };
 }
 function reportLink(j) {
-  if (site.contactEmail) {
-    const subject = encodeURIComponent(`إبلاغ عن إعلان: ${j.titleAr} (${j.company})`);
-    const body = encodeURIComponent(`الإعلان: ${url(`/jobs/${j.slug}/`)}\nالسبب: `);
-    return `<a class="report-link" href="mailto:${esc(site.contactEmail)}?subject=${subject}&amp;body=${body}">${icon('flag')} أبلغ عن هذا الإعلان</a>`;
-  }
-  return `<a class="report-link" href="/contact/?report=${esc(j.slug)}">${icon('flag')} أبلغ عن هذا الإعلان</a>`;
+  /* The report link opens the real form on this site. Email stays as the fallback for a
+     reader who cannot use the form, so a report is never impossible. */
+  const form = `<a class="report-link" href="/report/?job=${esc(j.slug)}">${icon('flag')} أبلغ عن هذا الإعلان</a>`;
+  if (!site.contactEmail) return form;
+  const subject = encodeURIComponent(`إبلاغ عن إعلان: ${j.titleAr} (${j.company})`);
+  const body = encodeURIComponent(`الإعلان: ${url(`/jobs/${j.slug}/`)}\nالسبب: `);
+  return `${form} <a class="report-mail" href="mailto:${esc(site.contactEmail)}?subject=${subject}&amp;body=${body}">أو بالبريد</a>`;
 }
 
 /* ---------------- filters ---------------- */
@@ -3095,8 +3096,195 @@ const editorialHtml = `
 
 write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`مين بيكتب ${site.name}، وإزاي بنختار الوظائف ونكتب لكل واحدة ملخص عربي، وسياسة التصحيح اللي بنمشي عليها لما نغلط.`, html: aboutHtml, active:'about' }));
 write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'إيه اللي بنفحصه قبل ما ننشر أي وظيفة، وإيه اللي مش بنضمنه، وإزاي تبلّغ عن إعلان مشبوه أو رابط تقديم مش شغال.', html: trustHtml }));
+/* ---------------- job reports: public form, status lookup, private review panel ----------------
+   The form posts to the Pages Function at /api/report, which keeps one record per report in KV.
+   Nothing about the reporter is collected: no name, no email, no address, and the IP is kept
+   only as a salted hash for the rate limit and the duplicate guard. */
+const REPORT_REASONS = [
+  ['closed', 'الوظيفة اتقفلت أو اتشالت', 'The job is closed or removed'],
+  ['dead_link', 'رابط التقديم مش شغال', 'The apply link is broken'],
+  ['wrong_info', 'معلومات غلط في الإعلان', 'Wrong information in the listing'],
+  ['not_remote', 'الوظيفة مش عن بعد', 'The job is not remote'],
+  ['duplicate', 'إعلان مكرر', 'Duplicate listing'],
+  ['fees', 'بيطلب فلوس من المتقدم', 'It asks the applicant for money'],
+  ['other', 'سبب تاني', 'Something else'],
+];
+const REPORT_STATUS_LABEL = { new: 'جديد', reviewing: 'تحت المراجعة', fixed: 'اتصلح', rejected: 'مرفوض' };
+
+function reportFormBody(lang) {
+  const en = lang === 'en';
+  const options = REPORT_REASONS.map(([v, ar, e]) => `<option value="${v}">${esc(en ? e : ar)}</option>`).join('');
+  const jobOptions = open.map((j) => `<option value="${esc(j.slug)}">${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)} — ${esc(j.company)}</option>`).join('');
+  return `
+<div class="wrap">
+  <div class="page-head">
+    <h1>${en ? 'Report a listing' : 'الإبلاغ عن إعلان'}</h1>
+    <p>${en
+      ? 'If a job is closed, its apply link is broken, or something in the listing is wrong, say so here. The report goes to the editorial team, who either fix the page or take the listing down. No account and no email address needed.'
+      : 'لو الوظيفة اتقفلت، أو رابط التقديم مش شغال، أو فيه معلومة غلط، اكتبها هنا. البلاغ بيوصل لفريق التحرير، وبنصلّح الصفحة أو بنشيل الإعلان. مش محتاج حساب ولا بريد إلكتروني.'}</p>
+  </div>
+  <form class="report-form" id="reportForm" novalidate>
+    <div class="field field-wide">
+      <label for="rJob">${en ? 'Job' : 'الوظيفة'}</label>
+      <select id="rJob" name="job" required>
+        <option value="">${en ? 'Choose the job' : 'اختار الوظيفة'}</option>
+        ${jobOptions}
+      </select>
+    </div>
+    <div class="field field-wide">
+      <label for="rReason">${en ? 'Reason' : 'سبب البلاغ'}</label>
+      <select id="rReason" name="reason" required>
+        <option value="">${en ? 'Choose a reason' : 'اختار السبب'}</option>
+        ${options}
+      </select>
+    </div>
+    <div class="field field-wide">
+      <label for="rDetails">${en ? 'Anything else (optional)' : 'تفاصيل إضافية (اختياري)'}</label>
+      <textarea id="rDetails" name="details" rows="5" maxlength="1200" placeholder="${en ? 'What exactly is wrong? A short sentence is enough.' : 'إيه بالظبط اللي غلط؟ جملة قصيرة كفاية.'}"></textarea>
+    </div>
+    <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn btn-primary" type="submit">${en ? 'Send the report' : 'ابعت البلاغ'}</button>
+    <p class="form-msg" id="reportMsg" role="status" aria-live="polite"></p>
+  </form>
+  <section class="doc report-done" id="reportDone" hidden>
+    <h2>${en ? 'Report received' : 'وصل البلاغ'}</h2>
+    <p>${en ? 'Keep this reference to check the status later. It is also saved in this browser.' : 'احتفظ بالرقم ده عشان تتابع حالة البلاغ بعدين. محفوظ كمان في المتصفح ده.'}</p>
+    <p class="report-ref">${en ? 'Reference' : 'رقم البلاغ'}: <b id="doneId"></b><br>${en ? 'Check code' : 'كود المتابعة'}: <b id="doneTok"></b></p>
+  </section>
+  <section class="doc">
+    <h2>${en ? 'Check a report you sent' : 'متابعة بلاغ سابق'}</h2>
+    <form class="report-form" id="statusForm">
+      <div class="field"><label for="sId">${en ? 'Reference' : 'رقم البلاغ'}</label><input id="sId" placeholder="R-XXXXXXXX" autocomplete="off"></div>
+      <div class="field"><label for="sTok">${en ? 'Check code' : 'كود المتابعة'}</label><input id="sTok" autocomplete="off"></div>
+      <button class="btn btn-ghost" type="submit">${en ? 'Check status' : 'اعرف الحالة'}</button>
+      <p class="form-msg" id="statusMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+<script>(function(){
+var EN=${en ? 'true' : 'false'};
+var ERR={bad_job:EN?'Choose the job.':'اختار الوظيفة.',bad_reason:EN?'Choose a reason.':'اختار السبب.',duplicate:EN?'There is already a report with this reason from this device in the last 24 hours.':'فيه بلاغ بنفس السبب عن الوظيفة دي من نفس الجهاز خلال 24 ساعة.',rate_limited:EN?'Too many reports in a short time. Try again in an hour.':'بعثت بلاغات كتير في وقت قصير. جرّب تاني بعد ساعة.',storage_unavailable:EN?'Reports cannot be received right now. Try again shortly.':'الاستقبال مش متاح دلوقتي، جرّب بعد شوية.',bad_json:EN?'Something went wrong. Try again.':'حصلت مشكلة، جرّب تاني.'};
+var f=document.getElementById('reportForm'),msg=document.getElementById('reportMsg'),sel=document.getElementById('rJob');
+var q=new URLSearchParams(location.search).get('job');
+if(q){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===q){sel.selectedIndex=i;break;}}}
+f.addEventListener('submit',async function(e){
+  e.preventDefault();msg.textContent='';
+  var btn=f.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+    var r=await fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({job:sel.value,reason:document.getElementById('rReason').value,details:document.getElementById('rDetails').value,website:f.website.value})});
+    var d=await r.json();
+    if(d&&d.ok){
+      if(!d.id){msg.textContent=EN?'Sent.':'تم الإرسال.';btn.disabled=false;return;}
+      f.hidden=true;document.getElementById('doneId').textContent=d.id;document.getElementById('doneTok').textContent=d.token;
+      document.getElementById('reportDone').hidden=false;
+      try{localStorage.setItem('masar-report-'+d.id,d.token);}catch(err){}
+    } else {msg.textContent=ERR[(d&&d.error)||'']||(EN?'Something went wrong. Try again.':'حصلت مشكلة، جرّب تاني.');btn.disabled=false;}
+  }catch(err){msg.textContent=EN?'Cannot reach the server right now. Try again shortly.':'مش قادر أوصل للسيرفر دلوقتي، جرّب بعد شوية.';btn.disabled=false;}
+});
+document.getElementById('statusForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var m=document.getElementById('statusMsg'),id=document.getElementById('sId').value.trim().toUpperCase(),t=document.getElementById('sTok').value.trim();
+  m.textContent=EN?'Checking...':'بيفحص...';
+  try{
+    var r=await fetch('/api/report?id='+encodeURIComponent(id)+'&token='+encodeURIComponent(t));
+    var d=await r.json();
+    if(d&&d.ok){var lbl={new:EN?'New':'جديد',reviewing:EN?'Under review':'تحت المراجعة',fixed:EN?'Fixed':'اتصلح',rejected:EN?'Rejected':'مرفوض'}[d.status]||d.status;
+      m.textContent=(EN?'Status: ':'الحالة: ')+lbl+' — '+(EN?'last update ':'آخر تحديث ')+d.updatedAt.slice(0,10);}
+    else{m.textContent=EN?'No report matches that reference and code.':'مفيش بلاغ بالرقم والكود دول.';}
+  }catch(err){m.textContent=EN?'Cannot reach the server right now.':'مش قادر أوصل للسيرفر دلوقتي.';}
+});
+})();</script>`;
+}
+
+function reportPage() {
+  return layout({
+    title: `الإبلاغ عن إعلان | ${site.name}`,
+    description: 'بلّغ عن وظيفة اتقفلت أو رابط تقديم مش شغال أو معلومة غلط في مَسار، من غير حساب ولا بريد إلكتروني.',
+    canonical: url('/report/'),
+    alt: url('/en/report/'),
+    content: reportFormBody('ar'),
+    noindex: true,
+    active: 'report',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'الإبلاغ عن إعلان', url: url('/report/'), inLanguage: 'ar' }],
+  });
+}
+
+function enReportPage() {
+  return layout({
+    title: 'Report a listing | MASAR',
+    description: 'Report a closed job, a broken apply link or wrong information on MASAR. No account and no email address needed.',
+    canonical: url('/en/report/'),
+    alt: url('/report/'),
+    content: reportFormBody('en'),
+    noindex: true,
+    lang: 'en',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Report a listing', url: url('/en/report/'), inLanguage: 'en' }],
+  });
+}
+
+function adminReportsPage() {
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>مراجعة البلاغات</h1>
+    <p>صفحة داخلية. محتاجة مفتاح الإدارة، وبيتخزن في التبويب ده بس وبيتمسح لما تقفله.</p>
+  </div>
+  <form class="report-form" id="keyForm">
+    <div class="field field-wide"><label for="adminKey">مفتاح الإدارة</label><input id="adminKey" type="password" autocomplete="off"></div>
+    <button class="btn btn-primary" type="submit">افتح</button>
+    <p class="form-msg" id="keyMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="adminPanel" hidden>
+    <p class="count-line" id="adminCounts"></p>
+    <div class="admin-list" id="adminList"></div>
+  </div>
+</div>
+<script>(function(){
+var KEY='masar-admin-key',STATUS={new:'جديد',reviewing:'تحت المراجعة',fixed:'اتصلح',rejected:'مرفوض'},REASON=${JSON.stringify(Object.fromEntries(REPORT_REASONS.map(([v,ar])=>[v,ar])))};
+var keyForm=document.getElementById('keyForm'),keyMsg=document.getElementById('keyMsg'),panel=document.getElementById('adminPanel');
+function key(){try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}}
+async function load(){
+  keyMsg.textContent='بيفتح...';
+  try{
+    var r=await fetch('/api/admin/reports',{headers:{'x-admin-key':key()}});
+    if(r.status===401){keyMsg.textContent='المفتاح غلط.';return;}
+    var d=await r.json();if(!d.ok){keyMsg.textContent='مش قادر أقرأ البلاغات.';return;}
+    keyForm.hidden=true;panel.hidden=false;keyMsg.textContent='';
+    var c=d.counts;document.getElementById('adminCounts').textContent='جديد '+c.new+' · تحت المراجعة '+c.reviewing+' · اتصلح '+c.fixed+' · مرفوض '+c.rejected+' · الإجمالي '+d.reports.length;
+    document.getElementById('adminList').innerHTML=d.reports.length?d.reports.map(function(x){
+      var jobLink='/jobs/'+x.job+'/';
+      return '<article class="admin-row" data-id="'+x.id+'"><div class="admin-row-head"><b>'+x.id+'</b><span class="admin-status" data-st="'+x.status+'">'+(STATUS[x.status]||x.status)+'</span><span class="admin-time">'+x.createdAt.slice(0,16).replace('T',' ')+'</span></div>'
+        +'<p class="admin-job"><a href="'+jobLink+'" target="_blank" rel="noopener">'+x.job+'</a> — '+(REASON[x.reason]||x.reason)+'</p>'
+        +(x.details?'<p class="admin-details">'+x.details.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})+'</p>':'')
+        +'<div class="admin-actions">'+Object.keys(STATUS).map(function(s){return '<button class="btn btn-ghost" data-set="'+s+'"'+(s===x.status?' disabled':'')+'>'+STATUS[s]+'</button>';}).join('')+'</div></article>';
+    }).join(''):'<p class="muted-note">مفيش بلاغات.</p>';
+  }catch(e){keyMsg.textContent='مش قادر أوصل للسيرفر.';}
+}
+keyForm.addEventListener('submit',function(e){e.preventDefault();try{sessionStorage.setItem(KEY,document.getElementById('adminKey').value.trim())}catch(err){}load();});
+document.getElementById('adminList').addEventListener('click',async function(e){
+  var b=e.target.closest('button[data-set]');if(!b)return;
+  var row=b.closest('.admin-row'),id=row.getAttribute('data-id');
+  b.disabled=true;
+  var r=await fetch('/api/admin/reports',{method:'POST',headers:{'x-admin-key':key(),'content-type':'application/json'},body:JSON.stringify({id:id,status:b.getAttribute('data-set')})});
+  if(r.ok){load();}else{b.disabled=false;alert('مش قادر أحدّث البلاغ.');}
+});
+if(key())load();
+})();</script>`;
+  return layout({
+    title: `مراجعة البلاغات | ${site.name}`,
+    description: 'صفحة داخلية لمراجعة بلاغات الوظائف.',
+    canonical: url('/admin/reports/'),
+    content: body,
+    noindex: true,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'مراجعة البلاغات', url: url('/admin/reports/'), inLanguage: 'ar' }],
+  });
+}
+
 write('saved/index.html', savedPage());
 write('en/saved/index.html', enSavedPage());
+write('report/index.html', reportPage());
+write('en/report/index.html', enReportPage());
+write('admin/reports/index.html', adminReportsPage());
 write('companies/index.html', companiesDirectory());
 for (const name of Object.keys(companies)) write(`companies/${COMPANY_SLUGS.get(name)}/index.html`, companyPage(name));
 write('employers/index.html', docPage({ slug:'employers', title:'للشركات', description:`انشر وظيفة عن بعد على ${site.name}: ما نحتاجه من الشركة، والإعلان المميز، والأسعار. التقديم للباحثين عن عمل مجاني.`, html: companiesHtml, active:'employers' }));
@@ -3385,7 +3573,8 @@ const fileFor = (pathname) => path.join(OUT, pathname.replace(/^\//, ''), pathna
 const hrefProblems = [];
 let hrefPairs = 0;
 for (const rel of fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html'))) {
-  if (rel === '404.html' || rel === 'en/404/index.html') continue;
+  /* 404 pages and the private review panel are not language variants of anything. */
+  if (rel === '404.html' || rel === 'en/404/index.html' || rel.startsWith('admin/')) continue;
   const html = fs.readFileSync(path.join(OUT, rel), 'utf8');
   const self = '/' + rel.replace(/index\.html$/, '');
   const en = hrefAlt(html, 'en');
