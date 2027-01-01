@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب ٥ سنين خبرة على الأقل في بناء وتشغيل بنية إنتاجية",
   "datePosted": "2020-05-11",
   "applyUrl": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
-  "summary": "Metabase بتوظف مهندس SRE/DevOps أول عن بعد من أي مكان في العالم، مسؤول عن تشغيل وتطوير بنية التطبيق على AWS وإدارة نسخ Metabase المستضافة للعملاء، وتشخيص مشاكل التشغيل على كل طبقات المنصة، وبناء أدوات وأتمتة داخلية وتوثيقها. الإعلان بيطلب ٥ سنين خبرة على الأقل في بناء وتشغيل بنية إنتاجية، ويفضّل خبرة سحابية عامة وKubernetes.",
+  "summary": "توظّف Metabase مهندس SRE/DevOps أولاً عن بعد من أي مكان في العالم، مسؤولاً عن تشغيل بنية التطبيق على AWS وتطويرها وإدارة نسخ Metabase المستضافة للعملاء، وتشخيص مشاكل التشغيل على كل طبقات المنصة، وبناء أدوات وأتمتة داخلية وتوثيقها. يطلب الإعلان ٥ سنوات خبرة على الأقل في بناء بنية إنتاجية وتشغيلها، ويفضّل خبرة سحابية عامة وKubernetes.",
   "summaryEn": "Metabase is hiring a senior SRE/DevOps engineer, global remote, to run its AWS infrastructure and hosted customer instances, debug runtime issues across the stack, and build internal automation. 5+ years of production infrastructure experience required. Salary not stated.",
   "responsibilities": [
     "تشغيل بنية التطبيق على AWS وإدارة النسخ المستضافة",
