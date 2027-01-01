@@ -1267,14 +1267,13 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
       ${companyMark(name)}
       <div class="co-id">
         <h1>${esc(name)}</h1>
-        <span class="ar-only">${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'} الآن` : 'لا وظائف مفتوحة حالياً'}</span>
-        <span class="en-only">${jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'} right now` : 'No open jobs right now'}</span>
+        ${jobsOfCompany.length ? `${jobsOfCompany.length} ${jobsOfCompany.length === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة'} الآن` : 'لا وظائف مفتوحة حالياً'}
       </div>
     </div>
     ${co.about ? `<p class="co-about-full">${esc(co.about)}</p>` : ''}
     <div class="co-links">
-      ${co.url ? `<a class="inline-link" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}<span class="ar-only">الموقع الرسمي</span><span class="en-only">Official site</span></a>` : ''}
-      <a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}"><span class="ar-only">كل وظائف الشركة على الموقع</span><span class="en-only">All jobs from this company</span></a>
+      ${co.url ? `<a class="inline-link" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}الموقع الرسمي</a>` : ''}
+      <a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">كل وظائف الشركة على الموقع</a>
     </div>
   </div>
   ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map(jobCard).join('\n')}</div></div>`
