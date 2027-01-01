@@ -28,7 +28,7 @@
   "scope": "worldwide",
   "eligibilityNote": "الإعلان بيقول إن الوظيفة عن بعد عالمياً (This is a globally remote role).",
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8130859",
-  "summary": "Canonical بتوظف مهندس برمجيات لبناء وصيانة صور الحاويات الآمنة، في دور عن بعد عالمي. صور Ubuntu بتاعة الشركة اتسحبت أكتر من ١٠ مليار مرة، والدور مسؤول عن الجيل الجديد من الصور المبنية على Ubuntu والمسماة rocks: صور مصغّرة مهندسة للأداء والأمان، مع بناء وصيانة المحفظة، والتحديثات الأمنية، والاختبار، والتوثيق، والعمل مع فرق الأمان والمنتج. الإعلان بيطلب خبرة هندسية عملية وخبرة في لينكس والحاويات.",
+  "summary": "توظّف Canonical مهندس برمجيات لبناء صور الحاويات الآمنة وصيانتها، في دور عن بعد عالمي. سُحبت صور Ubuntu الخاصة بالشركة أكثر من ١٠ مليارات مرة، ويتولى الدور الجيل الجديد من الصور المبنية على Ubuntu والمسماة rocks: صور مصغّرة مهندسة للأداء والأمان، مع بناء المحفظة وصيانتها، والتحديثات الأمنية، والاختبار، والتوثيق، والعمل مع فرق الأمن والمنتج. يطلب الإعلان خبرة هندسية عملية وخبرة في لينكس والحاويات.",
   "summaryEn": "Canonical is hiring a Software Engineer for secure container images, globally remote, to build and maintain the Ubuntu-based rocks image portfolio: minimal, hardened, tested and documented. Hands-on Linux and container experience required. Salary not stated.",
   "responsibilities": [
     "بناء وصيانة محفظة صور الحاويات الآمنة",
