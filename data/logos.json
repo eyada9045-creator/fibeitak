@@ -1,127 +1,127 @@
 {
- "LILT": {
-  "src": "/assets/logos/lilt.png",
-  "tone": "dark-tile",
-  "lum": 0.88
- },
- "TSMG": {
-  "src": "/assets/logos/tsmg.png",
-  "tone": "light-tile",
-  "lum": 0.43
- },
- "Volga Partners": {
-  "src": "/assets/logos/volga-partners.png",
-  "tone": "dark-tile",
-  "lum": 0.89
- },
- "Expansion International": {
-  "src": "/assets/logos/expansion-international.png",
-  "tone": "dark-tile",
-  "lum": 0.9
- },
- "Canonical": {
-  "src": "/assets/logos/canonical.png",
-  "tone": "light-tile",
-  "lum": 0.54
- },
- "Fluence International": {
-  "src": "/assets/logos/fluence-international.png",
-  "tone": "light-tile",
-  "lum": 0.5
- },
- "Coalition Technologies": {
-  "src": "/assets/logos/coalition-technologies.png",
-  "tone": "dark-tile",
-  "lum": 0.85
- },
- "Soum": {
-  "src": "/assets/logos/soum.png",
-  "tone": "light-tile",
-  "lum": 0.58
- },
- "Mindy Support": {
-  "src": "/assets/logos/mindy-support.png",
-  "tone": "light-tile",
-  "lum": 0.08
- },
- "IAPWE": {
-  "src": "/assets/logos/iapwe.png",
-  "tone": "dark-tile",
-  "lum": 0.62
- },
- "Welo Data": {
-  "src": "/assets/logos/welo-data.png",
-  "tone": "dark-tile",
-  "lum": 0.74
- },
- "Meridial": {
-  "src": "/assets/logos/meridial.png",
-  "tone": "dark-tile",
-  "lum": 0.76
- },
- "RWS": {
-  "src": "/assets/logos/rws.png",
-  "tone": "dark-tile",
-  "lum": 0.82
- },
- "Nagwa": {
-  "src": "/assets/logos/nagwa.png",
-  "tone": "dark-tile",
-  "lum": 0.73
- },
- "UniTriTeam": {
-  "src": "/assets/logos/unitriteam.png",
-  "tone": "light-tile",
-  "lum": 0.34
- },
- "LanguageBird": {
-  "src": "/assets/logos/languagebird.png",
-  "tone": "light-tile",
-  "lum": 0.5
- },
- "Welocalize": {
-  "src": "/assets/logos/welocalize.png",
-  "tone": "light-tile",
-  "lum": 0.07
- },
- "OKX": {
-  "src": "/assets/logos/okx.png",
-  "tone": "light-tile",
-  "lum": 0.2
- },
- "Perle": {
-  "src": "/assets/logos/perle.png",
-  "tone": "light-tile",
-  "lum": 0.54
- },
- "Berlitz": {
-  "src": "/assets/logos/berlitz.png",
-  "tone": "light-tile",
-  "lum": 0.4
- },
- "Eduremo": {
-  "src": "/assets/logos/eduremo.png",
-  "tone": "dark-tile",
-  "lum": 0.69
- },
- "Yalla English": {
-  "src": "/assets/logos/yalla-english.png",
-  "tone": "light-tile",
-  "lum": 0.53
- },
- "Supabase": {
-  "src": "/assets/logos/supabase.png",
-  "tone": "light-tile",
-  "lum": 0.19
- },
- "Railway": {
-  "src": "/assets/logos/railway.png",
-  "tone": "light-tile",
-  "lum": 0.42
- },
- "Oyster": {
-  "src": "/assets/logos/oyster.png",
-  "tone": "light-tile",
-  "lum": 0.0
- }
+  "LILT": {
+    "src": "/assets/logos/lilt.png",
+    "tone": "dark-tile",
+    "lum": 0.886
+  },
+  "TSMG": {
+    "src": "/assets/logos/tsmg.png",
+    "tone": "light-tile",
+    "lum": 0.433
+  },
+  "Volga Partners": {
+    "src": "/assets/logos/volga-partners.png",
+    "tone": "dark-tile",
+    "lum": 0.885
+  },
+  "Expansion International": {
+    "src": "/assets/logos/expansion-international.png",
+    "tone": "dark-tile",
+    "lum": 0.887
+  },
+  "Canonical": {
+    "src": "/assets/logos/canonical.png",
+    "tone": "light-tile",
+    "lum": 0.541
+  },
+  "Fluence International": {
+    "src": "/assets/logos/fluence-international.png",
+    "tone": "light-tile",
+    "lum": 0.502
+  },
+  "Coalition Technologies": {
+    "src": "/assets/logos/coalition-technologies.png",
+    "tone": "dark-tile",
+    "lum": 0.848
+  },
+  "Soum": {
+    "src": "/assets/logos/soum.png",
+    "tone": "light-tile",
+    "lum": 0.587
+  },
+  "Mindy Support": {
+    "src": "/assets/logos/mindy-support.png",
+    "tone": "light-tile",
+    "lum": 0.076
+  },
+  "IAPWE": {
+    "src": "/assets/logos/iapwe.png",
+    "tone": "dark-tile",
+    "lum": 0.637
+  },
+  "Welo Data": {
+    "src": "/assets/logos/welo-data.png",
+    "tone": "dark-tile",
+    "lum": 0.745
+  },
+  "Meridial": {
+    "src": "/assets/logos/meridial.png",
+    "tone": "dark-tile",
+    "lum": 0.755
+  },
+  "RWS": {
+    "src": "/assets/logos/rws.png",
+    "tone": "dark-tile",
+    "lum": 0.822
+  },
+  "Nagwa": {
+    "src": "/assets/logos/nagwa.png",
+    "tone": "dark-tile",
+    "lum": 0.726
+  },
+  "UniTriTeam": {
+    "src": "/assets/logos/unitriteam.png",
+    "tone": "light-tile",
+    "lum": 0.326
+  },
+  "LanguageBird": {
+    "src": "/assets/logos/languagebird.png",
+    "tone": "light-tile",
+    "lum": 0.5
+  },
+  "Welocalize": {
+    "src": "/assets/logos/welocalize.png",
+    "tone": "light-tile",
+    "lum": 0.07
+  },
+  "OKX": {
+    "src": "/assets/logos/okx.png",
+    "tone": "light-tile",
+    "lum": 0.199
+  },
+  "Perle": {
+    "src": "/assets/logos/perle.png",
+    "tone": "light-tile",
+    "lum": 0.544
+  },
+  "Berlitz": {
+    "src": "/assets/logos/berlitz.png",
+    "tone": "light-tile",
+    "lum": 0.4
+  },
+  "Eduremo": {
+    "src": "/assets/logos/eduremo.png",
+    "tone": "dark-tile",
+    "lum": 0.696
+  },
+  "Yalla English": {
+    "src": "/assets/logos/yalla-english.png",
+    "tone": "light-tile",
+    "lum": 0.532
+  },
+  "Supabase": {
+    "src": "/assets/logos/supabase.png",
+    "tone": "light-tile",
+    "lum": 0.192
+  },
+  "Railway": {
+    "src": "/assets/logos/railway.png",
+    "tone": "light-tile",
+    "lum": 0.416
+  },
+  "Oyster": {
+    "src": "/assets/logos/oyster.png",
+    "tone": "light-tile",
+    "lum": 0.0
+  }
 }

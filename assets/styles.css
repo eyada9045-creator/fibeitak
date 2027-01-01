@@ -187,7 +187,7 @@ button{font:inherit;cursor:pointer}
 .logo-img img{width:100%;height:100%;object-fit:contain;display:block}
 .logo-img.light-tile{background:#FFFFFF;border-color:#E4ECE8}
 .logo-img.dark-tile{background:#0F1A17;border-color:#22322C}
-:root[data-theme="dark"] .logo-img.light-tile{background:#F2F6F4}
+:root[data-theme="dark"] 
 .logo[data-tone="1"]{background:#EEF0FB;color:#3A478F}
 .logo[data-tone="2"]{background:var(--gold-soft);color:var(--gold)}
 .logo[data-tone="3"]{background:#FDEDE8;color:#A4442A}
@@ -907,6 +907,10 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 .job-card h3,.job-card-top h3{position:static}
 .job-card .save-btn,.job-card .card-cta{position:relative;z-index:2}
 
+/* logo tiles: one shape, one size, one padding; the tile colour follows the logo's own luminance
+   so a white mark never disappears on white. No logo means the monogram tile, never a guess. */
+.logo{width:38px;height:38px;border-radius:11px;flex:0 0 38px}
+.logo-img{padding:5px}
 /* report form + review panel */
 .report-form{display:grid;gap:14px;max-width:620px;margin:8px 0 22px}
 .report-form input,.report-form select,.report-form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
