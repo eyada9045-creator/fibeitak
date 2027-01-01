@@ -413,3 +413,53 @@
   });
   render();
 })();
+
+/* ---------- job matcher page: rule-based, no account, nothing stored ---------- */
+(function () {
+  var form = document.getElementById('matchForm');
+  if (!form || !window.__MASAR_MATCH) return;
+  var EN = (document.documentElement.lang || 'ar') === 'en';
+  var DATA = window.__MASAR_MATCH;
+  var ORD = { none: 0, junior: 1, mid: 2, senior: 3 };
+  var out = document.getElementById('matchOut');
+  var grid = document.getElementById('matchGrid');
+  var cnt = document.getElementById('matchCount');
+  var more = document.getElementById('matchMore');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function base() { return EN ? '/en' : ''; }
+  function card(j, why) {
+    return '<article class="job-card"><div class="job-card-top"><div class="jc-head"><h3><a href="' + base() + '/jobs/' + esc(j.s) + '/">' + esc(j.t) + '</a></h3><span class="company">' + esc(j.c) + '</span></div></div>' +
+      '<div class="tags"><span class="chip chip-accent">' + esc(j.k) + '</span><span class="chip">' + esc(j.ty) + '</span><span class="chip">' + esc(j.lv) + '</span>' + (j.sal ? '<span class="chip">' + (EN ? 'pay stated' : 'الراتب معلن') + '</span>' : '') + '</div>' +
+      '<p class="muted-note" style="margin:8px 0 0">' + esc(why) + '</p>' +
+      '<a class="card-cta" href="' + base() + '/jobs/' + esc(j.s) + '/">' + (EN ? 'View job' : 'عرض الوظيفة') + '</a></article>';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = document.getElementById('mField').value;
+    var l = document.getElementById('mLevel').value;
+    var c = document.getElementById('mCountry').value;
+    var t = document.getElementById('mType').value;
+    var res = DATA.filter(function (j) {
+      if (k && j.ck !== k) return false;
+      if (l) { var want = ORD[l], have = ORD[j.lvk] === undefined ? 2 : ORD[j.lvk]; if (have !== want && !(l === 'junior' && j.lvk === 'none')) return false; }
+      if (c && !j.ww && j.co.indexOf(c) < 0) return false;
+      if (t && j.ty !== t) return false;
+      return true;
+    }).sort(function (a, b) { return a.dp < b.dp ? 1 : -1; });
+    grid.innerHTML = res.slice(0, 12).map(function (j) {
+      var why = [];
+      if (k) why.push(EN ? 'field' : 'المجال');
+      if (l) why.push(EN ? 'experience' : 'الخبرة');
+      if (c) why.push(j.ww ? (EN ? 'open worldwide' : 'متاحة من أي مكان') : (EN ? 'open to your country' : 'متاحة من بلدك'));
+      if (t) why.push(EN ? 'contract type' : 'نوع التعاقد');
+      return card(j, (EN ? 'Matches: ' : 'مطابق: ') + (why.join(EN ? ', ' : '، ') || (EN ? 'any open ad' : 'أي إعلان مفتوح')));
+    }).join('');
+    cnt.textContent = res.length ? (EN ? res.length + ' matching open jobs' : 'في ' + res.length + ' وظيفة مفتوحة مطابقة') : '';
+    more.hidden = res.length <= 12;
+    if (res.length > 12) more.textContent = EN ? ('Showing the newest 12 of ' + res.length + '. Narrow the field to see closer matches.') : ('معروض أحدث 12 من ' + res.length + '. ضيّق المجال عشان تشوف نتائج أقرب.');
+    out.hidden = false;
+    var msg = document.getElementById('matchMsg');
+    if (msg) msg.textContent = '';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();

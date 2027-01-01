@@ -1335,6 +1335,7 @@ function jobsIndexPage() {
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
     <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
+    <p class="muted-note" style="margin:10px 0 0"><a class="inline-link" href="/match/">مش عارف تبدأ منين؟ رشّح لي وظائف حسب مجالك وخبرتك وبلدك</a></p>
   </div>
   ${jobsSearchBar()}
   <div class="jobs-layout">
@@ -2974,6 +2975,7 @@ function sitemap() {
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.6'], ['/employers/', STATIC_UPDATED.employers, '0.5'],
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
+    ['/match/', JOBS_NEWEST, '0.6'],
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
     /* English twin tree */
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
@@ -2988,6 +2990,7 @@ function sitemap() {
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
+    ['/en/match/', JOBS_NEWEST, '0.6'],
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
     ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
@@ -3324,6 +3327,86 @@ const REPORT_REASONS = [
 ];
 const REPORT_STATUS_LABEL = { new: 'جديد', reviewing: 'تحت المراجعة', fixed: 'اتصلح', rejected: 'مرفوض' };
 
+/* ---------------- job matcher: a rule-based recommendation, no account ----------------
+   The visitor picks field, level, country and contract type, and the page filters the same
+   job data the rest of the site uses. No profile is stored, nothing is sent anywhere, and
+   the rules are stated on the page so the result is explainable rather than a black box. */
+const LEVEL_ORDER = { none: 0, junior: 1, mid: 2, senior: 3 };
+
+function matchIndex(lang) {
+  return open.map((j) => {
+    const en = lang === 'en';
+    return {
+      s: j.slug,
+      t: en ? (j.titleEn || j.titleAr) : j.titleAr,
+      c: j.company,
+      k: en ? (catOf(j.category).nameEn || catOf(j.category).name) : catOf(j.category).name,
+      lv: en ? (levelOf(j.level).nameEn || levelOf(j.level).name) : levelOf(j.level).name,
+      ty: en ? ((TYPE_LABELS.find(([code]) => code === j.employmentType) || [null, null, j.typeAr])[2]) : j.typeAr,
+      lvk: j.level,
+      ck: j.category,
+      co: countrySlugsOf(j),
+      ww: j.scope === 'worldwide',
+      dp: j.datePosted || '',
+      sal: Boolean(j.salary || j.salaryAr),
+    };
+  });
+}
+
+function matchPage(lang = 'ar') {
+  const en = lang === 'en';
+  const cat = en ? categories.filter((c) => countInEn(c.slug) > 0) : categories.filter((c) => countIn(c.slug) > 0);
+  const co = countries.filter((c) => c.built);
+  const lv = levels.filter((l) => (en ? jobsForLevelEn(l.key) : jobsForLevel(l.key)).length > 0);
+  const types = TYPE_LABELS.filter(([code]) => open.some((j) => j.employmentType === code));
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>${en ? 'Find the jobs that fit you' : 'رشّح لي وظائف تناسبني'}</h1>
+    <p>${en
+      ? 'Answer four questions and the page shows the open ads that fit. Nothing is stored, no account is needed, and every rule used is written below so you can see why a job appears.'
+      : 'جاوب على أربع أسئلة، والصفحة تعرض الإعلانات المفتوحة اللي تناسبك. مفيش حساب ولا تسجيل، وكل قاعدة بنستخدمها مكتوبة تحت عشان تعرف الوظيفة ظهرت ليه.'}</p>
+  </div>
+  <form class="report-form match-form" id="matchForm">
+    <div class="field"><label for="mField">${en ? 'Field' : 'المجال'}</label><select id="mField"><option value="">${en ? 'Any field' : 'أي مجال'}</option>${cat.map((c) => `<option value="${c.slug}">${esc(en ? (c.nameEn || c.name) : c.name)}</option>`).join('')}</select></div>
+    <div class="field"><label for="mLevel">${en ? 'Experience' : 'الخبرة'}</label><select id="mLevel"><option value="">${en ? 'Any level' : 'أي مستوى'}</option>${lv.map((l) => `<option value="${l.key}">${esc(en ? (l.nameEn || l.name) : l.name)}</option>`).join('')}</select></div>
+    <div class="field"><label for="mCountry">${en ? 'Where you can work from' : 'بتقدم منين'}</label><select id="mCountry"><option value="">${en ? 'Anywhere' : 'أي مكان'}</option>${co.map((c) => `<option value="${c.slug}">${esc(en ? (c.en || c.name) : c.name)}</option>`).join('')}</select></div>
+    <div class="field"><label for="mType">${en ? 'Contract type' : 'نوع التعاقد'}</label><select id="mType"><option value="">${en ? 'Any type' : 'أي نوع'}</option>${types.map(([code, ar, e]) => `<option value="${code}">${esc(en ? e : ar)}</option>`).join('')}</select></div>
+    <button class="btn btn-primary" type="submit">${en ? 'Show my jobs' : 'اعرض الوظائف'}</button>
+    <p class="form-msg" id="matchMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="matchOut" hidden>
+    <p class="count-line" id="matchCount"></p>
+    <div class="job-grid" id="matchGrid"></div>
+    <p class="muted-note" id="matchMore" hidden></p>
+  </div>
+  <section class="doc">
+    <h2>${en ? 'How the matching works' : 'إزاي الترشيح بيشتغل'}</h2>
+    <ul>
+      <li>${en ? 'The field you pick is a hard filter: only ads in that field are shown.' : 'المجال اللي تختاره فلتر حاسم: بيظهر بس الإعلانات اللي في المجال ده.'}</li>
+      <li>${en ? 'The experience level accepts the level you pick, and for a beginner also the ads written as no-experience.' : 'مستوى الخبرة بيقبل المستوى اللي تختاره، ولو اخترت «بدون خبرة» أو «مبتدئ» بيظهر معاك الإعلان اللي مكتوب فيه بدون خبرة.'}</li>
+      <li>${en ? 'The country accepts ads open to that country plus ads open worldwide, because worldwide includes it.' : 'الدولة بتقبل الإعلانات المتاحة للبلد دي، والإعلانات المتاحة من أي مكان في العالم، لأنها بتشمل بلدك.'}</li>
+      <li>${en ? 'Contract type is an exact match on what the ad says.' : 'نوع التعاقد مطابقة مباشرة للي مكتوب في الإعلان.'}</li>
+      <li>${en ? 'The rest is ordering, not judgement: newest ads first. We do not score or rank you, and nothing about you is stored or sent.' : 'الباقي ترتيب مش تقييم: الأحدث الأول. إحنا مش بنقيّمك ولا بنحفظ عنك حاجة ولا بنبعت بياناتك لأي حد.'}</li>
+    </ul>
+  </section>
+</div>
+<script>window.__MASAR_MATCH=${JSON.stringify(matchIndex(lang))};</script>
+`;
+  return layout({
+    title: en ? `Find remote jobs that fit you | ${site.nameEn || site.name}` : `رشّح لي وظائف تناسبني | ${site.name}`,
+    description: en
+      ? 'Pick your field, experience, country and contract type, and see the open remote jobs that fit. No account, nothing stored, and the rules are written on the page.'
+      : 'اختار مجالك وخبرتك وبلدك ونوع التعاقد، وشوف الوظائف المفتوحة اللي تناسبك. من غير حساب، ومن غير ما نحفظ عنك حاجة، والقواعد مكتوبة على الصفحة.',
+    canonical: url(en ? '/en/match/' : '/match/'),
+    alt: url(en ? '/match/' : '/en/match/'),
+    lang: en ? 'en' : 'ar',
+    content: body,
+    active: 'jobs',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: en ? 'Find the jobs that fit you' : 'رشّح لي وظائف تناسبني', url: url(en ? '/en/match/' : '/match/'), inLanguage: en ? 'en' : 'ar' }],
+  });
+}
+
 function reportFormBody(lang) {
   const en = lang === 'en';
   const options = REPORT_REASONS.map(([v, ar, e]) => `<option value="${v}">${esc(en ? e : ar)}</option>`).join('');
@@ -3502,6 +3585,8 @@ if(key())load();
 
 write('saved/index.html', savedPage());
 write('en/saved/index.html', enSavedPage());
+write('match/index.html', matchPage('ar'));
+write('en/match/index.html', matchPage('en'));
 write('report/index.html', reportPage());
 write('en/report/index.html', enReportPage());
 write('admin/reports/index.html', adminReportsPage());
