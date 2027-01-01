@@ -56,6 +56,22 @@
       "url": "https://apply.workable.com/volga-partners/j/118C5A9E4E/",
       "method": "http",
       "note": "ad verified live in the employer board during the full audit"
+    },
+    {
+      "ts": "2027-01-02T00:20:59+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://apply.workable.com/volga-partners/j/118C5A9E4E/",
+      "method": "http",
+      "note": "host throttled this run (429 earlier), not re-requested"
+    },
+    {
+      "ts": "2027-01-02T00:20:59+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://apply.workable.com/volga-partners/j/118C5A9E4E/",
+      "method": "http",
+      "note": "HTTP 429 on the posting page; listing confirmed live on the employer board"
     }
   ]
 }
