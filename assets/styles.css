@@ -902,3 +902,21 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 .job-card h3 a::after,.job-card-top h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius);z-index:1}
 .job-card h3,.job-card-top h3{position:static}
 .job-card .save-btn,.job-card .card-cta{position:relative;z-index:2}
+
+/* report form + review panel */
+.report-form{display:grid;gap:14px;max-width:620px;margin:8px 0 22px}
+.report-form input,.report-form select,.report-form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.report-form textarea{resize:vertical}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{margin:0;min-height:1.2em;color:var(--text-soft)}
+.report-ref{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:2}
+.admin-list{display:grid;gap:12px;margin-top:12px}
+.admin-row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.admin-row-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-status{font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.admin-status[data-st="new"]{border-color:#b45309;color:#b45309}
+.admin-status[data-st="fixed"]{border-color:#0B7C5E;color:#0B7C5E}
+.admin-time{color:var(--text-soft);font-size:.85rem;margin-inline-start:auto}
+.admin-job{margin:8px 0 4px;font-weight:600}
+.admin-details{margin:0 0 8px;color:var(--text-soft)}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
