@@ -2315,6 +2315,7 @@ function enHomePage() {
   </div>
   <div class="stats">
     <span><b>${enOpen.length}</b> open jobs</span>
+    <span><b>${categories.filter((c) => countInEn(c.slug) > 0).length}</b> categories</span>
     <span><b>${new Set(enOpen.map((j) => j.company)).size}</b> companies</span>
     <span><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
   </div>
