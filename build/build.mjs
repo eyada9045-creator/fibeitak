@@ -1205,7 +1205,7 @@ function subscribeBand(lang) {
 function heroPhoto(lang) {
   const en = lang === 'en';
   return `<figure class="hero-photo">
-      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="800" alt="${en ? 'Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it' : 'يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة'}" loading="eager" fetchpriority="high" decoding="async">
+      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="800" alt="${en ? 'Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it' : 'يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة'}" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="hero-credit">${en ? 'Photo: Daniel Thomas on Unsplash' : 'الصورة: Daniel Thomas على Unsplash'}</figcaption>
     </figure>`;
 }
@@ -1238,7 +1238,7 @@ function homePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="امرأة بتبتسم وهي بتشتغل على لابتوب على مكتب في البيت، وجنبها كتب ونباتات" loading="eager" fetchpriority="high" decoding="async">
+      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="امرأة بتبتسم وهي بتشتغل على لابتوب على مكتب في البيت، وجنبها كتب ونباتات" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="hero-credit">الصورة: George Milton على Pexels</figcaption>
     </figure>
     <div class="hero-ref-copy">
@@ -2423,7 +2423,7 @@ function enHomePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="A woman smiling while she works on a laptop at a home desk, with books and plants beside her" loading="eager" fetchpriority="high" decoding="async">
+      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="A woman smiling while she works on a laptop at a home desk, with books and plants beside her" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="hero-credit">Photo: George Milton on Pexels</figcaption>
     </figure>
     <div class="hero-ref-copy">
