@@ -139,7 +139,7 @@ button{font:inherit;cursor:pointer}
 
 /* ---------- subscribe band ---------- */
 .subscribe{padding:6px 0 2px}
-.subscribe-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:var(--radius);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
+.subscribe-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
 .sub-copy b{display:block;font-size:15.5px;color:var(--ink)}
 .sub-copy p{margin-top:4px;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:60ch}
 .sub-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -272,7 +272,7 @@ button{font:inherit;cursor:pointer}
 .filter.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .count-line{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);margin:22px 0 16px}
 .count-line::after{content:"";flex:1;height:1px;background:var(--line)}
-.empty{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent) 5%,var(--surface)));border:1px dashed color-mix(in srgb,var(--accent) 38%,var(--line-strong));border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed color-mix(in srgb,var(--accent) 38%,var(--line-strong));border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
 .empty p{max-width:46ch;margin:0 auto;font-size:14.5px;line-height:1.7}
 .empty-sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
