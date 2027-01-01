@@ -1157,6 +1157,34 @@ function subscribeBand(lang) {
 }
 
 /* ---------------- home ---------------- */
+/* ---------------- homepage hero photo and company strip ----------------
+   The photo is Unsplash, licensed for commercial use with no permission needed; the credit
+   line stays on the page. The strip lists only companies that have open listings right now,
+   ordered by how many, and falls back to a monogram tile when we have no logo for one. */
+function heroPhoto(lang) {
+  const en = lang === 'en';
+  return `<figure class="hero-photo">
+      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="800" alt="${en ? 'Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it' : 'يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة'}" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="hero-credit">${en ? 'Photo: Daniel Thomas on Unsplash' : 'الصورة: Daniel Thomas على Unsplash'}</figcaption>
+    </figure>`;
+}
+
+function companiesStrip(lang) {
+  const en = lang === 'en';
+  const counts = new Map();
+  for (const j of open) counts.set(j.company, (counts.get(j.company) || 0) + 1);
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+  const tile = ([name, n]) => {
+    const slug = COMPANY_SLUGS.get(name);
+    const logo = slug && fs.existsSync(path.join(ROOT, 'assets/logos', `${slug}.png`)) ? `<img src="/assets/logos/${slug}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<span class="co-mono" aria-hidden="true">${esc(name.slice(0, 2).toUpperCase())}</span>`;
+    return `<a class="co-tile" href="${en ? '/en' : ''}/companies/${slug}/">${logo}<span class="co-name">${esc(name)}</span><small>${n === 1 ? (en ? '1 job' : 'وظيفة واحدة') : (en ? n + ' jobs' : n + ' وظائف')}</small></a>`;
+  };
+  return `<section class="section companies-strip"><div class="wrap">
+    <div class="section-head"><div><div class="label">${en ? 'Hiring now' : 'بيوظفوا دلوقتي'}</div><h2>${en ? 'Companies with open roles' : 'أشهر الشركات اللي عندها وظائف مفتوحة'}</h2></div><a class="link-more" href="${en ? '/en' : ''}/companies/">${en ? 'All companies' : 'عرض جميع الشركات'} ${icon('arrow')}</a></div>
+    <div class="co-strip">${top.map(tile).join('')}</div>
+  </div></section>`;
+}
+
 function homePage() {
   const featuredSlugs = new Set(featured.map((j) => j.slug));
   const latest = open.filter((j) => !featuredSlugs.has(j.slug)).slice(0, 9);
@@ -1164,8 +1192,9 @@ function homePage() {
   const companyCount = new Set(open.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
   const body = `
-<section class="hero">
-  <div class="wrap hero-inner">
+<section class="hero hero-split">
+  <div class="wrap hero-inner hero-grid">
+    <div class="hero-copy">
     <span class="hero-label"><span class="dot"></span><span data-i18n="heroLabel">${esc(I18N.ar.heroLabel)}</span></span>
     <h1 data-i18n="heroTitle">${esc(I18N.ar.heroTitle)}</h1>
     <p class="hero-lead" data-i18n="heroLead">${esc(I18N.ar.heroLead)}</p>
@@ -1173,6 +1202,20 @@ function homePage() {
       <div class="hs-input">
         <label for="q" class="visually-hidden" data-i18n="heroSearchPlaceholder">${esc(I18N.ar.heroSearchPlaceholder)}</label>
         <input id="q" name="q" type="search" placeholder="${esc(I18N.ar.heroSearchPlaceholder)}" data-i18n-ph="heroSearchPlaceholder" autocomplete="off">
+      </div>
+      <div class="hs-select">
+        <label for="heroCat" class="visually-hidden">المجال</label>
+        <select id="heroCat" name="cat" aria-label="المجال">
+          <option value="">كل المجالات</option>
+          ${categories.filter((c) => countIn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="hs-select">
+        <label for="heroLevel" class="visually-hidden">الخبرة</label>
+        <select id="heroLevel" name="level" aria-label="الخبرة">
+          <option value="">كل المستويات</option>
+          ${levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
+        </select>
       </div>
       <div class="hs-select">
         <label for="heroCountry" class="visually-hidden" data-i18n="heroCountry">${esc(I18N.ar.heroCountry)}</label>
@@ -1196,8 +1239,11 @@ function homePage() {
       <span><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
     </div>
     <p class="hero-meta">${dual(`آخر تحديث: ${fmtDate(TODAY)}`, `Last updated: ${enFmtDate(TODAY)}`)}</p>
+    </div>
+    ${heroPhoto('ar')}
   </div>
 </section>
+${companiesStrip('ar')}
 
 <section class="trust-strip"><div class="wrap trust-strip-inner">
   <div class="ts-head">
@@ -2298,13 +2344,19 @@ function enHomePage() {
   const newest = open.slice(4, 10);
   const feat = featured.slice(0, 4);
   const body = `
-<section class="hero hero-center"><div class="wrap hero-inner">
+<section class="hero hero-center hero-split"><div class="wrap hero-inner hero-grid"><div class="hero-copy">
   <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${enOpen.length} ${h.openJobsLabel || 'open jobs'}</span>
   <h1>${esc(h.h1)}</h1>
   <p class="lead">${esc(h.lead)}</p>
   <form class="search" action="/en/jobs/" method="get" role="search">
     <label for="q" class="visually-hidden">Search jobs</label>
     <input id="q" name="q" type="search" placeholder="${esc(en.ui.search.placeholder)}" autocomplete="off">
+    <label for="heroCatEn" class="visually-hidden">Field</label>
+    <select id="heroCatEn" name="cat" aria-label="Field"><option value="">All fields</option>${categories.filter((c) => countInEn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(enCat(c.slug).name)}</option>`).join('')}</select>
+    <label for="heroLevelEn" class="visually-hidden">Experience</label>
+    <select id="heroLevelEn" name="level" aria-label="Experience"><option value="">Any level</option>${levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(enLevel(l.key).name)}</option>`).join('')}</select>
+    <label for="heroCountryEn" class="visually-hidden">Country</label>
+    <select id="heroCountryEn" name="country" aria-label="Country"><option value="">All countries</option>${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.en || c.name)}</option>`).join('')}</select>
     <button class="btn btn-primary" type="submit">${esc(en.ui.search.submit)}</button>
   </form>
   <div class="quickfilters">
@@ -2319,7 +2371,10 @@ function enHomePage() {
     <span><b>${new Set(enOpen.map((j) => j.company)).size}</b> companies</span>
     <span><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
   </div>
+</div>
+${heroPhoto('en')}
 </div></section>
+${companiesStrip('en')}
 
 ${subscribeBand('en')}
 <section class="section"><div class="wrap"><div class="strip">${['development','ai-training','support','design','marketing','sales'].map((slug) => { const c = categories.find((x) => x.slug === slug); return c && countInEn(slug) > 0 ? `<a class="strip-chip" href="/en/categories/${slug}/">${esc(enCat(slug).name)} (${countInEn(slug)})</a>` : ''; }).join('')}<a class="strip-chip" href="/en/categories/">All categories</a></div></div></section>
