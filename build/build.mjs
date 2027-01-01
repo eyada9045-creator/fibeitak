@@ -635,7 +635,13 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
   const enSlot = alt
     ? `<a class="lang-toggle" href="${esc(alt)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}" aria-label="${lang === 'ar' ? 'English version' : 'Switch to Arabic'}">${lang === 'ar' ? 'EN' : 'AR'}</a>`
     : '';
-  const ld = jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  /* every page carries structured data: the specific graph when a page supplies one,
+     a minimal WebPage node when it does not, so no page ships bare. */
+  const ldItems = jsonLd.length ? jsonLd : [{
+    '@context': 'https://schema.org', '@type': 'WebPage', name: title, description,
+    url: canonical, inLanguage: t.lang, isPartOf: { '@type': 'WebSite', name: site.name, url: site.baseUrl },
+  }];
+  const ld = ldItems.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const gaId = site.ga4MeasurementId ? String(site.ga4MeasurementId).trim() : '';
   const ga = /^G-[A-Z0-9]+$/i.test(gaId)
     ? `<meta name="ga4-id" content="${esc(gaId)}">
@@ -664,7 +670,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(String(description).slice(0, 158))}">
 <link rel="canonical" href="${esc(canonical)}">
 ${alt ? `<link rel="alternate" hreflang="ar" href="${esc(lang === 'ar' ? canonical : alt)}">
 <link rel="alternate" hreflang="en" href="${esc(lang === 'ar' ? alt : canonical)}">
@@ -873,7 +879,13 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'المجالات', 'Fi
     <p>${open.filter((j) => j.domain).length} وظيفة من ${open.length} عندها مجال دلوقتي. الباقي إما مجاله مش واضح من الإعلان، أو المجال نفسه لسه مش كفاية وظائف عشان يستاهل قسم. بنضيف مجال جديد لما يبقى فيه كذا وظيفة حقيقية، مش عشان القائمة تبان كاملة.</p>
   </div>
 </div>`;
-  return layout({ title: `المجالات | ${site.name}`, description: 'مجالات العمل عن بعد: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس.', canonical: url('/domains/'), content: body });
+  return layout({ title: `المجالات | ${site.name}`, description: 'مجالات العمل عن بعد: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس.', canonical: url('/domains/'), content: body,
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'مجالات العمل عن بعد', url: url('/domains/'), inLanguage: 'ar',
+        mainEntity: { '@type': 'ItemList', numberOfItems: domains.filter((d) => open.some((j) => j.domain === d.slug)).length,
+          itemListElement: domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/domains/${d.slug}/`), name: d.name })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/domains/', 'المجالات']]),
+    ] });
 }
 
 function domainPage(d) {
@@ -895,7 +907,12 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/domains/', 'المجالا�
   ${(d.body || []).map((sec) => `<section class="doc" style="margin-top:26px"><h2>${esc(sec.h2)}</h2>${(sec.paragraphs || []).map((t) => `<p>${rich(t)}</p>`).join('')}${(sec.list && sec.list.length) ? `<ul>${sec.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
   <p class="muted-note" style="margin-top:18px">الوظيفة اللي ليها مجال بتظهر في قسم نوع الشغل وفي مجالها مع بعض. <a href="/categories/" class="inline-link">كل الأقسام</a> · <a href="/jobs/" class="inline-link">كل الوظائف المفتوحة</a></p>
 </div>`;
-  return layout({ title: `وظائف ${d.name} عن بعد | ${site.name}`, description: d.meta, canonical: url(`/domains/${d.slug}/`), content: body });
+  return layout({ title: `وظائف ${d.name} عن بعد | ${site.name}`, description: d.meta, canonical: url(`/domains/${d.slug}/`), content: body,
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `وظائف ${d.name} عن بعد`, url: url(`/domains/${d.slug}/`), inLanguage: 'ar',
+        mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.slice(0, 25).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/domains/', 'المجالات'], [`/domains/${d.slug}/`, d.name]]),
+    ] });
 }
 
 function breadcrumbs(items) {
@@ -1766,9 +1783,20 @@ const enCountry = (j) => (j.scope === 'worldwide' ? en.countries.worldwide : (en
 const enTitle = (j) => j.titleEn || j.titleAr;
 const enShortTitle = (j) => TITLES_EN[j.slug] || enTitle(j);
 /* The <title> a search result shows: the longest of three shapes that still fits 60 characters. */
+const EN_TITLE_COUNTS = (() => {
+  const m = new Map();
+  for (const j of open) {
+    for (const k of [enTitle(j), enShortTitle(j)]) m.set(k, (m.get(k) || 0) + 1);
+  }
+  return m;
+})();
+const titleClash = (j) => (EN_TITLE_COUNTS.get(enTitle(j)) || 0) > 1 || (EN_TITLE_COUNTS.get(enShortTitle(j)) || 0) > 1;
 const enJobMetaTitle = (j) => {
   const brand = site.nameEn || 'MASAR';
-  const full = enTitle(j), short = enShortTitle(j);
+  const lvl = enLevel(j.level).name;
+  const clash = titleClash(j);
+  const full = clash ? `${enTitle(j)} (${lvl})` : enTitle(j);
+  const short = clash ? `${enShortTitle(j)} (${lvl})` : enShortTitle(j);
   const shapes = [`${full} - ${j.company} | ${brand}`, `${full} | ${brand}`, `${short} - ${j.company} | ${brand}`, `${short} | ${brand}`];
   const fit = shapes.find((x) => x.length <= 60);
   return fit || shapes.reduce((a, b) => (a.length <= b.length ? a : b));
@@ -2313,6 +2341,7 @@ function enDocPage(slug) {
     lang: 'en',
     alt: url(`/${slug}/`),
     title: `${d.title} | ${site.nameEn || site.name}`,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: d.title, url: url(`/en/${d.slug}/`), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: site.nameEn || site.name, url: site.baseUrl } }],
     description: d.description,
     canonical: url(`/en/${slug}/`),
     content: body,
