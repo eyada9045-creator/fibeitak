@@ -1198,58 +1198,58 @@ function homePage() {
   const companyCount = new Set(open.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
   const body = `
-<section class="hero hero-media">
-  <div class="wrap hero-inner hero-grid">
-    <div class="hero-copy">
-    <span class="hero-label"><span class="dot"></span><span data-i18n="heroLabel">${esc(I18N.ar.heroLabel)}</span></span>
-    <h1 data-i18n="heroTitle">${esc(I18N.ar.heroTitle)}</h1>
-    <p class="hero-lead" data-i18n="heroLead">${esc(I18N.ar.heroLead)}</p>
-    <form class="hero-search" action="/jobs/" method="get" role="search">
-      <div class="hs-input">
-        <label for="q" class="visually-hidden" data-i18n="heroSearchPlaceholder">${esc(I18N.ar.heroSearchPlaceholder)}</label>
-        <input id="q" name="q" type="search" placeholder="${esc(I18N.ar.heroSearchPlaceholder)}" data-i18n-ph="heroSearchPlaceholder" autocomplete="off">
-      </div>
-      <div class="hs-select">
-        <label for="heroCat" class="visually-hidden">المجال</label>
-        <select id="heroCat" name="cat" aria-label="المجال">
-          <option value="">كل المجالات</option>
-          ${categories.filter((c) => countIn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
-        </select>
-      </div>
-      <div class="hs-select">
-        <label for="heroLevel" class="visually-hidden">الخبرة</label>
-        <select id="heroLevel" name="level" aria-label="الخبرة">
-          <option value="">كل المستويات</option>
+<section class="hero-ref">
+  <div class="hero-ref-map" aria-hidden="true"></div>
+  <div class="wrap hero-ref-inner">
+    <figure class="hero-ref-photo">
+      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة" loading="eager" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="hero-ref-copy">
+      <span class="hero-ref-eyebrow"><span class="dot"></span>منصة وظائف العمل عن بُعد</span>
+      <h1>مسارك المهني يبدأ من هنا.</h1>
+      <p class="hero-ref-lead">اكتشف مئات الوظائف عن بُعد من أفضل الشركات العالمية، وابدأ رحلتك المهنية اليوم.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="hero-ref-search" action="/jobs/" method="get" role="search">
+      <button class="btn btn-primary hero-ref-btn" type="submit">${icon('search')}<span>بحث</span></button>
+      <div class="hrs-field hrs-select">
+        <label for="heroLevel" class="visually-hidden">مستوى الخبرة</label>
+        <select id="heroLevel" name="level" aria-label="مستوى الخبرة">
+          <option value="">مستوى الخبرة</option>
           ${levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
         </select>
       </div>
-      <div class="hs-select">
-        <label for="heroCountry" class="visually-hidden" data-i18n="heroCountry">${esc(I18N.ar.heroCountry)}</label>
-        <select id="heroCountry" name="country" aria-label="${esc(I18N.ar.heroCountry)}" data-i18n-aria="heroCountry">
-          <option value="" data-i18n="optAllCountries">${esc(I18N.ar.optAllCountries)}</option>
-          ${countries.filter((c) => c.built).map((c) => opt(c.slug, c.name, c.en)).join('')}
+      <div class="hrs-field hrs-select">
+        <label for="heroCountry" class="visually-hidden">جميع الدول</label>
+        <select id="heroCountry" name="country" aria-label="جميع الدول">
+          <option value="">جميع الدول</option>
+          ${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
         </select>
       </div>
-      <button class="btn btn-primary hs-btn" type="submit" data-i18n="heroSearchBtn">${esc(I18N.ar.heroSearchBtn)}</button>
+      <div class="hrs-field hrs-select">
+        <label for="heroCat" class="visually-hidden">جميع المجالات</label>
+        <select id="heroCat" name="cat" aria-label="جميع المجالات">
+          <option value="">جميع المجالات</option>
+          ${categories.filter((c) => countIn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="hrs-field hrs-input">
+        <label for="q" class="visually-hidden">ابحث عن وظيفة</label>
+        <input id="q" name="q" type="search" placeholder="ابحث عن وظيفة..." autocomplete="off">
+      </div>
     </form>
-    <div class="quickfilters">
-      <a class="qf" href="/jobs/?level=none" data-i18n="qfNoExp">${esc(I18N.ar.qfNoExp)}</a>
-      <a class="qf" href="/jobs/?country=worldwide" data-i18n="qfAnywhere">${esc(I18N.ar.qfAnywhere)}</a>
-      <a class="qf" href="/jobs/?salary=1" data-i18n="qfSalary">${esc(I18N.ar.qfSalary)}</a>
-      <a class="qf" href="/jobs/?fresh=1" data-i18n="qfFresh">${esc(I18N.ar.qfFresh)}</a>
-    </div>
-    <div class="hero-stats">
-      <span><b data-count="total" data-count-n="${open.length}">${open.length}</b>${dual('وظيفة مفتوحة', 'open jobs')}</span>
-      <span><b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b><span data-i18n="statCats">${esc(I18N.ar.statCats)}</span></span>
-      <span><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><span data-i18n="statCompanies">${esc(I18N.ar.statCompanies)}</span></span>
-      <span><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
-    </div>
-    <p class="stat-note">الشركات هنا هي اللي عندها وظيفة مفتوحة واحدة على الأقل، مش كل الشركات في الدليل (${Object.keys(companies).length}). والوظيفة الواحدة قد تكون متاحة من أكثر من دولة، فمجموع أعداد الدول أكبر من عدد الوظائف.</p>
-    <p class="hero-meta">${dual(`آخر تحديث: ${fmtDate(TODAY)}`, `Last updated: ${enFmtDate(TODAY)}`)}</p>
-    </div>
-    ${heroPhoto('ar')}
   </div>
 </section>
+
+<section class="stat-cards-wrap"><div class="wrap"><div class="stat-cards">
+  <a class="stat-card" href="/jobs/?country=worldwide"><span class="sc-icon">${icon('globe')}</span><span class="sc-body"><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><small>وظيفة من أي مكان</small></span></a>
+  <a class="stat-card" href="/companies/"><span class="sc-icon">${icon('building')}</span><span class="sc-body"><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><small>شركة عندها وظائف</small></span></a>
+  <a class="stat-card" href="/jobs/"><span class="sc-icon">${icon('briefcase')}</span><span class="sc-body"><b data-count="total" data-count-n="${open.length}">${open.length}</b><small>وظيفة مفتوحة</small></span></a>
+  <span class="stat-card"><span class="sc-icon">${icon('calendar')}</span><span class="sc-body"><b>${fmtDate(TODAY)}</b><small>آخر تحديث</small></span></span>
+</div>
+<p class="stat-note">الوظائف موزّعة على <b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b> قسم. والشركات هنا هي اللي عندها وظيفة مفتوحة واحدة على الأقل، مش كل الشركات في الدليل (${Object.keys(companies).length}). والوظيفة الواحدة قد تكون متاحة من أكثر من دولة، فمجموع أعداد الدول أكبر من عدد الوظائف.</p>
+</div></section>
 ${companiesStrip('ar')}
 
 <section class="trust-strip"><div class="wrap trust-strip-inner">
