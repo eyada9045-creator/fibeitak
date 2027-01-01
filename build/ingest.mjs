@@ -23,14 +23,25 @@ const ARAB = /egypt|saudi|uae|united arab emirates|qatar|kuwait|bahrain|oman|jor
 const OPEN_WIDE = /worldwide|world wide|anywhere|global|emea|africa|remote$/i;
 const CLOSED_REGION = /\b(us only|usa only|united states only|canada only|americas|apac|australia|new zealand|india|japan|korea|singapore|europe only|uk only|germany|france|poland|brazil|latam|philippines)\b/i;
 
+// نطاق ساعات زمنية في نص الموقع (زي "UTC-3 to UTC+3"): بنقبله بس لو UTC+2 (توقيت مصر) جوّاه.
+function tzBand(l) {
+  const m = [...l.matchAll(/(?:utc|gmt)\s*([+-]\s*\d{1,2})/gi)].map((x) => Number(String(x[1]).replace(/\s+/g, '')));
+  if (m.length < 2) return null;
+  const lo = Math.min(...m); const hi = Math.max(...m);
+  return { lo, hi, includes: lo <= 2 && 2 <= hi };
+}
+
 function classify(loc) {
   const l = (loc || '').trim();
   if (!l) return { verdict: 'review', why: 'no location stated' };
   const wide = OPEN_WIDE.test(l);
   const arab = ARAB.test(l);
+  const band = tzBand(l);
   const closed = CLOSED_REGION.test(l) && !arab && !/worldwide|anywhere|global/i.test(l);
   if (closed) return { verdict: 'reject', why: 'region excludes Egypt: ' + l };
   if (wide || arab) return { verdict: 'accept', why: l };
+  if (band && band.includes) return { verdict: 'accept', why: 'timezone band includes UTC+2: ' + l };
+  if (band && !band.includes) return { verdict: 'reject', why: 'timezone band excludes UTC+2: ' + l };
   return { verdict: 'review', why: l };
 }
 

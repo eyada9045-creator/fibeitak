@@ -15,7 +15,9 @@
     "clickhouse",
     "rain",
     "circle",
-    "deepgram"
+    "deepgram",
+    "percona",
+    "checkly"
   ],
   "greenhouse": [
     "agency",
@@ -36,7 +38,8 @@
     "unitriteam",
     "netlify",
     "bitwarden",
-    "planetscale"
+    "planetscale",
+    "edb"
   ],
   "lever": [
     "binance",
