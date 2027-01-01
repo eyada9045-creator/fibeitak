@@ -463,3 +463,90 @@
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
+
+/* ---------- application tracker: localStorage only ---------- */
+(function () {
+  var form = document.getElementById('trForm');
+  if (!form || !window.__MASAR_TRACKER) return;
+  var CFG = window.__MASAR_TRACKER;
+  var EN = CFG.lang === 'en';
+  var KEY = 'masar-apps';
+  var list = document.getElementById('trList');
+  var wrap = document.getElementById('trWrap');
+  var empty = document.getElementById('trEmpty');
+  var count = document.getElementById('trCount');
+  var msg = document.getElementById('trMsg');
+  var LABEL = {};
+  CFG.statuses.forEach(function (p) { LABEL[p[0]] = p[1]; });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function flash(t) { msg.textContent = t; setTimeout(function () { if (msg.textContent === t) msg.textContent = ''; }, 3500); }
+  function render() {
+    var rows = read().sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
+    wrap.hidden = rows.length === 0;
+    empty.hidden = rows.length > 0;
+    count.textContent = rows.length ? (EN ? rows.length + ' applications recorded' : rows.length + ' تقديم متسجل') : '';
+    list.innerHTML = rows.map(function (r) {
+      var opts = CFG.statuses.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === r.status ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('');
+      return '<article class="tr-row" data-id="' + esc(r.id) + '"><div class="tr-head"><b>' + esc(r.title || '—') + '</b><span class="tr-co">' + esc(r.company || '') + '</span>' +
+        '<select class="tr-status" data-set="1" aria-label="' + (EN ? 'Status' : 'الحالة') + '">' + opts + '</select></div>' +
+        '<p class="tr-meta">' + (EN ? 'Applied ' : 'اتقدم في ') + esc(r.date || '—') + (r.follow ? ' · ' + (EN ? 'follow up ' : 'متابعة ') + esc(r.follow) : '') + (r.job ? ' · <a class="inline-link" href="' + (EN ? '/en' : '') + '/jobs/' + esc(r.job) + '/">' + (EN ? 'job page' : 'صفحة الوظيفة') + '</a>' : '') + '</p>' +
+        (r.notes ? '<p class="tr-notes">' + esc(r.notes) + '</p>' : '') +
+        '<button type="button" class="btn btn-ghost" data-del="1">' + (EN ? 'Delete' : 'احذف') + '</button></article>';
+    }).join('');
+  }
+  document.getElementById('trJob').addEventListener('change', function () {
+    var o = this.options[this.selectedIndex];
+    if (o && o.getAttribute('data-t')) {
+      document.getElementById('trTitle').value = o.getAttribute('data-t');
+      document.getElementById('trCompany').value = o.getAttribute('data-c') || '';
+    }
+  });
+  document.getElementById('trAdd').addEventListener('click', function () {
+    var title = document.getElementById('trTitle').value.trim();
+    var company = document.getElementById('trCompany').value.trim();
+    if (!title) { flash(EN ? 'Add the job title first.' : 'اكتب المسمى الوظيفي الأول.'); return; }
+    var rows = read();
+    rows.push({
+      id: 'a' + Date.now(),
+      job: document.getElementById('trJob').value || '',
+      title: title, company: company,
+      date: document.getElementById('trDate').value || new Date().toISOString().slice(0, 10),
+      status: document.getElementById('trStatus').value,
+      follow: document.getElementById('trFollow').value || '',
+      notes: document.getElementById('trNotes').value.trim(),
+    });
+    write(rows);
+    form.reset();
+    document.getElementById('trDate').value = new Date().toISOString().slice(0, 10);
+    render();
+    flash(EN ? 'Added.' : 'اتضاف.');
+  });
+  list.addEventListener('click', function (e) {
+    var del = e.target.closest('[data-del]');
+    if (!del) return;
+    var id = del.closest('.tr-row').getAttribute('data-id');
+    write(read().filter(function (r) { return r.id !== id; }));
+    render();
+  });
+  list.addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-set]');
+    if (!sel) return;
+    var id = sel.closest('.tr-row').getAttribute('data-id');
+    var rows = read();
+    rows.forEach(function (r) { if (r.id === id) r.status = sel.value; });
+    write(rows);
+    flash(EN ? 'Status updated.' : 'الحالة اتحدثت.');
+  });
+  document.getElementById('trExport').addEventListener('click', function () {
+    var rows = read();
+    if (!rows.length) { flash(EN ? 'Nothing to copy yet.' : 'مفيش حاجة تنسخها لسه.'); return; }
+    var text = rows.map(function (r) { return [r.title, r.company, r.date, LABEL[r.status] || r.status, r.follow, r.notes].filter(Boolean).join(' | '); }).join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(EN ? 'Copied.' : 'اتنسخ.'); }).catch(function () { flash(EN ? 'Copy failed.' : 'النسخ مش شغال.'); });
+    } else { flash(EN ? 'Copy failed.' : 'النسخ مش شغال.'); }
+  });
+  document.getElementById('trDate').value = new Date().toISOString().slice(0, 10);
+  render();
+})();

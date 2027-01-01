@@ -750,6 +750,7 @@ ${content}
         <a href="/jobs/?fresh=1" data-i18n="footFresh">${esc(I18N.ar.footFresh)}</a>
         <a href="/saved/">الوظائف المحفوظة</a>
         <a href="/tools/">أدوات المركز المهني</a>
+        <a href="/tracker/">متتبع التقديم</a>
         <a href="/match/">رشّح لي وظائف</a>
         <a href="/levels/no-experience/" data-i18n="footNoExp">${esc(I18N.ar.footNoExp)}</a>
       </div>`}
@@ -3373,6 +3374,58 @@ function interviewData(lang) {
   }));
 }
 
+/* ---------------- application tracker: localStorage only, no account ----------------
+   The reader records what they applied to and what came back. Everything stays in the
+   browser, nothing is sent anywhere, and the page says so before the first input. */
+function trackerPage(lang = 'ar') {
+  const en = lang === 'en';
+  const statuses = en
+    ? [['applied', 'Applied'], ['interview', 'Interview'], ['offer', 'Offer'], ['rejected', 'Rejected'], ['silent', 'No reply']]
+    : [['applied', 'تقدمت'], ['interview', 'مقابلة'], ['offer', 'عرض عمل'], ['rejected', 'مرفوض'], ['silent', 'مفيش رد']];
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>${en ? 'Application tracker' : 'متتبع التقديم'}</h1>
+    <p>${en
+      ? 'Keep a record of what you applied to and what came back. It is stored in this browser only: no account, no email, and nothing leaves your device. Clearing this site’s data deletes it.'
+      : 'سجّل الوظايف اللي قدمت فيها وإيه اللي رجع منها. البيانات بتتخزن في المتصفح ده بس: من غير حساب ولا إيميل، ومفيش حاجة بتطلع من جهازك. لو مسحت بيانات الموقع هتتمسح.'}</p>
+  </div>
+  <form class="report-form" id="trForm">
+    <div class="field field-wide"><label for="trJob">${en ? 'Job from this site (or write it yourself below)' : 'وظيفة من الموقع (أو اكتبها بنفسك تحت)'}</label>
+      <select id="trJob"><option value="">${en ? 'Not from the site' : 'مش من الموقع'}</option>${open.map((j) => `<option value="${esc(j.slug)}" data-t="${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)}" data-c="${esc(j.company)}">${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)} — ${esc(j.company)}</option>`).join('')}</select></div>
+    <div class="field"><label for="trTitle">${en ? 'Job title' : 'المسمى الوظيفي'}</label><input id="trTitle"></div>
+    <div class="field"><label for="trCompany">${en ? 'Company' : 'الشركة'}</label><input id="trCompany"></div>
+    <div class="field"><label for="trDate">${en ? 'Applied on' : 'تاريخ التقديم'}</label><input id="trDate" type="date"></div>
+    <div class="field"><label for="trStatus">${en ? 'Status' : 'الحالة'}</label><select id="trStatus">${statuses.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></div>
+    <div class="field"><label for="trFollow">${en ? 'Follow up on (optional)' : 'متابعة في (اختياري)'}</label><input id="trFollow" type="date"></div>
+    <div class="field field-wide"><label for="trNotes">${en ? 'Notes (optional)' : 'ملاحظات (اختياري)'}</label><textarea id="trNotes" rows="2"></textarea></div>
+    <div class="tool-actions"><button type="button" class="btn btn-primary" id="trAdd">${en ? 'Add' : 'ضيف'}</button><button type="button" class="btn btn-ghost" id="trExport">${en ? 'Copy the list' : 'انسخ القائمة'}</button></div>
+    <p class="form-msg" id="trMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="trWrap" hidden>
+    <p class="count-line" id="trCount"></p>
+    <div class="tr-list" id="trList"></div>
+  </div>
+  <div class="empty" id="trEmpty">
+    <span class="empty-icon">${icon('briefcase')}</span>
+    <b>${en ? 'Nothing recorded yet' : 'مفيش حاجة متسجلة لسه'}</b>
+    <p>${en ? 'Add the first job you applied to, and come back to see where it stands.' : 'ضيف أول وظيفة قدمت فيها، وارجع تشوف وصلت لفين.'}</p>
+  </div>
+</div>
+<script>window.__MASAR_TRACKER=${JSON.stringify({ lang: en ? 'en' : 'ar', statuses })};</script>`;
+  return layout({
+    title: en ? `Application tracker | ${site.nameEn || site.name}` : `متتبع التقديم | ${site.name}`,
+    description: en ? 'Record the jobs you applied to and what came back, stored in your browser only.' : 'سجّل الوظايف اللي قدمت فيها وإيه اللي رجع منها، محفوظ في متصفحك بس.',
+    canonical: url(en ? '/en/tracker/' : '/tracker/'),
+    alt: url(en ? '/tracker/' : '/en/tracker/'),
+    lang: en ? 'en' : 'ar',
+    content: body,
+    noindex: true,
+    active: 'jobs',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: en ? 'Application tracker' : 'متتبع التقديم', url: url(en ? '/en/tracker/' : '/tracker/'), inLanguage: en ? 'en' : 'ar' }],
+  });
+}
+
 function toolsHub(lang = 'ar') {
   const en = lang === 'en';
   const base = en ? '/en' : '';
@@ -3747,6 +3800,8 @@ if(key())load();
 
 write('saved/index.html', savedPage());
 write('en/saved/index.html', enSavedPage());
+write('tracker/index.html', trackerPage('ar'));
+write('en/tracker/index.html', trackerPage('en'));
 write('tools/index.html', toolsHub('ar'));
 write('en/tools/index.html', toolsHub('en'));
 for (const k of ['cv','resume-check','cover-letter','interview']) { write(`tools/${k}/index.html`, toolsPage(k, 'ar')); write(`en/tools/${k}/index.html`, toolsPage(k, 'en')); }
