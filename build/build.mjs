@@ -1963,13 +1963,23 @@ const enTitle = (j) => j.titleEn || j.titleAr;
 const enShortTitle = (j) => TITLES_EN[j.slug] || enTitle(j);
 /* The <title> a search result shows: the longest of three shapes that still fits 60 characters. */
 const EN_TITLE_COUNTS = (() => {
+  /* count each distinct title string once per job, so a job whose long and short
+     title are the same string does not look like its own twin */
   const m = new Map();
   for (const j of open) {
-    for (const k of [enTitle(j), enShortTitle(j)]) m.set(k, (m.get(k) || 0) + 1);
+    for (const k of new Set([enTitle(j), enShortTitle(j)])) m.set(k, (m.get(k) || 0) + 1);
   }
   return m;
 })();
 const titleClash = (j) => (EN_TITLE_COUNTS.get(enTitle(j)) || 0) > 1 || (EN_TITLE_COUNTS.get(enShortTitle(j)) || 0) > 1;
+/* trim at a word boundary: a search result that ends mid-word reads worse than a shorter title */
+const trimTitle = (str, max) => {
+  if (str.length <= max) return str;
+  const cut = str.slice(0, max + 1);
+  const sp = cut.lastIndexOf(' ');
+  const base = sp > max * 0.55 ? cut.slice(0, sp) : str.slice(0, max);
+  return base.replace(/[\s\-–—,;:|]+$/, '');
+};
 const enJobMetaTitle = (j) => {
   const brand = site.nameEn || 'MASAR';
   const lvl = enLevel(j.level).name;
@@ -1977,8 +1987,12 @@ const enJobMetaTitle = (j) => {
   const full = clash ? `${enTitle(j)} (${lvl})` : enTitle(j);
   const short = clash ? `${enShortTitle(j)} (${lvl})` : enShortTitle(j);
   const shapes = [`${full} - ${j.company} | ${brand}`, `${full} | ${brand}`, `${short} - ${j.company} | ${brand}`, `${short} | ${brand}`];
-  const fit = shapes.find((x) => x.length <= 60);
-  return fit || shapes.reduce((a, b) => (a.length <= b.length ? a : b));
+  /* measure what the browser renders: an ampersand becomes &amp; and adds four characters */
+  const shown = (x) => esc(x).length;
+  const fit = shapes.find((x) => shown(x) <= 60);
+  if (fit) return fit;
+  const shortest = shapes.reduce((a, b) => (shown(a) <= shown(b) ? a : b));
+  return trimTitle(shortest, 60 - (shown(shortest) - shortest.length));
 };
 /* A source name is often the Arabic title of the page the ad came from ("Yalla English — انضم كمعلم").
    The English page shows the site part only, and falls back to the domain. */
