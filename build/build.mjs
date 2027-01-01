@@ -1234,10 +1234,90 @@ function savedPage() {
     title: `الوظائف المحفوظة | ${site.name}`,
     description: 'الوظائف التي حفظتها على هذا الجهاز في مَسار، محفوظة في المتصفح من غير حساب ولا بريد إلكتروني.',
     canonical: url('/saved/'),
+    alt: url('/en/saved/'),
     content: body,
     noindex: true,
     active: 'saved',
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'الوظائف المحفوظة', url: url('/saved/'), inLanguage: 'ar' }],
+  });
+}
+
+/* ---------------- EN twin: one company ---------------- */
+function enCompanyPage(name) {
+  const slug = COMPANY_SLUGS.get(name);
+  const co = companies[name] || {};
+  const jobsOfCompany = open.filter((j) => j.company === name);
+  const body = `
+${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])}
+<div class="wrap">
+  <div class="page-head company-head">
+    <div class="co-head">
+      ${companyMark(name)}
+      <div class="co-id">
+        <h1>${esc(name)}</h1>
+        <span>${jobsOfCompany.length ? `${jobsOfCompany.length} open ${jobsOfCompany.length === 1 ? 'job' : 'jobs'} right now` : 'No open jobs right now'}</span>
+      </div>
+    </div>
+    <p class="co-about-full">The company profile and the Arabic summary of each role are written on the Arabic page, which is the reference version. This page lists the roles currently open at ${esc(name)} with the employer's own English titles.</p>
+    <div class="co-links">
+      ${co.url ? `<a class="inline-link" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}Official site</a>` : ''}
+      <a class="inline-link" href="/companies/${slug}/">Company page in Arabic</a>
+    </div>
+  </div>
+  ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map((j) => enJobCard(j)).join('\n')}</div></div>`
+    : `<div class="section"><p class="muted-note">No open roles at this company right now. An ad is removed the day it closes and reappears when the company posts again.</p>
+       <p style="margin-top:14px"><a class="btn btn-ghost" href="/en/jobs/">Browse open jobs</a></p></div>`}
+</div>`;
+  return layout({
+    lang: 'en',
+    title: `${name} remote jobs | ${site.nameEn || site.name}`,
+    description: `Open remote roles at ${name}, with the employer's own job titles and the original apply link.`,
+    canonical: url(`/en/companies/${slug}/`),
+    alt: url(`/companies/${slug}/`),
+    content: body,
+    noindex: jobsOfCompany.length === 0,
+    active: 'companies',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'Organization', name, url: co.url || undefined },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Remote jobs at ${name}`, url: url(`/en/companies/${slug}/`), inLanguage: 'en',
+        mainEntity: { '@type': 'ItemList', numberOfItems: jobsOfCompany.length, itemListElement: jobsOfCompany.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/en/jobs/${j.slug}/`), name: enTitle(j) })) } },
+    ],
+  });
+}
+
+/* ---------------- EN twin: saved jobs ---------------- */
+function enSavedPage() {
+  const index = open.map((j) => ({ s: j.slug, t: enTitle(j), c: j.company, k: enCat(j.category).name, ty: j.employmentType.replace('_', '-').toLowerCase(), lv: enLevel(j.level).name, loc: j.scope === 'worldwide' ? 'Anywhere in the world' : (j.countries || []).join(', ') }));
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>Saved jobs</h1>
+    <p>The jobs you saved on this device. Saving happens in your browser only: no account and no email address, and the list stays until you clear this site's data.</p>
+  </div>
+  <div class="saved-wrap" id="savedWrap" hidden>
+    <p class="count-line" id="savedCount" aria-live="polite"></p>
+    <div class="job-grid" id="savedGrid"></div>
+  </div>
+  <div class="empty" id="savedEmpty">
+    <span class="empty-icon">${icon('bookmark')}</span>
+    <b>No saved jobs yet</b>
+    <p>Tap the bookmark on any job and it lands here, even if you close the site and come back.</p>
+    <div class="empty-sugg">
+      <a class="strip-chip" href="/en/jobs/">Browse open jobs</a>
+      <a class="strip-chip" href="/en/categories/">Browse by field</a>
+    </div>
+  </div>
+</div>
+<script>window.__MASAR_JOBS=${JSON.stringify(index)};window.__MASAR_LANG='en';</script>`;
+  return layout({
+    lang: 'en',
+    title: `Saved jobs | ${site.nameEn || site.name}`,
+    description: 'The jobs you saved on this device in MASAR, stored in your browser with no account and no email address.',
+    canonical: url('/en/saved/'),
+    alt: url('/saved/'),
+    content: body,
+    noindex: true,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Saved jobs', url: url('/en/saved/'), inLanguage: 'en' }],
   });
 }
 
@@ -1286,6 +1366,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
     title: `${name} — وظائف عن بعد | ${site.name}`,
     description: `${co.about ? co.about.slice(0, 120) : `وظائف شركة ${name} عن بعد`} الوظائف المفتوحة الآن على ${site.name}.`,
     canonical: url(`/companies/${slug}/`),
+    alt: url(`/en/companies/${slug}/`),
     content: body,
     noindex: jobsOfCompany.length === 0,
     active: 'companies',
@@ -2686,6 +2767,7 @@ function sitemap() {
     ...enOpen.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
+    ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
@@ -2952,6 +3034,7 @@ for (const l of levels.filter((x) => jobsForLevelEn(x.key).length > 0)) write(`e
 write('en/guides/index.html', enGuidesIndex());
 for (const g of guides) if (en.guides[g.slug]) write(`en/guides/${g.slug}/index.html`, enGuidePage(g));
 write('en/companies/index.html', enCompaniesPage());
+for (const name of Object.keys(companies)) write(`en/companies/${COMPANY_SLUGS.get(name)}/index.html`, enCompanyPage(name));
 write('en/domains/index.html', enDomainsPage());
 for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`en/domains/${d.slug}/index.html`, enDomainPage(d));
 write('en/404/index.html', en404());
@@ -2999,6 +3082,7 @@ const editorialHtml = `
 write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`مين بيكتب ${site.name}، وإزاي بنختار الوظائف ونكتب لكل واحدة ملخص عربي، وسياسة التصحيح اللي بنمشي عليها لما نغلط.`, html: aboutHtml, active:'about' }));
 write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'إيه اللي بنفحصه قبل ما ننشر أي وظيفة، وإيه اللي مش بنضمنه، وإزاي تبلّغ عن إعلان مشبوه أو رابط تقديم مش شغال.', html: trustHtml }));
 write('saved/index.html', savedPage());
+write('en/saved/index.html', enSavedPage());
 write('companies/index.html', companiesDirectory());
 for (const name of Object.keys(companies)) write(`companies/${COMPANY_SLUGS.get(name)}/index.html`, companyPage(name));
 write('employers/index.html', docPage({ slug:'employers', title:'للشركات', description:`انشر وظيفة عن بعد على ${site.name}: ما نحتاجه من الشركة، والإعلان المميز، والأسعار. التقديم للباحثين عن عمل مجاني.`, html: companiesHtml, active:'employers' }));
