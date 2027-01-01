@@ -2105,7 +2105,6 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/guides/', 'الأدلة', '
     <nav class="toc" aria-label="محتويات الدليل"><b data-i18n="guideTocTitle">${esc(I18N.ar.guideTocTitle)}</b><ol>${toc}</ol></nav>
     ${g.sections.map((s, i) => `<section id="s${i}"><h2>${esc(s.h2)}</h2>${(s.paragraphs || []).map((p) => `<p>${rich(fillInventory(p, 'ar'))}</p>`).join('')}${(s.list && s.list.length) ? `<ul>${s.list.map((li) => `<li>${rich(fillInventory(li, 'ar'))}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}
     <div class="guide-links"><b data-i18n="guideLinksTitle">${esc(I18N.ar.guideLinksTitle)}</b><ul>${(g.links || []).map((l) => `<li><a href="${esc(l.href)}">${esc(fillInventory(l.label, 'ar'))}</a></li>`).join('')}</ul></div>
-    <div class="callout"><b>تصفح الوظائف المفتوحة</b><p>كل وظيفة على الموقع مراجعة يدوياً ولها رابط تقديم أصلي وتاريخ آخر مراجعة. <a href="/jobs/">ابدأ من هنا</a>.</p></div>
   </article>
   <aside class="side">
     ${(() => {
