@@ -3449,8 +3449,8 @@ function toolsPage(kind, lang = 'ar') {
     body = `
 <div class="wrap">
   <div class="page-head"><h1>${esc(h1)}</h1><p>${en
-    ? 'Paste your CV text and this page checks it against eight rules it states openly. The score counts those rules and nothing else, and every line tells you what to change.'
-    : 'الصق نص سيرتك والصفحة بتفحصها على تمانية قواعد معلنة. النتيجة بتتحسب من القواعد دي بس، وكل سطر بيقولك تعدّل إيه.'}</p></div>
+    ? 'Paste your CV text and this page checks it against seven rules it states openly. The score counts those rules and nothing else, and every line tells you what to change.'
+    : 'الصق نص سيرتك والصفحة بتفحصها على سبع قواعد معلنة. النتيجة بتتحسب من القواعد دي بس، وكل سطر بيقولك تعدّل إيه.'}</p></div>
   <form class="report-form" id="rcForm">
     <div class="field field-wide"><label for="rcText">${en ? 'Your CV text' : 'نص سيرتك'}</label><textarea id="rcText" rows="14" placeholder="${en ? 'Paste the whole CV here' : 'الصق السيرة كلها هنا'}"></textarea></div>
     <div class="tool-actions"><button type="button" class="btn btn-primary" id="rcRun">${en ? 'Check it' : 'افحص'}</button><button type="button" class="btn btn-ghost" id="rcLoad">${en ? 'Load the CV saved in this browser' : 'حمّل السيرة المحفوظة في المتصفح'}</button></div>
@@ -3465,8 +3465,8 @@ function toolsPage(kind, lang = 'ar') {
     <li>${en ? 'At least three lines start with an action verb.' : 'تلات سطور على الأقل بتبدأ بفعل.'}</li>
     <li>${en ? 'No filler phrases from a fixed list.' : 'مفيش عبارات محفوظة من قائمة ثابتة.'}</li>
     <li>${en ? 'No line longer than 40 words.' : 'مفيش سطر أطول من 40 كلمة.'}</li>
-    <li>${en ? 'Everything else is your content: this tool judges structure, never whether your experience is good enough.' : 'الباقي محتوى بتاعك إنت: الأداة بتحكم على الشكل، مش على إن خبرتك كفاية ولا لأ.'}</li>
-  </ul></section>
+  </ul>
+  <p class="muted-note">${en ? 'Those seven are the whole check. Everything else is your content: this tool judges structure, never whether your experience is good enough.' : 'السبعة دول هما الفحص كله. الباقي محتوى بتاعك إنت: الأداة بتحكم على الشكل، مش على إن خبرتك كفاية ولا لأ.'}</p></section>
 </div>
 <script src="/assets/tools.js?v=${ASSET_V}" defer></script>`;
   } else if (kind === 'cover-letter') {
