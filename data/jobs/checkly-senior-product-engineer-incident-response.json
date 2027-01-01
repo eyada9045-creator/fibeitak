@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "checkly-senior-product-engineer-incident-response",
+  "company": "Checkly",
+  "companyUrl": "https://www.checklyhq.com",
+  "titleAr": "مهندس منتج أول — الاستجابة للحوادث",
+  "titleEn": "Senior Product Engineer (Incident Response)",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في بناء منتجات الحوادث أو التنبيه أو صفحات الحالة",
+  "datePosted": "2026-11-19",
+  "applyUrl": "https://jobs.ashbyhq.com/checkly/78434cff-4328-4e62-ad33-5ce9c7b8ff79",
+  "sourceName": "Checkly Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/checkly",
+  "eligibilityNote": "الإعلان بيحدد نطاق الساعات الزمنية «UTC-3 to UTC+3»، ومصر (UTC+2) داخل النطاق.",
+  "summary": "Checkly، منصة مراقبة واختبار للمطورين، بتوظف مهندس منتج أول للاستجابة للحوادث، عن بعد بالكامل ضمن نطاق ساعات من UTC-3 إلى UTC+3. الدور على بناء إدارة الحوادث وصفحات الحالة والمناوبة وتكاملها مع بقية المنصة، والتحول التدريجي للاستجابة المدعومة بالذكاء الاصطناعي، والعمل بأدوات البرمجة بالوكلاء، والتحدث مع الفرق اللي في المناوبة لفهم احتياجاتهم، وامتلاك العمل من الفكرة للإنتاج بما فيه المناوبة والدعم. التقنيات: Vue.js وTypeScript وGo وPostgres وClickHouse وAWS. الإعلان بيطلب خبرة سابقة في بناء منتجات إدارة الحوادث أو التنبيه أو صفحات الحالة. الراتب مش مذكور.",
+  "summaryEn": "Checkly is hiring a Senior Product Engineer for Incident Response, fully remote within UTC-3 to UTC+3: build incident management, status pages, on-call and their integration with the platform, ship with AI coding agents, talk to responders, and own work end to end including the on-call rotation. Prior experience building incident, alerting or status page products required. Salary not stated.",
+  "responsibilities": [
+    "بناء أساس إدارة الحوادث وصفحات الحالة والمناوبة",
+    "تكامل الميزات مع بقية منصة Checkly",
+    "الشحن بأدوات البرمجة بالوكلاء والذكاء الاصطناعي",
+    "التحدث مع فرق المناوبة وتحويل احتياجاتهم لما يُبنى",
+    "امتلاك العمل من الفكرة للإطلاق ومراقبة السلوك في الإنتاج",
+    "المشاركة في المناوبة والدعم زي باقي الفريق"
+  ],
+  "requirements": [
+    "خبرة في بناء منتجات إدارة الحوادث أو المناوبة أو التنبيه أو صفحات الحالة",
+    "خبرة في تطوير منتجات ويب متكاملة",
+    "قدرة على العمل بأدوات الذكاء الاصطناعي في التطوير",
+    "إنجليزية قوية وتواصل مباشر مع العملاء",
+    "العمل غير المتزامن عن بعد",
+    "معرفة بـVue.js أو TypeScript أو Go ميزة"
+  ],
+  "skills": [
+    "TypeScript",
+    "Vue.js",
+    "Go",
+    "Postgres",
+    "ClickHouse"
+  ],
+  "suits": "مناسبة لمهندس منتج عنده خبرة في أدوات المراقبة أو الحوادث، وعايز يشتغل في شركة صغيرة عن بعد بالكامل ضمن نطاق ساعات يشمل مصر.",
+  "tags": [
+    "هندسة",
+    "مراقبة",
+    "عن بعد",
+    "نطاق زمني",
+    "DevTools"
+  ],
+  "seoTitle": "مهندس منتج أول للاستجابة للحوادث (عن بعد) — Checkly | مَسار",
+  "responsibilitiesEn": [
+    "Build the incident management, status page and on-call foundation",
+    "Integrate the features with the rest of the Checkly platform",
+    "Ship with AI coding agents",
+    "Talk to responders and turn their needs into the product",
+    "Own work from idea to rollout and production behaviour",
+    "Join the on-call and support rotations"
+  ],
+  "requirementsEn": [
+    "Experience building incident management, on-call, alerting or status page products",
+    "Full-stack product engineering experience",
+    "Comfort building with AI coding tools",
+    "Strong English and direct customer conversations",
+    "Async remote work",
+    "Vue.js, TypeScript or Go knowledge is a plus"
+  ]
+}

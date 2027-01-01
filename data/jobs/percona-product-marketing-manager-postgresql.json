@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "percona-product-marketing-manager-postgresql",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "مدير تسويق منتج — PostgreSQL",
+  "titleEn": "Product Marketing Manager - PostgreSQL",
+  "category": "marketing",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ملكية رسائل وتموضع منتج تقني وتحليل سوق ومنافسين",
+  "datePosted": "2026-12-03",
+  "applyUrl": "https://jobs.ashbyhq.com/percona/48302451-9369-4824-a6fa-70ce79b060d6",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ومصر داخل المنطقة.",
+  "summary": "Percona بتوظف مدير تسويق منتج لـPostgreSQL، عن بعد في منطقة EMEA، وهو صوت العميل داخل فريق المنتج وصوت الشركة للسوق من محللين وصحافة ومجتمع وعملاء محتملين وفريق مبيعات. الدور بيملك رسائل وقصص إطلاق كل إصدار، وبناء مقترحات القيمة حسب نوع المشتري وحالة الاستخدام مثل الترحيل من Oracle وSQL Server وتقليل التكلفة أمام الخدمات المُدارة، وإدارة مستودع الرسائل، وتحديد التموضع القطاعي، وقيادة استخبارات السوق والمنافسين، والعمل مع التسويق على الحملات والمحتوى. الإعلان بيطلب خبرة في تسويق منتجات تقنية أو قواعد بيانات، وقدرة على تحويل التقنية المعقدة لرسائل واضحة. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring a Product Marketing Manager for PostgreSQL, remote in EMEA, as the voice of the PostgreSQL customer inside product and of Percona to analysts, press, community and sales: own launch messaging, value propositions by persona and use case, the messaging repository, vertical positioning, and market and competitive intelligence. Salary not stated.",
+  "responsibilities": [
+    "امتلاك رسائل وقصص إطلاق كل إصدار PostgreSQL",
+    "بناء مقترحات القيمة حسب المشتري وحالة الاستخدام",
+    "إدارة مستودع الرسائل وتحديثه مع تغيّر المنتج والسوق",
+    "تحديد التموضع القطاعي حيث تختلف القصة",
+    "قيادة استخبارات السوق والمنافسين",
+    "العمل مع التسويق على الحملات والمحتوى والعلامة"
+  ],
+  "requirements": [
+    "خبرة في تسويق منتجات تقنية أو قواعد بيانات",
+    "قدرة على تحويل تقنية معقدة إلى رسائل واضحة",
+    "خبرة في تحليل المنافسين والسوق",
+    "كتابة قوية بالإنجليزية",
+    "العمل مع فرق المنتج والمبيعات والتسويق",
+    "فهم لـPostgreSQL أو استعداد لتعلمه بسرعة"
+  ],
+  "skills": [
+    "تسويق منتج",
+    "PostgreSQL",
+    "تموضع",
+    "تحليل منافسين",
+    "محتوى"
+  ],
+  "suits": "مناسبة لمدير تسويق منتج في البنية التحتية أو قواعد البيانات، وعايز يشتغل من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "تسويق",
+    "قواعد بيانات",
+    "عن بعد",
+    "EMEA",
+    "PostgreSQL"
+  ],
+  "seoTitle": "مدير تسويق منتج PostgreSQL (عن بعد EMEA) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Own launch communications and messaging for every PostgreSQL release",
+    "Build value propositions by buyer persona and use case",
+    "Own and maintain the messaging repository",
+    "Define vertical positioning where industry needs change the story",
+    "Lead market and competitive intelligence",
+    "Work with marketing on campaigns, content and brand"
+  ],
+  "requirementsEn": [
+    "Experience marketing technical products or databases",
+    "Ability to turn complex technology into clear messages",
+    "Experience with market and competitive analysis",
+    "Strong English writing",
+    "Work with product, sales and marketing teams",
+    "PostgreSQL understanding or willingness to learn it fast"
+  ]
+}

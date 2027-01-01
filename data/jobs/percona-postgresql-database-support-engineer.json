@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "percona-postgresql-database-support-engineer",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "مهندس دعم قواعد بيانات PostgreSQL",
+  "titleEn": "PostgreSQL Database Support Engineer",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة عملية في PostgreSQL وأدواته ومهارات تحليل مشاكل الإنتاج",
+  "datePosted": "2026-07-24",
+  "applyUrl": "https://jobs.ashbyhq.com/percona/99ee2a07-7925-4b8e-9b3c-fb5e43cacc50",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "eligibilityNote": "الإعلان بيقول صراحةً: «This is a remote role, so you can be located anywhere in the world».",
+  "summary": "Percona، شركة خدمات ودعم قواعد البيانات مفتوحة المصدر، بتوظف مهندس دعم PostgreSQL عن بعد من أي مكان في العالم. الدور على مساعدة فرق إدارة قواعد البيانات عند العملاء لما يحتاجوا مساعدة خبير: جمع البيانات والتحقيق في المشاكل وتقديم تحليل مفصل عبر البريد أو المحادثة أو الصوت، وجلسات مشاركة شاشة للمشاكل المؤثرة على الإنتاج، وكتابة مقالات ومدخلات في قاعدة المعرفة والرد على المنتدى واستضافة ندوات. الإعلان بيطلب معرفة عملية قوية بـPostgreSQL وأدواته، وخبرة في تحليل مشاكل الأداء والإنتاج، وإنجليزية ممتازة. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring a PostgreSQL Database Support Engineer, remote from anywhere in the world, to help customer DBA teams: gather data, investigate issues and deliver clear analyses, run screen-sharing sessions for production incidents, and write blog posts, knowledge-base articles and webinars. Hands-on PostgreSQL and ecosystem tooling required. Salary not stated.",
+  "responsibilities": [
+    "التحقيق في مشاكل قواعد البيانات وتقديم تحليل واضح للعملاء",
+    "جلسات مشاركة شاشة لمعالجة المشاكل المؤثرة على الإنتاج",
+    "كتابة مقالات ومدخلات في قاعدة المعرفة والرد على المنتدى",
+    "استضافة ندوات وتبادل المعرفة مع مجتمع المصادر المفتوحة",
+    "العمل مع فريق دعم عالمي وخبراء قواعد بيانات",
+    "تحسين بنية قواعد بيانات العملاء بناءً على تحليلهم"
+  ],
+  "requirements": [
+    "معرفة عملية قوية بـPostgreSQL وأدواته",
+    "خبرة في تشغيل وتحسين قواعد بيانات في بيئة إنتاج",
+    "قدرة على تحليل مشاكل الأداء والتوافر",
+    "إنجليزية ممتازة كتابةً وتحدثاً",
+    "اتصال إنترنت مستقر والعمل عن بعد",
+    "العمل مع العملاء تحت ضغط الوقت"
+  ],
+  "skills": [
+    "PostgreSQL",
+    "قواعد بيانات",
+    "دعم فني",
+    "أداء",
+    "Linux"
+  ],
+  "suits": "مناسبة لمهندس قواعد بيانات أو DBA عنده خبرة PostgreSQL وعايز يشتغل مع عملاء من أي مكان في العالم.",
+  "tags": [
+    "دعم",
+    "قواعد بيانات",
+    "مفتوح المصدر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مهندس دعم قواعد بيانات PostgreSQL (عن بعد عالمي) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Investigate database issues and give customers clear analyses",
+    "Run screen-sharing sessions for production incidents",
+    "Write blog posts and knowledge-base articles and answer on the forum",
+    "Host webinars and share knowledge with the open source community",
+    "Work with a global support team and database experts",
+    "Improve customer database infrastructure from what you find"
+  ],
+  "requirementsEn": [
+    "Hands-on PostgreSQL and ecosystem tooling knowledge",
+    "Experience running and tuning databases in production",
+    "Ability to analyse performance and availability problems",
+    "Excellent written and spoken English",
+    "Stable internet connection and remote work",
+    "Comfort with customers under time pressure"
+  ]
+}

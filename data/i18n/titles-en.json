@@ -107,5 +107,11 @@
   "canonical-usability-engineer-user-science": "Usability Engineer - User Science",
   "canonical-senior-product-marketing-manager": "Senior Product Marketing Manager",
   "canonical-ubuntu-engineering-manager": "Ubuntu Engineering Manager",
-  "canonical-telecom-account-executive": "Telecom Account Executive"
+  "canonical-telecom-account-executive": "Telecom Account Executive",
+  "percona-postgresql-database-support-engineer": "PostgreSQL Database Support Engineer",
+  "percona-agile-facilitator": "Agile Facilitator",
+  "percona-product-marketing-manager-postgresql": "Product Marketing Manager - PostgreSQL",
+  "percona-senior-backend-engineer-go": "Senior Backend Engineer (Go)",
+  "checkly-senior-product-engineer-incident-response": "Senior Product Engineer (Incident Response)",
+  "edb-machine-learning-engineer-governance": "Machine Learning Engineer (Governance ML Platform)"
 }

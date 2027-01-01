@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "percona-agile-facilitator",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "ميسّر أجایل",
+  "titleEn": "Agile Facilitator",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٥–٨ سنين خبرة منها ٣ سنين على الأقل كـScrum Master أو مدرب أجایل",
+  "datePosted": "2026-12-10",
+  "applyUrl": "https://jobs.ashbyhq.com/percona/f5b2c0df-b73f-491e-bcda-3bc1acd25ab6",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ومصر داخل المنطقة.",
+  "summary": "Percona بتوظف ميسّر أجایل/Scrum Master عن بعد في منطقة EMEA، لفِرق موزعة بتبني منتجات MongoDB مفتوحة المصدر. الدور عملي: إدارة اجتماعات التخطيط والوقوف اليومي والمراجعات والاسترجاعات، ومساعدة الفريق على تقسيم العمل وتقديره وترتيب قائمة المهام، ومتابعة التسليم وتنبيه المخاطر مبكراً، والحفاظ على لوحات Jira وGitHub، وتدريب الفريق على ممارسات الأجایل بدون جمود، ومتابعة تنفيذ ما يخرج من الاسترجاعات، والعمل مع فرق الإصدار والجودة والدعم. الإعلان بيطلب ٥–٨ سنين خبرة منها ٣ سنين على الأقل كـScrum Master، وخبرة في Scrum وKanban، وخبرة مع فرق عن بعد عبر مناطق زمنية. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring an Agile Facilitator/Scrum Master, remote in EMEA, for distributed teams building open source MongoDB products: run ceremonies, help teams break down and size work, track delivery and flag risks, keep Jira and GitHub boards useful, coach on Agile without rigidity, and make sure retrospectives lead to real change. 5-8 years overall, 3+ as Scrum Master. Salary not stated.",
+  "responsibilities": [
+    "إدارة التخطيط والوقوف اليومي والمراجعات والاسترجاعات",
+    "مساعدة الفريق على تقسيم العمل وتقديره وترتيب قائمة المهام",
+    "متابعة التسليم وتنبيه المخاطر والعوائق مبكراً",
+    "الحفاظ على لوحات Jira وGitHub ومشاركة تحديثات واضحة",
+    "تدريب الفريق على ممارسات الأجایل ومرافقة التغيير",
+    "العمل مع فرق الإصدار والجودة والدعم لإبقاء الإصدارات في موعدها"
+  ],
+  "requirements": [
+    "٥–٨ سنين خبرة إجمالية منها ٣ على الأقل كـScrum Master أو مدرب أجایل",
+    "خبرة عملية في Scrum وKanban",
+    "خبرة في العمل مع فرق عن بعد عبر مناطق زمنية",
+    "إجادة Jira ومقاييس التسليم مثل السرعة والمخطط والزمن الدوري",
+    "إنجليزية واضحة كتابةً وتحدثاً",
+    "قدرة على إدارة الخلاف والحوارات الصعبة بهدوء"
+  ],
+  "skills": [
+    "Scrum",
+    "Kanban",
+    "Jira",
+    "تسهيل",
+    "إدارة تسليم"
+  ],
+  "suits": "مناسبة لميسّر أجایل أو Scrum Master عنده خبرة مع فرق هندسية موزعة، وعايز يشتغل عن بعد من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "إدارة",
+    "أجایل",
+    "عن بعد",
+    "EMEA",
+    "تسهيل"
+  ],
+  "seoTitle": "ميسّر أجایل (عن بعد EMEA) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Run sprint planning, standups, reviews and retrospectives",
+    "Help teams break down and size work and keep the backlog healthy",
+    "Track delivery and flag risks and blockers early",
+    "Keep Jira and GitHub boards useful and share clear updates",
+    "Coach the team on Agile without rigid process",
+    "Work with release, QA and support to keep releases on track"
+  ],
+  "requirementsEn": [
+    "5-8 years overall, 3+ as Scrum Master or Agile coach",
+    "Hands-on Scrum and Kanban",
+    "Experience with remote teams across time zones",
+    "Jira and delivery metrics such as velocity, burndown and cycle time",
+    "Clear written and spoken English",
+    "Comfort handling conflict calmly"
+  ]
+}

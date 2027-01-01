@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "edb-machine-learning-engineer-governance",
+  "company": "EDB",
+  "companyUrl": "https://www.enterprisedb.com",
+  "titleAr": "مهندس تعلّم آلي — منصة حوكمة",
+  "titleEn": "Machine Learning Engineer (Governance ML Platform)",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٤–٧ سنين خبرة في هندسة برمجيات التعلم الآلي مع أنظمة LLM أو وكلاء",
+  "datePosted": "2026-10-01",
+  "applyUrl": "https://www.enterprisedb.com/careers/job-openings?gh_jid=8010507003",
+  "sourceName": "EDB Careers",
+  "sourceUrl": "https://boards.greenhouse.io/edb",
+  "eligibilityNote": "الإعلان مكتوب Remote EMEA ويقول إن الوظيفة عن بعد ١٠٠٪، ومصر داخل المنطقة.",
+  "summary": "EDB، الشركة اللي بتقدّم منصة بيانات وذكاء اصطناعي على Postgres، بتوظف مهندس تعلّم آلي لمنصة الحوكمة، عن بعد بالكامل في منطقة EMEA. الدور على امتلاك البنية التحتية للتعلم الآلي من التقديم والتقييم والاختبار الهجومي والتحسين المستمر لنماذج الحوكمة: خدمة منخفضة الاستجابة، وخطوط تقييم وسجل نماذج، والانتقال من البحث للإنتاج بزمن استجابة أقل من ٥٠ مللي ثانية عبر التكميم والتقطير، ومراقبة الانزياح والنشر التدريجي، وبناء أدوات اختبار هجومي وبطاقات تقييم وحواجز في خطوط التكامل، وحلقة تحسين ذاتي بإعادة التدريب المستمر. الإعلان بيطلب ٤–٧ سنين خبرة في هندسة التعلم الآلي مع عمل على أنظمة LLM أو وكلاء. الراتب مش مذكور.",
+  "summaryEn": "EDB is hiring a Machine Learning Engineer for its Governance ML Platform, 100% remote in EMEA, to own the ML infrastructure behind governance models: low-latency serving, eval pipelines and model registry, research-to-production with quantisation and distillation, drift monitoring and shadow deployment, a red-team harness with CI gating, and a continuous retraining loop. 4-7 years of ML engineering with LLM or agentic systems. Salary not stated.",
+  "responsibilities": [
+    "امتلاك بنية خدمة النماذج والتقييم وسجل النماذج",
+    "الانتقال من البحث للإنتاج بزمن استجابة منخفض",
+    "مراقبة الانزياح والنشر التدريجي وجمع التتبعات",
+    "بناء أدوات اختبار هجومي وبطاقات تقييم وحواجز في CI",
+    "بناء حلقة إعادة تدريب مستمر وتنقية البيانات من سجل التدقيق",
+    "تحويل Postgres لمنصة من الدرجة الأولى لوكلاء الذكاء الاصطناعي"
+  ],
+  "requirements": [
+    "٤–٧ سنين خبرة في هندسة برمجيات التعلم الآلي",
+    "عمل عملي على أنظمة مبنية على LLM أو وكلاء",
+    "خبرة إنتاجية في خدمة النماذج منخفضة الاستجابة والتكميم والتقطير",
+    "معرفة بـPython وأدوات التعلم الآلي",
+    "إنجليزية قوية",
+    "عمل عن بعد بالكامل"
+  ],
+  "skills": [
+    "Python",
+    "LLM",
+    "MLOps",
+    "تقييم نماذج",
+    "Postgres"
+  ],
+  "suits": "مناسبة لمهندس تعلّم آلي عنده خبرة إنتاجية في خدمة النماذج وتقييمها، وعايز يشتغل على بنية حوكمة الوكلاء من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "هندسة",
+    "MLOps",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس تعلّم آلي لمنصة حوكمة (عن بعد EMEA) — EDB | مَسار",
+  "responsibilitiesEn": [
+    "Own model serving, evaluation pipelines and the model registry",
+    "Move research to production with low-latency inference",
+    "Run drift monitoring, shadow deployment and telemetry",
+    "Build a red-team harness with scorecards and CI gating",
+    "Build continuous retraining and dataset curation from the audit trail",
+    "Turn Postgres into a first-class platform for AI agents"
+  ],
+  "requirementsEn": [
+    "4-7 years of ML software engineering",
+    "Hands-on work with LLM-based or agentic systems",
+    "Production ML serving experience with quantisation and distillation",
+    "Python and ML tooling",
+    "Strong English",
+    "Fully remote work"
+  ]
+}

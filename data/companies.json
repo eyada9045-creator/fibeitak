@@ -158,5 +158,17 @@
   "Deepgram": {
     "url": "https://deepgram.com",
     "about": "شركة أمريكية متخصصة في نماذج الكلام والصوت للذكاء الاصطناعي، وتقدّم خدمات تحويل الكلام إلى نص والنص إلى كلام للشركات."
+  },
+  "Percona": {
+    "url": "https://www.percona.com",
+    "about": "شركة خدمات ودعم لقواعد البيانات مفتوحة المصدر (MySQL وPostgreSQL وMongoDB)، ومقرها الولايات المتحدة، وفريقها موزّع عالمياً."
+  },
+  "Checkly": {
+    "url": "https://www.checklyhq.com",
+    "about": "شركة أدوات مطورين لمراقبة واختبار التطبيقات، مبنية على Playwright وOpenTelemetry، وفريقها عن بعد بالكامل."
+  },
+  "EDB": {
+    "url": "https://www.enterprisedb.com",
+    "about": "شركة أمريكية بتقدّم منصة بيانات وذكاء اصطناعي على Postgres، ومن أكبر المساهمين في مجتمع PostgreSQL."
   }
 }

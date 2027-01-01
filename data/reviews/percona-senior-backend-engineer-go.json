@@ -1,0 +1,21 @@
+{
+  "slug": "percona-senior-backend-engineer-go",
+  "entries": [
+    {
+      "ts": "2027-01-01T09:18:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/percona/94c8439d-9db3-4238-a073-9c21a0409e90",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T09:18:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/percona/94c8439d-9db3-4238-a073-9c21a0409e90",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
