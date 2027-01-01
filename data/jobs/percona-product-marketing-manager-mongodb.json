@@ -1,0 +1,80 @@
+{
+  "slug": "percona-product-marketing-manager-mongodb",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "مدير تسويق منتج — MongoDB",
+  "titleEn": "Product Marketing Manager - MongoDB",
+  "category": "marketing",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ملكية رسائل وتموضع منتج تقني وتحليل سوق ومنافسين",
+  "datePosted": "2026-12-03",
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "applyUrl": "https://jobs.ashbyhq.com/percona/01fe8a03-ba07-4419-b8d5-42c3c74c0b4b",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "countries": [
+    "EMEA"
+  ],
+  "scope": "region",
+  "eligibilityNote": "الإعلان مكتوب EMEA، ومصر داخل المنطقة.",
+  "salary": null,
+  "benefits": [],
+  "summary": "Percona بتوظف مدير تسويق منتج لـMongoDB، عن بعد في منطقة EMEA، مسؤول عن الرسائل اللي بترد على أسئلة العملاء حول الترخيص والارتباط بالمزوّد وتكلفة MongoDB Atlas وEnterprise Advanced، ويقدّم Percona Server for MongoDB كبديل مجاني بمستوى المؤسسات. الدور بيملك رسائل إطلاق كل إصدار ودعم الإصدارات الجديدة من MongoDB والميزات المؤسسية مثل التشفير عند التخزين والتدقيق وLDAP، ويبني مقترحات القيمة حسب نوع المشتري وحالة الاستخدام، ويغطي Server وBackup وCluster Sync وSearch وقدرات المراقبة في PMM، ويقود استخبارات السوق والمنافسين، ويشتغل مع التسويق على الحملات والمحتوى. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring a Product Marketing Manager for MongoDB, remote in EMEA: own the messages that answer licensing, lock-in and Atlas cost questions, position Percona Server for MongoDB and its companion products as the free enterprise-grade alternative, run launches for new releases and enterprise features, and lead market and competitive intelligence. Salary not stated.",
+  "responsibilities": [
+    "امتلاك رسائل إطلاق إصدارات MongoDB وBackup ودعم الميزات المؤسسية",
+    "بناء مقترحات القيمة حسب المشتري وحالة الاستخدام",
+    "تموضع المنتجات كبديل مجاني بمستوى المؤسسات",
+    "قيادة استخبارات السوق والمنافسين",
+    "العمل مع التسويق على الحملات والمحتوى والعلامة",
+    "تمثيل صوت العميل داخل فريق المنتج"
+  ],
+  "requirements": [
+    "خبرة في تسويق منتجات تقنية أو قواعد بيانات",
+    "فهم لـMongoDB أو استعداد لتعلمه بسرعة",
+    "قدرة على تحويل تقنية معقدة لرسائل واضحة",
+    "خبرة في تحليل المنافسين والسوق",
+    "إنجليزية قوية كتابةً",
+    "العمل عن بعد في منطقة EMEA"
+  ],
+  "skills": [
+    "تسويق منتج",
+    "MongoDB",
+    "تموضع",
+    "تحليل منافسين",
+    "محتوى"
+  ],
+  "suits": "مناسبة لمدير تسويق منتج في البنية التحتية أو قواعد البيانات، وعايز يشتغل من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "تسويق",
+    "قواعد بيانات",
+    "MongoDB",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير تسويق منتج MongoDB (عن بعد EMEA) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Own launch messaging for MongoDB, Backup releases and enterprise features",
+    "Build value propositions by persona and use case",
+    "Position the products as the free enterprise-grade alternative",
+    "Lead market and competitive intelligence",
+    "Work with marketing on campaigns, content and brand",
+    "Be the customer voice inside the product team"
+  ],
+  "requirementsEn": [
+    "Experience marketing technical products or databases",
+    "MongoDB understanding or willingness to learn it fast",
+    "Ability to turn complex technology into clear messages",
+    "Market and competitive analysis experience",
+    "Strong English writing",
+    "Remote work in EMEA"
+  ]
+}

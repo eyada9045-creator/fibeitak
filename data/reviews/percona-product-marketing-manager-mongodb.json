@@ -1,0 +1,21 @@
+{
+  "slug": "percona-product-marketing-manager-mongodb",
+  "entries": [
+    {
+      "ts": "2027-01-01T17:21:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/percona/01fe8a03-ba07-4419-b8d5-42c3c74c0b4b",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T17:21:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/percona/01fe8a03-ba07-4419-b8d5-42c3c74c0b4b",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
