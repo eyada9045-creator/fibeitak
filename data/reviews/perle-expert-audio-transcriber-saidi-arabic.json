@@ -40,6 +40,14 @@
       "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
       "method": "http",
       "note": "HTTP 403"
+    },
+    {
+      "ts": "2027-01-01T10:09:30+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://ats.rippling.com/perle/jobs/89a8c385-3a91-4a03-889f-e2f8909a28c0",
+      "method": "http",
+      "note": "ad opened in a browser during the full audit: the posting renders with its apply button and the location line reads Egypt"
     }
   ]
 }
