@@ -27,7 +27,7 @@
   ],
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Global Remote» ويقول إن الوظيفة عن بعد بالكامل ومن أي منطقة زمنية.",
-  "summary": "Metabase بتوظف مهندس CI عن بعد بالكامل ومن أي منطقة زمنية، يملك ويحسّن خطوط GitHub Actions، ويعالج الاختبارات المتقلبة في مجموعة اختبارات كبيرة تشمل الوحدة والتكامل وend-to-end، ويدعم الإصدارات ويطوّر عملية النشر، ويستجيب بسرعة لمشاكل بنية CI، ويساعد مهندسي المنتج اللي بيكتبوا اختبارات بـCypress وJest وأطر Clojure داخلية، ويدير بنية الاختبار على قواعد بيانات كتيرة زي PostgreSQL وMySQL وSnowflake وBigQuery وRedshift. الإعلان بيطلب خبرة عملية سابقة في أنظمة CI/CD وDocker وBash، وتواصل مكتوب قوي بالإنجليزية.",
+  "summary": "توظّف Metabase مهندس CI عن بعد بالكامل ومن أي منطقة زمنية، يملك خطوط GitHub Actions ويحسّنها، ويعالج الاختبارات المتقلبة في مجموعة اختبارات كبيرة تشمل الوحدة والتكامل وend-to-end، ويدعم الإصدارات ويطور عملية النشر، ويستجيب بسرعة لمشاكل بنية CI، ويساعد مهندسي المنتج الذين يكتبون اختبارات بـCypress وJest وأطر Clojure داخلية، ويدير بنية الاختبار على قواعد بيانات كثيرة مثل PostgreSQL وMySQL وSnowflake وBigQuery وRedshift. يطلب الإعلان خبرة عملية سابقة في أنظمة CI/CD وDocker وBash، وتواصلاً مكتوباً قوياً بالإنجليزية.",
   "summaryEn": "Metabase is hiring a CI Engineer, fully remote from any time zone, to own and improve its GitHub Actions pipelines, triage flaky tests across a large suite, support releases, respond to CI infrastructure failures, help product engineers writing Cypress, Jest and Clojure tests, and manage a test matrix across many databases. Prior CI/CD, Docker and Bash experience required. Salary not stated.",
   "responsibilities": [
     "امتلاك وتحسين خطوط GitHub Actions",
