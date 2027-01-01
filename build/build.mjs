@@ -749,6 +749,8 @@ ${content}
         <a href="/countries/" data-i18n="footCountries">${esc(I18N.ar.footCountries)}</a>
         <a href="/jobs/?fresh=1" data-i18n="footFresh">${esc(I18N.ar.footFresh)}</a>
         <a href="/saved/">الوظائف المحفوظة</a>
+        <a href="/tools/">أدوات المركز المهني</a>
+        <a href="/match/">رشّح لي وظائف</a>
         <a href="/levels/no-experience/" data-i18n="footNoExp">${esc(I18N.ar.footNoExp)}</a>
       </div>`}
       ${lang === 'en' ? `<div class="footer-col">
@@ -2975,7 +2977,8 @@ function sitemap() {
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.6'], ['/employers/', STATIC_UPDATED.employers, '0.5'],
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
-    ['/match/', JOBS_NEWEST, '0.6'],
+    ['/match/', JOBS_NEWEST, '0.6'], ['/tools/', JOBS_NEWEST, '0.5'],
+    ...['cv','resume-check','cover-letter','interview'].map((k) => [`/tools/${k}/`, JOBS_NEWEST, '0.5']),
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
     /* English twin tree */
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
@@ -2990,7 +2993,8 @@ function sitemap() {
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
-    ['/en/match/', JOBS_NEWEST, '0.6'],
+    ['/en/match/', JOBS_NEWEST, '0.6'], ['/en/tools/', JOBS_NEWEST, '0.5'],
+    ...['cv','resume-check','cover-letter','interview'].map((k) => [`/en/tools/${k}/`, JOBS_NEWEST, '0.5']),
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
     ['/en/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/en/terms/', STATIC_UPDATED.terms, '0.2'],
   ];
@@ -3353,6 +3357,164 @@ function matchIndex(lang) {
   });
 }
 
+const S_PRINT = 'اطبع أو احفظ PDF';
+/* ---------------- career tools ----------------
+   Four tools that run entirely in the browser: a CV builder, a resume checker, a cover-letter
+   template and interview questions built from the ad's own requirements. No AI service, no
+   paid API, no server call, and nothing about the reader is stored anywhere but their device. */
+function interviewData(lang) {
+  const en = lang === 'en';
+  return open.map((j) => ({
+    s: j.slug,
+    t: en ? (j.titleEn || j.titleAr) : j.titleAr,
+    c: j.company,
+    req: (en ? (j.requirementsEn || []) : (j.requirements || [])).slice(0, 4).map((x) => String(x).slice(0, 150)),
+    resp: (en ? (j.responsibilitiesEn || []) : (j.responsibilities || [])).slice(0, 2).map((x) => String(x).slice(0, 150)),
+  }));
+}
+
+function toolsHub(lang = 'ar') {
+  const en = lang === 'en';
+  const base = en ? '/en' : '';
+  const items = [
+    ['cv', en ? 'CV builder' : 'بناء السيرة الذاتية', en ? 'Type once, get a clean CV you can print or save as PDF. Nothing is invented for you.' : 'اكتب مرة واحدة، وتطلع سيرة نظيفة تقدر تطبعها أو تحفظها PDF. مفيش حاجة بتتألف عنك.'],
+    ['resume-check', en ? 'Resume checker' : 'فحص السيرة الذاتية', en ? 'Eight stated rules on length, contact details, numbers, verbs and filler, with a score you can see the working for.' : 'تمانية قواعد معلنة عن الطول وبيانات التواصل والأرقام والأفعال والعبارات المحفوظة، والنتيجة ظاهرة من إيه.'],
+    ['cover-letter', en ? 'Cover letter' : 'خطاب التقديم', en ? 'A short letter built from the job you pick and the words you write.' : 'خطاب قصير مبني على الوظيفة اللي تختارها والكلام اللي تكتبه.'],
+    ['interview', en ? 'Interview prep' : 'تحضير المقابلة', en ? 'Questions built from the ad’s own requirements, with a place to write your answers.' : 'أسئلة مبنية على متطلبات الإعلان نفسه، ومكان تكتب فيه إجابتك.'],
+  ];
+  const body = `
+<div class="wrap">
+  <div class="page-head">
+    <h1>${en ? 'Career tools' : 'أدوات المركز المهني'}</h1>
+    <p>${en
+      ? 'Four tools that run in your browser. No account, no AI service, no cost, and nothing you type is sent anywhere. Each one states the rules it uses.'
+      : 'أربع أدوات شغالة في متصفحك. مفيش حساب ولا خدمة ذكاء اصطناعي مدفوعة ولا تكلفة، وأي حاجة بتكتبها مش بتتبعت لأي مكان. كل أداة بتقول القواعد اللي بتشتغل بيها.'}</p>
+  </div>
+  <div class="cat-grid">
+    ${items.map(([slug, title, desc]) => `<a class="cat-card" href="${base}/tools/${slug}/"><span class="cat-name">${esc(title)}</span><span class="muted-note">${esc(desc)}</span></a>`).join('')}
+  </div>
+</div>`;
+  return layout({
+    title: en ? `Career tools: CV, resume check, cover letter, interview | ${site.nameEn || site.name}` : `أدوات المركز المهني: سيرة، فحص، خطاب، مقابلة | ${site.name}`,
+    description: en ? 'Free career tools that run in your browser: CV builder, resume checker, cover letter and interview preparation. No account and no cost.' : 'أدوات مهنية مجانية شغالة في متصفحك: بناء سيرة ذاتية، فحص السيرة، خطاب تقديم، وتحضير مقابلة. من غير حساب ومن غير تكلفة.',
+    canonical: url(en ? '/en/tools/' : '/tools/'),
+    alt: url(en ? '/tools/' : '/en/tools/'),
+    lang: en ? 'en' : 'ar',
+    content: body,
+    active: 'tools',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: en ? 'Career tools' : 'أدوات المركز المهني', url: url(en ? '/en/tools/' : '/tools/'), inLanguage: en ? 'en' : 'ar' }],
+  });
+}
+
+function toolsPage(kind, lang = 'ar') {
+  const en = lang === 'en';
+  const base = en ? '/en' : '';
+  const titles = {
+    cv: en ? ['CV builder', 'Build a CV you can print'] : ['بناء السيرة الذاتية', 'سيرة تقدر تطبعها'],
+    'resume-check': en ? ['Resume checker', 'Check a CV against stated rules'] : ['فحص السيرة الذاتية', 'افحص سيرتك على قواعد معلنة'],
+    'cover-letter': en ? ['Cover letter', 'A letter built from the ad and your words'] : ['خطاب التقديم', 'خطاب مبني على الإعلان وكلامك'],
+    interview: en ? ['Interview prep', 'Questions from the ad itself'] : ['تحضير المقابلة', 'أسئلة من الإعلان نفسه'],
+  };
+  const [h1, lead] = titles[kind];
+  let body = '';
+  if (kind === 'cv') {
+    body = `
+<div class="wrap">
+  <div class="page-head"><h1>${esc(h1)}</h1><p>${en
+    ? 'Fill the form and the CV on the right builds itself as you type. Only what you write appears; nothing is invented, and the file never leaves this browser unless you save or print it.'
+    : 'املا الفورم والسيرة اللي على اليمين بتتبني وإنت بتكتب. اللي تكتبه بس هو اللي بيظهر، مفيش حاجة بتتألف، والملف مش بيطلع من المتصفح غير لما تحفظه أو تطبعه.'}</p></div>
+  <div class="tools-split">
+    <form class="report-form" id="cvForm" novalidate>
+      <div class="field"><label for="cvName">${en ? 'Full name' : 'الاسم الكامل'}</label><input id="cvName" autocomplete="name"></div>
+      <div class="field"><label for="cvRole">${en ? 'The role you are targeting' : 'الوظيفة اللي بتقدم لها'}</label><input id="cvRole"></div>
+      <div class="field"><label for="cvEmail">${en ? 'Email' : 'الإيميل'}</label><input id="cvEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label for="cvPhone">${en ? 'Phone' : 'الموبايل'}</label><input id="cvPhone" autocomplete="tel"></div>
+      <div class="field"><label for="cvCity">${en ? 'City' : 'المدينة'}</label><input id="cvCity"></div>
+      <div class="field"><label for="cvLinks">${en ? 'Links (portfolio, LinkedIn)' : 'روابط (أعمالك، لينكدإن)'}</label><input id="cvLinks"></div>
+      <div class="field field-wide"><label for="cvSummary">${en ? 'Short summary' : 'نبذة قصيرة'}</label><textarea id="cvSummary" rows="3"></textarea></div>
+      <div class="field field-wide"><label>${en ? 'Experience' : 'الخبرة'}</label><div id="cvExpRows"><div class="cv-exp-row tool-row"><input data-f="title" placeholder="${en ? 'Job title' : 'المسمى الوظيفي'}"><input data-f="company" placeholder="${en ? 'Company' : 'الشركة'}"><input data-f="dates" placeholder="${en ? '2024 - now' : '2024 - الآن'}"><textarea data-f="bullets" rows="3" placeholder="${en ? 'One achievement per line, with a number where you can' : 'إنجاز في كل سطر، ورقم لو تقدر'}"></textarea></div></div>
+        <button type="button" class="btn btn-ghost" data-add="exp">${en ? 'Add another role' : 'ضيف وظيفة تانية'}</button></div>
+      <div class="field field-wide"><label>${en ? 'Education' : 'التعليم'}</label><div id="cvEduRows"><div class="cv-edu-row tool-row"><input data-f="degree" placeholder="${en ? 'Degree' : 'الشهادة'}"><input data-f="school" placeholder="${en ? 'School' : 'الجهة'}"><input data-f="year" placeholder="${en ? 'Year' : 'السنة'}"></div></div>
+        <button type="button" class="btn btn-ghost" data-add="edu">${en ? 'Add another' : 'ضيف تانية'}</button></div>
+      <div class="field field-wide"><label for="cvSkills">${en ? 'Skills, separated by commas' : 'المهارات، بينهم فاصلة'}</label><input id="cvSkills"></div>
+      <div class="field field-wide"><label for="cvLangs">${en ? 'Languages' : 'اللغات'}</label><input id="cvLangs"></div>
+      <div class="tool-actions"><button type="button" class="btn btn-primary" id="cvSave">${en ? 'Save in this browser' : 'احفظ في المتصفح'}</button><button type="button" class="btn btn-ghost" id="cvPrint">${en ? 'Print or save as PDF' : esc(S_PRINT)}</button><button type="button" class="btn btn-ghost" id="cvCopy">${en ? 'Copy as text' : 'انسخ كنص'}</button><button type="button" class="btn btn-ghost" id="cvClear">${en ? 'Clear' : 'امسح'}</button></div>
+      <p class="form-msg" id="cvMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="cv-preview"><div class="cv-sheet" id="cvSheet"></div></div>
+  </div>
+</div>
+<script src="/assets/tools.js?v=${ASSET_V}" defer></script>`;
+  } else if (kind === 'resume-check') {
+    body = `
+<div class="wrap">
+  <div class="page-head"><h1>${esc(h1)}</h1><p>${en
+    ? 'Paste your CV text and this page checks it against eight rules it states openly. The score counts those rules and nothing else, and every line tells you what to change.'
+    : 'الصق نص سيرتك والصفحة بتفحصها على تمانية قواعد معلنة. النتيجة بتتحسب من القواعد دي بس، وكل سطر بيقولك تعدّل إيه.'}</p></div>
+  <form class="report-form" id="rcForm">
+    <div class="field field-wide"><label for="rcText">${en ? 'Your CV text' : 'نص سيرتك'}</label><textarea id="rcText" rows="14" placeholder="${en ? 'Paste the whole CV here' : 'الصق السيرة كلها هنا'}"></textarea></div>
+    <div class="tool-actions"><button type="button" class="btn btn-primary" id="rcRun">${en ? 'Check it' : 'افحص'}</button><button type="button" class="btn btn-ghost" id="rcLoad">${en ? 'Load the CV saved in this browser' : 'حمّل السيرة المحفوظة في المتصفح'}</button></div>
+    <p class="form-msg" id="rcMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="rcOut" hidden></div>
+  <section class="doc"><h2>${en ? 'The rules' : 'القواعد'}</h2><ul>
+    <li>${en ? 'Length between 150 and 900 words.' : 'الطول بين 150 و900 كلمة.'}</li>
+    <li>${en ? 'An email or a phone number somewhere in the text.' : 'إيميل أو رقم تليفون موجود في النص.'}</li>
+    <li>${en ? 'Experience, education and skills named as sections.' : 'الخبرة والتعليم والمهارات معنونة كأقسام.'}</li>
+    <li>${en ? 'A quarter of the lines carry a number.' : 'ربع السطور فيها رقم.'}</li>
+    <li>${en ? 'At least three lines start with an action verb.' : 'تلات سطور على الأقل بتبدأ بفعل.'}</li>
+    <li>${en ? 'No filler phrases from a fixed list.' : 'مفيش عبارات محفوظة من قائمة ثابتة.'}</li>
+    <li>${en ? 'No line longer than 40 words.' : 'مفيش سطر أطول من 40 كلمة.'}</li>
+    <li>${en ? 'Everything else is your content: this tool judges structure, never whether your experience is good enough.' : 'الباقي محتوى بتاعك إنت: الأداة بتحكم على الشكل، مش على إن خبرتك كفاية ولا لأ.'}</li>
+  </ul></section>
+</div>
+<script src="/assets/tools.js?v=${ASSET_V}" defer></script>`;
+  } else if (kind === 'cover-letter') {
+    body = `
+<div class="wrap">
+  <div class="page-head"><h1>${esc(h1)}</h1><p>${en
+    ? 'Pick a job, write your own two or three lines, and the page puts them into a short letter you can edit before sending. The template is fixed; the substance is yours.'
+    : 'اختار وظيفة، واكتب سطرين أو تلاتة بكلامك، والصفحة بتحطهم في خطاب قصير تعدّله قبل ما تبعته. القالب ثابت، والمضمون بتاعك.'}</p></div>
+  <form class="report-form" id="clForm">
+    <div class="field"><label for="clName">${en ? 'Your name' : 'اسمك'}</label><input id="clName"></div>
+    <div class="field field-wide"><label for="clJob">${en ? 'The job' : 'الوظيفة'}</label><select id="clJob"><option value="">${en ? 'Choose the job' : 'اختار الوظيفة'}</option>${open.map((j) => `<option value="${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)}" data-co="${esc(j.company)}">${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)} — ${esc(j.company)}</option>`).join('')}</select></div>
+    <div class="field"><label for="clCompany">${en ? 'Company' : 'الشركة'}</label><input id="clCompany"></div>
+    <div class="field"><label for="clYears">${en ? 'Your experience, e.g. 3 years' : 'خبرتك، مثال: 3 سنوات'}</label><input id="clYears"></div>
+    <div class="field field-wide"><label for="clWin">${en ? 'One thing you did well (with a number if you can)' : 'حاجة عملتها كويس (برقم لو تقدر)'}</label><input id="clWin"></div>
+    <div class="field field-wide"><label for="clWhy">${en ? 'Why this company' : 'ليه الشركة دي'}</label><input id="clWhy"></div>
+    <div class="tool-actions"><button type="button" class="btn btn-primary" id="clBuild">${en ? 'Build the letter' : 'اعمل الخطاب'}</button></div>
+    <p class="form-msg" id="clMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="clOut" hidden></div>
+</div>
+<script src="/assets/tools.js?v=${ASSET_V}" defer></script>`;
+  } else {
+    body = `
+<div class="wrap">
+  <div class="page-head"><h1>${esc(h1)}</h1><p>${en
+    ? 'Choose a job and the page builds questions from that ad’s own requirements and duties, plus the questions every interview asks. Write your answers here; they stay in this browser.'
+    : 'اختار وظيفة والصفحة تبني أسئلة من متطلبات الإعلان ومهامه، ومعاها الأسئلة اللي بتتكرر في أي مقابلة. اكتب إجابتك هنا، وبتفضل في المتصفح ده.'}</p></div>
+  <form class="report-form" id="ivForm">
+    <div class="field field-wide"><label for="ivJob">${en ? 'The job' : 'الوظيفة'}</label><select id="ivJob"><option value="">${en ? 'Choose the job' : 'اختار الوظيفة'}</option>${open.map((j) => `<option value="${esc(j.slug)}">${esc(en ? (j.titleEn || j.titleAr) : j.titleAr)} — ${esc(j.company)}</option>`).join('')}</select></div>
+    <p class="form-msg" id="ivMsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="ivOut" hidden></div>
+</div>
+<script>window.__MASAR_INTERVIEW=${JSON.stringify(interviewData(lang))};</script>
+<script src="/assets/tools.js?v=${ASSET_V}" defer></script>`;
+  }
+  return layout({
+    title: `${h1} | ${en ? (site.nameEn || site.name) : site.name}`.slice(0, 60),
+    description: `${lead}. ${en ? 'Free, in your browser, no account.' : 'مجاناً، في متصفحك، من غير حساب.'}`.slice(0, 158),
+    canonical: url(`${en ? '/en' : ''}/tools/${kind === 'cv' ? 'cv' : kind}/`),
+    alt: url(`${en ? '' : '/en'}/tools/${kind === 'cv' ? 'cv' : kind}/`),
+    lang: en ? 'en' : 'ar',
+    content: body,
+    active: 'tools',
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: url(`${en ? '/en' : ''}/tools/${kind}/`), applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: en ? 'en' : 'ar' }],
+  });
+}
+
 function matchPage(lang = 'ar') {
   const en = lang === 'en';
   const cat = en ? categories.filter((c) => countInEn(c.slug) > 0) : categories.filter((c) => countIn(c.slug) > 0);
@@ -3585,6 +3747,9 @@ if(key())load();
 
 write('saved/index.html', savedPage());
 write('en/saved/index.html', enSavedPage());
+write('tools/index.html', toolsHub('ar'));
+write('en/tools/index.html', toolsHub('en'));
+for (const k of ['cv','resume-check','cover-letter','interview']) { write(`tools/${k}/index.html`, toolsPage(k, 'ar')); write(`en/tools/${k}/index.html`, toolsPage(k, 'en')); }
 write('match/index.html', matchPage('ar'));
 write('en/match/index.html', matchPage('en'));
 write('report/index.html', reportPage());
