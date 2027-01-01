@@ -1,0 +1,88 @@
+{
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "الإمارات العربية المتحدة — عن بعد",
+  "countries": [
+    "United Arab Emirates"
+  ],
+  "scope": "country",
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "sourceName": "Coinbase Careers",
+  "sourceUrl": "https://www.coinbase.com/careers/positions",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salaryAr": "370,000 درهم إماراتي سنوياً (الراتب الأساسي دون الأسهم والمكافآت)",
+  "eligibilityNote": "الإعلان مكتوب فيه «Remote - UAE»، أي أن العمل عن بُعد من داخل الإمارات العربية المتحدة.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Remote - UAE",
+    "checkedOn": "2027-01-02"
+  },
+  "slug": "coinbase-senior-compliance-associate",
+  "titleAr": "مساعد أول للامتثال",
+  "titleEn": "Senior Compliance Associate",
+  "category": "business-ops",
+  "level": "mid",
+  "levelText": "تطلب الوظيفة أربع سنوات أو أكثر في الامتثال مع تعامل مباشر مع التنظيم المالي الإماراتي",
+  "datePosted": "2026-12-15",
+  "applyUrl": "https://www.coinbase.com/careers/positions/8417743?gh_jid=8417743",
+  "summary": "تفتح Coinbase وظيفة مساعد أول للامتثال لدعم مسؤول الامتثال ومسؤول الإبلاغ في كيانها في دبي، ضمن خط الدفاع الثاني للامتثال التنظيمي ومكافحة الجرائم المالية. تشمل المهام تحديث تقييم مخاطر الامتثال وبرنامج المراقبة وتنفيذ اختبارات قائمة على المخاطر، وإعداد التقارير التنظيمية وتقارير الإدارة من بيانات الامتثال الشهرية، وإدارة السجلات الأساسية، وكتابة السياسات والإجراءات المحلية وتحديثها، وتنسيق التدريب، ودعم تقرير مسؤول الإبلاغ السنوي وتقييم مخاطر غسل الأموال، وتقييم ضوابط الخط الأول مثل التسجيل ومعرفة العميل وفحص العقوبات ومراقبة المعاملات والتقارير المشبوهة، وإسداء المشورة لفرق العمل. الوظيفة دوام كامل عن بُعد من الإمارات.",
+  "responsibilities": [
+    "تحديث تقييم مخاطر الامتثال وبرنامج المراقبة وتنفيذ اختبارات قائمة على المخاطر",
+    "إعداد التقارير التنظيمية وتقارير الإدارة من بيانات الامتثال الشهرية",
+    "كتابة السياسات والإجراءات المحلية وتحديثها وفق متطلبات الإمارات ومعايير المجموعة",
+    "تقييم ضوابط الخط الأول: التسجيل، ومعرفة العميل، وفحص العقوبات، ومراقبة المعاملات",
+    "دعم مسؤول الإبلاغ في التقرير السنوي وتقييم مخاطر غسل الأموال والتواصل مع الجهات المختصة"
+  ],
+  "requirements": [
+    "أربع سنوات أو أكثر في الامتثال مع تعامل مباشر مع التنظيم المالي في الإمارات",
+    "خبرة عملية في صياغة السياسات وتنفيذ المراقبة والاختبارات",
+    "قدرة على إدارة أولويات متعارضة في بيئة سريعة التغير",
+    "إتقان الإنجليزية كتابةً وتحدثاً",
+    "شهادة جامعية في القانون أو المالية أو إدارة الأعمال أو مجال قريب"
+  ],
+  "skills": [
+    "امتثال",
+    "مكافحة غسل الأموال",
+    "معرفة العميل",
+    "مراقبة المعاملات",
+    "سياسات"
+  ],
+  "suits": "مناسبة لمساعد امتثال لديه خبرة في تنظيمات دبي أو الإمارات ويريد الانتقال إلى شركة عملات رقمية عالمية بدور مراقبة واختبار.",
+  "salary": {
+    "min": 370000,
+    "max": 370000,
+    "currency": "AED",
+    "period": "YEAR",
+    "text": "370,000 درهم إماراتي سنوياً (الراتب الأساسي دون الأسهم والمكافآت)"
+  },
+  "tags": [
+    "امتثال",
+    "مكافحة غسل الأموال",
+    "دبي",
+    "الإمارات",
+    "عن بعد"
+  ],
+  "locationEn": "United Arab Emirates — Remote",
+  "summaryEn": "Coinbase is hiring a Senior Compliance Associate to support the Head of Compliance and MLRO for its Dubai entity, on the second line of defence across regulatory compliance and financial crime compliance. The work covers maintaining the compliance risk assessment and monitoring programme and running risk-based testing, producing regulatory and management reporting from monthly compliance and AML data, keeping the core compliance registers, drafting and updating local policies and procedures, coordinating training, supporting the annual MLRO report and AML risk assessment, assessing first-line controls such as onboarding, KYC, sanctions screening, transaction monitoring and suspicious-activity reporting, and advising business teams. Full-time and remote from the UAE.",
+  "responsibilitiesEn": [
+    "Maintain the compliance risk assessment and monitoring programme and run risk-based testing",
+    "Produce regulatory and management reporting from monthly compliance and AML data",
+    "Draft and update local policies and procedures against UAE requirements and group standards",
+    "Assess first-line AML controls: onboarding, KYC/EDD, sanctions screening, transaction monitoring",
+    "Support the MLRO on the annual report and AML risk assessment and liaise with authorities"
+  ],
+  "requirementsEn": [
+    "Four or more years of compliance experience with direct exposure to UAE financial regulation",
+    "Hands-on experience drafting policies, running monitoring and testing, and operating compliance frameworks",
+    "Ability to manage competing priorities in a fast-moving environment",
+    "Excellent written and verbal English",
+    "A degree in law, finance, business, risk or a related field, or equivalent experience"
+  ]
+}

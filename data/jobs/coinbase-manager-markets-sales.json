@@ -1,0 +1,82 @@
+{
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "الإمارات العربية المتحدة — عن بعد",
+  "countries": [
+    "United Arab Emirates"
+  ],
+  "scope": "country",
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "sourceName": "Coinbase Careers",
+  "sourceUrl": "https://www.coinbase.com/careers/positions",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salaryAr": null,
+  "eligibilityNote": "الإعلان مكتوب فيه «Remote - UAE»، أي أن العمل عن بُعد من داخل الإمارات العربية المتحدة.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Remote - UAE",
+    "checkedOn": "2027-01-02"
+  },
+  "slug": "coinbase-manager-markets-sales",
+  "titleAr": "مدير مبيعات الأسواق",
+  "titleEn": "Manager, Markets Sales",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "تطلب الوظيفة ثماني سنوات أو أكثر من الخبرة في مبيعات المشتقات أو تداولها مع مسؤولية مباشرة عن الأرباح والخسائر",
+  "datePosted": "2026-06-23",
+  "applyUrl": "https://www.coinbase.com/careers/positions/8023815?gh_jid=8023815",
+  "summary": "تفتح Coinbase وظيفة مدير مبيعات الأسواق داخل فريق مبيعات المشتقات، ومسؤوليتها تنمية أعمال المشتقات في Coinbase Advanced في الإمارات ومنطقة الشرق الأوسط وشمال أفريقيا وأوروبا، عبر بناء شبكة من المتداولين المحترفين وإدارة العلاقة من أول تواصل حتى التسجيل. تشمل المهام تنفيذ استراتيجية المبيعات الإقليمية وتحقيق أهداف الانتشار وزيادة حجم التداول وتوسيع قاعدة العملاء، والعمل مع فرق المنتج والمخاطر والامتثال لتكييف العقود الآجلة والخيارات بما يوافق متطلبات كل سوق، وتمثيل الشركة في اجتماعات العملاء والفعاليات، وتحسين عمليات المبيعات وسجلات المتابعة. الوظيفة دوام كامل عن بُعد من الإمارات، وتتطلب سفراً منتظماً داخل المنطقة.",
+  "responsibilities": [
+    "بناء شبكة من المتداولين المحترفين في الإمارات والشرق الأوسط وأوروبا وتنميتها",
+    "تنفيذ استراتيجية المبيعات الإقليمية وتحقيق أهداف حجم التداول وتوسيع قاعدة العملاء",
+    "العمل مع فرق المنتج والمخاطر والامتثال لتكييف المنتجات مع متطلبات كل سوق",
+    "تمثيل الشركة في اجتماعات العملاء والفعاليات والمعارض",
+    "تحسين عمليات المبيعات ومسارات المتابعة في نظام إدارة العملاء"
+  ],
+  "requirements": [
+    "ثماني سنوات أو أكثر في مبيعات المشتقات أو تداولها أو هيكلتها، مع مسؤولية مباشرة عن الأرباح والخسائر",
+    "معرفة عميقة بتنظيم أسواق العملات الرقمية في الإمارات والشرق الأوسط وأوروبا",
+    "خبرة في العقود الآجلة والخيارات وعلاقات قائمة مع متداولين محترفين في المنطقة",
+    "استعداد للسفر المنتظم داخل الإمارات والمنطقة وأوروبا",
+    "إتقان الإنجليزية"
+  ],
+  "skills": [
+    "مبيعات مشتقات",
+    "تداول",
+    "علاقات عملاء",
+    "امتثال",
+    "إدارة مسارات المبيعات"
+  ],
+  "suits": "مناسبة لمدير مبيعات لديه خبرة في المشتقات أو الأسواق المالية وعلاقات قائمة مع متداولين محترفين في الخليج، ويريد دوراً إقليمياً في شركة منصات تداول.",
+  "tags": [
+    "مبيعات",
+    "مشتقات",
+    "عملات رقمية",
+    "الإمارات",
+    "عن بعد"
+  ],
+  "salary": null,
+  "locationEn": "United Arab Emirates — Remote",
+  "summaryEn": "Coinbase is hiring a Manager, Markets Sales on the derivatives sales team. The role grows Coinbase Advanced derivatives across the UAE, MENA and Europe by building a network of professional traders and running the relationship from first contact through onboarding. Day to day it means executing the regional sales strategy against targets for penetration, trading volume and client expansion, working with Product, Risk and Compliance to localise perpetual futures, futures and options for each market's rules, representing the company at client meetings and events, and tightening sales process, CRM and pipeline reporting. Full-time and remote from the UAE, with regular travel in the region.",
+  "responsibilitiesEn": [
+    "Build and grow a network of professional traders across the UAE, MENA and Europe",
+    "Execute the regional sales strategy against trading-volume and client-expansion targets",
+    "Work with Product, Risk and Compliance to fit products to each market's requirements",
+    "Represent Coinbase at client meetings, industry events and conferences",
+    "Improve sales process, CRM workflows and pipeline reporting"
+  ],
+  "requirementsEn": [
+    "Eight or more years in derivatives sales, trading or structuring with direct P&L responsibility",
+    "Deep knowledge of crypto regulation and markets in the UAE, MENA and Europe",
+    "Hands-on expertise in perpetual futures, futures and options, with existing client relationships in the region",
+    "Willingness to travel regularly across the UAE, MENA and Europe",
+    "Excellent written and verbal English"
+  ]
+}

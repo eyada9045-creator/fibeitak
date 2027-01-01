@@ -1,56 +1,88 @@
 {
-  "slug": "coinbase-mlro-adgm",
-  "titleAr": "مسؤول الإبلاغ عن غسل الأموال — ADGM",
-  "titleEn": "Money Laundering Reporting Officer, ADGM",
   "company": "Coinbase",
   "companyUrl": "https://www.coinbase.com",
-  "category": "business-ops",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "الإمارات — عن بعد",
+  "locationAr": "الإمارات العربية المتحدة — عن بعد",
   "countries": [
     "United Arab Emirates"
   ],
   "scope": "country",
-  "level": "senior",
-  "levelText": "وظيفة قيادية في الامتثال",
-  "datePosted": "2026-09-30",
-  "addedOn": "2026-12-30",
-  "lastReviewed": "2027-01-01",
-  "verifiedOn": "2026-12-30",
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "sourceName": "Coinbase Careers",
+  "sourceUrl": "https://www.coinbase.com/careers/positions",
   "status": "open",
   "featured": false,
-  "salary": null,
-  "salaryAr": null,
   "validThrough": null,
   "benefits": [],
+  "salaryAr": "510,000 درهم إماراتي سنوياً (الراتب الأساسي دون الأسهم والمكافآت)",
+  "eligibilityNote": "الإعلان مكتوب فيه «Remote - UAE»، أي أن العمل عن بُعد من داخل الإمارات العربية المتحدة.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Remote - UAE",
+    "checkedOn": "2027-01-02"
+  },
+  "slug": "coinbase-mlro-adgm",
+  "titleAr": "مسؤول الإبلاغ عن غسل الأموال — مركز أبوظبي العالمي",
+  "titleEn": "Money Laundering Reporting Officer, ADGM",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "تطلب الوظيفة خمس سنوات أو أكثر في الامتثال لمكافحة غسل الأموال، مع أدوار قيادية",
+  "datePosted": "2026-09-30",
   "applyUrl": "https://www.coinbase.com/careers/positions/8207236?gh_jid=8207236",
-  "sourceName": "Greenhouse Careers",
-  "sourceUrl": "https://www.coinbase.com/careers/positions/8207236?gh_jid=8207236",
-  "summary": "وظيفة امتثال قيادية في Coinbase لنطاق ADGM في الإمارات: مسؤول الإبلاغ عن غسل الأموال، يملك تحديد متطلبات مكافحة غسل الأموال وتمويل الإرهاب والعقوبات على الكيان، وتحديث السياسات، ومتابعة تطورات FSRA والإمارات، ورفع تقارير دورية للإدارة ومجلس الإدارة وتدريب الموظفين. عن بعد من الإمارات.",
+  "summary": "تفتح Coinbase وظيفة مسؤول الإبلاغ عن غسل الأموال لكيانها التابع في أبوظبي، وهي وظيفة تأسيسية داخل فريق الامتثال في مركز أبوظبي العالمي. تشمل المسؤولية تحديد متطلبات مكافحة غسل الأموال وتمويل الإرهاب وتمويل انتشار الأسلحة والعقوبات التي تنطبق على الكيان، وكتابة السياسات والإجراءات وتحديثها مع تغيّر المتطلبات، ومتابعة تطورات هيئة الخدمات المالية في أبوظبي (FSRA) وتنفيذ ما يلزم من تغييرات، ورفع تقارير دورية إلى الإدارة العليا ومجلس الإدارة، وقيادة التواصل التنظيمي مع الهيئة، والإشراف على تقييمات المخاطر، ومعالجة نتائج التدقيق والفحوص التنظيمية. الوظيفة دوام كامل عن بُعد من الإمارات.",
   "responsibilities": [
-    "قيادة برنامج مكافحة غسل الأموال",
-    "الإبلاغ للجهات الرقابية",
-    "تقييم المخاطر والسياسات",
-    "تدريب الفرق"
+    "تحديد متطلبات مكافحة غسل الأموال وتمويل الإرهاب والعقوبات الخاصة بالكيان وكتابة سياساته",
+    "متابعة تطورات هيئة الخدمات المالية في أبوظبي وقيادة تنفيذ التغييرات المطلوبة",
+    "رفع تقارير دورية إلى الإدارة العليا ومجلس الإدارة وإدارة الحوادث الجسيمة",
+    "قيادة التواصل التنظيمي مع الهيئة والإشراف على تقييمات المخاطر",
+    "معالجة نتائج التدقيق الداخلي والفحوص التنظيمية في مواعيدها"
   ],
   "requirements": [
-    "خبرة قيادية في الامتثال",
-    "معرفة بلوائح ADGM",
-    "إتقان الإنجليزية",
-    "خبرة في التعامل مع الجهات الرقابية"
+    "خمس سنوات أو أكثر في الامتثال لمكافحة غسل الأموال وتمويل الإرهاب، تشمل أدواراً قيادية",
+    "معرفة مباشرة بتنظيمات الخدمات المالية في الإمارات وأبوظبي والفحوص التي تطلبها الهيئة",
+    "سجل في إدارة عمليات برنامج امتثال يومية تشمل التدقيق والفحوص التنظيمية",
+    "خبرة في بناء برنامج امتثال من البداية مع فرق عالمية عن بُعد",
+    "التعامل المباشر مع الجهات التنظيمية والموردين وأصحاب المصلحة في عدة دول"
   ],
   "skills": [
     "امتثال",
-    "ADGM",
-    "مخاطر",
-    "قيادة"
+    "مكافحة غسل الأموال",
+    "عقوبات",
+    "تنظيم مالي",
+    "إدارة مخاطر"
   ],
-  "suits": "مناسبة لمسؤول امتثال عنده خبرة قيادية. الوظيفة عن بعد من الإمارات، والراتب مش مذكور.",
+  "suits": "مناسبة لمسؤول امتثال أو مسؤول إبلاغ لديه خبرة في تنظيمات الخليج والفحوص التنظيمية، ويريد بناء برنامج امتثال لكيان جديد داخل شركة عالمية.",
+  "salary": {
+    "min": 510000,
+    "max": 510000,
+    "currency": "AED",
+    "period": "YEAR",
+    "text": "510,000 درهم إماراتي سنوياً (الراتب الأساسي دون الأسهم والمكافآت)"
+  },
   "tags": [
     "امتثال",
+    "مكافحة غسل الأموال",
+    "تنظيم مالي",
     "الإمارات",
     "عن بعد"
   ],
-  "eligibilityNote": "الإعلان منشور بموقع «Remote - UAE» أي عن بعد من الإمارات، والإمارات ضمن جمهور الموقع."
+  "locationEn": "United Arab Emirates — Remote",
+  "summaryEn": "Coinbase is hiring a Money Laundering Reporting Officer for its Abu Dhabi subsidiary: a founding role in the compliance team of the ADGM entity. It covers identifying the AML, CTF, proliferation-financing and sanctions requirements that apply to the entity and keeping its policies current, tracking FSRA and UAE regulatory change and leading the implementation of what it requires, reporting to senior management and the Board, leading regulatory communication with the FSRA, overseeing risk assessments, and clearing audit and exam findings on time. Full-time and remote from the UAE.",
+  "responsibilitiesEn": [
+    "Own the entity's AML/CTF/sanctions requirements and the policies that implement them",
+    "Track FSRA and UAE regulatory change and lead the resulting compliance changes",
+    "Report to senior management and the Board and escalate material incidents promptly",
+    "Lead regulatory communication with the FSRA and oversee AML/CTF risk assessments",
+    "Remediate internal audit, regulatory exam and self-identified findings on time"
+  ],
+  "requirementsEn": [
+    "Five or more years of AML/CTF compliance experience, including senior roles",
+    "First-hand knowledge of UAE and Abu Dhabi financial services regulation and FSRA exams",
+    "A record of running a compliance programme day to day, including audits and examinations",
+    "Experience building a compliance programme from the ground up with remote, global teams",
+    "Direct engagement with regulators, vendors and cross-functional stakeholders across jurisdictions"
+  ]
 }
