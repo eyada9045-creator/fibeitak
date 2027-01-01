@@ -631,6 +631,10 @@ button{font:inherit;cursor:pointer}
 .hero-center .lead{margin-inline:auto}
 .hero-center .search-adv,.hero-center .search{margin-inline:auto;text-align:start}
 .hero-center .quickfilters,.hero-center .stats{justify-content:center}
+/* the English home renders its statistics inside the navy hero, where the ink colour is invisible */
+.hero-center .stats{color:#B9CADA}
+.hero-center .stats b{color:#fff;font-size:19px;font-family:'Alexandria','Inter',sans-serif}
+
 
 .card-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--accent-ink);font-weight:600;font-size:14px}
 .card-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}

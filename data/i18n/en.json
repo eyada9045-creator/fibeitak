@@ -134,9 +134,9 @@
   },
   "home": {
     "title": "Remote jobs in the Middle East and worldwide | MASAR",
-    "description": "MASAR publishes verified remote job openings in Arabic and English, each with a clear summary, requirements, experience level and the countries it accepts applicants from.",
+    "description": "MASAR publishes remote job openings, checked and dated, in Arabic and English, each with a clear summary, requirements, experience level and the countries it accepts applicants from.",
     "h1": "Find your remote job",
-    "lead": "MASAR publishes verified remote jobs: we open the original application link, check the ad is still live, and write each listing with the tasks, requirements, experience level and eligible countries, in Arabic and in English. No expired ads, no invented salaries.",
+    "lead": "MASAR publishes remote jobs that are checked and dated: we open the original application link, confirm the ad is still live, and write each listing with the tasks, requirements, experience level and eligible countries, in Arabic and in English. No expired ads, no invented salaries.",
     "featuredLabel": "Editor's picks",
     "featuredTitle": "Featured jobs",
     "featuredNote": "Open now, picked because the terms are clear and they accept applicants from Egypt or from anywhere.",
@@ -1338,5 +1338,5 @@
       }
     ]
   },
-  "lead": "MASAR publishes verified remote jobs: we open the original application link, check the ad is still live, and write each listing with the tasks, requirements, experience level and eligible countries. No expired ads, no invented salaries."
+  "lead": "MASAR publishes remote jobs that are checked and dated: we open the original application link, confirm the ad is still live, and write each listing with the tasks, requirements, experience level and eligible countries. No expired ads, no invented salaries."
 }
