@@ -13,7 +13,7 @@
   "scope": "worldwide",
   "level": "senior",
   "levelText": "الإعلان بيطلب خبرة في أدوات المطورين والـCI",
-  "summary": "وظيفة في فريق Engineering Operations في Supabase: مسؤولية تجربة المهندس من إعداد البيئة المحلية لحد النشر في الإنتاج — أدوات التطوير والبحث في الكود والاختبارات والمراجعة وCI ومسارات الذكاء الاصطناعي والمقاييس اللي بتكشف فين الوقت بيضيع. الوظيفة لمهندس بيشتغل كويس في بيئة غير متزامنة وسريعة. عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "وظيفة في فريق Engineering Operations في Supabase: مسؤولية تجربة المهندس من إعداد البيئة المحلية لحد النشر في الإنتاج — أدوات التطوير والبحث في الكود والاختبارات والمراجعة وCI ومسارات الذكاء الاصطناعي والمقاييس اللي بتكشف فين الوقت بيضيع. الوظيفة لمهندس بيشتغل كويس في بيئة غير متزامنة وسريعة. عن بعد من أي مكان في العالم",
   "responsibilities": [
     "تحسين أدوات المطورين وسير العمل",
     "بناء وصيانة خطوط CI/CD",
@@ -53,5 +53,11 @@
   "validThrough": null,
   "benefits": [],
   "sourceName": "Ashby Careers",
-  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

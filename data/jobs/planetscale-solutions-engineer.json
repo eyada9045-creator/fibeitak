@@ -28,7 +28,7 @@
   ],
   "scope": "region",
   "eligibilityNote": "الإعلان متاح عن بعد لمن يقيم في منطقة EMEA (ومنها مصر) أو في أمريكا الشمالية.",
-  "summary": "PlanetScale بتوظف مهندس حلول عن بعد من منطقة EMEA أو أمريكا الشمالية، يشتغل مع المبيعات والهندسة قبل وبعد البيع كخبير تقني في قواعد البيانات. الدور بيشمل قيادة الاكتشاف التقني مع العملاء، وتصميم وتنفيذ خطط إثبات القيمة، وتخطيط وترحيل قواعد البيانات إلى منصات Postgres وVitess، وتقييم الأحمال والتوصية بالمعمارية والمقاسات، وبناء أدوات وسكربتات تسرّع الترحيل، وإنشاء محتوى تعليمي من توثيق وأدلة ومقالات وورش وفيديو. الإعلان بيطلب ٥ سنين خبرة على الأقل في MySQL أو PostgreSQL في بيئة إنتاج، وخبرة مع مزوّد سحابي كبير، وسفر أقل من ٢٠٪. الراتب مش مذكور.",
+  "summary": "PlanetScale بتوظف مهندس حلول عن بعد من منطقة EMEA أو أمريكا الشمالية، يشتغل مع المبيعات والهندسة قبل وبعد البيع كخبير تقني في قواعد البيانات. الدور بيشمل قيادة الاكتشاف التقني مع العملاء، وتصميم وتنفيذ خطط إثبات القيمة، وتخطيط وترحيل قواعد البيانات إلى منصات Postgres وVitess، وتقييم الأحمال والتوصية بالمعمارية والمقاسات، وبناء أدوات وسكربتات تسرّع الترحيل، وإنشاء محتوى تعليمي من توثيق وأدلة ومقالات وورش وفيديو. الإعلان بيطلب ٥ سنين خبرة على الأقل في MySQL أو PostgreSQL في بيئة إنتاج، وخبرة مع مزوّد سحابي كبير، وسفر أقل من ٢٠٪.",
   "summaryEn": "PlanetScale is hiring a Solutions Engineer, remote from EMEA or North America, as the technical expert alongside sales through pre- and post-sales: technical discovery, proofs of value, database migration strategies to Postgres and Vitess, workload assessment and architecture guidance, migration tooling, and technical content. 5+ years of MySQL or PostgreSQL production experience required; travel under 20%. Salary not stated.",
   "responsibilities": [
     "قيادة الاكتشاف التقني وربط أهداف العميل بالحلول",

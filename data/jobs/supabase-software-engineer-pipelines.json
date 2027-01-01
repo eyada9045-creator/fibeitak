@@ -20,7 +20,7 @@
   "applyUrl": "https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d",
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
-  "summary": "Supabase بتوظف مهندس في فريق Pipelines، وهو منتج نسخ بيانات مُدار بيخلي المطورين يستخدموا بيانات Postgres في أنظمة تحليل من غير ما يبنوا خدمة نسخ بأنفسهم. الشغل بيشمل محرك Rust مفتوح المصدر والبنية التحتية وتكاملات الوجهات. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس في فريق Pipelines، وهو منتج نسخ بيانات مُدار بيخلي المطورين يستخدموا بيانات Postgres في أنظمة تحليل من غير ما يبنوا خدمة نسخ بأنفسهم. الشغل بيشمل محرك Rust مفتوح المصدر والبنية التحتية وتكاملات الوجهات. الوظيفة عن بعد من أي مكان في العالم",
   "responsibilities": [
     "تحسين محرك النسخ المفتوح المصدر المكتوب بـRust",
     "بناء بنية تحتية موثوقة للنسخ",
@@ -73,5 +73,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

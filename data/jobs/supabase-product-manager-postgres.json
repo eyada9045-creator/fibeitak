@@ -27,7 +27,7 @@
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/a9ad80ae-4514-41c0-8062-35963d33748e",
-  "summary": "Supabase بتوظف مدير منتج يملك تجربة قاعدة Postgres نفسها، وبيشتغل عن بعد من أي مكان في العالم. الدور مسؤول عن إصدارات Postgres والترقيات ونهاية دعم النسخ القديمة، وجعل الصيانة متوقعة، والملاحظة والتتبع، والإضافات والأمان، وتحديد المتطلبات اللي لازم المعمارية تحققها للعملاء. الإعلان بيطلب حد بيفهم Postgres بعمق ويهتم بالتفاصيل اللي بتخلي قاعدة البيانات موثوقة. الراتب مش مذكور.",
+  "summary": "Supabase بتوظف مدير منتج يملك تجربة قاعدة Postgres نفسها، وبيشتغل عن بعد من أي مكان في العالم. الدور مسؤول عن إصدارات Postgres والترقيات ونهاية دعم النسخ القديمة، وجعل الصيانة متوقعة، والملاحظة والتتبع، والإضافات والأمان، وتحديد المتطلبات اللي لازم المعمارية تحققها للعملاء. الإعلان بيطلب حد بيفهم Postgres بعمق ويهتم بالتفاصيل اللي بتخلي قاعدة البيانات موثوقة.",
   "summaryEn": "Supabase is hiring a Product Manager to own Postgres itself: versions, upgrades and end-of-life, predictable maintenance, observability, extensions and security, and the requirements architecture must meet. Remote, global. Salary not stated.",
   "responsibilities": [
     "ملكية إصدارات Postgres والترقيات ونهاية دعم النسخ القديمة",
@@ -72,5 +72,11 @@
     "Ability to define requirements and negotiate them with engineering",
     "Clear written English",
     "Comfort working remotely with a distributed team"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

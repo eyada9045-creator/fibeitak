@@ -6,11 +6,9 @@
   "category": "writing-translation",
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد مؤقت",
-  "locationAr": "أي مكان في العالم — عن بعد بالكامل",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "mid",
   "levelText": "الإعلان بيطلب معرفة عميقة بمجال الثقافة والترفيه الأمريكي ومتابعة يومية له",
   "datePosted": "2026-09-08",
@@ -72,5 +70,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "World Wide - Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

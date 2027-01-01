@@ -27,7 +27,7 @@
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
   "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، وبيذكر مناطق منها الشرق الأوسط، ويقول إن عندهم أدواراً في كل منطقة.",
-  "summary": "Canonical بتوظف مدير حسابات تنفيذي لقطاع الاتصالات، عن بعد من المنزل من أي مكان في العالم، ضمن فريق مبيعات بيتوسّع عالمياً وبيغطي مناطق منها الشرق الأوسط وأوروبا والولايات المتحدة. الدور بيحمل حصة حجوزات سنوية في منطقته: بناء خطة منطقة وأولوية للتواصل والتنقيب، وتطوير خط فرص جديد بالتواصل والفعاليات والتسويق المحلي، وإغلاق العقود لتحقيق الأهداف، وبيع برمجيات مؤسسية وحلول سحابة وافتراضية وحاويات لمستويات عليا في المؤسسات، والتقارير المستمرة عن حالة الخط. الإعلان بيطلب خبرة في بيع البرمجيات المؤسسية، واستعداداً للسفر الإقليمي وسفرين دوليين في السنة، ويفضّل إجادة لغة المنطقة. الراتب مش مذكور.",
+  "summary": "Canonical بتوظف مدير حسابات تنفيذي لقطاع الاتصالات، عن بعد من المنزل من أي مكان في العالم، ضمن فريق مبيعات بيتوسّع عالمياً وبيغطي مناطق منها الشرق الأوسط وأوروبا والولايات المتحدة. الدور بيحمل حصة حجوزات سنوية في منطقته: بناء خطة منطقة وأولوية للتواصل والتنقيب، وتطوير خط فرص جديد بالتواصل والفعاليات والتسويق المحلي، وإغلاق العقود لتحقيق الأهداف، وبيع برمجيات مؤسسية وحلول سحابة وافتراضية وحاويات لمستويات عليا في المؤسسات، والتقارير المستمرة عن حالة الخط. الإعلان بيطلب خبرة في بيع البرمجيات المؤسسية، واستعداداً للسفر الإقليمي وسفرين دوليين في السنة، ويفضّل إجادة لغة المنطقة.",
   "summaryEn": "Canonical is hiring Telecom Account Executives, home based anywhere in the world, across regions that include the Middle East. Carry an annual bookings quota: territory plan, prospecting, pipeline, closing, and selling enterprise software, cloud, virtualisation and containers to senior stakeholders, with continuous pipeline reporting and regional travel. Salary not stated.",
   "responsibilities": [
     "تمثيل الشركة وحلولها في منطقتك",
@@ -74,5 +74,11 @@
     "Negotiation and communication with senior stakeholders",
     "Willing to travel regionally and internationally twice a year",
     "Professional English; local language a plus"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

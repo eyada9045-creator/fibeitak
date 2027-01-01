@@ -7,22 +7,26 @@
   "category": "sales",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "أي مكان في العالم — عن بعد",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "mid",
   "levelText": "الإعلان بيوصف الدور كمستوى متوسط (Intermediate) وخبرة عملية في Git وCI/CD والحاويات",
   "datePosted": "2026-12-02",
-  "salary": null,
+  "salary": {
+    "min": 113000,
+    "max": 191000,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$113,000 – $191,000 سنوياً (نطاق راتب مقيمي الولايات المتحدة)"
+  },
   "salaryAr": null,
   "validThrough": null,
   "benefits": [],
   "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8943104002",
   "sourceName": "GitLab Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/gitlab",
-  "summary": "GitLab بتوظف مهندس حلول (Solutions Architect) في فريق البيع، يكون المستشار التقني المسؤول عن الفرص اللي بتبدأ من الاستخدام: بناء فرضية استخدام وأهداف تبنّي قابلة للقياس، وتصميم الحل وإدارة إثبات القيمة (POV) مع مندوب البيع، ومرافقة العميل من التثبيت للإنتاج، وتحويل المتطلبات التقنية لقيمة تجارية. الإعلان بيطلب خبرة عملية في Git وCI/CD والحاويات ومعرفة بالبيئات السحابية والمحلية، ومستعدية للسفر ٢٥٪. مهم توضيح: الإعلان نفسه بيقول إنه فرصة مستقبلية وممكن ما تكونش متاحة فوراً. الراتب المذكور في الإعلان لنطاق أمريكي فقط.",
+  "summary": "GitLab بتوظف مهندس حلول (Solutions Architect) في فريق البيع، يكون المستشار التقني المسؤول عن الفرص اللي بتبدأ من الاستخدام: بناء فرضية استخدام وأهداف تبنّي قابلة للقياس، وتصميم الحل وإدارة إثبات القيمة (POV) مع مندوب البيع، ومرافقة العميل من التثبيت للإنتاج، وتحويل المتطلبات التقنية لقيمة تجارية. الإعلان بيطلب خبرة عملية في Git وCI/CD والحاويات ومعرفة بالبيئات السحابية والمحلية، ومستعدية للسفر ٢٥٪. مهم توضيح: الإعلان نفسه بيقول إنه فرصة مستقبلية وممكن ما تكونش متاحة فوراً.",
   "summaryEn": "GitLab is hiring an Intermediate Solutions Architect to own the technical motion from discovery to proof of value, design solutions and drive adoption. Hands-on Git, CI/CD and containers experience required; 25% travel. GitLab states this posting is a future opportunity that may not be immediately available.",
   "responsibilities": [
     "ملكية الجانب التقني للفرصة من الاستكشاف لإثبات القيمة",
@@ -74,5 +78,15 @@
     "Understanding of usage-based, cloud or platform sales motions",
     "Ability to explain technical trade-offs to business stakeholders",
     "Willingness to travel at least 25%"
-  ]
+  ],
+  "salaryEn": "$113,000 – $191,000 a year (United States salary range)",
+  "salarySource": "greenhouse pay_input_ranges",
+  "salaryResidency": "United States salary range",
+  "salaryRangeTitle": "United States Salary Range",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

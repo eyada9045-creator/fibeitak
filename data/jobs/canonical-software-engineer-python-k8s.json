@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
   "sourceName": "Greenhouse Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
-  "summary": "مهندس برمجيات في Canonical بيشتغل بـPython على كود تشغيل برمجيات مفتوحة المصدر، وبيتحرك عبر طبقات لينكس من النواة والشبكات والتخزين لحد التطبيقات، وبيبني مراقبة وتنبيهات بجودة عالية لمنتجات زي Juju. الإعلان بيطلب اختبارات وتصميم واضح ومراجعات كود وشغل داخل فريق موزّع. من المنزل من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "مهندس برمجيات في Canonical بيشتغل بـPython على كود تشغيل برمجيات مفتوحة المصدر، وبيتحرك عبر طبقات لينكس من النواة والشبكات والتخزين لحد التطبيقات، وبيبني مراقبة وتنبيهات بجودة عالية لمنتجات زي Juju. الإعلان بيطلب اختبارات وتصميم واضح ومراجعات كود وشغل داخل فريق موزّع. من المنزل من أي مكان في العالم",
   "responsibilities": [
     "تطوير وحدات وعوامل تشغيل بـPython",
     "العمل مع Kubernetes",
@@ -49,5 +49,11 @@
     "عالمي",
     "عن بعد"
   ],
-  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم."
+  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

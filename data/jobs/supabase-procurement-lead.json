@@ -13,7 +13,7 @@
   "scope": "worldwide",
   "level": "senior",
   "levelText": "الإعلان بيطلب خبرة في المشتريات وإدارة الموردين",
-  "summary": "Supabase بتوظف Procurement Lead يملك إدارة الموردين من أول لآخر: تفاوض وتجديد مع موردي السحابة وSaaS زي AWS وGCP وCloudflare وClickHouse، وحكم مشتريات، ونموذج تشغيل قايم على الرؤية والتحليل والإجراءات لضبط الإنفاق. الوظيفة FinOps بالأساس مش مكتب مشتريات، وبتشتغل مع المالية والهندسة والقانون. عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف Procurement Lead يملك إدارة الموردين من أول لآخر: تفاوض وتجديد مع موردي السحابة وSaaS زي AWS وGCP وCloudflare وClickHouse، وحكم مشتريات، ونموذج تشغيل قايم على الرؤية والتحليل والإجراءات لضبط الإنفاق. الوظيفة FinOps بالأساس مش مكتب مشتريات، وبتشتغل مع المالية والهندسة والقانون. عن بعد من أي مكان في العالم",
   "responsibilities": [
     "إدارة دورة المشتريات والموردين",
     "التفاوض على العقود والأسعار",
@@ -53,5 +53,11 @@
   "validThrough": null,
   "benefits": [],
   "sourceName": "Ashby Careers",
-  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

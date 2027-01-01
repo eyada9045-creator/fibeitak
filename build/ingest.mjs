@@ -31,6 +31,16 @@ function tzBand(l) {
   return { lo, hi, includes: lo <= 2 && 2 <= hi };
 }
 
+/* Worldwide only when the posting itself says Anywhere/Worldwide/Global. A bare "Remote" is its
+   own case: we record it as remote with no countries, and it is never counted as worldwide. */
+function scopeOf(loc) {
+  const l = (loc || '').trim();
+  if (/\b(anywhere|worldwide|world wide|global)\b/i.test(l)) return 'worldwide';
+  if (/\b(emea|apac|amer|latam|mena|europe|africa|asia|middle east|gulf)\b/i.test(l)) return 'region';
+  if (ARAB.test(l)) return 'countries';
+  if (/\bremote\b/i.test(l)) return 'remote-unspecified';
+  return 'country';
+}
 function classify(loc) {
   const l = (loc || '').trim();
   if (!l) return { verdict: 'review', why: 'no location stated' };
@@ -45,6 +55,33 @@ function classify(loc) {
   return { verdict: 'review', why: l };
 }
 
+/* Pay, from the source's own structured field. Never converted, never estimated. */
+const SYM = { USD: '$', EUR: '€', GBP: '£', EGP: 'ج.م' };
+const PERIOD_AR = { YEAR: 'سنوياً', MONTH: 'شهرياً', HOUR: 'في الساعة', DAY: 'يومياً', WEEK: 'أسبوعياً', PIECE: 'لكل قطعة' };
+const periodOf = (v) => { const s = String(v || '').toUpperCase(); if (/YEAR|ANNUAL/.test(s)) return 'YEAR'; if (/MONTH/.test(s)) return 'MONTH'; if (/HOUR/.test(s)) return 'HOUR'; if (/DAY/.test(s)) return 'DAY'; if (/WEEK/.test(s)) return 'WEEK'; if (/PIECE|PROJECT/.test(s)) return 'PIECE'; return null; };
+const money = (v, cur) => (SYM[cur] || `${cur} `) + Math.round(v).toLocaleString('en-US');
+function payText(min, max, cur, period) {
+  const per = PERIOD_AR[period] || '';
+  const one = (v) => `${money(v, cur)} ${per}`.trim();
+  return Number.isFinite(min) && Number.isFinite(max) && min !== max ? `${one(min)} – ${one(max)}` : one(Number.isFinite(min) ? min : max);
+}
+function payFromAshby(j) {
+  const comp = j.compensation; if (!comp) return null;
+  const parts = comp.summaryComponents || (comp.compensationTiers || []).flatMap((t) => t.components || []);
+  const sal = parts.find((c) => /salary/i.test(c.compensationType || '')) || parts[0];
+  if (!sal || (sal.minValue == null && sal.maxValue == null)) return null;
+  const period = periodOf(sal.interval) || 'YEAR';
+  const min = sal.minValue ?? null, max = sal.maxValue ?? null;
+  return { min, max, currency: sal.currencyCode || 'USD', period, text: payText(min, max, sal.currencyCode || 'USD', period) };
+}
+function payFromGreenhouse(j) {
+  const r = (j.pay_input_ranges || [])[0]; if (!r) return null;
+  const cur = r.currency_type || 'USD';
+  const min = r.min_cents != null ? r.min_cents / 100 : null;
+  const max = r.max_cents != null ? r.max_cents / 100 : null;
+  return { min, max, currency: cur, period: 'YEAR', text: payText(min, max, cur, 'YEAR'), rangeTitle: r.title || null };
+}
+
 async function jget(url) {
   const res = await fetch(url, { headers: { 'user-agent': UA } });
   if (!res.ok) throw new Error(url + ' -> ' + res.status);
@@ -52,20 +89,31 @@ async function jget(url) {
 }
 
 async function fromAshby(token) {
-  const d = await jget(`https://api.ashbyhq.com/posting-api/job-board/${token}`);
+  const d = await jget(`https://api.ashbyhq.com/posting-api/job-board/${token}?includeCompensation=true`);
   return (d.jobs || []).map((j) => ({
     source: 'ashby', board: token, title: j.title, company: token, location: j.location || '',
     url: j.jobUrl, posted: (j.publishedAt || '').slice(0, 10), type: j.employmentType || '',
     text: (j.descriptionPlain || j.descriptionHtml || '').replace(/<[^>]+>/g, ' ').slice(0, 20000),
+    pay: payFromAshby(j),
   }));
 }
 async function fromGreenhouse(token) {
   const d = await jget(`https://boards-api.greenhouse.io/v1/boards/${token}/jobs`);
-  return (d.jobs || []).map((j) => ({
-    source: 'greenhouse', board: token, title: j.title, company: token,
+  const rows = (d.jobs || []).map((j) => ({
+    source: 'greenhouse', board: token, title: j.title, company: token, id: j.id,
     location: (j.location && j.location.name) || '', url: j.absolute_url,
-    posted: (j.first_published || j.updated_at || '').slice(0, 10), type: '', text: '',
+    posted: (j.first_published || j.updated_at || '').slice(0, 10), type: '', text: '', pay: null,
   }));
+  /* The board listing carries no pay. Greenhouse publishes it only on the job endpoint, and only
+     when pay_transparency=true is asked for, so we ask for it on the newest few per board. */
+  for (const row of rows.slice(0, 60)) {
+    try {
+      const det = await jget(`https://boards-api.greenhouse.io/v1/boards/${token}/jobs/${row.id}?pay_transparency=true`);
+      row.pay = payFromGreenhouse(det);
+      if (det.content) row.text = String(det.content).replace(/<[^>]+>/g, ' ').slice(0, 20000);
+    } catch { /* a board that refuses the detail call still yields the listing */ }
+  }
+  return rows;
 }
 async function fromLever(token) {
   const d = await jget(`https://api.lever.co/v0/postings/${token}?mode=json`);
@@ -74,6 +122,7 @@ async function fromLever(token) {
     location: (j.categories && j.categories.location) || '', url: j.hostedUrl,
     posted: j.createdAt ? new Date(j.createdAt).toISOString().slice(0, 10) : '', type: (j.categories && j.categories.commitment) || '',
     text: (j.descriptionPlain || '').slice(0, 20000),
+    pay: j.salaryRange ? { min: j.salaryRange.min, max: j.salaryRange.max, currency: j.salaryRange.currency || 'USD', period: periodOf(j.salaryRange.interval) || 'YEAR', text: payText(j.salaryRange.min, j.salaryRange.max, j.salaryRange.currency || 'USD', periodOf(j.salaryRange.interval) || 'YEAR') } : null,
   }));
 }
 async function fromWorkable(account) {
@@ -113,7 +162,7 @@ for (const j of raw) {
   const key = norm(j.url); const ct = norm(j.company) + '|' + norm(j.title);
   if (seenUrl.has(key) || seenCT.has(ct)) { stats.dup++; continue; }
   seenUrl.add(key); seenCT.add(ct);
-  const rec = { ...j, eligibilityWhy: c.why, slug: slugify((j.company || '') + '-' + (j.title || '')) };
+  const rec = { ...j, eligibilityWhy: c.why, scope: scopeOf(j.location), slug: slugify((j.company || '') + '-' + (j.title || '')) };
   if (c.verdict === 'review') { stats.review++; review.push(rec); } else { stats.accept++; accepted.push(rec); }
 }
 

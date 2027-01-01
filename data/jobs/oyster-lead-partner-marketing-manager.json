@@ -8,7 +8,13 @@
   "addedOn": "2026-12-31",
   "lastReviewed": "2027-01-01",
   "verifiedOn": "2026-12-31",
-  "salary": null,
+  "salary": {
+    "min": 54000,
+    "max": 105000,
+    "currency": "EUR",
+    "period": "YEAR",
+    "text": "€54,000 – €105,000 سنوياً"
+  },
   "scope": "worldwide",
   "countries": [
     "Worldwide"
@@ -27,7 +33,7 @@
   "sourceName": "Oyster Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/oyster",
   "eligibilityNote": "الإعلان مكتوب Global، ويشترط الإقامة بين UTC-6 وUTC+3، ومصر (UTC+2) داخل النطاق.",
-  "summary": "Oyster بتوظف مدير تسويق شراكات، عن بعد من أي مكان في العالم بشرط الإقامة بين UTC-6 وUTC+3. الدور على بناء محرك يجيب طلباً وخط أنابيب من منظومة الشركاء: تصميم برامج تسويق للشركاء ومع الشركاء ومن خلالهم، وإدارة محفظة شراكات قائمة، وامتلاك ميزانية التسويق المشترك وصناديق تطوير السوق والدفاع عن قرارات الاستثمار بالبيانات، وتقسيم الشركاء وتحديد الرسائل ونماذج التشغيل، وتمكين الشركاء من توصيل قيمة Oyster، وبناء تقارير لخط الأنابيب المنسوب للشركاء وعائد البرامج. الإعلان بيطلب ملكية سابقة لبرامج تسويق شراكات قابلة للقياس. الراتب مش مذكور.",
+  "summary": "Oyster بتوظف مدير تسويق شراكات، عن بعد من أي مكان في العالم بشرط الإقامة بين UTC-6 وUTC+3. الدور على بناء محرك يجيب طلباً وخط أنابيب من منظومة الشركاء: تصميم برامج تسويق للشركاء ومع الشركاء ومن خلالهم، وإدارة محفظة شراكات قائمة، وامتلاك ميزانية التسويق المشترك وصناديق تطوير السوق والدفاع عن قرارات الاستثمار بالبيانات، وتقسيم الشركاء وتحديد الرسائل ونماذج التشغيل، وتمكين الشركاء من توصيل قيمة Oyster، وبناء تقارير لخط الأنابيب المنسوب للشركاء وعائد البرامج. الإعلان بيطلب ملكية سابقة لبرامج تسويق شراكات قابلة للقياس.",
   "summaryEn": "Oyster is hiring a Lead Partner Marketing Manager, remote worldwide within UTC-6 to UTC+3, to build a partner marketing engine: programmes to, with and through partners, an existing portfolio, co-marketing and MDF budget ownership, partner segmentation and messaging, partner enablement, and reporting on partner-sourced pipeline and ROI. Salary not stated.",
   "responsibilities": [
     "تصميم وتنفيذ وقياس برامج تسويق الشركاء",
@@ -78,5 +84,13 @@
     "Experience managing a programme portfolio with evidence-based decisions",
     "Sound budget judgement",
     "Strong English and independent async work"
-  ]
+  ],
+  "salaryEn": "€54,000 – €105,000 a year",
+  "salarySource": "ashby compensation",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Global · Ireland · Portugal · United Kingdom · Spain · Brazil · Colombia · Canada · Mexico",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

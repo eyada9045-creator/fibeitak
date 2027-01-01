@@ -9,9 +9,13 @@
   "lastReviewed": "2027-01-01",
   "verifiedOn": "2027-01-01",
   "salary": null,
-  "scope": "worldwide",
+  "scope": "countries",
   "countries": [
-    "Worldwide"
+    "Portugal",
+    "France",
+    "Ireland",
+    "Poland",
+    "Romania"
   ],
   "locationAr": "أي مكان في العالم — عن بعد",
   "slug": "percona-postgresql-database-support-engineer",
@@ -27,7 +31,7 @@
   "sourceName": "Percona Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/percona",
   "eligibilityNote": "الإعلان بيقول صراحةً: «This is a remote role, so you can be located anywhere in the world».",
-  "summary": "Percona، شركة خدمات ودعم قواعد البيانات مفتوحة المصدر، بتوظف مهندس دعم PostgreSQL عن بعد من أي مكان في العالم. الدور على مساعدة فرق إدارة قواعد البيانات عند العملاء لما يحتاجوا مساعدة خبير: جمع البيانات والتحقيق في المشاكل وتقديم تحليل مفصل عبر البريد أو المحادثة أو الصوت، وجلسات مشاركة شاشة للمشاكل المؤثرة على الإنتاج، وكتابة مقالات ومدخلات في قاعدة المعرفة والرد على المنتدى واستضافة ندوات. الإعلان بيطلب معرفة عملية قوية بـPostgreSQL وأدواته، وخبرة في تحليل مشاكل الأداء والإنتاج، وإنجليزية ممتازة. الراتب مش مذكور.",
+  "summary": "Percona، شركة خدمات ودعم قواعد البيانات مفتوحة المصدر، بتوظف مهندس دعم PostgreSQL عن بعد من أي مكان في العالم. الدور على مساعدة فرق إدارة قواعد البيانات عند العملاء لما يحتاجوا مساعدة خبير: جمع البيانات والتحقيق في المشاكل وتقديم تحليل مفصل عبر البريد أو المحادثة أو الصوت، وجلسات مشاركة شاشة للمشاكل المؤثرة على الإنتاج، وكتابة مقالات ومدخلات في قاعدة المعرفة والرد على المنتدى واستضافة ندوات. الإعلان بيطلب معرفة عملية قوية بـPostgreSQL وأدواته، وخبرة في تحليل مشاكل الأداء والإنتاج، وإنجليزية ممتازة.",
   "summaryEn": "Percona is hiring a PostgreSQL Database Support Engineer, remote from anywhere in the world, to help customer DBA teams: gather data, investigate issues and deliver clear analyses, run screen-sharing sessions for production incidents, and write blog posts, knowledge-base articles and webinars. Hands-on PostgreSQL and ecosystem tooling required. Salary not stated.",
   "responsibilities": [
     "التحقيق في مشاكل قواعد البيانات وتقديم تحليل واضح للعملاء",
@@ -76,5 +80,10 @@
     "Excellent written and spoken English",
     "Stable internet connection and remote work",
     "Comfort with customers under time pressure"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "EMEA · Bucharest · Dublin · UK · Warsaw · Lisbon · Frankfurt · Paris",
+    "checkedOn": "2027-01-01"
+  }
 }

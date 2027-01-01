@@ -2,7 +2,7 @@
 export const REQUIRED = ['slug','titleAr','titleEn','company','category','employmentType','typeAr','locationAr','countries','scope','datePosted','addedOn','lastReviewed','status','level','levelText','applyUrl','sourceName','sourceUrl','verifiedOn','summary','responsibilities','requirements','skills','suits','tags','eligibilityNote'];
 export const TYPES = ['FULL_TIME','PART_TIME','CONTRACTOR','TEMPORARY','INTERN','VOLUNTEER','PER_DIEM','OTHER'];
 export const STATUSES = ['draft','open','closed'];
-export const SCOPES = ['country','countries','region','worldwide'];
+export const SCOPES = ['country','countries','region','worldwide','remote-unspecified'];
 
 export function validateJobs(jobs, { categories = [], companies = {}, levels = [] } = {}) {
   const problems = [];
@@ -23,7 +23,10 @@ export function validateJobs(jobs, { categories = [], companies = {}, levels = [
     for (const k of ['datePosted','addedOn','lastReviewed','verifiedOn']) if (j[k] && !/^\d{4}-\d{2}-\d{2}$/.test(j[k])) problems.push(`${where}: ${k} must be YYYY-MM-DD`);
     if (j.validThrough && !/^\d{4}-\d{2}-\d{2}$/.test(j.validThrough)) problems.push(`${where}: validThrough must be YYYY-MM-DD`);
     for (const k of ['applyUrl','companyUrl','sourceUrl']) if (j[k] && !/^https:\/\//.test(j[k])) problems.push(`${where}: ${k} must be https`);
-    if (!Array.isArray(j.countries) || j.countries.length === 0) problems.push(`${where}: countries needs at least one country`);
+    /* A posting that says only "Remote" names no country. That is its own scope, and the
+       honest record has an empty countries list rather than an invented one. */
+    if (j.scope !== 'remote-unspecified' && (!Array.isArray(j.countries) || j.countries.length === 0)) problems.push(`${where}: countries needs at least one country`);
+    if (j.scope === 'remote-unspecified' && Array.isArray(j.countries) && j.countries.length) problems.push(`${where}: remote-unspecified must not claim countries`);
     for (const k of ['responsibilities','requirements','skills','tags']) if (j[k] && (!Array.isArray(j[k]) || j[k].length === 0)) problems.push(`${where}: ${k} must be a non-empty array`);
     if (j.company && companies && Object.keys(companies).length && !companies[j.company]) problems.push(`${where}: company "${j.company}" is missing from data/companies.json`);
     if (typeof j.featured !== 'boolean') problems.push(`${where}: featured must be true or false`);

@@ -27,7 +27,7 @@
   "sourceName": "Percona Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/percona",
   "eligibilityNote": "الإعلان مكتوب Worldwide، ومصر داخلة في النطاق.",
-  "summary": "Percona بتوظف قائد ممارسة لـAWS، عن بعد من أي مكان في العالم، يساعد العملاء على الاستفادة القصوى من قواعد البيانات مفتوحة المصدر على AWS ومنظومتها زي EKS وAurora وRDS وElastiCache وMSK. الدور عملي وقيادي: تقديم إرشاد معماري لما يؤثر على أداء قواعد البيانات أو التكلفة أو الموثوقية، ومساعدة مباشرة في التنفيذ والترحيلات المعقدة، ومواكبة تطور منصة AWS، وتمثيل الشركة كقائد فكري في هذا المجال. الإعلان بيطلب خبرة عميقة وحقيقية في منظومة AWS مش تغطية سطحية لعدة سحابات. الراتب مش مذكور.",
+  "summary": "Percona بتوظف قائد ممارسة لـAWS، عن بعد من أي مكان في العالم، يساعد العملاء على الاستفادة القصوى من قواعد البيانات مفتوحة المصدر على AWS ومنظومتها زي EKS وAurora وRDS وElastiCache وMSK. الدور عملي وقيادي: تقديم إرشاد معماري لما يؤثر على أداء قواعد البيانات أو التكلفة أو الموثوقية، ومساعدة مباشرة في التنفيذ والترحيلات المعقدة، ومواكبة تطور منصة AWS، وتمثيل الشركة كقائد فكري في هذا المجال. الإعلان بيطلب خبرة عميقة وحقيقية في منظومة AWS مش تغطية سطحية لعدة سحابات.",
   "summaryEn": "Percona is hiring a Practice Lead for AWS, remote worldwide, to help customers get the most from open source databases on AWS (EKS, Aurora, RDS, ElastiCache, MSK): architectural guidance where it affects database performance, cost or reliability, hands-on help with complex implementations and migrations, and thought leadership. Deep AWS expertise required. Salary not stated.",
   "responsibilities": [
     "تقديم إرشاد معماري لعملاء قواعد البيانات على AWS",
@@ -76,5 +76,11 @@
     "Direct customer-facing work",
     "Strong English",
     "Remote work"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Worldwide · Chicago · New York · Charlotte · Vancouver · Bucharest · Berlin · Dublin · Bangalore, India · Bulgaria · Buenos Aires · London · Amsterdam · Prague · Lisbon · Boston, MA · Ahmedabad · Toronto · Raleigh",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

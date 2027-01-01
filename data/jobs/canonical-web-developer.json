@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/2804965",
   "sourceName": "Greenhouse Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/2804965",
-  "summary": "Canonical بتوظف مطور ويب يشتغل على مواقع الشركة وصفحاتها العامة: بناء الصفحات والواجهات، والعمل مع فرق المحتوى والتصميم، وتحسين الأداء وإمكانية الوصول. الإعلان بيطلب Python وJavaScript وHTML/CSS، وفهم لبيئة المصادر المفتوحة. الشغل على كود موجود ومشترك مع فرق تانية، وبيتطلب مراجعات كود واختبارات وتوثيق. الوظيفة من المنزل من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مطور ويب يشتغل على مواقع الشركة وصفحاتها العامة: بناء الصفحات والواجهات، والعمل مع فرق المحتوى والتصميم، وتحسين الأداء وإمكانية الوصول. الإعلان بيطلب Python وJavaScript وHTML/CSS، وفهم لبيئة المصادر المفتوحة. الشغل على كود موجود ومشترك مع فرق تانية، وبيتطلب مراجعات كود واختبارات وتوثيق. الوظيفة من المنزل من أي مكان في العالم",
   "responsibilities": [
     "تطوير صفحات وواجهات الموقع",
     "العمل مع فرق المحتوى والتصميم",
@@ -49,5 +49,11 @@
     "عالمي",
     "عن بعد"
   ],
-  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم."
+  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

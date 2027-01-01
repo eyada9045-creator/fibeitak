@@ -73,5 +73,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -20,7 +20,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8002334",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف قائد تحالفات وقنوات (Alliances & Channels Leader) في منصب قيادي جديد داخل منظمة الشراكات العالمية، والمسؤولية بناء وتنمية الأعمال مع شركاء ومزودي سحابة وموزعين، وتحديد استراتيجية القنوات، وقيادة فريق بيشتغل مع شركاء زي مزودي السحابة العامة ومصنعي الشرائح. الشركة ورا أوبونتو وفيها أكتر من 1200 شخص في 75 دولة والشغل فيها عن بعد أساسًا. الوظيفة دوام كامل وعن بعد، ومنشورة للأمريكتين وEMEA والعالم، والراتب مش مذكور في الإعلان.",
+  "summary": "Canonical بتوظف قائد تحالفات وقنوات (Alliances & Channels Leader) في منصب قيادي جديد داخل منظمة الشراكات العالمية، والمسؤولية بناء وتنمية الأعمال مع شركاء ومزودي سحابة وموزعين، وتحديد استراتيجية القنوات، وقيادة فريق بيشتغل مع شركاء زي مزودي السحابة العامة ومصنعي الشرائح. الشركة ورا أوبونتو وفيها أكتر من 1200 شخص في 75 دولة والشغل فيها عن بعد أساسًا. الوظيفة دوام كامل وعن بعد، ومنشورة للأمريكتين وEMEA والعالم",
   "responsibilities": [
     "بناء استراتيجية القنوات والشركاء وتنفيذها",
     "قيادة فريق لتحقيق أهداف المبيعات غير المباشرة",
@@ -53,5 +53,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home Based - Americas; Home based - EMEA; Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

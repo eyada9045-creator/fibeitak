@@ -8,7 +8,13 @@
   "addedOn": "2026-12-31",
   "lastReviewed": "2027-01-01",
   "verifiedOn": "2026-12-31",
-  "salary": null,
+  "salary": {
+    "min": 162000,
+    "max": 162000,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$162,000 سنوياً"
+  },
   "scope": "worldwide",
   "countries": [
     "Worldwide"
@@ -27,7 +33,7 @@
   "sourceName": "Circle Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/circle",
   "eligibilityNote": "الإعلان مكتوب «Anywhere»، والشركة بتقول إنها عن بعد بالكامل وفريقها من أكثر من ٣٠ دولة.",
-  "summary": "Circle، منصة المجتمعات والمنتجات الرقمية للشركات والمبدعين، بتوظف قائداً هندسياً لفريق النمو، عن بعد من أي مكان في العالم. الدور بيقود فريقاً صغيراً من المهندسين مع كتابة ومراجعة كود يومية، ويملك استراتيجية ومعمارية التحليلات في المنصة: رسوم بيانات تفاعلية وبنية ClickHouse وتجارب مدعومة بنماذج اللغة تخلي صاحب العمل يسأل عن بياناته بلغة طبيعية. كمان بيملك خريطة طريق نمو الأعضاء من التسجيل للتفاعل، وتصميم تجارب A/B لقياس التغييرات، والتوظيف وتطوير المهندسين. الإعلان بيطلب ٧ سنين خبرة على الأقل في بناء تطبيقات ويب إنتاجية بـRuby on Rails وMySQL/PostgreSQL وReact وTypeScript، وخبرة في قيادة فريق هندسي. الراتب مش مذكور.",
+  "summary": "Circle، منصة المجتمعات والمنتجات الرقمية للشركات والمبدعين، بتوظف قائداً هندسياً لفريق النمو، عن بعد من أي مكان في العالم. الدور بيقود فريقاً صغيراً من المهندسين مع كتابة ومراجعة كود يومية، ويملك استراتيجية ومعمارية التحليلات في المنصة: رسوم بيانات تفاعلية وبنية ClickHouse وتجارب مدعومة بنماذج اللغة تخلي صاحب العمل يسأل عن بياناته بلغة طبيعية. كمان بيملك خريطة طريق نمو الأعضاء من التسجيل للتفاعل، وتصميم تجارب A/B لقياس التغييرات، والتوظيف وتطوير المهندسين. الإعلان بيطلب ٧ سنين خبرة على الأقل في بناء تطبيقات ويب إنتاجية بـRuby on Rails وMySQL/PostgreSQL وReact وTypeScript، وخبرة في قيادة فريق هندسي.",
   "summaryEn": "Circle is hiring a Lead Engineer for its Growth team, remote from anywhere in the world. Lead a small engineering team while shipping code daily, own the analytics stack (interactive data visualisation, ClickHouse, LLM-powered experiences) and the member-growth roadmap, run A/B tests, and hire and develop engineers. 7+ years shipping production web software with Ruby on Rails, MySQL/PostgreSQL, React and TypeScript, plus team leadership. Salary not stated.",
   "responsibilities": [
     "قيادة فريق هندسي في التحليلات ونمو الأعضاء مع كتابة ومراجعة كود يومية",
@@ -78,5 +84,13 @@
     "Track record in data/analytics infrastructure or growth product engineering",
     "Product mindset and fast, independent decisions",
     "Strong English"
-  ]
+  ],
+  "salaryEn": "$162,000 a year",
+  "salarySource": "ashby compensation",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Anywhere · Europe, Middle East, Africa (EMEA) · Europe, Middle East, Africa (EMEA) · North America, South America (AMER) · North America, South America (AMER) · Europe, Middle East, Africa (EMEA) · North America, South America (AMER) · North America, South America (AMER) · EMEA · Europe, Middle East, Africa (EMEA) · North America, South America (AMER) · North America, South America (AMER) · North America, South America (AMER) · Europe, Middle East, Africa (EMEA) · North America, South America (AMER) · Europe, Middle East, Africa (EMEA) · Europe, Middle East, Africa (EMEA) · Europe, Middle East, Africa (EMEA) · North America, South America (AMER) · North America, South America (AMER) · Europe, Middle East, Africa (EMEA) · United States · North America, South America (AMER) · North America, South America (AMER)",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

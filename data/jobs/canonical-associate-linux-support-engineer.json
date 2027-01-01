@@ -18,7 +18,7 @@
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://canonical.com/careers",
   "verifiedOn": "2026-12-12",
-  "summary": "Canonical بتوظف مهندس دعم لينكس مساعد (Associate Linux Support Engineer) للبدء في مسار دعم تقني، والشغل مع عملاء الشركة اللي بيستخدموا أوبونتو في السيرفرات والسحابة. الدور بيبدأ من تذاكر الدعم: تشخيص المشاكل، وقراءة اللوجات، وإعادة إنتاج الأعطال، وتوثيق الحل، مع شغل جنب المهندسين الأكبر لحد ما تمسك حالات أصعب. الإعلان بيقول إنه مناسب لخريج أو حد في بداية مسيرته عنده أساس لينكس قوي وشغف بالتقنية. الشركة فيها أكتر من 1200 شخص في 75 دولة والشغل عن بعد أساسًا. الوظيفة دوام كامل وعن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس دعم لينكس مساعد (Associate Linux Support Engineer) للبدء في مسار دعم تقني، والشغل مع عملاء الشركة اللي بيستخدموا أوبونتو في السيرفرات والسحابة. الدور بيبدأ من تذاكر الدعم: تشخيص المشاكل، وقراءة اللوجات، وإعادة إنتاج الأعطال، وتوثيق الحل، مع شغل جنب المهندسين الأكبر لحد ما تمسك حالات أصعب. الإعلان بيقول إنه مناسب لخريج أو حد في بداية مسيرته عنده أساس لينكس قوي وشغف بالتقنية. الشركة فيها أكتر من 1200 شخص في 75 دولة والشغل عن بعد أساسًا. الوظيفة دوام كامل وعن بعد من أي مكان",
   "responsibilities": [
     "استقبال تذاكر العملاء وتشخيصها حتى الحل.",
     "تحليل مشاكل Linux والشبكات والتخزين والتحديثات.",
@@ -61,5 +61,11 @@
   "companySlug": null,
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» ولا يذكر شرط إقامة؛ كانونيكال توظف من أكثر من 75 دولة، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
-  "summaryEn": "Supporting Ubuntu and open-source software customers: diagnosing system, networking and storage problems, and resolving tickets alongside engineers at a company that works entirely remotely across more than 75 countries."
+  "summaryEn": "Supporting Ubuntu and open-source software customers: diagnosing system, networking and storage problems, and resolving tickets alongside engineers at a company that works entirely remotely across more than 75 countries.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

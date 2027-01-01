@@ -27,7 +27,7 @@
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
   "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
-  "summary": "Supabase بتوظف رئيساً لعمليات الذكاء الاصطناعي، عن بعد من أي مكان في العالم، لبناء نظام تشغيل داخلي يعتمد على وكلاء ذكاء اصطناعي بيشتغلوا لوحدهم. الدور بيقود فريقاً جديداً، وهو دور عملي: تصميم معمارية منصة الوكلاء (التنسيق والاتصال بأنظمة الشركة والذاكرة والسياق)، وبناء التقييمات اللي بتمنع أي تغيير في النموذج أو الأدوات من الإطلاق قبل ما يعديها، وجعل كل تشغيل قابلاً للتتبع بالتكلفة والجودة، وتصميم الضوابط الأمنية من صلاحيات محدودة وحدود سياسة وسجلات تدقيق وحماية من حقن التعليمات. الإعلان بيطلب أن تكون بنيت بنفسك أنظمة وكلاء أو LLM شغّالة في الإنتاج واعتمد عليها غيرك، وخبرة في قيادة بنّائين أولين. الراتب مش مذكور، والشركة بتعطي أسهماً وتأميناً صحياً.",
+  "summary": "Supabase بتوظف رئيساً لعمليات الذكاء الاصطناعي، عن بعد من أي مكان في العالم، لبناء نظام تشغيل داخلي يعتمد على وكلاء ذكاء اصطناعي بيشتغلوا لوحدهم. الدور بيقود فريقاً جديداً، وهو دور عملي: تصميم معمارية منصة الوكلاء (التنسيق والاتصال بأنظمة الشركة والذاكرة والسياق)، وبناء التقييمات اللي بتمنع أي تغيير في النموذج أو الأدوات من الإطلاق قبل ما يعديها، وجعل كل تشغيل قابلاً للتتبع بالتكلفة والجودة، وتصميم الضوابط الأمنية من صلاحيات محدودة وحدود سياسة وسجلات تدقيق وحماية من حقن التعليمات. الإعلان بيطلب أن تكون بنيت بنفسك أنظمة وكلاء أو LLM شغّالة في الإنتاج واعتمد عليها غيرك، وخبرة في قيادة بنّائين أولين.",
   "summaryEn": "Supabase is hiring a Head of AI Native Operations, remote worldwide, to build the agent platform that runs the company: orchestration and connectors, shared context and memory, eval gates before model or tool changes ship, full tracing of every run, and the security controls (least privilege, policy limits, audit logs, sandboxing, prompt-injection defences). Hands-on agent building in production required. Salary not stated.",
   "responsibilities": [
     "امتلاك معمارية منصة الوكلاء من النموذج الأولي للإنتاج",
@@ -78,5 +78,11 @@
     "A tested point of view on where automation creates leverage",
     "Experience leading senior builders",
     "Strong English and clear writing"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

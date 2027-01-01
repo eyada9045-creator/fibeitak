@@ -20,7 +20,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف مهندس برمجيات حديث التخرج يشتغل على مشاريع مفتوحة المصدر ولينكس، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الإعلان بيطلب سجل أكاديمي قوي ودرجة في تخصص علمي مع كورسات برمجة، وقدرة على كتابة كود بلغة زي Python أو Rust أو Go أو JavaScript. الراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس برمجيات حديث التخرج يشتغل على مشاريع مفتوحة المصدر ولينكس، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الإعلان بيطلب سجل أكاديمي قوي ودرجة في تخصص علمي مع كورسات برمجة، وقدرة على كتابة كود بلغة زي Python أو Rust أو Go أو JavaScript.",
   "responsibilities": [
     "المساهمة في مشاريع مفتوحة المصدر بتشرف عليها Canonical",
     "كتابة كود عالي الجودة بلغة من لغات الإعلان",
@@ -73,5 +73,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

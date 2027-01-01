@@ -20,7 +20,7 @@
   "applyUrl": "https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b",
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
-  "summary": "Supabase منصة تطوير على Postgres، وبتوظف مهندس نشر لمنتج Multigres، وهو منصة Postgres موزعة من تطوير الشركة. الشغل على البنية اللي المنتج بيشتغل عليها: بناء وصيانة Multigres Operator، وهو operator مكتوب بـGo على Kubernetes بيدير عمليات نشر Postgres الموزعة، وتصميم أنماط النشر على EKS ومنصات Kubernetes التانية، والتعامل مع طبقات التخزين والشبكات ووحدات CSI، وبناء الأدوات اللي بتشغيل البنية دي وتتابعها. الوظيفة دوام كامل وعن بعد من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "summary": "Supabase منصة تطوير على Postgres، وبتوظف مهندس نشر لمنتج Multigres، وهو منصة Postgres موزعة من تطوير الشركة. الشغل على البنية اللي المنتج بيشتغل عليها: بناء وصيانة Multigres Operator، وهو operator مكتوب بـGo على Kubernetes بيدير عمليات نشر Postgres الموزعة، وتصميم أنماط النشر على EKS ومنصات Kubernetes التانية، والتعامل مع طبقات التخزين والشبكات ووحدات CSI، وبناء الأدوات اللي بتشغيل البنية دي وتتابعها. الوظيفة دوام كامل وعن بعد من أي مكان في العالم",
   "responsibilities": [
     "امتلاك نشر Multigres وتشغيله",
     "بناء أدوات أتمتة للنشر والترقية",
@@ -54,5 +54,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

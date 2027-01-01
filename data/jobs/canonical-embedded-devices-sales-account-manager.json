@@ -27,7 +27,7 @@
   ],
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن أدوار المبيعات عن بعد في كل المناطق: EMEA وAPAC والأمريكتين.",
-  "summary": "Canonical، الشركة اللي بتطوّر Ubuntu، بتوظف مدير حسابات مبيعات لحلول الأجهزة المدمجة، عن بعد من المنزل من أي مكان في العالم، ضمن فريق بيغطي EMEA وAPAC والأمريكتين. الدور على بناء خطة مبيعات للمنطقة، واستهداف الشركات المصنّعة للأجهزة والمعدات الصناعية والسيارات والروبوتات، وتطوير الـpipeline عبر التواصل والفعاليات، وإغلاق العقود لتحقيق الحصة السنوية، وإدارة العلاقة بالعملاء مع مهندسي الحلول، وتحديث التوقعات على Salesforce. الإعلان بيطلب خبرة مبيعات ميدانية في Linux المدمج أو البرمجيات المؤسسية، ودرجة جامعية تقنية، وسفراً حتى ٥٠٪ للقاءات العملاء وسفرين دوليين في السنة لاجتماعات الشركة. الراتب مش مذكور؛ الشركة بتقول إن التعويض بيتحدد حسب الموقع والخبرة والأداء، مع عمولة سنوية.",
+  "summary": "Canonical، الشركة اللي بتطوّر Ubuntu، بتوظف مدير حسابات مبيعات لحلول الأجهزة المدمجة، عن بعد من المنزل من أي مكان في العالم، ضمن فريق بيغطي EMEA وAPAC والأمريكتين. الدور على بناء خطة مبيعات للمنطقة، واستهداف الشركات المصنّعة للأجهزة والمعدات الصناعية والسيارات والروبوتات، وتطوير الـpipeline عبر التواصل والفعاليات، وإغلاق العقود لتحقيق الحصة السنوية، وإدارة العلاقة بالعملاء مع مهندسي الحلول، وتحديث التوقعات على Salesforce. الإعلان بيطلب خبرة مبيعات ميدانية في Linux المدمج أو البرمجيات المؤسسية، ودرجة جامعية تقنية، وسفراً حتى ٥٠٪ للقاءات العملاء وسفرين دوليين في السنة لاجتماعات الشركة.",
   "summaryEn": "Canonical, the company behind Ubuntu, is hiring an account manager for Embedded Devices software sales, home based anywhere in the world, in a team covering EMEA, APAC and the Americas. Own a territory sales plan, prospect manufacturers of appliances, industrial electronics, automotive and robotics, build pipeline, close against an annual bookings quota and forecast in Salesforce. Field sales experience in embedded Linux or enterprise software required; travel up to 50%. Salary not stated.",
   "responsibilities": [
     "بناء وتنفيذ خطة مبيعات للمنطقة تستهدف المصنّعين",
@@ -76,5 +76,11 @@
     "Professional English with strong presentation skills",
     "Hands-on Linux experience, Debian or Ubuntu preferred",
     "Willing to travel up to 50% and internationally twice a year"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

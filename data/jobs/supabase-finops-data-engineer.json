@@ -26,7 +26,7 @@
   "levelText": "الإعلان بيطلب خبرة هندسية عملية في خطوط البيانات والتحليل المالي",
   "datePosted": "2026-10-14",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
-  "summary": "Supabase بتوظف مهندس بيانات للـFinOps مسؤول عن الجانب البياناتي من ضبط التكلفة: النماذج وخطوط البيانات والتحليل اللي بيخلي أرقام التكلفة والاستخدام والهامش موثوقة. الدور هندسي وعملي مش تحليل بس: تحليل الفواتير وأنماط الاستخدام لكشف فرص التوفير على AWS وGCP (ضبط الأحجام ودورة حياة التخزين ونقل البيانات والتوسع التلقائي)، وبناء نماذج dbt وخطوط Python، ومطاردة رقم لحد ما يتطابق، وشرح حالة التوفير لفريق هندسي وللإدارة. الإعلان بيطلب خبرة هندسية في البيانات. الراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس بيانات للـFinOps مسؤول عن الجانب البياناتي من ضبط التكلفة: النماذج وخطوط البيانات والتحليل اللي بيخلي أرقام التكلفة والاستخدام والهامش موثوقة. الدور هندسي وعملي مش تحليل بس: تحليل الفواتير وأنماط الاستخدام لكشف فرص التوفير على AWS وGCP (ضبط الأحجام ودورة حياة التخزين ونقل البيانات والتوسع التلقائي)، وبناء نماذج dbt وخطوط Python، ومطاردة رقم لحد ما يتطابق، وشرح حالة التوفير لفريق هندسي وللإدارة. الإعلان بيطلب خبرة هندسية في البيانات.",
   "summaryEn": "Supabase is hiring a FinOps Data Engineer to own the data side of cost control: models, pipelines and analysis that make cost, usage and margin trustworthy, shipping savings on AWS and GCP with dbt and Python. Remote, global; salary not stated.",
   "responsibilities": [
     "تحليل الفواتير والاستخدام لكشف فرص التوفير وتنفيذها",
@@ -72,5 +72,11 @@
     "Understanding of AWS and GCP cost structures",
     "Ability to work with engineering and finance stakeholders",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

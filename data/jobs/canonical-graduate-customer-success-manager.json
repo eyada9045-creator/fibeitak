@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6103331",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف حديث تخرج في فريق نجاح العملاء: بيرد على تذاكر العملاء ويحلها، ويجهز مواد الأسئلة الشائعة والتأهيل، ويأهّل العملاء الجدد على منتجات زي Ubuntu Pro وMAAS وLandscape وOpenStack وCeph وKubernetes وتطبيقات البيانات. الوظيفة «من المنزل — أي مكان في العالم»، والراتب مش مذكور لأن الشركة بتحدده حسب الدولة والخبرة.",
+  "summary": "Canonical بتوظف حديث تخرج في فريق نجاح العملاء: بيرد على تذاكر العملاء ويحلها، ويجهز مواد الأسئلة الشائعة والتأهيل، ويأهّل العملاء الجدد على منتجات زي Ubuntu Pro وMAAS وLandscape وOpenStack وCeph وKubernetes وتطبيقات البيانات. الوظيفة «من المنزل — أي مكان في العالم»",
   "responsibilities": [
     "الرد على تذاكر العملاء وإيجاد حلول لمشاكلهم",
     "إثراء التوثيق بمواد حل المشاكل والأسئلة الشائعة ومواد التأهيل",
@@ -75,5 +75,11 @@
     "Strong organisation and the ability to build and keep documentation current",
     "Ability to work with every internal department",
     "Additional languages are valued by the team"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

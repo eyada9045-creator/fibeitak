@@ -2,11 +2,9 @@
   "category": "ai-training",
   "employmentType": "CONTRACTOR",
   "typeAr": "عقد حر",
-  "locationAr": "أي مكان في العالم — عن بعد",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "mid",
   "datePosted": "2026-09-04",
   "company": "Meridial",
@@ -28,7 +26,7 @@
   "titleAr": "مراجع مهام تعلّم الآلة — مدرب ذكاء اصطناعي",
   "titleEn": "Machine Learning (ML) AI Task Auditor - Freelance AI Trainer Project",
   "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4969254101",
-  "summary": "Meridial بتوظف مراجع مهام متخصص في تعلّم الآلة لمشروع تدريب وتقييم نماذج الذكاء الاصطناعي، الشغل حر وعن بعد من أي مكان في العالم. المطلوب يفحص مهام بتتدرّب عليها النماذج في مجال تطوير النماذج وخطوط تجهيز البيانات وأطر عمل زي PyTorch وTensorFlow، ويحكم هل المهمة دقيقة وواقعية وقابلة للحل وإعادة الإنتاج، ويكتب ملاحظات تقنية واضحة عن الأخطاء في الإعداد أو المنطق أو معايير التقييم. الإعلان بيقول الأجر 60 دولاراً في الساعة، والسعر النهائي بيتحدد بعد تقييم الخبرة ومكان الإقامة.",
+  "summary": "Meridial بتوظف مراجع مهام متخصص في تعلّم الآلة لمشروع تدريب وتقييم نماذج الذكاء الاصطناعي، الشغل حر وعن بعد من أي مكان في العالم. المطلوب يفحص مهام بتتدرّب عليها النماذج في مجال تطوير النماذج وخطوط تجهيز البيانات وأطر عمل زي PyTorch وTensorFlow، ويحكم هل المهمة دقيقة وواقعية وقابلة للحل وإعادة الإنتاج، ويكتب ملاحظات تقنية واضحة عن الأخطاء في الإعداد أو المنطق أو معايير التقييم.",
   "summaryEn": "Meridial is hiring a machine learning specialist to audit AI training tasks: checking that tasks are technically accurate, realistic, solvable and reproducible, and writing clear technical feedback. Freelance, worldwide remote, $60/hour stated (final rate set after assessment).",
   "responsibilities": [
     "تقييم صحة مهام تعلّم الآلة وقابليتها للتكرار",
@@ -74,5 +72,11 @@
     "Familiarity with frameworks such as PyTorch or TensorFlow",
     "Understanding of data pipelines and model evaluation",
     "Clear technical writing in English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "World Wide - Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

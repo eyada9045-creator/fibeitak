@@ -8,10 +8,18 @@
   "addedOn": "2027-01-01",
   "lastReviewed": "2027-01-01",
   "verifiedOn": "2027-01-01",
-  "salary": null,
-  "scope": "worldwide",
+  "salary": {
+    "min": 79000,
+    "max": 107000,
+    "currency": "EUR",
+    "period": "YEAR",
+    "text": "€79,000 – €107,000 سنوياً"
+  },
+  "scope": "countries",
   "countries": [
-    "Worldwide"
+    "Spain",
+    "United Kingdom",
+    "Portugal"
   ],
   "locationAr": "أي مكان في العالم — عن بعد",
   "slug": "checkly-senior-product-engineer-incident-response",
@@ -27,7 +35,7 @@
   "sourceName": "Checkly Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/checkly",
   "eligibilityNote": "الإعلان بيحدد نطاق الساعات الزمنية «UTC-3 to UTC+3»، ومصر (UTC+2) داخل النطاق.",
-  "summary": "Checkly، منصة مراقبة واختبار للمطورين، بتوظف مهندس منتج أول للاستجابة للحوادث، عن بعد بالكامل ضمن نطاق ساعات من UTC-3 إلى UTC+3. الدور على بناء إدارة الحوادث وصفحات الحالة والمناوبة وتكاملها مع بقية المنصة، والتحول التدريجي للاستجابة المدعومة بالذكاء الاصطناعي، والعمل بأدوات البرمجة بالوكلاء، والتحدث مع الفرق اللي في المناوبة لفهم احتياجاتهم، وامتلاك العمل من الفكرة للإنتاج بما فيه المناوبة والدعم. التقنيات: Vue.js وTypeScript وGo وPostgres وClickHouse وAWS. الإعلان بيطلب خبرة سابقة في بناء منتجات إدارة الحوادث أو التنبيه أو صفحات الحالة. الراتب مش مذكور.",
+  "summary": "Checkly، منصة مراقبة واختبار للمطورين، بتوظف مهندس منتج أول للاستجابة للحوادث، عن بعد بالكامل ضمن نطاق ساعات من UTC-3 إلى UTC+3. الدور على بناء إدارة الحوادث وصفحات الحالة والمناوبة وتكاملها مع بقية المنصة، والتحول التدريجي للاستجابة المدعومة بالذكاء الاصطناعي، والعمل بأدوات البرمجة بالوكلاء، والتحدث مع الفرق اللي في المناوبة لفهم احتياجاتهم، وامتلاك العمل من الفكرة للإنتاج بما فيه المناوبة والدعم. التقنيات: Vue.js وTypeScript وGo وPostgres وClickHouse وAWS. الإعلان بيطلب خبرة سابقة في بناء منتجات إدارة الحوادث أو التنبيه أو صفحات الحالة.",
   "summaryEn": "Checkly is hiring a Senior Product Engineer for Incident Response, fully remote within UTC-3 to UTC+3: build incident management, status pages, on-call and their integration with the platform, ship with AI coding agents, talk to responders, and own work end to end including the on-call rotation. Prior experience building incident, alerting or status page products required. Salary not stated.",
   "responsibilities": [
     "بناء أساس إدارة الحوادث وصفحات الحالة والمناوبة",
@@ -76,5 +84,12 @@
     "Strong English and direct customer conversations",
     "Async remote work",
     "Vue.js, TypeScript or Go knowledge is a plus"
-  ]
+  ],
+  "salaryEn": "€79,000 – €107,000 a year",
+  "salarySource": "ashby compensation",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote (UTC-3 to UTC+3) · Madrid · London · Lisbon",
+    "checkedOn": "2027-01-01"
+  }
 }

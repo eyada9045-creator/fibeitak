@@ -1040,6 +1040,7 @@ html[dir="ltr"] .hero-ref-photo{order:-1}
 .hero-ref-brand{display:inline-block;font-weight:700;font-size:19px;letter-spacing:.01em;color:#102A43}
 .hero-ref-copy h1{margin:8px 0 16px;font-size:clamp(1.9rem,4.5vw,3.05rem);line-height:1.22;letter-spacing:-.5px;color:#102A43}
 .hero-ref-lead{margin:0;max-width:44ch;color:#3B556E;font-size:16.5px;line-height:1.9}
+.hero-ref-lead .hero-sub{display:block;font-weight:700;font-size:17.5px;color:#102A43;margin-bottom:4px}
 .hero-ref-curve{position:absolute;top:0;left:calc(46% - 92px);z-index:2;width:118px;height:100%;pointer-events:none}
 
 .hero-ref-search-wrap{position:relative;z-index:3}

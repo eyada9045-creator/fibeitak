@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب قيادة برامج شراكات وتطوير قنوات",
   "datePosted": "2026-07-13",
   "applyUrl": "https://jobs.lever.co/metabase/771f4955-3ae9-4849-b5e4-f79d5c481342",
-  "summary": "Metabase بتوظف رئيساً للشراكات عن بعد من أي مكان في العالم، لقيادة برنامج الشركاء وتطوير قنوات البيع والتكامل مع الشركاء التقنيين، وبناء العلاقات مع وكالات وموزعين ومقدمي خدمات، وتحديد الأهداف والمقاييس ومتابعة الأداء، والعمل مع فرق المبيعات والتسويق والمنتج. الإعلان بيطلب خبرة في إدارة الشراكات أو تطوير القنوات. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف رئيساً للشراكات عن بعد من أي مكان في العالم، لقيادة برنامج الشركاء وتطوير قنوات البيع والتكامل مع الشركاء التقنيين، وبناء العلاقات مع وكالات وموزعين ومقدمي خدمات، وتحديد الأهداف والمقاييس ومتابعة الأداء، والعمل مع فرق المبيعات والتسويق والمنتج. الإعلان بيطلب خبرة في إدارة الشراكات أو تطوير القنوات.",
   "summaryEn": "Metabase is hiring a Head of Partnerships, global remote, to lead the partner programme, build channel and technology partnerships, set targets and metrics and work with sales, marketing and product. Partnership or channel leadership experience required. Salary not stated.",
   "responsibilities": [
     "قيادة برنامج الشركاء وتطويره",
@@ -72,5 +72,11 @@
     "Strong negotiation and communication",
     "Professional English",
     "Comfort working remotely"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6132532",
   "sourceName": "Greenhouse Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/6132532",
-  "summary": "Canonical بتوظف مهندس ميداني سحابي يساعد الشركات على تبنّي سحابة خاصة وUbuntu وOpenStack وKubernetes. الشغل مش مكتبي: بتصمّم حلول سحابية على مقاس أحمال العميل، وتنفّذ النشر والتجربة، وتسلم الحل لفريق الدعم أو الخدمات المُدارة، وتشتغل مع فرق المبيعات والهندسة على الحالات المعقّدة. الوظيفة من المنزل من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس ميداني سحابي يساعد الشركات على تبنّي سحابة خاصة وUbuntu وOpenStack وKubernetes. الشغل مش مكتبي: بتصمّم حلول سحابية على مقاس أحمال العميل، وتنفّذ النشر والتجربة، وتسلم الحل لفريق الدعم أو الخدمات المُدارة، وتشتغل مع فرق المبيعات والهندسة على الحالات المعقّدة. الوظيفة من المنزل من أي مكان في العالم",
   "responsibilities": [
     "تصميم حلول سحابية وتنفيذ النشر",
     "دعم العملاء تقنياً",
@@ -49,5 +49,11 @@
     "عالمي",
     "عن بعد"
   ],
-  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم."
+  "eligibilityNote": "الوظيفة منشورة كـ«Home based - Worldwide» أي من المنزل من أي مكان في العالم.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

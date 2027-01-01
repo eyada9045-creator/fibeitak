@@ -27,7 +27,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف مهندس نواة لينكس مبتدئ يتعلم من مرشدين خبراء جوّا نواة لينكس، ويشخّص مشاكل النواة اللي بيبلغ عنها العملاء والمجتمع، ويشتغل مع فرق الشرائح والسحابة على منصات جديدة. الإعلان بيطلب أساس برمجي قوي في C وفهم لأنظمة التشغيل ولينكس، والوظيفة مستوى مبتدئ فمش بتطلب سنوات خبرة سابقة. «من المنزل — أي مكان في العالم»، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس نواة لينكس مبتدئ يتعلم من مرشدين خبراء جوّا نواة لينكس، ويشخّص مشاكل النواة اللي بيبلغ عنها العملاء والمجتمع، ويشتغل مع فرق الشرائح والسحابة على منصات جديدة. الإعلان بيطلب أساس برمجي قوي في C وفهم لأنظمة التشغيل ولينكس، والوظيفة مستوى مبتدئ فمش بتطلب سنوات خبرة سابقة. «من المنزل — أي مكان في العالم»",
   "responsibilities": [
     "التعلم من مرشدين خبراء لفهم نواة لينكس وطريقة توزيعها",
     "تشخيص مشاكل النواة وحلها",
@@ -75,5 +75,11 @@
     "Fast learner able to work with a distributed team",
     "Fluent English",
     "A degree or equivalent experience"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

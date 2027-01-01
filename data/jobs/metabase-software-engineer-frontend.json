@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب خبرة في شحن واجهات إنتاجية واهتمام حقيقي بتجربة المستخدم",
   "datePosted": "2020-05-11",
   "applyUrl": "https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9",
-  "summary": "Metabase بتوظف مهندس واجهات أمامية عن بعد من أي مكان في العالم، للعمل على أدوات تحليل بيانات بيستخدمها ناس في شغلهم الحقيقي. الدور بيشمل بناء واجهات بتجربة استخدام ممتعة، والاهتمام بالتفاصيل والنصوص زي الكود، والعمل في مشروع مفتوح المصدر بياخد ملاحظات المستخدمين مباشرة. الإعلان بيقول صراحةً إن التركيز على الكود لوحده مش مناسب للدور ده. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف مهندس واجهات أمامية عن بعد من أي مكان في العالم، للعمل على أدوات تحليل بيانات بيستخدمها ناس في شغلهم الحقيقي. الدور بيشمل بناء واجهات بتجربة استخدام ممتعة، والاهتمام بالتفاصيل والنصوص زي الكود، والعمل في مشروع مفتوح المصدر بياخد ملاحظات المستخدمين مباشرة. الإعلان بيقول صراحةً إن التركيز على الكود لوحده مش مناسب للدور ده.",
   "summaryEn": "Metabase is hiring a frontend software engineer, global remote, to build delightful data-analysis interfaces in an open source product where details and copy matter as much as code. Salary not stated.",
   "responsibilities": [
     "بناء واجهات أمامية بتجربة استخدام واضحة وممتعة",
@@ -72,5 +72,11 @@
     "Genuine care for user experience and detail",
     "Comfort working remotely in a distributed team",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

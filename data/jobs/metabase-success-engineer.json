@@ -17,7 +17,13 @@
     "Worldwide"
   ],
   "scope": "worldwide",
-  "salary": null,
+  "salary": {
+    "min": 90000,
+    "max": 190000,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$90,000 – $190,000 سنوياً"
+  },
   "salaryAr": null,
   "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
   "slug": "metabase-success-engineer",
@@ -28,7 +34,7 @@
   "levelText": "الإعلان بيطلب ٣ سنين خبرة على الأقل في كتابة كود إنتاجي أو إدارة أنظمة أو قواعد بيانات",
   "datePosted": "2020-05-19",
   "applyUrl": "https://jobs.lever.co/metabase/20d0af01-5532-4c22-bf64-474f15b1df05",
-  "summary": "Metabase بتوظف مهندس نجاح عملاء عن بعد من أي مكان في العالم، يشتغل مع عملاء من مهندسي البرمجيات والبيانات والمحللين. الدور على فهم أهداف العملاء ومساعدتهم في تصميم وتحسين تنفيذ Metabase عندهم، وتوجيههم في سحب البيانات من مصادرها المختلفة وتحويلها لأشكال مفيدة واستعلامات قابلة للتنفيذ، وحل مشاكلهم التقنية. الإعلان بيطلب خلفية تقنية قوية (٣ سنين+) ومهارات SQL وقواعد بيانات قوية. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف مهندس نجاح عملاء عن بعد من أي مكان في العالم، يشتغل مع عملاء من مهندسي البرمجيات والبيانات والمحللين. الدور على فهم أهداف العملاء ومساعدتهم في تصميم وتحسين تنفيذ Metabase عندهم، وتوجيههم في سحب البيانات من مصادرها المختلفة وتحويلها لأشكال مفيدة واستعلامات قابلة للتنفيذ، وحل مشاكلهم التقنية. الإعلان بيطلب خلفية تقنية قوية (٣ سنين+) ومهارات SQL وقواعد بيانات قوية.",
   "summaryEn": "Metabase is hiring a Success Engineer, global remote, to help technical customers design and optimise their Metabase setup, shape their data into usable queries, and solve their technical problems. 3+ years of technical background and strong SQL required. Salary not stated.",
   "responsibilities": [
     "فهم أهداف العملاء وتحدياتهم",
@@ -72,5 +78,13 @@
     "Technical depth in at least two product areas",
     "Ability to communicate with technical customers",
     "Professional English"
-  ]
+  ],
+  "salaryEn": "$90,000 – $190,000 a year",
+  "salarySource": "lever salaryRange",
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

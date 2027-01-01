@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب خبرة منتج مع مطورين وفهم للبنية التحتية",
   "datePosted": "2026-10-31",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/85f4d148-4602-4139-802a-962705133892",
-  "summary": "Supabase بتوظف مدير منتج لمشاريع Spark، نوع مشروع جديد مبني على طريقة استخدام الوكلاء للبنية التحتية: مشروع بيتجهز في ثانية، وبيتصغّر لما يكون خامل، ورخيص كفاية للاستخدام بحرية، وبنفس واجهة Supabase اللي الوكلاء عارفينها. الدور بيملك تأسيس Spark كنقطة البداية الافتراضية للبرمجيات اللي بيبنيها الوكلاء، وكيف المشاريع بتكبر وتنتقل لموارد أكبر. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مدير منتج لمشاريع Spark، نوع مشروع جديد مبني على طريقة استخدام الوكلاء للبنية التحتية: مشروع بيتجهز في ثانية، وبيتصغّر لما يكون خامل، ورخيص كفاية للاستخدام بحرية، وبنفس واجهة Supabase اللي الوكلاء عارفينها. الدور بيملك تأسيس Spark كنقطة البداية الافتراضية للبرمجيات اللي بيبنيها الوكلاء، وكيف المشاريع بتكبر وتنتقل لموارد أكبر. الشغل عن بعد من أي مكان",
   "summaryEn": "Supabase is hiring a Product Manager for Spark projects, a new project type built for how agents use infrastructure: provisioned in a second, cheap when idle, and the default starting point for agent-built software. Remote, global; salary not stated.",
   "responsibilities": [
     "تأسيس Spark كنقطة البداية الافتراضية للبرمجيات المبنية بالوكلاء",
@@ -72,5 +72,11 @@
     "Ability to write clear problem statements",
     "Professional English and remote work",
     "Developer platform experience helps"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

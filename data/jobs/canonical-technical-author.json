@@ -20,7 +20,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3798310",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف كتّاب توثيق تقني لمشاريع ومنتجات مختلفة في الشركة، بمستويات من الخريجين لحد Senior Staff، والتقديم كله من نقطة واحدة. الشغل بيشمل كتابة وصيانة توثيق المنتجات التقنية زي Ubuntu والأدوات السحابية. الشركة بتشتغل عن بعد بالكامل، والوظيفة مكتوبة «من المنزل — أي مكان في العالم». الراتب مش مذكور في الإعلان.",
+  "summary": "Canonical بتوظف كتّاب توثيق تقني لمشاريع ومنتجات مختلفة في الشركة، بمستويات من الخريجين لحد Senior Staff، والتقديم كله من نقطة واحدة. الشغل بيشمل كتابة وصيانة توثيق المنتجات التقنية زي Ubuntu والأدوات السحابية. الشركة بتشتغل عن بعد بالكامل، والوظيفة مكتوبة «من المنزل — أي مكان في العالم».",
   "responsibilities": [
     "كتابة توثيق تقني دقيق لمنتجات Canonical",
     "صيانة التوثيق الموجود وتحديثه مع تغيرات المنتج",
@@ -72,5 +72,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

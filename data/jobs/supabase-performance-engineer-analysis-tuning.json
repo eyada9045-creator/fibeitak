@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب مهندسي أداء ذوي خبرة في تحسين قواعد البيانات والمنصة",
   "datePosted": "2026-07-28",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3",
-  "summary": "Supabase بتوظف مهندس أداء في فريق أداء جديد، ودوره تنفيذي: تحسينات مقاسة على قاعدة البيانات والمنصة والـAPI، من مُحسّن الاستعلامات لحد مستوى جهاز التخزين والمسارات الشبكية والبنية السحابية. الشغل على إيجاد مكاسب أداء حقيقية وتنفيذها مع فرق المنتج والبنية، وبناء الأدوات والمنهجيات اللي تضاعف التسليم. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس أداء في فريق أداء جديد، ودوره تنفيذي: تحسينات مقاسة على قاعدة البيانات والمنصة والـAPI، من مُحسّن الاستعلامات لحد مستوى جهاز التخزين والمسارات الشبكية والبنية السحابية. الشغل على إيجاد مكاسب أداء حقيقية وتنفيذها مع فرق المنتج والبنية، وبناء الأدوات والمنهجيات اللي تضاعف التسليم. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان",
   "summaryEn": "Supabase is hiring a Performance Engineer to find and land measured performance wins across the database, platform and APIs, from the query optimiser down to storage and networking. Remote, global; salary not stated.",
   "responsibilities": [
     "إيجاد مكاسب أداء حقيقية وتنفيذها في قاعدة البيانات والمنصة",
@@ -73,5 +73,11 @@
     "Coding skills (Python, Go or Rust)",
     "Familiarity with tracing and measurement tools",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

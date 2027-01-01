@@ -20,7 +20,7 @@
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3433732",
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
-  "summary": "Canonical بتوظف مهندس ميداني للتحالفات (Alliances Field Engineer) في فريق الهندسة الميدانية، والشغل تقني مع الشركاء: مساعدة شركاء السحابة والمصنعين على دمج أوبونتو ومنتجات الشركة في حلولهم، وبناء عروض مرجعية، ودعم تقني قبل البيع، وتدريب فرق الشريك. الشركة ورا أوبونتو وفيها أكتر من 1200 شخص في 75 دولة والشغل فيها عن بعد أساسًا مع لقاءات فريق في السنة. الوظيفة دوام كامل وعن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس ميداني للتحالفات (Alliances Field Engineer) في فريق الهندسة الميدانية، والشغل تقني مع الشركاء: مساعدة شركاء السحابة والمصنعين على دمج أوبونتو ومنتجات الشركة في حلولهم، وبناء عروض مرجعية، ودعم تقني قبل البيع، وتدريب فرق الشريك. الشركة ورا أوبونتو وفيها أكتر من 1200 شخص في 75 دولة والشغل فيها عن بعد أساسًا مع لقاءات فريق في السنة. الوظيفة دوام كامل وعن بعد من أي مكان",
   "responsibilities": [
     "تقديم الدعم الهندسي لشركاء التحالفات",
     "فهم متطلبات العملاء وتحويلها لحلول على Ubuntu",
@@ -54,5 +54,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

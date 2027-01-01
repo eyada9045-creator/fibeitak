@@ -20,7 +20,7 @@
   "applyUrl": "https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228",
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
-  "summary": "Supabase بتوظف مهندس يشتغل على Multigres، نظام قاعدة بيانات موزّع مفتوح المصدر بيضيف توسّع أفقي لـPostgreSQL. الشغل بيشمل تصميم وتنفيذ بنية تحتية حرجة: التقسيم (Sharding) وبروتوكولات التوافق وأنظمة النسخ، بالتعاون مع فرق Postgres والشبكات والبنية التحتية. الوظيفة عن بعد بالكامل من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "summary": "Supabase بتوظف مهندس يشتغل على Multigres، نظام قاعدة بيانات موزّع مفتوح المصدر بيضيف توسّع أفقي لـPostgreSQL. الشغل بيشمل تصميم وتنفيذ بنية تحتية حرجة: التقسيم (Sharding) وبروتوكولات التوافق وأنظمة النسخ، بالتعاون مع فرق Postgres والشبكات والبنية التحتية. الوظيفة عن بعد بالكامل من أي مكان في العالم",
   "responsibilities": [
     "تصميم وتنفيذ منطق توجيه الاستعلامات في قاعدة بيانات مقسّمة",
     "بناء أنظمة توافق ونسخ تدعم التوسّع الأفقي",
@@ -73,5 +73,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

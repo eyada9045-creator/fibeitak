@@ -7,22 +7,26 @@
   "category": "development",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "أي مكان بين UTC-3 وUTC+3 — عن بعد",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "senior",
   "levelText": "الإعلان بيطلب حد كان المسؤول الأمني الأول في شركة من غير CISO فوقه",
   "datePosted": "2026-10-29",
-  "salary": null,
+  "salary": {
+    "min": 192000,
+    "max": 238933,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$192,000 – $238,933 سنوياً"
+  },
   "salaryAr": null,
   "validThrough": null,
   "benefits": [],
   "applyUrl": "https://jobs.ashbyhq.com/buffer/9eed68be-5967-43e6-bb17-3dad6d966747",
   "sourceName": "Buffer Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/buffer",
-  "summary": "Buffer — شركة برمجيات إدارة السوشيال ميديا — بتوظف مهندس أمن أول يقود فريق الأمن تقنياً ويشتغل مع مهندس أمن تاني ومدير الهندسة. الشغل عام بطبيعته: تحديد استراتيجية الأمن وأولوياتها، وبناء أدوات وأتمتة، وتأمين واجهات API والمصادقة والصلاحيات، وقيادة الحوادث والاستجابة لها، وتأمين سطح الذكاء الاصطناعي والوكلاء، وإدارة برنامج الإفصاح عن الثغرات، والمساعدة في امتثال SOC 2. الإعلان بيقول إن الدور متاح لحد موجود بين UTC-3 وUTC+3، والراتب مش مذكور.",
+  "summary": "Buffer — شركة برمجيات إدارة السوشيال ميديا — بتوظف مهندس أمن أول يقود فريق الأمن تقنياً ويشتغل مع مهندس أمن تاني ومدير الهندسة. الشغل عام بطبيعته: تحديد استراتيجية الأمن وأولوياتها، وبناء أدوات وأتمتة، وتأمين واجهات API والمصادقة والصلاحيات، وقيادة الحوادث والاستجابة لها، وتأمين سطح الذكاء الاصطناعي والوكلاء، وإدارة برنامج الإفصاح عن الثغرات، والمساعدة في امتثال SOC 2. الإعلان بيقول إن الدور متاح لحد موجود بين UTC-3 وUTC+3",
   "summaryEn": "Buffer is hiring a hands-on Lead Security Engineer to set security direction and do much of the work: application and API security, incidents, AI-surface guardrails, vulnerability disclosure, SOC 2. Open to candidates between UTC-3 and UTC+3. Salary not stated.",
   "responsibilities": [
     "تحديد استراتيجية الأمن وخريطة الطريق والأولويات وتنفيذها",
@@ -78,5 +82,13 @@
     "Experience leading incidents end to end",
     "Working knowledge of AWS, Kubernetes and Cloudflare",
     "Based between UTC-3 and UTC+3"
-  ]
+  ],
+  "salaryEn": "$192,000 – $238,933 a year",
+  "salarySource": "ashby compensation",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

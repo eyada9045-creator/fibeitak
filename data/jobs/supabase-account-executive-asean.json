@@ -27,7 +27,7 @@
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/9a48e441-16c8-488d-a056-0e132f09d65d",
-  "summary": "Supabase بتوظف مندوب مبيعات حسابات لسوق جنوب شرق آسيا (سنغافورة وماليزيا ودول المنطقة) في القطاعين التجاري والمؤسسي، وبيشتغل عن بعد. الدور بيغطي دورة البيع كاملة من أول محادثة لحد الإغلاق، والاستكشاف التقني وربطه بنتائج العمل، والعمل مع مهندسي البيع والمنتج على العروض وإثبات المفهوم، وبناء خطة إقليمية وخط أنابيب وتوقعات، والتعامل مع متطلبات إقامة البيانات والأمن والمشتريات. الإعلان بيطلب ٥ سنين خبرة على الأقل في بيع تقني. الراتب مش مذكور.",
+  "summary": "Supabase بتوظف مندوب مبيعات حسابات لسوق جنوب شرق آسيا (سنغافورة وماليزيا ودول المنطقة) في القطاعين التجاري والمؤسسي، وبيشتغل عن بعد. الدور بيغطي دورة البيع كاملة من أول محادثة لحد الإغلاق، والاستكشاف التقني وربطه بنتائج العمل، والعمل مع مهندسي البيع والمنتج على العروض وإثبات المفهوم، وبناء خطة إقليمية وخط أنابيب وتوقعات، والتعامل مع متطلبات إقامة البيانات والأمن والمشتريات. الإعلان بيطلب ٥ سنين خبرة على الأقل في بيع تقني.",
   "summaryEn": "Supabase is hiring an Account Executive for ASEAN to own the full sales cycle with founders and technical buyers, run technical discovery, build territory plans and handle data-residency and procurement conversations. 5+ years in technical sales. Remote, global; salary not stated.",
   "responsibilities": [
     "ملكية دورة البيع كاملة من أول محادثة للإغلاق",
@@ -74,5 +74,11 @@
     "Ability to run multi-threaded enterprise deals",
     "Professional English; knowledge of the Asian market helps",
     "Comfort working remotely with a distributed team"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

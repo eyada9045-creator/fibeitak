@@ -13,7 +13,7 @@
   "scope": "worldwide",
   "level": "senior",
   "levelText": "وظيفة قيادية بتطلب خبرة في الاندماج والاستحواذ",
-  "summary": "Supabase بتوظف Head of M&A في فريق تطوير الشركات: تحديد الفرص اللي تسرّع خطة المنتج بالتعاون مع المنتج والهندسة، ورسم خريطة السوق والشركات المستهدفة وبناء علاقات مع المؤسسين، وتنفيذ الصفقات من كتابة الحالة للتسعير والهيكلة والتفاوض والفحص والتكامل. بيتبع Head of Corporate Development. عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف Head of M&A في فريق تطوير الشركات: تحديد الفرص اللي تسرّع خطة المنتج بالتعاون مع المنتج والهندسة، ورسم خريطة السوق والشركات المستهدفة وبناء علاقات مع المؤسسين، وتنفيذ الصفقات من كتابة الحالة للتسعير والهيكلة والتفاوض والفحص والتكامل. بيتبع Head of Corporate Development. عن بعد من أي مكان في العالم",
   "responsibilities": [
     "قيادة استراتيجية الاندماج والاستحواذ",
     "تقييم الفرص والفحص النافي للجهالة",
@@ -53,5 +53,11 @@
   "validThrough": null,
   "benefits": [],
   "sourceName": "Ashby Careers",
-  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

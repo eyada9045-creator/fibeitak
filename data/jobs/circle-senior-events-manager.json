@@ -8,7 +8,13 @@
   "addedOn": "2026-12-31",
   "lastReviewed": "2027-01-01",
   "verifiedOn": "2026-12-31",
-  "salary": null,
+  "salary": {
+    "min": 138000,
+    "max": 138000,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$138,000 سنوياً"
+  },
   "scope": "worldwide",
   "countries": [
     "Worldwide"
@@ -27,7 +33,7 @@
   "sourceName": "Circle Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/circle",
   "eligibilityNote": "الإعلان مكتوب «Anywhere»، والشركة بتقول إنها عن بعد بالكامل وفريقها من أكثر من ٣٠ دولة.",
-  "summary": "Circle بتوظف مدير فعاليات أول، عن بعد من أي مكان في العالم، يملك استراتيجية الفعاليات الحضورية للشركة من أولها لآخرها: عشاء بدعوات خاصة لأفضل العملاء والمبدعين، وشبكة لقاءات مجتمعية في أمريكا وكندا وبريطانيا، وبرنامج الفعاليات المدعومة والشراكات مع تحديد معايير الاستثمار والتفاوض على شروط الرعاية. الدور بيشمل تقديم كلمات رئيسية وورش وعقد جلسات نقاش، وربط الفعاليات بالعملاء المحتملين والشراكات وقياس العائد. الإعلان بيطلب خبرة في إدارة برامج فعاليات أو تسويق فعاليات، وقدرة على السفر، وتواصل قوي بالإنجليزية. الراتب مش مذكور.",
+  "summary": "Circle بتوظف مدير فعاليات أول، عن بعد من أي مكان في العالم، يملك استراتيجية الفعاليات الحضورية للشركة من أولها لآخرها: عشاء بدعوات خاصة لأفضل العملاء والمبدعين، وشبكة لقاءات مجتمعية في أمريكا وكندا وبريطانيا، وبرنامج الفعاليات المدعومة والشراكات مع تحديد معايير الاستثمار والتفاوض على شروط الرعاية. الدور بيشمل تقديم كلمات رئيسية وورش وعقد جلسات نقاش، وربط الفعاليات بالعملاء المحتملين والشراكات وقياس العائد. الإعلان بيطلب خبرة في إدارة برامج فعاليات أو تسويق فعاليات، وقدرة على السفر، وتواصل قوي بالإنجليزية.",
   "summaryEn": "Circle is hiring a Senior Events Manager, remote from anywhere in the world, to own the in-person events strategy end to end: invite-only customer and creator dinners, community meetups across the US, Canada and the UK, and the sponsored and partner events programme with investment criteria and sponsorship terms. Keynotes, workshops, panels and ROI measurement included. Salary not stated.",
   "responsibilities": [
     "امتلاك استراتيجية الفعاليات الحضورية والتقويم السنوي",
@@ -76,5 +82,13 @@
     "Willingness to travel for events",
     "Strong English communication and clear writing",
     "Comfort working independently in a distributed async team"
-  ]
+  ],
+  "salaryEn": "$138,000 a year",
+  "salarySource": "ashby compensation",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Anywhere",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

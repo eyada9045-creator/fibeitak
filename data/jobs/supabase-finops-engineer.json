@@ -27,7 +27,7 @@
   ],
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
-  "summary": "Supabase بتوظف مهندس FinOps عن بعد من أي مكان في العالم، مسؤول عن خفض وضبط تكاليف السحابة على AWS وGCP: تحليل الفواتير والاستخدام، وإيجاد فرص التوفير وتنفيذها فعلياً بكتابة Terraform أو Lambda، وبناء تتبّع التكاليف والوسوم والتوزيع على الفرق، وأتمتة تقارير التكلفة وكشف الشذوذ والتنبيهات، والعمل مع الهندسة والمالية في التوقعات والموازنات. الإعلان بيقول صراحةً إنه دور هندسي عملي مش دور محلل. الراتب مش مذكور، والشركة بتعطي أسهماً لكل موظف وتأميناً صحياً كاملاً.",
+  "summary": "Supabase بتوظف مهندس FinOps عن بعد من أي مكان في العالم، مسؤول عن خفض وضبط تكاليف السحابة على AWS وGCP: تحليل الفواتير والاستخدام، وإيجاد فرص التوفير وتنفيذها فعلياً بكتابة Terraform أو Lambda، وبناء تتبّع التكاليف والوسوم والتوزيع على الفرق، وأتمتة تقارير التكلفة وكشف الشذوذ والتنبيهات، والعمل مع الهندسة والمالية في التوقعات والموازنات. الإعلان بيقول صراحةً إنه دور هندسي عملي مش دور محلل.",
   "summaryEn": "Supabase is hiring a FinOps Engineer, fully remote worldwide, to cut and govern cloud cost across AWS and GCP: analysing billing and usage, shipping the savings in Terraform or Lambda, building cost attribution and tagging, automating cost reporting and anomaly alerts, and partnering with engineering and finance on forecasts. Hands-on engineering, not an analyst seat. Salary not stated; equity and full health cover.",
   "responsibilities": [
     "إيجاد فرص التوفير وتنفيذها حتى تظهر في الفاتورة",
@@ -76,5 +76,11 @@
     "Prior FinOps, cloud cost management or governance experience",
     "Ability to explain cost to technical and non-technical audiences",
     "Strong English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

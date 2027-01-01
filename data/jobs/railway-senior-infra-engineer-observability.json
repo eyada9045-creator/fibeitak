@@ -20,7 +20,7 @@
   "applyUrl": "https://jobs.ashbyhq.com/Railway/4856389c-44d8-4635-ba51-5fc1b8a49ca8",
   "sourceName": "https://jobs.ashbyhq.com/Railway",
   "sourceUrl": "https://jobs.ashbyhq.com/Railway",
-  "summary": "Railway منصة بتخلي المطورين ينشروا تطبيقاتهم بسهولة، وبتوظف مهندس بنية تحتية أول متخصص في الرصد (Observability) جوه فريق المنصة. الشغل على المقاييس واللوجات والتتبع الموزع: بناء الأنظمة اللي بتخلي الفريق يشوف المشكلة قبل ما العميل يحس بيها، وضبط التنبيهات واللوحات، وتقليل الضوضاء، وفهم تكلفة الرصد، وتحسين الأداء في بيئة متعددة المستأجرين. الوظيفة دوام كامل وعن بعد من أي مكان في العالم، والراتب مش مذكور في الإعلان.",
+  "summary": "Railway منصة بتخلي المطورين ينشروا تطبيقاتهم بسهولة، وبتوظف مهندس بنية تحتية أول متخصص في الرصد (Observability) جوه فريق المنصة. الوظيفة دوام كامل وعن بعد من أي مكان في العالم",
   "responsibilities": [
     "بناء أنظمة مراقبة وقياس للمنصة",
     "تطوير خدمات مصغّرة وكشف واجهاتها",
@@ -72,5 +72,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

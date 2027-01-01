@@ -20,7 +20,7 @@
   "applyUrl": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
-  "summary": "Supabase بتوظف مهندس منصة تخزين يبني ويشغّل تخزين كتلي معرّف بالبرمجيات للمنصة، ويتعامل مع NVMe/TCP وNVMe-oF من ناحية الأهداف والمبادرات وتعدد المسارات والتبديل عند الأعطال. الإعلان بيطلب 7 سنين خبرة هندسية على الأقل منها وقت كبير في أنظمة تخزين إنتاجية، وخبرة في تخزين كتلي موزّع زي Ceph RBD أو LINSTOR/DRBD. عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس منصة تخزين يبني ويشغّل تخزين كتلي معرّف بالبرمجيات للمنصة، ويتعامل مع NVMe/TCP وNVMe-oF من ناحية الأهداف والمبادرات وتعدد المسارات والتبديل عند الأعطال. الإعلان بيطلب 7 سنين خبرة هندسية على الأقل منها وقت كبير في أنظمة تخزين إنتاجية، وخبرة في تخزين كتلي موزّع زي Ceph RBD أو LINSTOR/DRBD. عن بعد من أي مكان في العالم",
   "responsibilities": [
     "بناء وتشغيل تخزين كتلي موزّع أو معرّف بالبرمجيات",
     "العمل على NVMe/TCP وNVMe-oF من ناحية الأهداف والمبادرات وتعدد المسارات",
@@ -73,5 +73,11 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

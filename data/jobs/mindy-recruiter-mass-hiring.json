@@ -31,7 +31,7 @@
     "متابعة مرشحين",
     "تنظيم أحجام كبيرة"
   ],
-  "summary": "Mindy Support شركة خدمات بيانات بتعمل وسم وتصنيف نصوص وصور وفيديو وصوت لتدريب أنظمة الذكاء الاصطناعي، وعندها آلاف العاملين في مشاريع متعددة اللغات. بتوظف مسؤول توظيف للتوظيف بالكمية: استقبال طلبات المرشحين (الإعلان بيقول 90% منهم من قاعدة بيانات موجودة)، ومقابلات قصيرة أونلاين بالإنجليزي تصل لعشر مقابلات في اليوم، ومتابعة المرشح لحد مرحلة التعيين، وإدارة نظام تتبع المتقدمين والتواصل معاهم. الشرط الأساسي إنجليزي B2-C1 لأن التواصل اليومي مع مرشحين دوليين. الوظيفة عن بعد، والراتب مش مذكور.",
+  "summary": "Mindy Support شركة خدمات بيانات بتعمل وسم وتصنيف نصوص وصور وفيديو وصوت لتدريب أنظمة الذكاء الاصطناعي، وعندها آلاف العاملين في مشاريع متعددة اللغات. بتوظف مسؤول توظيف للتوظيف بالكمية: استقبال طلبات المرشحين (الإعلان بيقول 90% منهم من قاعدة بيانات موجودة)، ومقابلات قصيرة أونلاين بالإنجليزي تصل لعشر مقابلات في اليوم، ومتابعة المرشح لحد مرحلة التعيين، وإدارة نظام تتبع المتقدمين والتواصل معاهم. الشرط الأساسي إنجليزي B2-C1 لأن التواصل اليومي مع مرشحين دوليين. الوظيفة عن بعد",
   "responsibilities": [
     "مراجعة طلبات المتقدمين ومعظمهم من قاعدة بيانات سابقة.",
     "إجراء مقابلات قصيرة بالإنجليزية، حتى عشر مقابلات يومياً.",
@@ -57,5 +57,11 @@
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Remote (Worldwide)»، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
   "summaryEn": "High-volume recruiting for AI training data projects: handling applicant flow, running short interviews in English, and following each candidate through to onboarding. The role is remote from anywhere in the world and asks for strong English, organisation in an applicant tracking system, and the ability to work at volume without losing detail.",
-  "domain": "hr"
+  "domain": "hr",
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Remote (Worldwide)",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

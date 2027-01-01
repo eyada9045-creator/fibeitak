@@ -18,7 +18,7 @@
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://canonical.com/careers",
   "verifiedOn": "2026-12-12",
-  "summary": "Canonical، ناشرة أوبونتو، بتوظف ممثل تطوير أعمال (Business Development Representative) بيبدأ المحادثة مع الشركات الكبيرة اللي ممكن تستخدم حلول الشركة في السحابة والذكاء الاصطناعي وإنترنت الأشياء. الشغل بحث وتواصل: تحديد الشركات والفرق المناسبة جوه الحسابات الكبيرة، وفتح المحادثة الأولى، وترتيب اجتماعات لفريق المبيعات، ومتابعة العملاء المحتملين. الشركة بتشتغل مع جوجل وأمازون وآي بي إم ومايكروسوفت، وفيها أكتر من 1200 شخص في 75 دولة. الوظيفة دوام كامل وعن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Canonical، ناشرة أوبونتو، بتوظف ممثل تطوير أعمال (Business Development Representative) بيبدأ المحادثة مع الشركات الكبيرة اللي ممكن تستخدم حلول الشركة في السحابة والذكاء الاصطناعي وإنترنت الأشياء. الشغل بحث وتواصل: تحديد الشركات والفرق المناسبة جوه الحسابات الكبيرة، وفتح المحادثة الأولى، وترتيب اجتماعات لفريق المبيعات، ومتابعة العملاء المحتملين. الشركة بتشتغل مع جوجل وأمازون وآي بي إم ومايكروسوفت، وفيها أكتر من 1200 شخص في 75 دولة. الوظيفة دوام كامل وعن بعد من أي مكان",
   "responsibilities": [
     "البحث عن عملاء محتملين والتواصل معهم.",
     "فهم الاحتياج التقني وتحويله إلى فرصة بيع.",
@@ -59,5 +59,11 @@
   "companySlug": null,
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» ولا يذكر شرط إقامة؛ كانونيكال توظف من أكثر من 75 دولة، ونعرضه كذلك لمن يتقدم من مصر والمنطقة.",
-  "summaryEn": "Generating sales opportunities and supporting the sales team at a company working on Ubuntu and open-source software: reaching out to prospective customers, understanding their technical needs, and turning interest into meetings."
+  "summaryEn": "Generating sales opportunities and supporting the sales team at a company working on Ubuntu and open-source software: reaching out to prospective customers, understanding their technical needs, and turning interest into meetings.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

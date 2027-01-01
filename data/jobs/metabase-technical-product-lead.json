@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب خبرة في تعريف المشاكل وقيادة أولويات المنتج مع القيادة",
   "datePosted": "2026-04-21",
   "applyUrl": "https://jobs.lever.co/metabase/428505ba-d14f-4675-832f-385af863093e",
-  "summary": "Metabase بتوظف قائد منتج تقني عن بعد من أي مكان في العالم. الدور على التحدث المباشر مع العملاء لفهم طريقة استخدامهم للمنتج وأين يقصّر، وبناء فهم عميق لسير العمل في بيئات كثيفة البيانات، وتحديد المشاكل الأهم وتعريفها بوضوح، وتحويلها لمقترحات ومبادرات. المنتج عند Metabase بيقوده الـCEO مباشرة، والدور بيشتغل معه ومع قيادة الهندسة والتصميم على الاتجاه والأولويات. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف قائد منتج تقني عن بعد من أي مكان في العالم. الدور على التحدث المباشر مع العملاء لفهم طريقة استخدامهم للمنتج وأين يقصّر، وبناء فهم عميق لسير العمل في بيئات كثيفة البيانات، وتحديد المشاكل الأهم وتعريفها بوضوح، وتحويلها لمقترحات ومبادرات. المنتج عند Metabase بيقوده الـCEO مباشرة، والدور بيشتغل معه ومع قيادة الهندسة والتصميم على الاتجاه والأولويات.",
   "summaryEn": "Metabase is hiring a Technical Product Lead, global remote, to talk to customers, understand data-heavy workflows, define the most important problems clearly and turn them into proposals alongside the CEO, engineering and design leadership. Salary not stated.",
   "responsibilities": [
     "التحدث مع العملاء وفهم استخدامهم للمنتج",
@@ -72,5 +72,11 @@
     "Ability to talk with customers and engineers",
     "Clear written English",
     "Comfort working remotely"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

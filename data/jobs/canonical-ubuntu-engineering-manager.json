@@ -27,7 +27,7 @@
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
   "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.",
-  "summary": "Canonical بتوظف مديرين هندسيين لفريق هندسة Ubuntu، عن بعد من أي منطقة زمنية. الأدوار بتغطي فرق Foundations وServer وDesktop وDebcrafters، والمدير مسؤول عن خريطة طريقه التقنية وفريقه: تطوير المهندسين وقيادتهم وتحدي افتراضاتهم، والبقاء قريباً من الكود والعمليات، وتصميم وبناء برمجيات عالية الجودة بـRust وGo وPython، والمساهمة في مراجعات التصميم والكود، والتخطيط والتقدير والتنفيذ، والعمل مع إدارة المنتج على رؤية Ubuntu واستراتيجيته. الإعلان بيطلب خبرة في القيادة التقنية وخلفية في هندسة البرمجيات. الراتب مش مذكور.",
+  "summary": "Canonical بتوظف مديرين هندسيين لفريق هندسة Ubuntu، عن بعد من أي منطقة زمنية. الأدوار بتغطي فرق Foundations وServer وDesktop وDebcrafters، والمدير مسؤول عن خريطة طريقه التقنية وفريقه: تطوير المهندسين وقيادتهم وتحدي افتراضاتهم، والبقاء قريباً من الكود والعمليات، وتصميم وبناء برمجيات عالية الجودة بـRust وGo وPython، والمساهمة في مراجعات التصميم والكود، والتخطيط والتقدير والتنفيذ، والعمل مع إدارة المنتج على رؤية Ubuntu واستراتيجيته. الإعلان بيطلب خبرة في القيادة التقنية وخلفية في هندسة البرمجيات.",
   "summaryEn": "Canonical is hiring engineering managers for the Ubuntu engineering organisation, remote from any time zone, across Foundations, Server, Desktop and Debcrafters. Own the technical roadmap and the team: coach and challenge engineers, stay close to code, ship quality software in Rust, Go and Python, run design and code reviews, plan and deliver, and work with product on Ubuntu's vision. Salary not stated.",
   "responsibilities": [
     "قيادة فريق هندسي ورفع جودة البرمجيات والأداء والموثوقية",
@@ -74,5 +74,11 @@
     "Knowledge of Rust, Go or Python",
     "Sound engineering principles in architecture, development and code review",
     "Excellent English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -15,11 +15,9 @@
     "min": 40,
     "max": 50
   },
-  "scope": "worldwide",
-  "countries": [
-    "Worldwide"
-  ],
-  "locationAr": "أي مكان في العالم — عن بعد",
+  "scope": "remote-unspecified",
+  "countries": [],
+  "locationAr": "عن بعد (الدول غير محددة)",
   "slug": "meridial-smb-ai-power-user-evaluator",
   "company": "Meridial",
   "companyUrl": "https://meridial.com",
@@ -33,7 +31,7 @@
   "sourceName": "Meridial Careers",
   "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
   "eligibilityNote": "الإعلان مكتوب «World Wide - Remote»، ومصر داخلة في النطاق.",
-  "summary": "Meridial بتوظف مستخدمي أعمال صغيرة خبراء في أدوات الذكاء الاصطناعي، بعقد حر وعن بعد من أي مكان في العالم، لمشروع تقييم مقارن لمساعد ذكاء اصطناعي مدمج في اشتراك مقابل مساعدين مستقلين بيدفع فيهم أصحاب الأعمال. الشغل من عملك نفسه: كتابة إعلانات وتخطيط محتوى والرد على العملاء والبحث عن موردين ومطابقة أرقام، لكن على مساعدين متنافسين جنب بعض، مع توثيق دقيق لأين يفشل كل واحد، وتقارير قابلة للتكرار فيها الأمر المستخدم والناتج المتوقع والفعلي ودرجة الخطورة. الإعلان بيطلب صاحب أو مدير أعمال صغيرة بيشتغل فعلياً على هذه الأدوات، والأجر ٤٠–٥٠ دولاراً في الساعة.",
+  "summary": "Meridial بتوظف مستخدمي أعمال صغيرة خبراء في أدوات الذكاء الاصطناعي، بعقد حر وعن بعد من أي مكان في العالم، لمشروع تقييم مقارن لمساعد ذكاء اصطناعي مدمج في اشتراك مقابل مساعدين مستقلين بيدفع فيهم أصحاب الأعمال. الشغل من عملك نفسه: كتابة إعلانات وتخطيط محتوى والرد على العملاء والبحث عن موردين ومطابقة أرقام، لكن على مساعدين متنافسين جنب بعض، مع توثيق دقيق لأين يفشل كل واحد، وتقارير قابلة للتكرار فيها الأمر المستخدم والناتج المتوقع والفعلي ودرجة الخطورة.",
   "summaryEn": "Meridial is hiring SMB AI power users on a freelance contract, remote worldwide, to run head-to-head evaluations of a bundled AI assistant against standalone paid assistants using their own business workflows, and write reproducible reports on where each one breaks. $40-50/hour, final rate after experience and location review.",
   "responsibilities": [
     "تشغيل أوامر وسير عمل متعدد الأدوار على المساعد المدمج والمنافسين",
@@ -77,5 +75,11 @@
     "Critical thinking when judging outputs",
     "Capacity for up to 40 hours a week depending on scope",
     "Secure computer and high-speed internet"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "World Wide - Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

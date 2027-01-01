@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب مهندسي أداء ذوي خبرة لبناء منهجية قياس صارمة",
   "datePosted": "2026-07-28",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/11beb619-0c25-4b11-9818-3f18e278c65b",
-  "summary": "Supabase بتوظف مهندس أداء لفريق أداء جديد، مسؤول عن أنظمة القياس والمقارنة اللي بتكشف تراجع الأداء وتشرح تغيّره وتنشر أرقاماً موثوقة للعملاء. الشغل على بناء أدوات القياس والتتبع واختبار الحمل للسحابة وقاعدة البيانات، وتعريف مجموعات اختبار وأحمال مرجعية، وبناء المنهجية اللي تخلي فرق المنتج تستخدمها صح. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس أداء لفريق أداء جديد، مسؤول عن أنظمة القياس والمقارنة اللي بتكشف تراجع الأداء وتشرح تغيّره وتنشر أرقاماً موثوقة للعملاء. الشغل على بناء أدوات القياس والتتبع واختبار الحمل للسحابة وقاعدة البيانات، وتعريف مجموعات اختبار وأحمال مرجعية، وبناء المنهجية اللي تخلي فرق المنتج تستخدمها صح. الإعلان بيطلب خبرة أداء عملية. الشغل عن بعد من أي مكان في العالم",
   "summaryEn": "Supabase is hiring a Performance Engineer to build the benchmarking, profiling and load-testing systems that catch regressions and publish credible numbers, joining as one of the first members of a new performance team. Remote, global; salary not stated.",
   "responsibilities": [
     "بناء وتطوير أدوات القياس والتتبع واختبار الحمل",
@@ -73,5 +73,11 @@
     "Ability to build tooling and write code (Python or Go)",
     "Methodical approach to experiment design",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

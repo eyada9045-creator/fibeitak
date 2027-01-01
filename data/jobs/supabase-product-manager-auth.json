@@ -26,7 +26,7 @@
   "levelText": "الإعلان بيطلب فهم عميق لبروتوكولات المصادقة وخبرة منتج مع مطورين",
   "datePosted": "2026-10-07",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50",
-  "summary": "Supabase بتوظف مدير منتج لمنتج المصادقة (Auth) اللي المطورين بيستخدموه لتسجيل دخول مستخدميهم وإدارة الهوية: بريد ورقم وتسجيل اجتماعي، ومفاتيح مرور وMFA، وSSO للمؤسسات، وسيرفر OAuth 2.1، وAuth hooks، ودعم المؤسسات متعددة المستأجرين. الدور بيحدد مشاكل العملاء وأولوية خريطة الطريق مع الهندسة والتصميم والأمن، وبيشتغل مع مطورين مستقلين وشركات ناشئة ومؤسسات في مراجعات أمنية. الإعلان بيطلب فهم قوي للمصادقة والبروتوكولات. الراتب مش مذكور.",
+  "summary": "الدور بيحدد مشاكل العملاء وأولوية خريطة الطريق مع الهندسة والتصميم والأمن، وبيشتغل مع مطورين مستقلين وشركات ناشئة ومؤسسات في مراجعات أمنية. الإعلان بيطلب فهم قوي للمصادقة والبروتوكولات.",
   "summaryEn": "Supabase is hiring a Product Manager for Auth: login and identity, passkeys and MFA, enterprise SSO, the OAuth 2.1 server and multi-tenant organisations. You own problem statements and the Auth roadmap with engineering, design and security. Remote, global; salary not stated.",
   "responsibilities": [
     "ملكية مشاكل العملاء وخريطة طريق منتج المصادقة",
@@ -71,5 +71,11 @@
     "Ability to write clear, persuasive problem statements",
     "Professional English and remote collaboration",
     "Security background or familiarity with security reviews helps"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -7,11 +7,9 @@
   "category": "ai-training",
   "employmentType": "CONTRACTOR",
   "typeAr": "عمل حر بالمشروع",
-  "locationAr": "أي مكان في العالم — عن بعد",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "mid",
   "levelText": "الإعلان بيطلب إتقان اللهجة الشامية",
   "datePosted": "2025-08-14",
@@ -27,7 +25,7 @@
   "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4655892101",
   "sourceName": "Greenhouse Careers",
   "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4655892101",
-  "summary": "Meridial بتوظف أخصائي لغة عربية شامية في مشروع تدريب نماذج ذكاء اصطناعي، بشكل عمل حر. الشغل على بيانات تدريب ومراجعة بتغطي المفردات والقواعد والتعبيرات الشامية والسياق الثقافي. مطلوب متحدث أصلي للهجة، ودقة عالية، والقدرة على الالتزام بمعايير المشروع. الوظيفة عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Meridial بتوظف أخصائي لغة عربية شامية في مشروع تدريب نماذج ذكاء اصطناعي، بشكل عمل حر. الشغل على بيانات تدريب ومراجعة بتغطي المفردات والقواعد والتعبيرات الشامية والسياق الثقافي. مطلوب متحدث أصلي للهجة، ودقة عالية، والقدرة على الالتزام بمعايير المشروع. الوظيفة عن بعد من أي مكان في العالم",
   "responsibilities": [
     "كتابة وتقييم محتوى باللهجة الشامية",
     "مراجعة مخرجات النماذج وتصحيحها",
@@ -49,5 +47,11 @@
     "لغة",
     "عن بعد"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Worldwide» والعمل عن بعد بمشروع حر."
+  "eligibilityNote": "الإعلان مكتوب «Worldwide» والعمل عن بعد بمشروع حر.",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "World Wide - Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }

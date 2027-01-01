@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب خبرة عملية في الشبكات وتوزيع الحمل",
   "datePosted": "2026-09-14",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
-  "summary": "Supabase بتوظف مهندس منصة في فريق الحافة والشبكات، المسؤول عن كل اللي بيحصل على محيط الشبكة: بوابة الـAPI والتوجيه وتوزيع الحمل وDNS وتوزيع الترافيك الآمن عالمياً. الدور بيصمم ويبني ويشغّل أنظمة مؤتمتة بتحافظ على زمن استجابة منخفض وتوافر عالٍ، والعمل مع فرق البنية والمنتج على التكامل والمراقبة. الإعلان بيطلب خبرة عملية في الشبكات وتشغيل الأنظمة. الشغل عن بعد من أي مكان، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف مهندس منصة في فريق الحافة والشبكات، المسؤول عن كل اللي بيحصل على محيط الشبكة: بوابة الـAPI والتوجيه وتوزيع الحمل وDNS وتوزيع الترافيك الآمن عالمياً. الدور بيصمم ويبني ويشغّل أنظمة مؤتمتة بتحافظ على زمن استجابة منخفض وتوافر عالٍ، والعمل مع فرق البنية والمنتج على التكامل والمراقبة. الإعلان بيطلب خبرة عملية في الشبكات وتشغيل الأنظمة. الشغل عن بعد من أي مكان",
   "summaryEn": "Supabase is hiring a Platform Engineer for its Edge & Networking squad to build the API gateway, routing, load balancing, DNS and secure global traffic distribution behind Supabase Cloud. Remote, global; salary not stated.",
   "responsibilities": [
     "بناء وصيانة عرض Supabase السحابي",
@@ -73,5 +73,11 @@
     "Automation and coding skills (Go or similar)",
     "Understanding of systems observability",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

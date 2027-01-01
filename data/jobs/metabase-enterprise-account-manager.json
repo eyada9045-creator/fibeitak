@@ -27,7 +27,7 @@
   "sourceName": "Metabase Careers",
   "sourceUrl": "https://jobs.lever.co/metabase",
   "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
-  "summary": "Metabase بتوظف مدير حسابات مؤسسات، عن بعد من أي مكان في العالم، مسؤول عن تحديد وبناء خطط الحسابات المستهدفة، وبناء وتطوير تموضع المنتج، وإدارة خط الفرص من إنشائه لحد الإغلاق، ومساعدة العملاء في إثبات القيمة التقني. الإعلان بيطلب خبرة في أن تكون أول من يشغل دوراً من نوعه في شركة، وقدرة على تطوير رسائل منتج تقنية، وإدارة خط فرص نشط، ومعرفة بأدوات مثل Salesforce. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف مدير حسابات مؤسسات، عن بعد من أي مكان في العالم، مسؤول عن تحديد وبناء خطط الحسابات المستهدفة، وبناء وتطوير تموضع المنتج، وإدارة خط الفرص من إنشائه لحد الإغلاق، ومساعدة العملاء في إثبات القيمة التقني. الإعلان بيطلب خبرة في أن تكون أول من يشغل دوراً من نوعه في شركة، وقدرة على تطوير رسائل منتج تقنية، وإدارة خط فرص نشط، ومعرفة بأدوات مثل Salesforce.",
   "summaryEn": "Metabase is hiring an Enterprise Account Manager, global remote, to build target account plans, refine product positioning, manage pipeline from creation to close and help customers through technical proofs of concept. Experience as the first person in a role of its kind and with tools such as Salesforce required. Salary not stated.",
   "responsibilities": [
     "تحديد وبناء خطط الحسابات المستهدفة",
@@ -75,5 +75,11 @@
     "Experience assisting customers with technical proofs of concept",
     "Familiarity with Salesforce and similar tooling",
     "Strong English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -27,7 +27,7 @@
   "sourceName": "Metabase Careers",
   "sourceUrl": "https://jobs.lever.co/metabase",
   "eligibilityNote": "الإعلان مكتوب «Global Remote» أي عمل عن بعد من أي مكان في العالم.",
-  "summary": "Metabase بتوظف مديراً هندسياً عن بعد من أي مكان في العالم، لإدارة فريق من المهندسين ومساعدتهم على تسليم ميزات تفيد مستخدمي المنتج. الدور بيشمل العمل مع المنتج والتصميم والنجاح لتنفيذ خريطة الطريق، وتدريب الأفراد وتحسين العمليات وإزالة العوائق، والبقاء تقنياً وفهماً عميقاً للمشاكل، والتوظيف والتأهيل. الإعلان بيطلب سنتين خبرة على الأقل في إدارة الهندسة أو ما يعادلها، وخلفية تقنية قوية في Clojure أو واجهات React وTypeScript، وتواصل مكتوب قوي. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف مديراً هندسياً عن بعد من أي مكان في العالم، لإدارة فريق من المهندسين ومساعدتهم على تسليم ميزات تفيد مستخدمي المنتج. الدور بيشمل العمل مع المنتج والتصميم والنجاح لتنفيذ خريطة الطريق، وتدريب الأفراد وتحسين العمليات وإزالة العوائق، والبقاء تقنياً وفهماً عميقاً للمشاكل، والتوظيف والتأهيل. الإعلان بيطلب سنتين خبرة على الأقل في إدارة الهندسة أو ما يعادلها، وخلفية تقنية قوية في Clojure أو واجهات React وTypeScript، وتواصل مكتوب قوي.",
   "summaryEn": "Metabase is hiring an Engineering Manager, global remote, to lead a team of engineers shipping features for its users: plan and execute the roadmap with product, design and success, coach people and tune process, stay technical, and hire and onboard engineers. 2+ years of engineering management and a strong Clojure or React/TypeScript background. Salary not stated.",
   "responsibilities": [
     "إدارة فريق مهندسين ومساعدتهم على تسليم الميزات",
@@ -72,5 +72,11 @@
     "Strong product sensibilities across product docs and Figma designs",
     "Ability to debug project execution",
     "Strong written English for async work"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -27,7 +27,7 @@
   ],
   "scope": "worldwide",
   "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.",
-  "summary": "Canonical بتوظف مديراً هندسياً لفريق Ubuntu Foundations Package Management، عن بعد من أي منطقة زمنية. الفريق مسؤول عن APT وdpkg وإدارة التعريفات والـfirmware والتحديثات والترقيات في Ubuntu. الدور بيجمع بين إدارة الناس والمشاركة الهندسية: تحديد الرؤية التقنية وخريطة الطريق، ومراجعة التصاميم والقرارات التقنية، وقيادة الفريق وتطويره، والتخطيط والتسليم عبر دورات إصدار Ubuntu، وتحسين أتمتة الاختبار وجودة الإصدار، والعمل مع فرق Ubuntu الأخرى ومع Debian والمجتمع. الإعلان بيطلب سجل أكاديمي قوياً ودرجة في علوم الحاسب أو STEM، وخبرة في قيادة فرق هندسية، وخبرة في تطوير أو تشغيل تقنيات توزيعات Linux أو أنظمة إدارة الحزم. الراتب مش ذكور؛ الشركة بتقول إن التعويض بيتحدد حسب الموقع والخبرة والأداء.",
+  "summary": "Canonical بتوظف مديراً هندسياً لفريق Ubuntu Foundations Package Management، عن بعد من أي منطقة زمنية. الفريق مسؤول عن APT وdpkg وإدارة التعريفات والـfirmware والتحديثات والترقيات في Ubuntu. الدور بيجمع بين إدارة الناس والمشاركة الهندسية: تحديد الرؤية التقنية وخريطة الطريق، ومراجعة التصاميم والقرارات التقنية، وقيادة الفريق وتطويره، والتخطيط والتسليم عبر دورات إصدار Ubuntu، وتحسين أتمتة الاختبار وجودة الإصدار، والعمل مع فرق Ubuntu الأخرى ومع Debian والمجتمع. الإعلان بيطلب سجل أكاديمي قوياً ودرجة في علوم الحاسب أو STEM، وخبرة في قيادة فرق هندسية، وخبرة في تطوير أو تشغيل تقنيات توزيعات Linux أو أنظمة إدارة الحزم.",
   "summaryEn": "Canonical is hiring an engineering manager for the Ubuntu Foundations Package Management team, remote from any time zone. The team owns APT, dpkg, driver and firmware management and the upgrade path of Ubuntu. The role mixes people leadership with active engineering: technical direction and roadmap, design reviews, mentoring, delivery across Ubuntu release cycles, better test automation and release quality, and work with Debian and the wider community. Salary not stated.",
   "responsibilities": [
     "تحديد الرؤية التقنية وخريطة طريق إدارة الحزم",
@@ -74,5 +74,11 @@
     "Experience leading engineering teams, people management included",
     "Experience developing or operating Linux distribution or package management technology",
     "Professional English"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Home based - Worldwide",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

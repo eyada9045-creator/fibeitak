@@ -27,7 +27,7 @@
   "sourceName": "Canonical Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/canonical",
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8476430",
-  "summary": "Canonical بتوظف مهندس موثوقية أنظمة أول في فريق السحابة العامة، يشتغل عن بعد من EMEA أو الأمريكتين. الفريق بيبني ويختبر وينشر صور Ubuntu اللي بتشتغل عليها آلاف السيرفرات كل ساعة على AWS وAzure وGoogle Cloud وOracle، والدور مسؤول عن ممارسة التشغيل كلها: النشر والاختبار الآمن، والبنية ككود مع Terraform وGitHub Actions، والمراقبة بمؤشرات SLI وSLO وأدوات زي Prometheus وGrafana، والإنذار والاستجابة للحوادث ومراجعات ما بعد الحادث، وكتابة خدمات وأدوات بـPython أو Go، وتدريب المهندسين الأصغر. الدور فيه on-call لاحقاً، والراتب مش مذكور.",
+  "summary": "Canonical بتوظف مهندس موثوقية أنظمة أول في فريق السحابة العامة، يشتغل عن بعد من EMEA أو الأمريكتين. الفريق بيبني ويختبر وينشر صور Ubuntu اللي بتشتغل عليها آلاف السيرفرات كل ساعة على AWS وAzure وGoogle Cloud وOracle، والدور مسؤول عن ممارسة التشغيل كلها: النشر والاختبار الآمن، والبنية ككود مع Terraform وGitHub Actions، والمراقبة بمؤشرات SLI وSLO وأدوات زي Prometheus وGrafana، والإنذار والاستجابة للحوادث ومراجعات ما بعد الحادث، وكتابة خدمات وأدوات بـPython أو Go، وتدريب المهندسين الأصغر. الدور فيه on-call لاحقاً",
   "summaryEn": "Canonical is hiring a Senior SRE for its public cloud team, remote in EMEA or the Americas, to own deployment and testing, infrastructure as code, observability with SLIs and SLOs, incident response and Python or Go tooling for Ubuntu image delivery. On-call rotation later. Salary not stated.",
   "responsibilities": [
     "تصميم وتوسيع وتحصين أنظمة النشر والاختبار الآلي في بيئات متعددة السحابات",

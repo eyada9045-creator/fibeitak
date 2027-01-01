@@ -27,7 +27,7 @@
   "sourceName": "Percona Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/percona",
   "eligibilityNote": "الإعلان مكتوب EMEA، ومصر داخل المنطقة.",
-  "summary": "Percona بتوظف مهندس Backend أول عن بعد في منطقة EMEA، لفريق PMM وهو منصة مراقبة وإدارة قواعد بيانات مفتوحة المصدر لـMySQL وPostgreSQL وMongoDB والبنية اللي بتشتغل عليها. الدور على بناء الخدمات وواجهات البرمجة وتكاملات قواعد البيانات والمكونات الموزعة بـGo، والعمل بتقنيات مراقبة حديثة مثل OpenTelemetry وPrometheus وVictoriaMetrics وClickHouse والمقاييس والسجلات والتتبعات، وتطوير المنصة نحو أتمتة أكبر. الإعلان بيطلب خبرة قوية في Go وبناء خدمات موزعة، وفهم للحاويات وKubernetes والسحابة، وخبرة في قواعد البيانات. الراتب مش مذكور.",
+  "summary": "Percona بتوظف مهندس Backend أول عن بعد في منطقة EMEA، لفريق PMM وهو منصة مراقبة وإدارة قواعد بيانات مفتوحة المصدر لـMySQL وPostgreSQL وMongoDB والبنية اللي بتشتغل عليها. الدور على بناء الخدمات وواجهات البرمجة وتكاملات قواعد البيانات والمكونات الموزعة بـGo، والعمل بتقنيات مراقبة حديثة مثل OpenTelemetry وPrometheus وVictoriaMetrics وClickHouse والمقاييس والسجلات والتتبعات، وتطوير المنصة نحو أتمتة أكبر. الإعلان بيطلب خبرة قوية في Go وبناء خدمات موزعة، وفهم للحاويات وKubernetes والسحابة، وخبرة في قواعد البيانات.",
   "summaryEn": "Percona is hiring a Senior Backend Engineer (Go), remote in EMEA, for Percona Monitoring and Management: build services, APIs, database integrations and distributed components in Go, work with OpenTelemetry, Prometheus, VictoriaMetrics and ClickHouse, and evolve the platform toward more automation. Strong Go and distributed systems experience required. Salary not stated.",
   "responsibilities": [
     "تصميم وتطوير خدمات وواجهات خلفية موثوقة وقابلة للتوسع بـGo",

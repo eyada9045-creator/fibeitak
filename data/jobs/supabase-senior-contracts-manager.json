@@ -13,7 +13,7 @@
   "scope": "worldwide",
   "level": "senior",
   "levelText": "الإعلان بيطلب خبرة في صياغة وإدارة العقود",
-  "summary": "Supabase بتوظف Senior Contracts Manager يملك تعاقدات الموردين: مراجعة وصياغة وتفاوض على كم كبير من الاتفاقيات زي MSAs وأوامر الشراء وSOW وشروط SaaS وDPAs وNDAs، وبناء playbooks تخلّي الشركة تتعامل مع الصفقات منخفضة المخاطر بنفسها، مع تصعيد اللي محتاج قانون في وقته. الشغل بأدوات زي Claude وIronclad. عن بعد من أي مكان في العالم، والراتب مش مذكور.",
+  "summary": "Supabase بتوظف Senior Contracts Manager يملك تعاقدات الموردين: مراجعة وصياغة وتفاوض على كم كبير من الاتفاقيات زي MSAs وأوامر الشراء وSOW وشروط SaaS وDPAs وNDAs، وبناء playbooks تخلّي الشركة تتعامل مع الصفقات منخفضة المخاطر بنفسها، مع تصعيد اللي محتاج قانون في وقته. الشغل بأدوات زي Claude وIronclad. عن بعد من أي مكان في العالم",
   "responsibilities": [
     "صياغة ومراجعة العقود",
     "التفاوض على الشروط مع العملاء والموردين",
@@ -53,5 +53,11 @@
   "validThrough": null,
   "benefits": [],
   "sourceName": "Ashby Careers",
-  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/",
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Remote, Global",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

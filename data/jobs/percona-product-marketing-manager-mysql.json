@@ -27,7 +27,7 @@
   "sourceName": "Percona Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/percona",
   "eligibilityNote": "الإعلان مكتوب Worldwide، ومصر داخلة في النطاق.",
-  "summary": "Percona بتوظف مدير تسويق منتج لـMySQL، عن بعد من أي مكان في العالم، وهو صوت عميل MySQL داخل فريق المنتج وصوت الشركة للسوق. الدور بيملك رسائل إطلاق الإصدارات بما فيها الإصدارات طويلة الدعم وبرامج الدعم بعد نهاية العمر، ويبني مقترحات القيمة والرسائل حسب نوع المشتري وحالة الاستخدام، ويغطي Percona Server for MySQL وXtraDB Cluster وXtraBackup، ويحدد التموضع أمام Oracle MySQL وMariaDB وخدمات MySQL المُدارة، ويقود استخبارات السوق والمنافسين، ويشتغل مع التسويق على الحملات والمحتوى. الراتب مش مذكور.",
+  "summary": "Percona بتوظف مدير تسويق منتج لـMySQL، عن بعد من أي مكان في العالم، وهو صوت عميل MySQL داخل فريق المنتج وصوت الشركة للسوق. الدور بيملك رسائل إطلاق الإصدارات بما فيها الإصدارات طويلة الدعم وبرامج الدعم بعد نهاية العمر، ويبني مقترحات القيمة والرسائل حسب نوع المشتري وحالة الاستخدام، ويغطي Percona Server for MySQL وXtraDB Cluster وXtraBackup، ويحدد التموضع أمام Oracle MySQL وMariaDB وخدمات MySQL المُدارة، ويقود استخبارات السوق والمنافسين، ويشتغل مع التسويق على الحملات والمحتوى.",
   "summaryEn": "Percona is hiring a Product Marketing Manager for MySQL, remote worldwide: own launch messaging for releases and post-EOL support programmes, value propositions by persona and use case across Percona Server for MySQL, XtraDB Cluster and XtraBackup, positioning against Oracle MySQL, MariaDB and managed cloud MySQL, plus market and competitive intelligence. Salary not stated.",
   "responsibilities": [
     "امتلاك رسائل إطلاق إصدارات MySQL وبرامج ما بعد نهاية الدعم",
@@ -76,5 +76,11 @@
     "Market and competitive analysis experience",
     "Strong English writing",
     "Remote work"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "ashby",
+    "location": "Worldwide · Madrid · Vilnius · Bulgaria · Rome · Prague · Warsaw · Lisbon · Tallin · Athens",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

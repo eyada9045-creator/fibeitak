@@ -420,7 +420,14 @@ const isLongOpen = (j) => {
 /* Arabic counted noun, numeral always written out so a reader can add the cards up:
    1 وظيفة، 2 وظائف، 3-10 وظائف، 11+ وظيفة. A word-only count («وظيفتان») is what made
    the eleven category cards look like they summed to 115 instead of 117. */
-const arJobNoun = (n) => (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف` : `${n} وظيفة`;
+const AR_PLURAL = new Intl.PluralRules('ar');
+/* Correct Arabic counted noun by the CLDR categories, with the numeral kept in front so the
+   numbers on a page still add up: 1 وظيفة، 2 وظائف، 3-10 وظائف، 11+ وظيفة. */
+const arCounted = (n, forms) => {
+  const k = AR_PLURAL.select(n);
+  return `${n} ${forms[k] || forms.many}`;
+};
+const arJobNoun = (n) => arCounted(n, { one: 'وظيفة', two: 'وظائف', few: 'وظائف', many: 'وظيفة', other: 'وظيفة' });
 /* 'worldwide' is a phrase, not a country name: pasting it after a preposition produced 'من من أي مكان'. */
 const countryFrom = (c) => (c.slug === 'worldwide' ? 'أي مكان في العالم' : c.name);
 const fmtDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
@@ -470,8 +477,8 @@ const levelOf = (key) => levels.find((l) => l.key === key) || { name: '—', slu
 const countIn = (slug) => open.filter((j) => j.category === slug).length;
 /* صيغة عدد الوظائف بالعربي، والرقم مكتوب دايماً: 1 وظيفة، 2 وظائف، 3-10 وظائف، 11 فأكثر وظيفة */
 /* صيغة عدد المجالات بالعربي، والرقم مكتوب دايماً: 1 مجال، 2 مجالات، 3-10 مجالات، 11 فأكثر مجالاً */
-const arFieldNoun = (n) => n === 1 ? '1 مجال' : (n === 2 || n <= 10) ? `${n} مجالات` : `${n} مجالاً`;
-const jobsCountAr = (n) => n === 0 ? 'لا وظائف مفتوحة الآن' : (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
+const arFieldNoun = (n) => arCounted(n, { one: 'مجال', two: 'مجالات', few: 'مجالات', many: 'مجالاً', other: 'مجال' });
+const jobsCountAr = (n) => n === 0 ? 'لا وظائف مفتوحة الآن' : `${arJobNoun(n)} مفتوحة`;
 /* حارس: مفيش عدد من غير رقمه. البناء يفشل لو أي صيغة رجعت كلمة بس بدل رقم. */
 for (const [countFnName, countFnAr] of [['arJobNoun', arJobNoun], ['jobsCountAr', jobsCountAr], ['arFieldNoun', arFieldNoun]]) {
   /* Zero is the one case where words are clearer than a numeral: "لا وظائف مفتوحة الآن" cannot be
@@ -482,13 +489,15 @@ for (const [countFnName, countFnAr] of [['arJobNoun', arJobNoun], ['jobsCountAr'
 
 const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
 const initial = (name) => name.trim()[0];
-const countrySlugsOf = (j) => j.scope === 'worldwide' ? ['worldwide'] : j.countries.map((en) => (countries.find((c) => c.en === en) || {}).slug).filter(Boolean);
+const countrySlugsOf = (j) => j.scope === 'worldwide' ? ['worldwide'] : (j.scope === 'remote-unspecified' ? [] : j.countries.map((en) => (countries.find((c) => c.en === en) || {}).slug).filter(Boolean));
+/* Plain "Remote" with no country named: we do not call that worldwide and it does not sit on a country page. */
+const remoteUnstated = (j) => j.scope === 'remote-unspecified';
 const jobsForCountry = (slug) => slug === 'worldwide'
   ? open.filter((j) => j.scope === 'worldwide')
   : open.filter((j) => j.scope === 'worldwide' || countrySlugsOf(j).includes(slug));
 const jobsForLevel = (key) => open.filter((j) => j.level === key);
-const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : j.locationAr;
-const scopeLabelEn = (j) => j.locationEn || LOC_EN[j.locationAr] || (j.scope === 'worldwide' ? 'Anywhere in the world' : j.locationAr);
+const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : (j.scope === 'remote-unspecified' ? 'عن بعد (الدول غير محددة)' : j.locationAr);
+const scopeLabelEn = (j) => j.scope === 'remote-unspecified' ? 'Remote (countries not stated)' : (j.locationEn || LOC_EN[j.locationAr] || (j.scope === 'worldwide' ? 'Anywhere in the world' : j.locationAr));
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
 const salaryLine = (j) => j.salary && j.salary.text ? toLatin(j.salary.text) : null;
 
@@ -786,7 +795,7 @@ ${content}
         <a href="/guides/" data-i18n="footGuides">${esc(I18N.ar.footGuides)}</a>
         <a href="/about/" data-i18n="footAbout">${esc(I18N.ar.footAbout)}</a>
         <a href="/employers/" data-i18n="footEmployers">${esc(I18N.ar.footEmployers)}</a>
-        <a href="/companies/" data-i18n="footCompanies">${esc(I18N.ar.footCategories)}</a>
+        <a href="/companies/" data-i18n="footCompanies">${esc(I18N.ar.footCompanies)}</a>
         <a href="/trust/" data-i18n="footTrust">${esc(I18N.ar.footTrust)}</a>
         <a href="/faq/" data-i18n="footFaq">${esc(I18N.ar.footFaq)}</a>
         <a href="/editorial/" data-i18n="footEditorial">${esc(I18N.ar.footEditorial)}</a>
@@ -921,7 +930,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'المجالات', 'Fi
   </div>
   <div class="section doc">
     <h2>ليه مش كل وظيفة ليها مجال</h2>
-    <p>${open.filter((j) => j.domain).length} وظيفة من ${open.length} عندها مجال دلوقتي. الباقي إما مجاله مش واضح من الإعلان، أو المجال نفسه لسه مش كفاية وظائف عشان يستاهل قسم. بنضيف مجال جديد لما يبقى فيه كذا وظيفة حقيقية، مش عشان القائمة تبان كاملة.</p>
+    <p>${arJobNoun(open.filter((j) => j.domain).length)} من أصل ${arJobNoun(open.length)} لها مجال محدد. الباقي إما لم يتضح مجاله من الإعلان، أو أن المجال نفسه لا يضم بعد وظائف كافية ليستحق قسماً مستقلاً. نضيف مجالاً جديداً عندما تصبح فيه وظائف حقيقية كافية، لا لتبدو القائمة مكتملة.</p>
   </div>
 </div>`;
   return layout({ title: `المجالات | ${site.name}`, description: 'مجالات العمل عن بعد: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس.', canonical: url('/domains/'), content: body,
@@ -1108,7 +1117,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
 </div>`;
   return layout({
     title: `${c.h1.slice(0, 44)} | ${site.name}`,
-    description: `${list.length} وظيفة مفتوحة في ${cat.name} عن بعد تقبل التقديم من ${country.name}، مع شرح المهام والمتطلبات وإزاي تتأكد إن الإعلان حقيقي.`.slice(0, 158),
+    description: `${jobsCountAr(list.length)} في ${cat.name} عن بعد تقبل التقديم من ${country.name}، مع شرح المهام والمتطلبات وكيف تتأكد من أن الإعلان حقيقي.`.slice(0, 158),
     canonical: url(`/categories/${cat.slug}/${country.slug}/`),
     alt: url(`/en/categories/${cat.slug}/${country.slug}/`),
     content: body,
@@ -1233,8 +1242,8 @@ function homePage() {
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.name)}</span>
-      <h1>مسارك المهني يبدأ من هنا.</h1>
-      <p class="hero-ref-lead">اكتشف مئات الوظائف عن بُعد من أفضل الشركات العالمية، وابدأ رحلتك المهنية اليوم.</p>
+      <h1>وظائف عن بعد بالعربي، محدَّثة يومياً</h1>
+      <p class="hero-ref-lead"><b class="hero-sub">مسارك المهني يبدأ من هنا.</b> اكتشف مئات الوظائف عن بُعد من أفضل الشركات العالمية، وابدأ رحلتك المهنية اليوم.</p>
     </div>
   </div>
   <svg class="hero-ref-curve" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true"><path d="M112 0C30 130 104 320 26 600" fill="none" stroke="#0F9D78" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>
@@ -1350,7 +1359,7 @@ ${guides.length ? `<section class="section"><div class="wrap">
 </div></section></div>`;
   return layout({
     title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
-    description: `منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص عربي ورابط التقديم الأصلي لكل وظيفة. ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
+    description: `منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص عربي ورابط التقديم الأصلي لكل وظيفة. ${jobsCountAr(open.length)} الآن في ${arFieldNoun(visibleCats.length)}.`,
     canonical: url('/'),
     alt: null,
     content: body,
@@ -1421,7 +1430,7 @@ function jobsIndexPage() {
 <div class="wrap">
   <div class="page-head">
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
-    <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${open.length} وظيفة عن بعد مفتوحة الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول لما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
+    <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${jobsCountAr(open.length)} عن بعد الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول إلى ما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
     <p class="muted-note" style="margin:10px 0 0"><a class="inline-link" href="/match/">مش عارف تبدأ منين؟ رشّح لي وظائف حسب مجالك وخبرتك وبلدك</a></p>
   </div>
@@ -1429,7 +1438,7 @@ function jobsIndexPage() {
   <div class="jobs-layout">
     ${filterRail()}
     <div class="jobs-results">
-      <p class="count-line" id="countLine" aria-live="polite">${swapCount(`${open.length} وظيفة`, `${open.length} jobs`, `data-count="total" data-count-n="${open.length}"`)}</p>
+      <p class="count-line" id="countLine" aria-live="polite">${swapCount(jobsCountAr(open.length), `${open.length} jobs`, `data-count="total" data-count-n="${open.length}"`)}</p>
       <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden data-i18n="jobsFilterReset">${esc(I18N.ar.jobsFilterReset)}</button></p>
       <div class="job-grid" id="jobGrid">
         ${open.map(jobItem).join('\n')}
@@ -1454,7 +1463,7 @@ function jobsIndexPage() {
 </div>`;
   return layout({
     title: `وظائف عن بعد مفتوحة الآن | ${site.name}`,
-    description: `${open.length} وظيفة عن بعد مفتوحة الآن للناطقين بالعربية في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
+    description: `${jobsCountAr(open.length)} للناطقين بالعربية في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
     alt: null,
     content: body,
@@ -1745,7 +1754,8 @@ function jobPage(j) {
     employmentType: j.employmentType,
     hiringOrganization: { '@type':'Organization', name: j.company },
     jobLocationType: 'TELECOMMUTE',
-    applicantLocationRequirements: j.countries.map((n) => ({ '@type':'Country', name: n })),
+    ...(j.countries && j.countries.length && !(j.countries.length === 1 && /worldwide/i.test(j.countries[0]))
+      ? { applicantLocationRequirements: j.countries.map((n) => ({ '@type':'Country', name: n })) } : {}),
     directApply: false,
     url: url(`/jobs/${j.slug}/`),
   };
@@ -1782,7 +1792,6 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائ�
       <a class="chip" href="/levels/${lv.slug}/">${dual(lv.name, lv.nameEn)}</a>
       <span class="chip">${dual(scopeLabel(j), scopeLabelEn(j))}</span>
       ${isClosed ? '' : `<span class="chip chip-verified">${dual(`آخر مراجعة: ${fmtDate(j.lastReviewed)}`, `Last reviewed: ${enFmtDate(j.lastReviewed)}`)}</span>`}
-      ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
       ${isFeatured(j) ? `<span class="chip chip-featured">${dual('مميزة', 'Featured')}</span>` : ''}
       ${isClosed ? `<span class="chip chip-closed">${dual('مغلق', 'Closed')}</span>` : isVerify ? `<span class="chip chip-verify">${dual(I18N.ar.chipVerify, I18N.en.chipVerify)}</span>` : `<span class="chip chip-open">${dual('مفتوح للتقديم', 'Open to apply')}</span>`}
     </div>
@@ -1996,14 +2005,14 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countrie
     ${built.map((c) => `<a class="cat-card" href="/countries/${c.slug}/"><span class="cat-icon">${icon('pin')}</span><b>${esc(c.name)}</b><span>${arJobNoun(jobsForCountry(c.slug).length)} تقبل التقديم</span></a>`).join('\n')}
   </div></div>
   <div class="section doc">
-    <h2>الأرقام هنا بتتحسب إزاي</h2>
-    <p>كل عدد على الصفحة دي بيتحسب من الوظائف المفتوحة وقت بناء الصفحة، مش رقم مكتوب بإيد. وفيه حاجة مقصودة لازم تعرفها: الإعلان اللي مكتوب فيه «من أي مكان في العالم» بيتحسب في كل دولة، لأنه فعلاً بينفع لمتقدم من مصر ومن السعودية ومن الإمارات في نفس الوقت.</p>
-    <p>عشان كده مجموع الأعداد في الصفحة أكبر من عدد الوظائف المفتوحة (${open.length} وظيفة). الوظيفة الواحدة بتظهر في أكتر من مكان، وده مش خطأ في العد.</p>
+    <h2>كيف تُحسب الأرقام هنا</h2>
+    <p>كل عدد في هذه الصفحة يُحسب من الوظائف المفتوحة وقت بناء الصفحة، وليس رقماً مكتوباً يدوياً. وهناك أمر مقصود يجب أن تعرفه: الإعلان المكتوب فيه «من أي مكان في العالم» يُحسب في كل دولة، لأنه يناسب المتقدم من مصر ومن السعودية ومن الإمارات في الوقت نفسه.</p>
+    <p>لذلك يكون مجموع الأعداد في الصفحة أكبر من عدد الوظائف المفتوحة (${arJobNoun(open.length)}). الوظيفة الواحدة تظهر في أكثر من مكان، وهذا ليس خطأ في العد.</p>
   </div>
   <div class="section doc">
-    <h2>${worldwideCount} وظيفة مفتوحة من أي مكان في العالم</h2>
-    <p>لو معندكش إقامة في دولة خليجية، ابدأ بالوظائف المكتوب فيها «من أي مكان في العالم» أو «عن بعد من مصر». الإعلانات اللي بتذكر دولة معينة ممكن تكون بتطلب إقامة أو حساب بنكي محلي، حتى لو كانت عن بعد.</p>
-    <p>أكبر الدول عندنا دلوقتي: ${topCountries.map(([n, c]) => `${esc(n)} ${arJobNoun(c)}`).join(' · ')}. الأعداد بتتغير كل ما نضيف وظيفة أو نقفل إعلان، والصفحة بتتبني من نفس البيانات اللي بتتبني منها صفحة الوظائف.</p>
+    <h2>${jobsCountAr(worldwideCount)} من أي مكان في العالم</h2>
+    <p>إذا لم تكن لديك إقامة في دولة خليجية، فابدأ بالوظائف المكتوب فيها «من أي مكان في العالم» أو «عن بعد من مصر». الإعلانات التي تذكر دولة معينة قد تشترط إقامة أو حساباً بنكياً محلياً، حتى لو كانت عن بعد.</p>
+    <p>أكبر الدول لدينا الآن: ${topCountries.map(([n, c]) => `${esc(n)} ${arJobNoun(c)}`).join(' · ')}. تتغير الأعداد مع كل وظيفة نضيفها أو إعلان نغلقه، وتُبنى الصفحة من البيانات نفسها التي تُبنى منها صفحة الوظائف.</p>
   </div>
   <div class="section doc">
     <h2>حاجات تتأكد منها قبل التقديم من مصر على وظيفة خليجية</h2>
@@ -2029,6 +2038,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countrie
 
 function countryPage(c) {
   const list = jobsForCountry(c.slug);
+  const unstated = open.filter((j) => remoteUnstated(j));
   const body = `
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 'Countries'], [null, c.name, (en.countries || {})[c.slug] || c.name]])}
 <div class="wrap">
@@ -2041,9 +2051,15 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
     </div>
   </div>
   <p class="count-line" data-count="country:${c.slug}" data-count-n="${list.length}">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
-  <p class="stat-note">العدد ده بيشمل الوظائف المتاحة من أي مكان في العالم، والوظائف المتاحة من أكثر من دولة مع بعض. يعني الوظيفة الواحدة بتتحسب هنا وفي صفحات الدول التانية، فمجموع أعداد كل الدول أكبر من إجمالي الوظائف المفتوحة على الموقع.</p>
+  <p class="stat-note">يشمل هذا العدد الوظائف المتاحة من أي مكان في العالم، والوظائف المتاحة من أكثر من دولة في الوقت نفسه. أي أن الوظيفة الواحدة تُحسب هنا وفي صفحات دول أخرى، لذلك يكون مجموع أعداد كل الدول أكبر من إجمالي الوظائف المفتوحة على الموقع.</p>
   ${comboLinksFor({ countrySlug: c.slug }).length ? `<div class="filters" style="margin:0 0 14px">${comboLinksFor({ countrySlug: c.slug }).join('')}</div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${unstated.length ? `<div class="section" id="unconfirmed">
+    <div class="section-head"><div><div class="label">الأهلية غير مؤكدة</div><h2>وظائف عن بعد لم تحدد الإعلانات دولاً لها</h2></div></div>
+    <p class="muted-note" style="margin:0 0 14px">تقول هذه الإعلانات إن العمل عن بعد دون أن تسمّي دولة أو منطقة، لذلك لا نضعها ضمن «من أي مكان في العالم» ولا ننسبها إلى دولة بعينها. اقرأ الإعلان الأصلي قبل التقديم للتأكد من الدول المقبولة.</p>
+    <div class="job-grid">${unstated.slice(0, 6).map(jobCard).join('\n')}</div>
+    ${unstated.length > 6 ? `<p class="muted-note" style="margin-top:12px">كل الوظائف ذات الأهلية غير المؤكدة: ${arJobNoun(unstated.length)} على <a class="inline-link" href="/jobs/">صفحة الوظائف</a>.</p>` : ''}
+  </div>` : ''}
   ${c.body && c.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: ما يجب أن تعرفه</h2></div></div>
     <div class="intro-body">${renderIntroBody(c.body)}</div>
@@ -2417,8 +2433,8 @@ function enHomePage() {
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.nameEn || 'MASAR')}</span>
-      <h1>${esc(h.h1)}</h1>
-      <p class="hero-ref-lead">${esc(h.lead)}</p>
+      <h1>Remote jobs in Arabic, updated daily</h1>
+      <p class="hero-ref-lead"><b class="hero-sub">Your career starts here.</b> Hundreds of remote jobs from the world's best companies, checked and dated, with an Arabic summary of every ad.</p>
     </div>
   </div>
   <svg class="hero-ref-curve" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true"><path d="M112 0C30 130 104 320 26 600" fill="none" stroke="#0F9D78" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>
@@ -2783,7 +2799,6 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])
     <span class="chip">${esc(lv.name)}</span>
     <span class="chip">${esc(scopeLabelEn(j))}</span>
     ${isClosed ? '' : `<span class="chip chip-verified" title="Date we last reviewed the ad">Last reviewed ${enFmtDate(j.lastReviewed)}</span>`}
-    ${sal ? `<span class="chip chip-salary">${esc(sal)}</span>` : ''}
     ${isClosed ? '<span class="chip chip-closed">Closed</span>' : '<span class="chip chip-open">Open for applications</span>'}
   </div>
   ${isClosed ? '' : `<a class="btn btn-primary head-apply" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the company site ${icon('external')}</a>`}
@@ -4238,6 +4253,18 @@ if (!tokenOk) {
   process.exitCode = 1;
 } else {
   console.log(`\u2713 tokens: no page carries an unfilled {{token}} (${tokenAuditRes.pages} pages scanned)`);
+}
+/* Pay lives in one place: the structured salary field, rendered once. A summary that repeats it
+   would double the number on the page and could drift from the source, so the build fails here. */
+{
+  const PAY_WORDS = /(راتب|أجر|عمولة|\bsalary\b|\bcompensation\b)/i;
+  const offenders = open.filter((j) => PAY_WORDS.test(String(j.summary || '')));
+  if (offenders.length) {
+    console.error(`✗ summary mentions pay on ${offenders.length} job(s): ${offenders.slice(0, 5).map((j) => j.slug).join(', ')}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`✓ salaries: ${open.filter((j) => j.salary).length} of ${open.length} open jobs carry a structured salary, and no summary repeats it`);
+  }
 }
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
 const sitemapOk = reportSitemapAudit(sitemapAudit);

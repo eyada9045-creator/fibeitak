@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب ٣–٥ سنين خبرة في كتابة كود إنتاجي أو إدارة أنظمة",
   "datePosted": "2023-07-12",
   "applyUrl": "https://jobs.lever.co/metabase/0a585401-4d13-4313-9614-1888153bfddc",
-  "summary": "Metabase بتوظف مدافعاً عن مجتمع المصادر المفتوحة، عن بعد من أي مكان في العالم، يساعد المستخدمين ويحل مشاكلهم التقنية في المنتدى والقنوات المجتمعية، ويكتب محتوى تقنياً ويوثّق الحلول، ويشتغل مع فريق المنتج على تحسين التجربة بناءً على ما يسمعه من المجتمع. الإعلان بيطلب خلفية تقنية قوية (٣–٥ سنين كتابة كود إنتاجي أو إدارة أنظمة) وخبرة بأدوات تحليل البيانات. الراتب مش مذكور.",
+  "summary": "Metabase بتوظف مدافعاً عن مجتمع المصادر المفتوحة، عن بعد من أي مكان في العالم، يساعد المستخدمين ويحل مشاكلهم التقنية في المنتدى والقنوات المجتمعية، ويكتب محتوى تقنياً ويوثّق الحلول، ويشتغل مع فريق المنتج على تحسين التجربة بناءً على ما يسمعه من المجتمع. الإعلان بيطلب خلفية تقنية قوية (٣–٥ سنين كتابة كود إنتاجي أو إدارة أنظمة) وخبرة بأدوات تحليل البيانات.",
   "summaryEn": "Metabase is hiring an Open Source Community Advocate, global remote, to help users solve technical problems in community channels, write technical content and feed what the community says back to the product team. 3-5 years of technical background required. Salary not stated.",
   "responsibilities": [
     "مساعدة المستخدمين في القنوات المجتمعية والمنتدى",
@@ -72,5 +72,11 @@
     "Strong English writing and communication",
     "Patience with a wide range of questions",
     "Comfort working remotely"
-  ]
+  ],
+  "eligibilityEvidence": {
+    "source": "lever",
+    "location": "Global Remote",
+    "explicitAnywhere": true,
+    "checkedOn": "2027-01-01"
+  }
 }

@@ -7,22 +7,26 @@
   "category": "hr",
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "locationAr": "أي مكان في العالم — عن بعد",
-  "countries": [
-    "Worldwide"
-  ],
-  "scope": "worldwide",
+  "locationAr": "عن بعد (الدول غير محددة)",
+  "countries": [],
+  "scope": "remote-unspecified",
   "level": "senior",
   "levelText": "الإعلان بيطلب خبرة في تشغيل برامج تمكين للهندسة والمنتج وخبرة هندسية عملية",
   "datePosted": "2026-12-23",
-  "salary": null,
+  "salary": {
+    "min": 139200,
+    "max": 235200,
+    "currency": "USD",
+    "period": "YEAR",
+    "text": "$139,200 – $235,200 سنوياً (نطاق راتب مقيمي الولايات المتحدة)"
+  },
   "salaryAr": null,
   "validThrough": null,
   "benefits": [],
   "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8998998002",
   "sourceName": "GitLab Careers",
   "sourceUrl": "https://job-boards.greenhouse.io/gitlab",
-  "summary": "GitLab بتوظف شريك تمكين للهندسة والمنتج يشتغل مع الـCTO والـCPO وفريقهما على برامج التعلّم والنمو للمهندسين ومديري المنتج: تقييم احتياجات التعلّم، وخريطة طريق متعددة السنوات لكل دور ومستوى، ومسارات تأهيل للوظائف الجديدة تغطي معمارية الكودبيس والأدوات، وورش ومختبرات وعروض تقنية، وبرامج استخدام وكلاء الذكاء الاصطناعي في التطوير والمراجعة والاختبار، وقياس الأثر مع تحليلات الأشخاص. الإعلان بيطلب خبرة في برامج التمكين في شركة تقنية وخبرة هندسية عملية. الوظيفة عن بعد، والراتب مش مذكور.",
+  "summary": "GitLab بتوظف شريك تمكين للهندسة والمنتج يشتغل مع الـCTO والـCPO وفريقهما على برامج التعلّم والنمو للمهندسين ومديري المنتج: تقييم احتياجات التعلّم، وخريطة طريق متعددة السنوات لكل دور ومستوى، ومسارات تأهيل للوظائف الجديدة تغطي معمارية الكودبيس والأدوات، وورش ومختبرات وعروض تقنية، وبرامج استخدام وكلاء الذكاء الاصطناعي في التطوير والمراجعة والاختبار، وقياس الأثر مع تحليلات الأشخاص. الإعلان بيطلب خبرة في برامج التمكين في شركة تقنية وخبرة هندسية عملية. الوظيفة عن بعد",
   "summaryEn": "GitLab is hiring an Engineering & Product Enablement Partner to build how engineers and product managers learn and grow: multi-year enablement roadmaps, onboarding tracks, labs and workshops, AI-agent adoption, and measurable outcomes. Remote; salary not stated.",
   "responsibilities": [
     "تقييم احتياجات التعلّم مع قادة البحث والتطوير وبناء خريطة طريق متعددة السنوات",
@@ -73,5 +77,15 @@
     "Experience designing technical curricula, labs or structured learning",
     "Hands-on proficiency with AI-assisted development",
     "Clear written and verbal English communication"
-  ]
+  ],
+  "salaryEn": "$139,200 – $235,200 a year (United States salary range)",
+  "salarySource": "greenhouse pay_input_ranges",
+  "salaryResidency": "United States salary range",
+  "salaryRangeTitle": "United States Salary Range",
+  "eligibilityEvidence": {
+    "source": "greenhouse",
+    "location": "Remote",
+    "checkedOn": "2027-01-01"
+  },
+  "locationEn": "Remote (countries not stated)"
 }
