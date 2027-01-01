@@ -2762,11 +2762,34 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, title, enPage.title]])}
     title: `${title} | ${site.name}`,
     description,
     canonical: url(`/${slug}/`),
+    alt: slug === 'style-guide' ? url('/en/style-guide/') : undefined,
     content: body,
     active,
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], [`/${slug}/`, title]])],
   });
 }
+
+
+const styleGuideHtml = `
+<p>هذه الصفحة تقول كيف تُكتب نصوص ${esc(site.name)}، حتى يقدر القارئ يحاسبنا عليها، وحتى يبان الموقع كمنشور واحد مش صفحات متفرقة.</p>
+<h2>اللغة</h2>
+<p>الصفحات العربية مكتوبة بعربية فصحى مبسطة، بضمير المخاطب، وبجمل قصيرة. المسمى الوظيفي يُنقل كما كتبته الشركة ثم يُشرح بالعربي؛ ولا يُعاد صياغته ليجذب نقرة. والصفحات الإنجليزية مكتوبة بنفس الصوت لا ترجمة حرفية.</p>
+<p>الصفحة الواحدة لا تخلط المستويين: صفحة بالفصحى تبقى فصحى من أولها لآخرها. والعامية المصرية تُستخدم فقط في صفحة موجّهة صراحةً للقارئ المصري، وفيها كلها.</p>
+<h2>الأرقام والتواريخ</h2>
+<p>أرقام لاتينية (0-9) في كل مكان، حتى داخل النص العربي. التاريخ يُكتب يوماً ثم شهراً بالاسم ثم سنة، لا بالأرقام المجردة. وأي رقم عن عدد الوظائف أو الشركات في الموقع محسوب من البناء نفسه، ولا رقم مكتوب بيد.</p>
+<h2>أسماء الوظائف والرواتب</h2>
+<p>العنوان هو اللي نشرته الشركة. والملخص العربي بيقول الشغل إيه بكلامنا بعد قراءة الإعلان. والراتب بيظهر بس لما الإعلان يذكره، وبالعملة اللي كتبها؛ ولو الإعلان ساكت بنكتب إن الراتب غير معلن، ومش بنقدّر رقم من عندنا.</p>
+<h2>الاقتباس والمصادر</h2>
+<p>لما نقتبس من الشركة، الاقتباس بيبقى قصير والمصدر مت-link في نفس الصفحة. وكل صفحة وظيفة بتذكر المنصة اللي جه منها الإعلان وبتوصلها برابط، عشان القارئ يقدر يتأكد من الأصل.</p>
+<h2>اللي مش بننشره أبداً</h2>
+<ul>
+  <li>تجارب شخصية مش حقيقية، أو شهادات، أو حالات دراسية متألفة.</li>
+  <li>أعداد أو رواتب أو مواعيد أو ادعاءات «متحقق» من غير فحص حقيقي وراها.</li>
+  <li>عناوين بتوعد بأكتر من اللي في الإعلان.</li>
+  <li>حشو لملء صفحة: لو مفيش حاجة تتقال عن وظيفة أو مجال، الصفحة تبقى أقصر، أو متبقاش موجودة.</li>
+</ul>
+<h2>التصحيح</h2>
+<p>الخطأ بيتصلح في الصفحة اللي ظهر فيها، وتاريخ المراجعة على الصفحة بيتغير. وبلاغات القراء هي أهم طريق نوصل بيه للخطأ؛ <a href="/report/">نموذج الإبلاغ</a> واللي بيحصل بعده موضحين في <a href="/trust/">صفحة التحقق</a>.</p>`;
 
 const aboutHtml = `
 <p>${esc(site.name)} موقع عربي يجمع وظائف العمل عن بعد التي تقبل التقديم من الدول العربية أو من أي مكان في العالم، ويكتب لكل وظيفة صفحة بالعربي بدل نسخ الإعلان الأصلي.</p>
@@ -2999,7 +3022,7 @@ function sitemap() {
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
     ['/match/', JOBS_NEWEST, '0.6'], ['/tools/', JOBS_NEWEST, '0.5'],
     ...['cv','resume-check','cover-letter','interview'].map((k) => [`/tools/${k}/`, JOBS_NEWEST, '0.5']),
-    ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
+    ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/style-guide/', STATIC_UPDATED.trust, '0.4'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
     /* English twin tree */
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
@@ -3012,7 +3035,7 @@ function sitemap() {
     ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
     ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
-    ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'],
+    ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'], ['/en/style-guide/', STATIC_UPDATED.trust, '0.4'],
     ['/en/match/', JOBS_NEWEST, '0.6'], ['/en/tools/', JOBS_NEWEST, '0.5'],
     ...['cv','resume-check','cover-letter','interview'].map((k) => [`/en/tools/${k}/`, JOBS_NEWEST, '0.5']),
     ['/en/employers/', STATIC_UPDATED.employers, '0.5'], ['/en/contact/', STATIC_UPDATED.contact, '0.3'],
@@ -3331,9 +3354,13 @@ const editorialHtml = `
 <p>مصادرنا هي صفحات التوظيف الرسمية للشركات وأنظمة التوظيف المعروفة (Greenhouse وAshby وLever وWorkable وRippling)، وبنكتب اسم المصدر ورابطه في كل صفحة. مش بننشر إعلان مصدره مجهول، ولا إعلان بيطلب رسوم من المتقدم.</p>
 <h2>التصحيح</h2>
 <p>إذا وجدت معلومة خاطئة أو رابطاً لا يعمل، ففي كل صفحة وظيفة زر إبلاغ. نراجع البلاغ ونصحّح أو نزيل الإعلان إذا ثبت خطؤه، ونحدّث تاريخ المراجعة. يظهر التصحيح على الصفحة نفسها، لا في مكان آخر.</p>
+<h2>دليل الأسلوب</h2>
+<p>قواعد الكتابة اللي بنمشي عليها في كل صفحة — اللغة والأرقام وأسماء الوظائف والرواتب والاقتباس وما لا ننشره — مكتوبة في <a href="/style-guide/">دليل الأسلوب</a>.</p>
 <h2>الإعلانات المميزة</h2>
 <p>يظهر الإعلان المميز في موضع أوضح على الموقع، وهذا يتعلق بالترتيب فقط: ليس وعداً بالقبول، وليس وساطة في التوظيف، ولا نبيع ترتيب نتائج البحث. التقديم يتم دائماً على موقع الشركة نفسها.</p>`;
 
+write('style-guide/index.html', docPage({ slug:'style-guide', title:'دليل الأسلوب', description:'كيف تُكتب نصوص مَسار: اللغة والأرقام وأسماء الوظائف والرواتب والاقتباس، وما لا ننشره أبداً.', html: styleGuideHtml, active:'about' }));
+write('en/style-guide/index.html', enDocPage('style-guide'));
 write('about/index.html', docPage({ slug:'about', title:'عن الموقع', description:`مين بيكتب ${site.name}، وإزاي بنختار الوظائف ونكتب لكل واحدة ملخص عربي، وسياسة التصحيح اللي بنمشي عليها لما نغلط.`, html: aboutHtml, active:'about' }));
 write('trust/index.html', docPage({ slug:'trust', title:'كيف نتحقق من الوظائف', description:'إيه اللي بنفحصه قبل ما ننشر أي وظيفة، وإيه اللي مش بنضمنه، وإزاي تبلّغ عن إعلان مشبوه أو رابط تقديم مش شغال.', html: trustHtml }));
 /* ---------------- job reports: public form, status lookup, private review panel ----------------
