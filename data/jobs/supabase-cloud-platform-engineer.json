@@ -26,7 +26,7 @@
   "levelText": "الإعلان بيطلب خبرة عملية في AWS وGCP والبنية ككود",
   "datePosted": "2026-10-09",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
-  "summary": "Supabase بتوظف مهندس منصة سحابية يشتغل على أسس البنية اللي بتخلي فرق الهندسة تبني وتشغّل بنيتها بأمان على AWS وGCP. الدور بيغطي حوكمة السحابة (تنظيم الحسابات والهوية وصلاحيات الوصول والحدود الأمنية)، وبناء مكوّنات بنية قابلة لإعادة الاستخدام بالكود، وسير عمل الخدمة الذاتية للمهندسين، وتحويل مشاكل بنية غامضة لأنظمة وأدوات ومعايير موثقة. الإعلان بيطلب خبرة عملية في السحابة والبنية ككود.",
+  "summary": "توظّف Supabase مهندس منصة سحابية يعمل على أسس البنية التي تتيح لفرق الهندسة بناء بنيتها وتشغيلها بأمان على AWS وGCP. يغطي الدور حوكمة السحابة (تنظيم الحسابات والهوية وصلاحيات الوصول والحدود الأمنية)، وبناء مكوّنات بنية قابلة لإعادة الاستخدام بالكود، وسير عمل الخدمة الذاتية للمهندسين، وتحويل مشاكل البنية الغامضة إلى أنظمة وأدوات ومعايير موثقة. يطلب الإعلان خبرة عملية في السحابة والبنية ككود.",
   "summaryEn": "Supabase is hiring a Cloud Platform Engineer to build the foundations that let teams ship and operate infrastructure safely on AWS and GCP: cloud governance, IAM, infrastructure as code and self-service workflows. Remote, global; salary not stated.",
   "responsibilities": [
     "تصميم وتنفيذ حوكمة السحابة على AWS وGCP",
