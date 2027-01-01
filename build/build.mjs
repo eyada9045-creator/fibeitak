@@ -1242,7 +1242,7 @@ function homePage() {
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.name)}</span>
-      <h1>وظائف عن بعد بالعربي، محدَّثة يومياً</h1>
+      <h1>وظائف عن بعد، محدَّثة يومياً</h1>
       <p class="hero-ref-lead"><b class="hero-sub">مسارك المهني يبدأ من هنا.</b> اكتشف مئات الوظائف عن بُعد من أفضل الشركات العالمية، وابدأ رحلتك المهنية اليوم.</p>
     </div>
   </div>
@@ -1358,8 +1358,8 @@ ${guides.length ? `<section class="section"><div class="wrap">
   </div>
 </div></section></div>`;
   return layout({
-    title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
-    description: `منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص عربي ورابط التقديم الأصلي لكل وظيفة. ${jobsCountAr(open.length)} الآن في ${arFieldNoun(visibleCats.length)}.`,
+    title: `وظائف عن بعد — محدَّثة يومياً | ${site.name}`,
+    description: `منصة تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص لكل وظيفة ورابط التقديم الأصلي. ${jobsCountAr(open.length)} الآن في ${arFieldNoun(visibleCats.length)}.`,
     canonical: url('/'),
     alt: null,
     content: body,
@@ -1463,7 +1463,7 @@ function jobsIndexPage() {
 </div>`;
   return layout({
     title: `وظائف عن بعد مفتوحة الآن | ${site.name}`,
-    description: `${jobsCountAr(open.length)} للناطقين بالعربية في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
+    description: `${jobsCountAr(open.length)} في ${arFieldNoun(categories.length)}: دعم فني، ترجمة، تصميم، برمجة، تسويق، مبيعات، وموارد بشرية. مع فلترة حسب الدولة ومستوى الخبرة.`,
     canonical: url('/jobs/'),
     alt: null,
     content: body,
@@ -1931,7 +1931,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأقسام', 'Cate
 </div>`;
   return layout({
     title: `أقسام وظائف العمل عن بعد | ${site.name}`,
-    description: 'أقسام وظائف العمل عن بعد بالعربي: البرمجة، التصميم، التسويق، خدمة العملاء، الكتابة والترجمة، المبيعات، إدارة الأعمال، إدخال البيانات، الموارد البشرية، والتعليم.',
+    description: 'أقسام وظائف العمل عن بعد: البرمجة، التصميم، التسويق، خدمة العملاء، الكتابة والترجمة، المبيعات، إدارة الأعمال، إدخال البيانات، الموارد البشرية، والتعليم.',
     canonical: url('/categories/'),
     alt: url('/en/categories/'),
     content: body,
@@ -2433,7 +2433,7 @@ function enHomePage() {
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.nameEn || 'MASAR')}</span>
-      <h1>Remote jobs in Arabic, updated daily</h1>
+      <h1>Remote jobs, updated daily</h1>
       <p class="hero-ref-lead"><b class="hero-sub">Your career starts here.</b> Hundreds of remote jobs from the world's best companies, checked and dated, with an Arabic summary of every ad.</p>
     </div>
   </div>
@@ -2946,7 +2946,7 @@ const styleGuideHtml = `
 <p>الخطأ بيتصلح في الصفحة اللي ظهر فيها، وتاريخ المراجعة على الصفحة بيتغير. وبلاغات القراء هي أهم طريق نوصل بيه للخطأ؛ <a href="/report/">نموذج الإبلاغ</a> واللي بيحصل بعده موضحين في <a href="/trust/">صفحة التحقق</a>.</p>`;
 
 const aboutHtml = `
-<p>${esc(site.name)} موقع عربي يجمع وظائف العمل عن بعد التي تقبل التقديم من الدول العربية أو من أي مكان في العالم، ويكتب لكل وظيفة صفحة بالعربي بدل نسخ الإعلان الأصلي.</p>
+<p>${esc(site.name)} موقع يجمع وظائف العمل عن بعد التي تقبل التقديم من الدول العربية أو من أي مكان في العالم، ويكتب لكل وظيفة صفحة مستقلة بدل نسخ الإعلان الأصلي.</p>
 <h2>من يكتب الموقع</h2>
 <div class="author-box">
   <span class="logo" data-tone="2" aria-hidden="true">${esc((site.authorName || site.name)[0])}</span>
