@@ -181,7 +181,10 @@ function auditCounts() {
       const spotGt = spotTail.indexOf('>');
       const spotClose = spotTail.indexOf('</span>', spotGt + 1);
       const spotText = (spotGt >= 0 ? spotTail.slice(spotGt + 1, spotClose > spotGt ? spotClose : spotGt + 160) : '').replace(/<[^>]*>/g, '');
-      if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(spotText)) bad.push(`${rel}: ${key} states its count without the numeral ${n} («${spotText.trim().slice(0, 40)}»)`);
+      /* Zero is stated in words on purpose: "لا وظائف مفتوحة الآن" is unambiguous, while a bare
+         zero reads like a broken counter. Every other spot must still print its numeral. */
+      const zeroOk = n === 0 && /لا وظائف مفتوحة الآن|No open jobs/.test(spotText);
+      if (!zeroOk && !new RegExp(`(^|\\D)${n}(\\D|$)`).test(spotText)) bad.push(`${rel}: ${key} states its count without the numeral ${n} («${spotText.trim().slice(0, 40)}»)`);
     }
   }
   for (const k of ['total', 'cats', 'companies']) if (!seen.has(k)) bad.push(`no page states ${k}`);
@@ -464,10 +467,13 @@ const countIn = (slug) => open.filter((j) => j.category === slug).length;
 /* صيغة عدد الوظائف بالعربي، والرقم مكتوب دايماً: 1 وظيفة، 2 وظائف، 3-10 وظائف، 11 فأكثر وظيفة */
 /* صيغة عدد المجالات بالعربي، والرقم مكتوب دايماً: 1 مجال، 2 مجالات، 3-10 مجالات، 11 فأكثر مجالاً */
 const arFieldNoun = (n) => n === 1 ? '1 مجال' : (n === 2 || n <= 10) ? `${n} مجالات` : `${n} مجالاً`;
-const jobsCountAr = (n) => n === 0 ? '0 وظيفة مفتوحة' : (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
+const jobsCountAr = (n) => n === 0 ? 'لا وظائف مفتوحة الآن' : (n === 2 || (n >= 3 && n <= 10)) ? `${n} وظائف مفتوحة` : `${n} وظيفة مفتوحة`;
 /* حارس: مفيش عدد من غير رقمه. البناء يفشل لو أي صيغة رجعت كلمة بس بدل رقم. */
 for (const [countFnName, countFnAr] of [['arJobNoun', arJobNoun], ['jobsCountAr', jobsCountAr], ['arFieldNoun', arFieldNoun]]) {
-  for (let n = 0; n <= 400; n += 1) if (!countFnAr(n).includes(String(n))) throw new Error(`${countFnName}(${n}) hides its numeral: ${countFnAr(n)}`);
+  /* Zero is the one case where words are clearer than a numeral: "لا وظائف مفتوحة الآن" cannot be
+     read as anything but none, and a bare "0 وظيفة" reads like a broken counter. Every other
+     count still has to show its number. */
+  for (let n = 0; n <= 400; n += 1) if (n > 0 && !countFnAr(n).includes(String(n))) throw new Error(`${countFnName}(${n}) hides its numeral: ${countFnAr(n)}`);
 }
 
 const tone = (name) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
