@@ -1,0 +1,86 @@
+{
+  "GitLab": {
+    "company": "GitLab",
+    "file": "assets/logos/gitlab.png",
+    "source": "https://cdn.simpleicons.org/gitlab/FC6D26",
+    "licence": "Simple Icons, CC0 1.0, brand colour #FC6D26",
+    "added": "2027-01-01"
+  },
+  "Coinbase": {
+    "company": "Coinbase",
+    "file": "assets/logos/coinbase.png",
+    "source": "https://cdn.simpleicons.org/coinbase/0052FF",
+    "licence": "Simple Icons, CC0 1.0, brand colour #0052FF",
+    "added": "2027-01-01"
+  },
+  "Buffer": {
+    "company": "Buffer",
+    "file": "assets/logos/buffer.png",
+    "source": "https://cdn.simpleicons.org/buffer/231F20",
+    "licence": "Simple Icons, CC0 1.0, brand colour #231F20",
+    "added": "2027-01-01"
+  },
+  "ClickHouse": {
+    "company": "ClickHouse",
+    "file": "assets/logos/clickhouse.png",
+    "source": "https://cdn.simpleicons.org/clickhouse/FFCC01",
+    "licence": "Simple Icons, CC0 1.0, brand colour #FFCC01",
+    "added": "2027-01-01"
+  },
+  "PlanetScale": {
+    "company": "PlanetScale",
+    "file": "assets/logos/planetscale.png",
+    "source": "https://cdn.simpleicons.org/planetscale/000000",
+    "licence": "Simple Icons, CC0 1.0, brand colour #000000",
+    "added": "2027-01-01"
+  },
+  "Metabase": {
+    "company": "Metabase",
+    "file": "assets/logos/metabase.png",
+    "source": "https://cdn.simpleicons.org/metabase/509EE3",
+    "licence": "Simple Icons, CC0 1.0, brand colour #509EE3",
+    "added": "2027-01-01"
+  },
+  "Deepgram": {
+    "company": "Deepgram",
+    "file": "assets/logos/deepgram.png",
+    "source": "https://cdn.simpleicons.org/deepgram/13EF93",
+    "licence": "Simple Icons, CC0 1.0, brand colour #13EF93",
+    "added": "2027-01-01"
+  },
+  "Circle": {
+    "company": "Circle",
+    "file": "assets/logos/circle.png",
+    "source": "https://cdn.simpleicons.org/circle/000000",
+    "licence": "Simple Icons, CC0 1.0, brand colour #000000",
+    "added": "2027-01-01"
+  },
+  "Percona": {
+    "company": "Percona",
+    "file": "assets/logos/percona.png",
+    "source": "https://www.percona.com/wp-content/uploads/2026/03/cropped-Favicon-4-192x192.png",
+    "licence": "Percona site icon, used to identify the employer",
+    "added": "2027-01-01"
+  },
+  "Checkly": {
+    "company": "Checkly",
+    "file": "assets/logos/checkly.png",
+    "source": "https://www.checklyhq.com/apple-touch-icon.png",
+    "licence": "Checkly site icon, used to identify the employer",
+    "added": "2027-01-01"
+  },
+  "PetroApp": {
+    "company": "PetroApp",
+    "file": "assets/logos/petroapp.png",
+    "source": "https://petroapp.com/assets/logo/petroapp-mark-blue.png",
+    "licence": "PetroApp official logo asset from petroapp.com",
+    "added": "2027-01-01"
+  },
+  "Lucidya": {
+    "company": "Lucidya",
+    "file": "assets/logos/lucidya.png",
+    "source": "https://cdn.prod.website-files.com/6422dc643df0a7ee2f09cf09/69734a510fb56fede47f2c1b_Untitled-2.png",
+    "licence": "Lucidya official mark from their Webflow CDN",
+    "added": "2027-01-01"
+  }
+}

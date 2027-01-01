@@ -123,5 +123,66 @@
     "src": "/assets/logos/oyster.png",
     "tone": "light-tile",
     "lum": 0.0
+  },
+  "GitLab": {
+    "src": "/assets/logos/gitlab.png",
+    "tone": "light-tile",
+    "lum": 0.527
+  },
+  "Coinbase": {
+    "src": "/assets/logos/coinbase.png",
+    "tone": "light-tile",
+    "lum": 0.303
+  },
+  "Buffer": {
+    "src": "/assets/logos/buffer.png",
+    "tone": "light-tile",
+    "lum": 0.125
+  },
+  "ClickHouse": {
+    "src": "/assets/logos/clickhouse.png",
+    "tone": "dark-tile",
+    "lum": 0.786
+  },
+  "PlanetScale": {
+    "src": "/assets/logos/planetscale.png",
+    "tone": "light-tile",
+    "lum": 0.0
+  },
+  "Metabase": {
+    "src": "/assets/logos/metabase.png",
+    "tone": "light-tile",
+    "lum": 0.577
+  },
+  "Deepgram": {
+    "src": "/assets/logos/deepgram.png",
+    "tone": "dark-tile",
+    "lum": 0.729
+  },
+  "Circle": {
+    "src": "/assets/logos/circle.png",
+    "tone": "light-tile",
+    "lum": 0.0
+  },
+  "Percona": {
+    "src": "/assets/logos/percona.png",
+    "tone": "light-tile",
+    "lum": 0.898,
+    "note": "site icon carries its own white square, so the tile stays white"
+  },
+  "Checkly": {
+    "src": "/assets/logos/checkly.png",
+    "tone": "light-tile",
+    "lum": 0.518
+  },
+  "PetroApp": {
+    "src": "/assets/logos/petroapp.png",
+    "tone": "light-tile",
+    "lum": 0.358
+  },
+  "Lucidya": {
+    "src": "/assets/logos/lucidya.png",
+    "tone": "light-tile",
+    "lum": 0.28
   }
 }

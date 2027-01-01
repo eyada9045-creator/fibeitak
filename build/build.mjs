@@ -19,7 +19,7 @@ const realUrl = (u) => (u && !/\.example(\/|$)/i.test(String(u)) ? String(u) : '
 function companyMark(name) {
   const l = LOGOS[name];
   if (l) return `<span class="logo logo-img ${l.tone}" aria-hidden="true"><img src="${l.src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`;
-  return `<span class="logo logo-mono" aria-hidden="true">${esc(initial(name))}</span>`;
+  return `<span class="logo logo-mono" aria-hidden="true">${icon('building')}</span>`;
 }
 const ASSET_V = (() => {
   const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
@@ -1217,7 +1217,7 @@ function companiesStrip(lang) {
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
   const tile = ([name, n]) => {
     const slug = COMPANY_SLUGS.get(name);
-    const logo = slug && fs.existsSync(path.join(ROOT, 'assets/logos', `${slug}.png`)) ? `<img src="/assets/logos/${slug}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<span class="co-mono" aria-hidden="true">${esc(name.slice(0, 2).toUpperCase())}</span>`;
+    const logo = slug && fs.existsSync(path.join(ROOT, 'assets/logos', `${slug}.png`)) ? `<img src="/assets/logos/${slug}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<span class="co-mono" aria-hidden="true">${icon('building')}</span>`;
     return `<a class="co-tile" href="${en ? '/en' : ''}/companies/${slug}/">${logo}<span class="co-name">${esc(name)}</span><small>${n === 1 ? (en ? '1 job' : 'وظيفة واحدة') : (en ? n + ' jobs' : n + ' وظائف')}</small></a>`;
   };
   return `<section class="section companies-strip"><div class="wrap">
@@ -1238,8 +1238,8 @@ function homePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="hero-credit">الصورة: Daniel Thomas على Unsplash</figcaption>
+      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="امرأة بتبتسم وهي بتشتغل على لابتوب على مكتب في البيت، وجنبها كتب ونباتات" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="hero-credit">الصورة: George Milton على Pexels</figcaption>
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.name)}</span>
@@ -2423,8 +2423,8 @@ function enHomePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="hero-credit">Photo: Daniel Thomas on Unsplash</figcaption>
+      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="A woman smiling while she works on a laptop at a home desk, with books and plants beside her" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="hero-credit">Photo: George Milton on Pexels</figcaption>
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.nameEn || 'MASAR')}</span>
