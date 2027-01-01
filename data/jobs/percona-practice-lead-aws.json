@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "percona-practice-lead-aws",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "قائد ممارسة — AWS",
+  "titleEn": "Practice Lead: AWS",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة عميقة في منظومة AWS وقواعد البيانات مفتوحة المصدر",
+  "datePosted": "2026-08-27",
+  "applyUrl": "https://jobs.ashbyhq.com/percona/6ea107a9-92a2-479f-8cde-89723bb5c594",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "eligibilityNote": "الإعلان مكتوب Worldwide، ومصر داخلة في النطاق.",
+  "summary": "Percona بتوظف قائد ممارسة لـAWS، عن بعد من أي مكان في العالم، يساعد العملاء على الاستفادة القصوى من قواعد البيانات مفتوحة المصدر على AWS ومنظومتها زي EKS وAurora وRDS وElastiCache وMSK. الدور عملي وقيادي: تقديم إرشاد معماري لما يؤثر على أداء قواعد البيانات أو التكلفة أو الموثوقية، ومساعدة مباشرة في التنفيذ والترحيلات المعقدة، ومواكبة تطور منصة AWS، وتمثيل الشركة كقائد فكري في هذا المجال. الإعلان بيطلب خبرة عميقة وحقيقية في منظومة AWS مش تغطية سطحية لعدة سحابات. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring a Practice Lead for AWS, remote worldwide, to help customers get the most from open source databases on AWS (EKS, Aurora, RDS, ElastiCache, MSK): architectural guidance where it affects database performance, cost or reliability, hands-on help with complex implementations and migrations, and thought leadership. Deep AWS expertise required. Salary not stated.",
+  "responsibilities": [
+    "تقديم إرشاد معماري لعملاء قواعد البيانات على AWS",
+    "المساعدة المباشرة في التنفيذ والترحيلات المعقدة",
+    "تحسين الأداء والتكلفة والموثوقية لبيئات قواعد البيانات",
+    "مواكبة تطور منصة AWS ونقل المعرفة للفريق",
+    "تمثيل الشركة كقائد فكري في السوق",
+    "بناء ممارسة AWS وتطوير أدواتها"
+  ],
+  "requirements": [
+    "خبرة عميقة وحقيقية في منظومة AWS",
+    "معرفة قوية بقواعد البيانات مفتوحة المصدر مثل MySQL أو PostgreSQL أو MongoDB",
+    "خبرة في الترحيلات والمعمارية والأداء",
+    "قدرة على التعامل المباشر مع العملاء",
+    "إنجليزية قوية",
+    "العمل عن بعد"
+  ],
+  "skills": [
+    "AWS",
+    "قواعد بيانات",
+    "معمارية",
+    "ترحيل",
+    "PostgreSQL"
+  ],
+  "suits": "مناسبة لمهندس سحابة أو قواعد بيانات أول عنده خبرة AWS عميقة، وعايز يشتغل مستشاراً تقنياً من أي مكان في العالم.",
+  "tags": [
+    "سحابة",
+    "AWS",
+    "قواعد بيانات",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "قائد ممارسة AWS (عن بعد عالمي) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Give architectural guidance to database customers on AWS",
+    "Help hands-on with complex implementations and migrations",
+    "Improve performance, cost and reliability of database environments",
+    "Track how the AWS platform evolves and share the knowledge",
+    "Represent the company as a thought leader",
+    "Build the AWS practice and its tooling"
+  ],
+  "requirementsEn": [
+    "Deep, real AWS ecosystem expertise",
+    "Strong open source database knowledge such as MySQL, PostgreSQL or MongoDB",
+    "Migration, architecture and performance experience",
+    "Direct customer-facing work",
+    "Strong English",
+    "Remote work"
+  ]
+}

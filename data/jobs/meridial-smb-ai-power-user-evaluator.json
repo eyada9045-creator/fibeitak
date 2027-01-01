@@ -1,0 +1,81 @@
+{
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر / مهام",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": {
+    "text": "من ٤٠ إلى ٥٠ دولاراً في الساعة، والسعر النهائي بيتحدد بعد تقييم خبرتك ومكان إقامتك (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 40,
+    "max": 50
+  },
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "meridial-smb-ai-power-user-evaluator",
+  "company": "Meridial",
+  "companyUrl": "https://meridial.com",
+  "titleAr": "مستخدم أعمال خبير — تقييم مساعدين بالذكاء الاصطناعي",
+  "titleEn": "SMB AI Power User - Competitive Evaluations",
+  "category": "ai-training",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب صاحب أو مدير أعمال صغيرة بيشتغل فعلياً على أدوات الذكاء الاصطناعي",
+  "datePosted": "2026-09-22",
+  "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4982004101",
+  "sourceName": "Meridial Careers",
+  "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
+  "eligibilityNote": "الإعلان مكتوب «World Wide - Remote»، ومصر داخلة في النطاق.",
+  "summary": "Meridial بتوظف مستخدمي أعمال صغيرة خبراء في أدوات الذكاء الاصطناعي، بعقد حر وعن بعد من أي مكان في العالم، لمشروع تقييم مقارن لمساعد ذكاء اصطناعي مدمج في اشتراك مقابل مساعدين مستقلين بيدفع فيهم أصحاب الأعمال. الشغل من عملك نفسه: كتابة إعلانات وتخطيط محتوى والرد على العملاء والبحث عن موردين ومطابقة أرقام، لكن على مساعدين متنافسين جنب بعض، مع توثيق دقيق لأين يفشل كل واحد، وتقارير قابلة للتكرار فيها الأمر المستخدم والناتج المتوقع والفعلي ودرجة الخطورة. الإعلان بيطلب صاحب أو مدير أعمال صغيرة بيشتغل فعلياً على هذه الأدوات، والأجر ٤٠–٥٠ دولاراً في الساعة.",
+  "summaryEn": "Meridial is hiring SMB AI power users on a freelance contract, remote worldwide, to run head-to-head evaluations of a bundled AI assistant against standalone paid assistants using their own business workflows, and write reproducible reports on where each one breaks. $40-50/hour, final rate after experience and location review.",
+  "responsibilities": [
+    "تشغيل أوامر وسير عمل متعدد الأدوار على المساعد المدمج والمنافسين",
+    "استخدام مهام من عملك الحقيقي: إعلانات ومحتوى وردود عملاء وأبحاث موردين",
+    "كتابة تقارير قابلة للتكرار: الأمر والناتج المتوقع والفعلي ودرجة الخطورة",
+    "تقييم قيمة الاشتراك المدمج مقابل المنافس المستقل بنفس المصروف",
+    "الالتزام بمواعيد التسليم والنطاق المتفق عليه"
+  ],
+  "requirements": [
+    "أن تكون صاحب أو مدير أعمال صغيرة بتستخدم أدوات الذكاء الاصطناعي فعلياً في التشغيل",
+    "قدرة على كتابة تقارير واضحة ومنظمة بالإنجليزية",
+    "تفكير نقدي في تقييم النواتج",
+    "قدرة على تخصيص وقت يصل إلى ٤٠ ساعة أسبوعياً حسب النطاق",
+    "جهاز آمن وإنترنت سريع"
+  ],
+  "skills": [
+    "ذكاء اصطناعي",
+    "تقييم",
+    "أعمال صغيرة",
+    "كتابة تقارير"
+  ],
+  "suits": "مناسبة لصاحب أو مدير مشروع صغير بيشتغل فعلياً على أدوات الذكاء الاصطناعي وعايز دخل إضافي عن بعد بأجر ساعي مرتفع.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "تقييم",
+    "أعمال",
+    "عمل حر",
+    "عالمي"
+  ],
+  "seoTitle": "مستخدم أعمال خبير لتقييم مساعدين بالذكاء الاصطناعي (عن بعد) — Meridial | مَسار",
+  "responsibilitiesEn": [
+    "Run head-to-head prompts and multi-turn workflows across the bundled and competing assistants",
+    "Use tasks from your own business: ads, content, customer replies, supplier research",
+    "Write reproducible reports: prompt, expected output, actual output, severity",
+    "Assess the bundled subscription's value against a standalone competitor",
+    "Meet the agreed scope and timeline"
+  ],
+  "requirementsEn": [
+    "You run a small business and already use AI tools in operations",
+    "Clear, organised English reporting",
+    "Critical thinking when judging outputs",
+    "Capacity for up to 40 hours a week depending on scope",
+    "Secure computer and high-speed internet"
+  ]
+}

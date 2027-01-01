@@ -1,0 +1,83 @@
+{
+  "employmentType": "CONTRACTOR",
+  "typeAr": "عقد حر / مهام",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": {
+    "text": "60 دولاراً في الساعة، والسعر النهائي بيتحدد بعد تقييم خبرتك ومكان إقامتك (كما يوضح الإعلان)",
+    "currency": "USD",
+    "period": "HOUR",
+    "min": 60,
+    "max": 60
+  },
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "meridial-swe-bench-ai-task-auditor",
+  "company": "Meridial",
+  "companyUrl": "https://meridial.com",
+  "titleAr": "مدقّق مهام ذكاء اصطناعي — هندسة برمجيات",
+  "titleEn": "SWE-Bench AI Task Auditor - Freelance AI Trainer Project",
+  "category": "ai-training",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة مهنية في هندسة البرمجيات وفهم لمعايير SWE-Bench",
+  "datePosted": "2026-09-04",
+  "applyUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4969230101",
+  "sourceName": "Meridial Careers",
+  "sourceUrl": "https://job-boards.eu.greenhouse.io/agency",
+  "eligibilityNote": "الإعلان مكتوب «World Wide - Remote»، ومصر داخلة في النطاق.",
+  "summary": "Meridial بتوظف مدقّقي مهام في هندسة البرمجيات لمشروع تدريب وتقييم نماذج الذكاء الاصطناعي، بعقد حر وعن بعد من أي مكان في العالم. الشغل إنك تراجع مهام هندسة برمجيات مستخدمة في تدريب النماذج وتقييمها: هل هي دقيقة تقنياً وواقعية وقابلة للحل والتكرار ومدعومة باختبارات ومعايير تقييم سليمة، وتقدّم ملاحظات واضحة وقابلة للتنفيذ عن مشاكل التكامل أو فشل الاختبارات أو أخطاء المنطق. الإعلان بيطلب خبرة مهنية في هندسة البرمجيات وتنقّل في أكواد معقدة، والأجر ٦٠ دولاراً في الساعة حسب الخبرة والموقع. المتعاقد بيوفر جهازاً آمناً وإنترنت سريع.",
+  "summaryEn": "Meridial is hiring SWE-Bench AI Task Auditors on a freelance contract, remote worldwide, to review software engineering tasks used to train and evaluate AI: check that tasks are accurate, realistic, solvable, reproducible and backed by sound tests, and give actionable feedback on code integration issues, test failures and logic errors. $60/hour, final rate after experience and location review.",
+  "responsibilities": [
+    "مراجعة مهام هندسة البرمجيات المستخدمة في تدريب وتقييم النماذج",
+    "الحكم على دقة المهام وواقعيتها وقابليتها للحل والتكرار",
+    "فحص الاختبارات ومعايير التقييم المرفقة بكل مهمة",
+    "تقديم ملاحظات واضحة عن مشاكل التكامل وفشل الاختبارات وأخطاء المنطق",
+    "توثيق النتائج بشكل منظم وقابل للمراجعة"
+  ],
+  "requirements": [
+    "خبرة مهنية في هندسة البرمجيات وتنقّل في أكواد معقدة",
+    "معرفة بمعايير SWE-Bench",
+    "مهارات تحليل وحل مشكلات قوية",
+    "قدرة على اختبار سيناريوهات تقنية معقدة وتشخيصها",
+    "جهاز آمن وإنترنت سريع",
+    "إنجليزية قوية"
+  ],
+  "skills": [
+    "هندسة برمجيات",
+    "تقييم نماذج",
+    "اختبارات",
+    "مراجعة كود"
+  ],
+  "suits": "مناسبة لمهندس برمجيات عنده خبرة حقيقية في أكواد كبيرة وعايز شغل حر عن بعد بأجر ساعي مرتفع.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "هندسة برمجيات",
+    "عمل حر",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدقّق مهام ذكاء اصطناعي لهندسة البرمجيات (عن بعد) — Meridial | مَسار",
+  "responsibilitiesEn": [
+    "Review software engineering tasks used to train and evaluate AI models",
+    "Judge whether tasks are accurate, realistic, solvable and reproducible",
+    "Check the tests and evaluation criteria attached to each task",
+    "Give clear feedback on integration issues, test failures and logic errors",
+    "Document findings in an organised, reviewable way"
+  ],
+  "requirementsEn": [
+    "Professional software engineering experience with complex codebases",
+    "Knowledge of SWE-Bench standards",
+    "Strong analytical and troubleshooting skills",
+    "Ability to test and diagnose complex technical scenarios",
+    "Secure computer and high-speed internet",
+    "Strong English"
+  ]
+}

@@ -113,5 +113,10 @@
   "percona-product-marketing-manager-postgresql": "Product Marketing Manager - PostgreSQL",
   "percona-senior-backend-engineer-go": "Senior Backend Engineer (Go)",
   "checkly-senior-product-engineer-incident-response": "Senior Product Engineer (Incident Response)",
-  "edb-machine-learning-engineer-governance": "Machine Learning Engineer (Governance ML Platform)"
+  "edb-machine-learning-engineer-governance": "Machine Learning Engineer (Governance ML Platform)",
+  "percona-product-marketing-manager-mysql": "Product Marketing Manager - MySQL",
+  "percona-product-marketing-manager-observability": "Product Marketing Manager - Percona Monitoring and Management",
+  "percona-practice-lead-aws": "Practice Lead: AWS",
+  "meridial-swe-bench-ai-task-auditor": "SWE-Bench AI Task Auditor - Freelance AI Trainer Project",
+  "meridial-smb-ai-power-user-evaluator": "SMB AI Power User - Competitive Evaluations"
 }

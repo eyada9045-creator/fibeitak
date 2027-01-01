@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "percona-product-marketing-manager-mysql",
+  "company": "Percona",
+  "companyUrl": "https://www.percona.com",
+  "titleAr": "مدير تسويق منتج — MySQL",
+  "titleEn": "Product Marketing Manager - MySQL",
+  "category": "marketing",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ملكية رسائل وتموضع منتج تقني وتحليل سوق ومنافسين",
+  "datePosted": "2026-12-03",
+  "applyUrl": "https://jobs.ashbyhq.com/percona/bd4ba8c4-0c13-4ac3-86c6-c4b502bf0a79",
+  "sourceName": "Percona Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/percona",
+  "eligibilityNote": "الإعلان مكتوب Worldwide، ومصر داخلة في النطاق.",
+  "summary": "Percona بتوظف مدير تسويق منتج لـMySQL، عن بعد من أي مكان في العالم، وهو صوت عميل MySQL داخل فريق المنتج وصوت الشركة للسوق. الدور بيملك رسائل إطلاق الإصدارات بما فيها الإصدارات طويلة الدعم وبرامج الدعم بعد نهاية العمر، ويبني مقترحات القيمة والرسائل حسب نوع المشتري وحالة الاستخدام، ويغطي Percona Server for MySQL وXtraDB Cluster وXtraBackup، ويحدد التموضع أمام Oracle MySQL وMariaDB وخدمات MySQL المُدارة، ويقود استخبارات السوق والمنافسين، ويشتغل مع التسويق على الحملات والمحتوى. الراتب مش مذكور.",
+  "summaryEn": "Percona is hiring a Product Marketing Manager for MySQL, remote worldwide: own launch messaging for releases and post-EOL support programmes, value propositions by persona and use case across Percona Server for MySQL, XtraDB Cluster and XtraBackup, positioning against Oracle MySQL, MariaDB and managed cloud MySQL, plus market and competitive intelligence. Salary not stated.",
+  "responsibilities": [
+    "امتلاك رسائل إطلاق إصدارات MySQL وبرامج ما بعد نهاية الدعم",
+    "بناء مقترحات القيمة والرسائل حسب المشتري وحالة الاستخدام",
+    "تموضع المنتجات أمام Oracle MySQL وMariaDB والخدمات المُدارة",
+    "قيادة استخبارات السوق والمنافسين",
+    "العمل مع التسويق على الحملات والمحتوى والعلامة",
+    "تمثيل صوت العميل داخل فريق المنتج"
+  ],
+  "requirements": [
+    "خبرة في تسويق منتجات تقنية أو قواعد بيانات",
+    "فهم لـMySQL أو استعداد لتعلمه بسرعة",
+    "قدرة على تحويل تقنية معقدة لرسائل واضحة",
+    "خبرة في تحليل المنافسين والسوق",
+    "إنجليزية قوية كتابةً",
+    "العمل عن بعد"
+  ],
+  "skills": [
+    "تسويق منتج",
+    "MySQL",
+    "تموضع",
+    "تحليل منافسين",
+    "محتوى"
+  ],
+  "suits": "مناسبة لمدير تسويق منتج في البنية التحتية أو قواعد البيانات، وعايز يشتغل من أي مكان في العالم.",
+  "tags": [
+    "تسويق",
+    "قواعد بيانات",
+    "MySQL",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير تسويق منتج MySQL (عن بعد عالمي) — Percona | مَسار",
+  "responsibilitiesEn": [
+    "Own launch messaging for MySQL releases and post-EOL support programmes",
+    "Build value propositions by persona and use case",
+    "Position the products against Oracle MySQL, MariaDB and managed cloud MySQL",
+    "Lead market and competitive intelligence",
+    "Work with marketing on campaigns, content and brand",
+    "Be the customer voice inside the product team"
+  ],
+  "requirementsEn": [
+    "Experience marketing technical products or databases",
+    "MySQL understanding or willingness to learn it fast",
+    "Ability to turn complex technology into clear messages",
+    "Market and competitive analysis experience",
+    "Strong English writing",
+    "Remote work"
+  ]
+}

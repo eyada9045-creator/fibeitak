@@ -125,5 +125,7 @@
   "الإعلان بيقول صراحةً: «This is a remote role, so you can be located anywhere in the world».": "The ad says plainly: \"This is a remote role, so you can be located anywhere in the world.\"",
   "الإعلان مكتوب EMEA، ومصر داخل المنطقة.": "The ad is EMEA, and Egypt is inside the region.",
   "الإعلان بيحدد نطاق الساعات الزمنية «UTC-3 to UTC+3»، ومصر (UTC+2) داخل النطاق.": "The ad sets the time zone band \"UTC-3 to UTC+3\", and Egypt (UTC+2) is inside it.",
-  "الإعلان مكتوب Remote EMEA ويقول إن الوظيفة عن بعد ١٠٠٪، ومصر داخل المنطقة.": "The ad is Remote EMEA and says the position is 100% remote; Egypt is inside the region."
+  "الإعلان مكتوب Remote EMEA ويقول إن الوظيفة عن بعد ١٠٠٪، ومصر داخل المنطقة.": "The ad is Remote EMEA and says the position is 100% remote; Egypt is inside the region.",
+  "الإعلان مكتوب Worldwide، ومصر داخلة في النطاق.": "The ad is Worldwide, and Egypt is inside the range.",
+  "الإعلان مكتوب «World Wide - Remote»، ومصر داخلة في النطاق.": "The ad reads \"World Wide - Remote\", and Egypt is inside the range."
 }

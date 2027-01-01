@@ -1,0 +1,21 @@
+{
+  "slug": "meridial-smb-ai-power-user-evaluator",
+  "entries": [
+    {
+      "ts": "2027-01-01T13:19:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/agency/jobs/4982004101",
+      "method": "http",
+      "note": "ad read from the employer posting"
+    },
+    {
+      "ts": "2027-01-01T13:19:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.eu.greenhouse.io/agency/jobs/4982004101",
+      "method": "http",
+      "note": "HTTP 200"
+    }
+  ]
+}
