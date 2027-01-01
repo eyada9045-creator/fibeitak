@@ -78,7 +78,16 @@ async function pacedGet(url) {
 }
 
 const dead = []; const blocked = [];
+// بنفحص المضيفات بالتوازي (كل مضيف لوحده بالتسلسل مع المهل بتاعته)، عشان الكنس كله يخلص
+// في وقت معقول مع نمو عدد الوظائف.
+const byHost = new Map();
 for (const j of jobs) {
+  const h = hostOf(j.applyUrl);
+  if (!byHost.has(h)) byHost.set(h, []);
+  byHost.get(h).push(j);
+}
+const hostGroups = [...byHost.values()];
+async function checkJob(j) {
   let status = 0, body = '', skipped = false;
   for (let i = 0; i < 2; i++) {
     const r = await pacedGet(j.applyUrl);
@@ -90,14 +99,14 @@ for (const j of jobs) {
   if (status === 404 || status === 410) {
     dead.push(j.slug);
     logReview(j.slug, 'apply_link', 'dead', j.applyUrl, `HTTP ${status}`);
-    continue;
+    return;
   }
   if (status === 0 || status === 401 || status === 403 || status === 405 || status === 429 || status >= 500) {
     blocked.push(j.slug);
     logReview(j.slug, 'apply_link', 'blocked', j.applyUrl,
       skipped ? 'host throttled this run (429 earlier), not re-requested'
         : status === 0 ? 'host refused the automated request' : `HTTP ${status}`);
-    continue;
+    return;
   }
   const low = body.toLowerCase();
   const closedNotice = /no longer (available|accepting)|position (has been|is) filled|this job (is|has) (closed|expired)|vacancy is closed/.test(low);
@@ -106,6 +115,14 @@ for (const j of jobs) {
     logReview(j.slug, 'apply_link', 'dead', j.applyUrl, 'ad page says the role is closed');
   }
 }
+let hostCursor = 0;
+async function hostWorker() {
+  while (hostCursor < hostGroups.length) {
+    const group = hostGroups[hostCursor++];
+    for (const j of group) await checkJob(j);
+  }
+}
+await Promise.all(Array.from({ length: Math.min(8, hostGroups.length) }, hostWorker));
 
 // Lever بيسيب صفحة الإعلان شغالة بعد أرشفته، فالصفحة بترد 200 والوظيفة مقفولة فعلاً. الفيصل هو
 // نقطة الإعلان المفردة في الـAPI: 404 معناها الإعلان مؤرشف.
