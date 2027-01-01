@@ -17,7 +17,8 @@
   "circle",
   "deepgram",
   "percona",
-  "checkly"
+  "checkly",
+  "cohere"
  ],
  "greenhouse": [
   "agency",
@@ -40,8 +41,7 @@
   "bitwarden",
   "planetscale",
   "edb",
-  "invisible",
-  "scaleai"
+  "invisible"
  ],
  "lever": [
   "binance",
