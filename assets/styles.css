@@ -900,5 +900,5 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
    text in flow and its clickable area moves to a pseudo-element that covers the card. */
 .job-card h3 a,.job-card-top h3 a{position:static}
 .job-card h3 a::after,.job-card-top h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius);z-index:1}
-.job-card h3,.job-card-top h3{position:relative;min-height:1px}
+.job-card h3,.job-card-top h3{position:static}
 .job-card .save-btn,.job-card .card-cta{position:relative;z-index:2}
