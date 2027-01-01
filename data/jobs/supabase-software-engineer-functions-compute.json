@@ -27,7 +27,7 @@
   "sourceName": "Supabase Careers",
   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
   "eligibilityNote": "الإعلان مكتوب «Remote, Global» ويقول إن الشركة توظّف من أي مكان في العالم.",
-  "summary": "Supabase بتوظف مهندس برمجيات لمنصة الحوسبة، عن بعد من أي مكان في العالم. المنصة مبنية على Firecracker microVMs وبتشغّل أحمال الوكلاء جنب خدمة Edge Functions اللي بتوزّع دوال TypeScript عالمياً على الحافة. الدور بيشمل المساعدة في بناء ومعمارية المنصة، وبناء المراقبة والتنبيهات وتتبع OpenTelemetry عبر وقت التشغيل، واستخدام هذه الرؤية لتحسين الاستجابة والموثوقية، والعمل مع فرق Firecracker وDeno والمصادر المفتوحة والمساهمة فيها، والمشاركة في المناوبة لبقاء الخدمة سليمة.",
+  "summary": "توظّف Supabase مهندس برمجيات لمنصة الحوسبة، عن بعد من أي مكان في العالم. المنصة مبنية على Firecracker microVMs وتشغّل أحمال الوكلاء إلى جانب خدمة Edge Functions التي توزّع دوال TypeScript عالمياً على الحافة. يشمل الدور المساعدة في بناء المنصة ومعماريتها، وبناء المراقبة والتنبيهات وتتبع OpenTelemetry عبر وقت التشغيل، واستخدام هذه الرؤية لتحسين الاستجابة والموثوقية، والعمل مع فرق Firecracker وDeno والمصادر المفتوحة والمساهمة فيها، والمشاركة في المناوبة لبقاء الخدمة سليمة.",
   "summaryEn": "Supabase is hiring a Software Engineer for its Compute platform, remote worldwide: help build and architect the Firecracker microVM platform, implement monitoring, alerting and OpenTelemetry tracing, drive latency and reliability improvements, contribute upstream with the Firecracker and Deno teams, and join the on-call rotation. Salary not stated.",
   "responsibilities": [
     "بناء ومعمارية منصة الحوسبة المبنية على Firecracker microVMs",
