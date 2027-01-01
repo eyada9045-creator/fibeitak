@@ -8,6 +8,14 @@
       "url": "https://jobs.ashbyhq.com/Railway/25d8444a-47dc-4084-ae56-29a0f0b19b74",
       "method": "http",
       "note": "HTTP 200"
+    },
+    {
+      "ts": "2027-01-01T10:09:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/Railway/25d8444a-47dc-4084-ae56-29a0f0b19b74",
+      "method": "http",
+      "note": "ad verified live in the employer board during the full audit"
     }
   ]
 }

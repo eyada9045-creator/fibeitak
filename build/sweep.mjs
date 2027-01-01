@@ -107,6 +107,32 @@ for (const j of jobs) {
   }
 }
 
+// Lever بيسيب صفحة الإعلان شغالة بعد أرشفته، فالصفحة بترد 200 والوظيفة مقفولة فعلاً. الفيصل هو
+// نقطة الإعلان المفردة في الـAPI: 404 معناها الإعلان مؤرشف.
+const leverGone = [];
+for (const j of jobs) {
+  let u = null;
+  try { u = new URL(j.applyUrl); } catch { continue; }
+  if (u.host !== 'jobs.lever.co') continue;
+  const seg = u.pathname.split('/').filter(Boolean);
+  if (seg.length < 2) continue;
+  let status = 0;
+  try {
+    const res = await fetch(`https://api.lever.co/v0/postings/${seg[0]}/${seg[1]}`,
+      { headers: { 'user-agent': UA }, redirect: 'follow' });
+    status = res.status;
+  } catch { status = 0; }
+  await sleep(gapFor('api.lever.co'));
+  if (status === 404 || status === 410) leverGone.push({ slug: j.slug, applyUrl: j.applyUrl, status });
+}
+for (const g of leverGone) {
+  if (!dead.includes(g.slug)) dead.push(g.slug);
+  const idx = blocked.indexOf(g.slug);
+  if (idx >= 0) blocked.splice(idx, 1);
+  logReview(g.slug, 'apply_link', 'dead', g.applyUrl,
+    `Lever posting API returns ${g.status}: the posting is archived while the hosted page still renders`);
+}
+
 // Workable بيرفض طلبات الصفحة من غير متصفح (429 دايم)، فبنراجع الوظائف المحجوبة عليه من لوحة
 // الشركة نفسها: لو الكود موجود في قائمة الوظائف المنشورة، يبقى الإعلان حيّ ونسجّله ok بالملاحظة.
 const workableBlocked = [];

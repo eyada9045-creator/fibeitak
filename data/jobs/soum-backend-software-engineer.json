@@ -1,65 +1,65 @@
 {
- "slug": "soum-backend-software-engineer",
- "titleAr": "مهندس برمجيات Backend",
- "titleEn": "Backend Software Engineer",
- "company": "Soum",
- "companyUrl": "https://soum.sa",
- "category": "development",
- "employmentType": "FULL_TIME",
- "typeAr": "دوام كامل",
- "locationAr": "مصر — عن بعد",
- "countries": [
-  "Egypt"
- ],
- "datePosted": "2026-10-26",
- "validThrough": null,
- "salary": null,
- "benefits": [
-  "عمل عن بعد بدوام كامل"
- ],
- "applyUrl": "https://jobs.lever.co/soum/8421b799-704a-4c9f-8c24-2c63ca4f6f65",
- "sourceName": "Soum on Lever",
- "sourceUrl": "https://jobs.lever.co/soum",
- "verifiedOn": "2026-12-12",
- "status": "open",
- "addedOn": "2026-12-12",
- "lastReviewed": "2026-12-12",
- "featured": false,
- "level": "mid",
- "levelText": "خبرة عملية في بناء خدمات خلفية بلغة واحدة على الأقل",
- "skills": [
-  "لغة خلفية (Node/Python/PHP أو ما يعادلها)",
-  "تصميم APIs",
-  "قواعد بيانات",
-  "عمل مع فريق منتج"
- ],
- "summary": "سوم بتوظف مهندس Backend يشتغل على خدمات السوق بتاعها بـ Node.js وTypeScript وNest.js، مع خدمات مصغّرة (microservices) وواجهات gRPC، وقواعد بيانات MongoDB وPostgreSQL وClickHouse. الشغل عن بعد بدوام كامل، من الأحد للخميس 9 الصبح لـ6 بالليل بتوقيت السعودية.",
- "responsibilities": [
-  "تطوير وصيانة خدمات الـBackend بـ Node.js وTypeScript وNest.js",
-  "بناء خدمات مصغّرة تتحمل الضغط مع تركيز على الأداء والاعتمادية",
-  "تطوير الـAPIs والتواصل بين الخدمات عبر gRPC",
-  "نمذجة البيانات وتخزينها وتحسين الاستعلامات على MongoDB وPostgreSQL وClickHouse",
-  "مراجعة الكود والاختبارات مع فرق المنتج والتشغيل",
-  "تتبّع الأعطال في بيئة الإنتاج وإصلاحها وتحسين الأداء"
- ],
- "requirements": [
-  "خبرة عملية في تطوير Backend بـ Node.js وTypeScript (وNest.js ميزة)",
-  "فهم لبنية الخدمات المصغّرة والأنظمة الموزعة والـevent-driven",
-  "معرفة بخطوط CI/CD والنشر، وبواحد على الأقل من AWS أو GCP أو Azure",
-  "قدرة على العمل من الأحد للخميس 9:00–18:00 بتوقيت السعودية",
-  "إنجليزية كافية للعمل مع فريق موزّع"
- ],
- "niceToHave": [
-  "خبرة في أسواق إلكترونية أو أنظمة دفع."
- ],
- "suits": "مناسبة لمهندس Backend عنده من سنة لثلاث سنين خبرة في Node.js وبيحب الشغل على أنظمة كبيرة. الشركة سعودية، بدأت في الإلكترونيات المستعملة وبتوسّع في العربيات والتحف.",
- "tags": [
-  "مصر",
-  "برمجة",
-  "دوام كامل"
- ],
- "companySlug": null,
- "scope": "country",
- "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد).",
- "summaryEn": "Building and maintaining the marketplace's back-end services: APIs, integration with payment and shipping systems, and performance that holds up as users grow in the Saudi and Gulf market. The ad asks for hands-on back-end development in a production language, understanding of API design and relational databases, availability on Saudi time from Sunday to Thursday, and enough English to work with a technical team."
+  "slug": "soum-backend-software-engineer",
+  "titleAr": "مهندس برمجيات Backend",
+  "titleEn": "Backend Software Engineer",
+  "company": "Soum",
+  "companyUrl": "https://soum.sa",
+  "category": "development",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "مصر — عن بعد",
+  "countries": [
+    "Egypt"
+  ],
+  "datePosted": "2026-10-26",
+  "validThrough": null,
+  "salary": null,
+  "benefits": [
+    "عمل عن بعد بدوام كامل"
+  ],
+  "applyUrl": "https://jobs.lever.co/soum/8421b799-704a-4c9f-8c24-2c63ca4f6f65",
+  "sourceName": "Soum on Lever",
+  "sourceUrl": "https://jobs.lever.co/soum",
+  "verifiedOn": "2026-12-12",
+  "status": "closed",
+  "addedOn": "2026-12-12",
+  "lastReviewed": "2026-12-12",
+  "featured": false,
+  "level": "mid",
+  "levelText": "خبرة عملية في بناء خدمات خلفية بلغة واحدة على الأقل",
+  "skills": [
+    "لغة خلفية (Node/Python/PHP أو ما يعادلها)",
+    "تصميم APIs",
+    "قواعد بيانات",
+    "عمل مع فريق منتج"
+  ],
+  "summary": "سوم بتوظف مهندس Backend يشتغل على خدمات السوق بتاعها بـ Node.js وTypeScript وNest.js، مع خدمات مصغّرة (microservices) وواجهات gRPC، وقواعد بيانات MongoDB وPostgreSQL وClickHouse. الشغل عن بعد بدوام كامل، من الأحد للخميس 9 الصبح لـ6 بالليل بتوقيت السعودية.",
+  "responsibilities": [
+    "تطوير وصيانة خدمات الـBackend بـ Node.js وTypeScript وNest.js",
+    "بناء خدمات مصغّرة تتحمل الضغط مع تركيز على الأداء والاعتمادية",
+    "تطوير الـAPIs والتواصل بين الخدمات عبر gRPC",
+    "نمذجة البيانات وتخزينها وتحسين الاستعلامات على MongoDB وPostgreSQL وClickHouse",
+    "مراجعة الكود والاختبارات مع فرق المنتج والتشغيل",
+    "تتبّع الأعطال في بيئة الإنتاج وإصلاحها وتحسين الأداء"
+  ],
+  "requirements": [
+    "خبرة عملية في تطوير Backend بـ Node.js وTypeScript (وNest.js ميزة)",
+    "فهم لبنية الخدمات المصغّرة والأنظمة الموزعة والـevent-driven",
+    "معرفة بخطوط CI/CD والنشر، وبواحد على الأقل من AWS أو GCP أو Azure",
+    "قدرة على العمل من الأحد للخميس 9:00–18:00 بتوقيت السعودية",
+    "إنجليزية كافية للعمل مع فريق موزّع"
+  ],
+  "niceToHave": [
+    "خبرة في أسواق إلكترونية أو أنظمة دفع."
+  ],
+  "suits": "مناسبة لمهندس Backend عنده من سنة لثلاث سنين خبرة في Node.js وبيحب الشغل على أنظمة كبيرة. الشركة سعودية، بدأت في الإلكترونيات المستعملة وبتوسّع في العربيات والتحف.",
+  "tags": [
+    "مصر",
+    "برمجة",
+    "دوام كامل"
+  ],
+  "companySlug": null,
+  "scope": "country",
+  "eligibilityNote": "الإعلان مكتوب لمصر (عن بعد).",
+  "summaryEn": "Building and maintaining the marketplace's back-end services: APIs, integration with payment and shipping systems, and performance that holds up as users grow in the Saudi and Gulf market. The ad asks for hands-on back-end development in a production language, understanding of API design and relational databases, availability on Saudi time from Sunday to Thursday, and enough English to work with a technical team."
 }

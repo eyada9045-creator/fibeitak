@@ -16,6 +16,14 @@
       "url": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
       "method": "http",
       "note": "HTTP 200"
+    },
+    {
+      "ts": "2027-01-01T10:09:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
+      "method": "http",
+      "note": "ad verified live in the employer board during the full audit"
     }
   ]
 }

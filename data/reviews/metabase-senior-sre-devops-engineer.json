@@ -16,6 +16,14 @@
       "url": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
       "method": "http",
       "note": "HTTP 200"
+    },
+    {
+      "ts": "2027-01-01T10:09:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/metabase/1b702919-4d0b-4085-baec-8947f9b7e4ee",
+      "method": "http",
+      "note": "ad verified live in the employer board during the full audit"
     }
   ]
 }

@@ -1,74 +1,74 @@
 {
- "slug": "canonical-sdr-arabic-speaker",
- "titleAr": "ممثل تطوير مبيعات — متحدث عربي",
- "titleEn": "Sales Development Representative (Arabic Speaker)",
- "company": "Canonical",
- "companyUrl": "https://canonical.com",
- "category": "sales",
- "employmentType": "FULL_TIME",
- "typeAr": "دوام كامل",
- "locationAr": "الشرق الأوسط وأفريقيا وأوروبا — عن بعد",
- "countries": [
-  "Egypt",
-  "Saudi Arabia",
-  "United Arab Emirates"
- ],
- "scope": "region",
- "level": "junior",
- "levelText": "وظيفة بداية مسار، تطلب سجلاً دراسياً جيداً",
- "salary": null,
- "salaryAr": null,
- "validThrough": null,
- "benefits": [
-  "ميزانية تعلم وتطوير 2000 دولار في السنة",
-  "مراجعة سنوية للراتب",
-  "إجازة سنوية وإجازة والدية",
-  "برنامج مساعدة الموظفين",
-  "سفر لاجتماعات الشركة"
- ],
- "datePosted": "2026-03-02",
- "addedOn": "2026-12-12",
- "lastReviewed": "2026-12-12",
- "verifiedOn": "2026-12-12",
- "status": "open",
- "featured": false,
- "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7668160",
- "sourceName": "Canonical Careers",
- "sourceUrl": "https://canonical.com/careers",
- "summary": "Canonical بتوظف ممثل تطوير مبيعات (SDR) بيتكلم عربي، والشغل عن بعد من منطقة EMEA. المهام: الرد على استفسارات العملاء الواردة عبر الإيميل والتليفون والشات، وتنفيذ حملات بيع وتسويق صادرة، والسفر للمعارض والمؤتمرات للتمثيل على أجنحة الشركة، والتنسيق مع فريق المبيعات والتسويق الإقليمي.",
- "responsibilities": [
-  "الرد على استفسارات العملاء الواردة عبر الإيميل والتليفون والشات",
-  "تنفيذ حملات بيع وتسويق صادرة (outbound)",
-  "السفر للمعارض والمؤتمرات والتمثيل على أجنحة الشركة",
-  "بناء فرص بيع والتنسيق مع فريق المبيعات الإقليمي",
-  "تسجيل العملاء المحتملين ومتابعتهم"
- ],
- "requirements": [
-  "عربي بطلاقة وإنجليزية قوية",
-  "تنظيم ومثابرة وقدرة على العمل بأهداف",
-  "اهتمام بالتقنية وأثرها التجاري",
-  "استعداد للسفر للمعارض والمؤتمرات",
-  "خبرة في المبيعات أو خدمة العملاء ميزة"
- ],
- "skills": [
-  "تواصل ومحادثة",
-  "مبيعات واستقصاء عملاء",
-  "كتابة إيميلات احترافية",
-  "إدارة عملاء محتملين (CRM)",
-  "بحث عن الشركات"
- ],
- "niceToHave": [
-  "خبرة سابقة في مركز اتصال أو مبيعات",
-  "معرفة بأنظمة لينكس أو البرمجيات مفتوحة المصدر"
- ],
- "suits": "مناسبة لحد في بداية مسيرته في مبيعات التقنية، بيحب التواصل والسفر، وبيتكلم عربي وإنجليزي. الشركة ناشرة Ubuntu وبتشتغل مع Google وAmazon وIBM وMicrosoft.",
- "tags": [
-  "مبيعات",
-  "عربي",
-  "إنجليزي",
-  "سفر",
-  "عن بعد"
- ],
- "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» ومصر داخل نطاق EMEA، وما بيذكرش شرط إقامة في دولة بعينها.",
- "summaryEn": "Canonical, the company behind Ubuntu, is hiring an Arabic speaker into its sales development team. The job is the first point of contact with businesses: answering enquiries that arrive by email, phone and chat, running outbound outreach to prospective customers, and setting up meetings for the sales team in the Middle East and Africa region."
+  "slug": "canonical-sdr-arabic-speaker",
+  "titleAr": "ممثل تطوير مبيعات — متحدث عربي",
+  "titleEn": "Sales Development Representative (Arabic Speaker)",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "category": "sales",
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "locationAr": "الشرق الأوسط وأفريقيا وأوروبا — عن بعد",
+  "countries": [
+    "Egypt",
+    "Saudi Arabia",
+    "United Arab Emirates"
+  ],
+  "scope": "region",
+  "level": "junior",
+  "levelText": "وظيفة بداية مسار، تطلب سجلاً دراسياً جيداً",
+  "salary": null,
+  "salaryAr": null,
+  "validThrough": null,
+  "benefits": [
+    "ميزانية تعلم وتطوير 2000 دولار في السنة",
+    "مراجعة سنوية للراتب",
+    "إجازة سنوية وإجازة والدية",
+    "برنامج مساعدة الموظفين",
+    "سفر لاجتماعات الشركة"
+  ],
+  "datePosted": "2026-03-02",
+  "addedOn": "2026-12-12",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2026-12-12",
+  "status": "open",
+  "featured": false,
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7668160",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://canonical.com/careers",
+  "summary": "Canonical بتوظف ممثل تطوير مبيعات (SDR) بيتكلم عربي، والشغل عن بعد من منطقة EMEA. المهام: الرد على استفسارات العملاء الواردة عبر الإيميل والتليفون والشات، وتنفيذ حملات بيع وتسويق صادرة، والسفر للمعارض والمؤتمرات للتمثيل على أجنحة الشركة، والتنسيق مع فريق المبيعات والتسويق الإقليمي.",
+  "responsibilities": [
+    "الرد على استفسارات العملاء الواردة عبر الإيميل والتليفون والشات",
+    "تنفيذ حملات بيع وتسويق صادرة (outbound)",
+    "السفر للمعارض والمؤتمرات والتمثيل على أجنحة الشركة",
+    "بناء فرص بيع والتنسيق مع فريق المبيعات الإقليمي",
+    "تسجيل العملاء المحتملين ومتابعتهم"
+  ],
+  "requirements": [
+    "عربي بطلاقة وإنجليزية قوية",
+    "تنظيم ومثابرة وقدرة على العمل بأهداف",
+    "اهتمام بالتقنية وأثرها التجاري",
+    "استعداد للسفر للمعارض والمؤتمرات",
+    "خبرة في المبيعات أو خدمة العملاء ميزة"
+  ],
+  "skills": [
+    "تواصل ومحادثة",
+    "مبيعات واستقصاء عملاء",
+    "كتابة إيميلات احترافية",
+    "إدارة عملاء محتملين (CRM)",
+    "بحث عن الشركات"
+  ],
+  "niceToHave": [
+    "خبرة سابقة في مركز اتصال أو مبيعات",
+    "معرفة بأنظمة لينكس أو البرمجيات مفتوحة المصدر"
+  ],
+  "suits": "مناسبة لحد في بداية مسيرته في مبيعات التقنية، بيحب التواصل والسفر، وبيتكلم عربي وإنجليزي. الشركة ناشرة Ubuntu وبتشتغل مع Google وAmazon وIBM وMicrosoft.",
+  "tags": [
+    "مبيعات",
+    "عربي",
+    "إنجليزي",
+    "سفر",
+    "عن بعد"
+  ],
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA» ومصر داخل نطاق EMEA، وما بيذكرش شرط إقامة في دولة بعينها.",
+  "summaryEn": "Canonical, the company behind Ubuntu, is hiring an Arabic speaker into its sales development team. The job is the first point of contact with businesses: answering enquiries that arrive by email, phone and chat, running outbound outreach to prospective customers, and setting up meetings for the sales team in the Middle East and Africa region."
 }
