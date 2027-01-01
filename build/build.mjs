@@ -1238,6 +1238,7 @@ function homePage() {
       <span><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><span data-i18n="statCompanies">${esc(I18N.ar.statCompanies)}</span></span>
       <span><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><span data-i18n="statAnywhere">${esc(I18N.ar.statAnywhere)}</span></span>
     </div>
+    <p class="stat-note">الشركات هنا هي اللي عندها وظيفة مفتوحة واحدة على الأقل، مش كل الشركات في الدليل (${Object.keys(companies).length}). والوظيفة الواحدة قد تكون متاحة من أكثر من دولة، فمجموع أعداد الدول أكبر من عدد الوظائف.</p>
     <p class="hero-meta">${dual(`آخر تحديث: ${fmtDate(TODAY)}`, `Last updated: ${enFmtDate(TODAY)}`)}</p>
     </div>
     ${heroPhoto('ar')}
@@ -2002,6 +2003,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
     </div>
   </div>
   <p class="count-line" data-count="country:${c.slug}" data-count-n="${list.length}">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <p class="stat-note">العدد ده بيشمل الوظائف المتاحة من أي مكان في العالم، والوظائف المتاحة من أكثر من دولة مع بعض. يعني الوظيفة الواحدة بتتحسب هنا وفي صفحات الدول التانية، فمجموع أعداد كل الدول أكبر من إجمالي الوظائف المفتوحة على الموقع.</p>
   ${comboLinksFor({ countrySlug: c.slug }).length ? `<div class="filters" style="margin:0 0 14px">${comboLinksFor({ countrySlug: c.slug }).join('')}</div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${c.body && c.body.length ? `<div class="section">
@@ -2371,6 +2373,7 @@ function enHomePage() {
     <span><b>${new Set(enOpen.map((j) => j.company)).size}</b> companies</span>
     <span><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
   </div>
+  <p class="stat-note">The companies counted here are those with at least one open job, not every company in the directory (${Object.keys(companies).length}). One job can be open to more than one country, so country counts add up to more than the number of jobs.</p>
 </div>
 ${heroPhoto('en')}
 </div></section>
