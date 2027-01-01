@@ -1,0 +1,21 @@
+{
+  "slug": "toptal-practice-director-cloud-services",
+  "entries": [
+    {
+      "ts": "2027-01-02T00:15:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/9fcc44bf-c9cd-46f6-9f74-9218434cebf0",
+      "method": "http",
+      "note": "ad read from the employer posting during the midnight pass"
+    },
+    {
+      "ts": "2027-01-02T00:15:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/9fcc44bf-c9cd-46f6-9f74-9218434cebf0",
+      "method": "http",
+      "note": "link returned 200 on the employer board during the midnight pass"
+    }
+  ]
+}

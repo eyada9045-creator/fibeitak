@@ -1,0 +1,21 @@
+{
+  "slug": "toptal-enterprise-sales-executive-ai-solutions",
+  "entries": [
+    {
+      "ts": "2027-01-02T00:15:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/b1f7d516-6584-4b85-9b56-5acc7042cf36",
+      "method": "http",
+      "note": "ad read from the employer posting during the midnight pass"
+    },
+    {
+      "ts": "2027-01-02T00:15:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/b1f7d516-6584-4b85-9b56-5acc7042cf36",
+      "method": "http",
+      "note": "link returned 200 on the employer board during the midnight pass"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "countries",
+  "countries": [
+    "Saudi Arabia",
+    "Egypt",
+    "India"
+  ],
+  "locationAr": "السعودية ومصر والهند — عن بعد",
+  "slug": "lucidya-customer-marketing-product-marketing-knowledge-intern",
+  "company": "Lucidya",
+  "companyUrl": "https://lucidya.com",
+  "titleAr": "متدرب تسويق عملاء ومعرفة منتج",
+  "titleEn": "Customer Marketing & Product Marketing Knowledge Intern",
+  "category": "marketing",
+  "level": "none",
+  "levelText": "الإعلان لمتدرب، ولا يذكر سنوات خبرة سابقة",
+  "datePosted": "2026-08-31",
+  "applyUrl": "https://apply.workable.com/lucidya/j/11DC58DD6F/",
+  "sourceName": "Lucidya Careers",
+  "sourceUrl": "https://apply.workable.com/lucidya/",
+  "eligibilityNote": "الإعلان مكتوب «Remote» بدوام كامل، والسوق المعلن في الصفحة «السعودية والهند ومصر»، ومصر ضمنها.",
+  "summary": "توظّف Lucidya، منصة تجربة العملاء المدعومة بالذكاء الاصطناعي في العالم العربي، متدرباً في تسويق العملاء ومعرفة المنتج، عن بعد، لدعم التواصل الواضح بين تجربة العملاء وإدارة المنتج والتسويق والعملاء عبر تنظيم معرفة المنتج وتغذية العملاء الراجعة والرسائل الموجهة إليهم. يشمل العمل المساعدة في مواءمة فرق تجربة العملاء والمنتج عبر تنظيم الأسئلة وطلبات الخصائص، وصياغة رسائل العملاء عبر Intercom والبريد والرسائل داخل التطبيق ومركز المساعدة وتحديثها، ودعم مواد تسويق المنتج من تحديثات وأسئلة شائعة وملاحظات إصدار ومحتوى تعليمي، ورصد الأسئلة المتكررة وفجوات المعرفة، وصيانة موارد المعرفة المشتركة وتقديم ملخصات موجزة للفرق الداخلية.",
+  "summaryEn": "Lucidya, an AI-powered customer experience platform in the Arab world, is hiring a Customer Marketing & Product Marketing Knowledge Intern, remote: keep product knowledge, customer feedback and customer-facing communications organised across CX, product and marketing, draft customer communications in Intercom, email and in-app messaging, support product marketing materials, and summarise customer insights for internal teams. No prior experience stated. Salary not stated.",
+  "responsibilities": [
+    "المساعدة في مواءمة فرق تجربة العملاء وإدارة المنتج عبر تنظيم تغذية العملاء والأسئلة وطلبات الخصائص",
+    "صياغة رسائل العملاء عبر Intercom والبريد والرسائل داخل التطبيق ومركز المساعدة وتحديثها",
+    "دعم مواد تسويق المنتج: تحديثات وأسئلة شائعة وملاحظات إصدار ومحتوى تعليمي",
+    "رصد الأسئلة المتكررة وفجوات المعرفة واقتراح تحسين التواصل وتبني المنتج",
+    "صيانة موارد المعرفة المشتركة وتقديم ملخصات موجزة لرؤى العملاء"
+  ],
+  "requirements": [
+    "لا يذكر الإعلان متطلبات خبرة سابقة، والدور موجّه لمتدرب",
+    "كتابة واضحة بالعربية والإنجليزية",
+    "تنظيم جيد للمعلومات والقدرة على التلخيص"
+  ],
+  "skills": [
+    "تسويق",
+    "كتابة",
+    "تنظيم معرفة",
+    "Intercom"
+  ],
+  "suits": "مناسبة لحد في بداية مساره عايز يدخل تسويق المنتجات التقنية ويكتب ويتواصل مع العملاء، عن بعد من مصر أو السعودية أو الهند. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "تسويق",
+    "متدرب",
+    "منتج",
+    "عن بعد",
+    "مصر"
+  ],
+  "seoTitle": "متدرب تسويق عملاء ومعرفة منتج (عن بعد) — Lucidya | مَسار",
+  "responsibilitiesEn": [
+    "Help align CX and product teams by organising customer feedback, questions and feature requests",
+    "Draft and update customer communications in Intercom, email, in-app messaging and help centre",
+    "Support product marketing materials such as updates, FAQs, release notes and education content",
+    "Spot recurring questions and knowledge gaps and recommend improvements",
+    "Maintain shared knowledge resources and summarise customer insights"
+  ],
+  "requirementsEn": [
+    "No prior experience stated; the role is aimed at an intern",
+    "Clear writing in Arabic and English",
+    "Good organisation and summarising skills"
+  ]
+}

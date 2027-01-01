@@ -1,0 +1,80 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-cloud-field-engineering-manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسة سحابية ميدانية",
+  "titleEn": "Cloud Field Engineering Manager",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب خبرة في قيادة فرق هندسية أو تقنية وخلفية عملية في السحابة",
+  "datePosted": "2025-11-20",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7410479",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم، وفيه أن المدير يدير فريقه داخل منطقة زمنية واحدة.",
+  "summary": "توظّف Canonical مديراً لفريق الهندسة الميدانية، وهو فريق مهندسي حلول سحابية يعمل مباشرة مع العملاء لتصميم حلول سحابة خاصة وعامة تناسب أحمالهم. يغطي الدور منتجات مثل OpenStack وMicroCloud وCeph، وحلولاً تعمل محلياً أو على السحابة العامة مثل Kubernetes وKubeflow وSpark وPostgreSQL. يجمع العمل بين إدارة المهندسين وتوجيههم مهنياً، وقيادة المحادثات التقنية قبل البيع، والمشاركة في تسليم المشاريع، ومتابعة التقدم وقياس صحة الفريق. تقول الشركة إنها تدرّب مهندسين على الإدارة، والوظيفة من المنزل مع إدارة فريق داخل منطقة زمنية واحدة.",
+  "summaryEn": "Canonical is hiring a Cloud Field Engineering Manager, home based worldwide, to lead a team of cloud solutions architects who design, sell and deliver private and public cloud solutions across OpenStack, MicroCloud, Ceph, Kubernetes, Kubeflow, Spark and PostgreSQL. The role combines line management and career guidance with technical presales and project delivery. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق من مهندسي الحلول من مستوى الخريج إلى الخبير وتطويره",
+    "حل مشاكل العملاء وتمثيل الشركة كمستشار موثوق",
+    "تدريب الفريق وتقديم تغذية راجعة للتطوير المهني",
+    "تحديد مؤشرات صحة الفريق وقياسها",
+    "تطبيق عمليات هندسية منظمة",
+    "تمثيل الفريق والمنتج أمام الجهات المعنية والشركاء والعملاء",
+    "تخطيط التقدم في المشاريع ومتابعته"
+  ],
+  "requirements": [
+    "خبرة في قيادة فريق هندسي أو تقني",
+    "خلفية هندسية عملية في السحابة ولينكس والمصادر المفتوحة",
+    "قدرة على إدارة محادثات تقنية قبل البيع مع العملاء",
+    "إجادة الإنجليزية",
+    "استعداد لحضور لقاءات الفريق الحضورية من مرتين إلى أربع مرات في السنة"
+  ],
+  "skills": [
+    "سحابة",
+    "لينكس",
+    "Kubernetes",
+    "إدارة فرق",
+    "مصادر مفتوحة"
+  ],
+  "suits": "مناسبة لمهندس أو مدير هندسي عنده خبرة عملية في السحابة والمصادر المفتوحة ويقود فريقاً موزعاً. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "سحابة",
+    "إدارة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مدير هندسة سحابية ميدانية (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead and develop a team of field engineers from graduate to senior",
+    "Solve customer problems and act as a trusted advisor",
+    "Coach, mentor and give career development feedback",
+    "Define and measure team health indicators",
+    "Implement disciplined engineering processes",
+    "Represent the team and product to stakeholders, partners and customers",
+    "Plan and track project progress"
+  ],
+  "requirementsEn": [
+    "Experience leading an engineering or technical team",
+    "Hands-on background in cloud, Linux and open source",
+    "Confidence running technical presales conversations with customers",
+    "Excellent English",
+    "Willingness to meet the team in person two to four times a year"
+  ]
+}

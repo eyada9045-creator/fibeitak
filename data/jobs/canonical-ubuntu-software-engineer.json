@@ -1,0 +1,77 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-ubuntu-software-engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس برمجيات أوبونتو",
+  "titleEn": "Ubuntu Software Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان يطلب اهتماماً عميقاً بجودة البرمجيات وأدائها وثباتها وخبرة في بناء البرمجيات وحزمها",
+  "datePosted": "2025-11-07",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6707824",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم، والشركة تقول إن أدوارها المكتبية قليلة جداً.",
+  "summary": "توظّف Canonical مهندسي برمجيات للعمل عبر منظمة هندسة Ubuntu، في أدوار تهتم بجودة البرمجيات وأدائها وثباتها، وتجمع بين تصميم برمجيات جديدة وهندستها وبين حزم برمجيات المصادر المفتوحة ودمجها واختبارها وشحنها. تشمل الفرق التي تشحن Ubuntu الأسس مثل المعماريات ومديري الحزم والمترجمات وأدوات البناء وأنظمة الملفات، وServer، وDesktop، وشحن الإصدارات. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٧٥ دولة، والدور من المنزل من أي مكان في العالم.",
+  "summaryEn": "Canonical is hiring software engineers across its Ubuntu engineering organisation, home based worldwide: design and engineer new software, integrate the newest open source, package, test and ship it, and keep upgrade paths solid. Teams cover Foundations, Server, Desktop and release shipping, in a company of 1,200+ people in 75+ countries. Salary not stated.",
+  "responsibilities": [
+    "تصميم برمجيات جديدة وهندستها",
+    "دمج أحدث برمجيات المصادر المفتوحة في Ubuntu",
+    "توفير مسارات ترقية مستقرة للمستخدمين",
+    "حزم البرمجيات واختبارها وشحنها",
+    "العمل داخل أحد فرق Ubuntu الأساسية"
+  ],
+  "requirements": [
+    "خبرة عملية في تطوير البرمجيات بلغة أو أكثر",
+    "معرفة بأنظمة لينكس ومديري الحزم",
+    "اهتمام عميق بالجودة والأداء وثبات البرمجيات",
+    "إجادة الإنجليزية",
+    "خبرة في المصادر المفتوحة ميزة"
+  ],
+  "skills": [
+    "لينكس",
+    "C",
+    "Python",
+    "Go",
+    "Rust",
+    "حزم برمجيات"
+  ],
+  "suits": "مناسبة لمهندس برمجيات يحب لينكس والمصادر المفتوحة ويريد العمل على نظام يستخدمه ملايين الناس، من المنزل. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "برمجة",
+    "لينكس",
+    "مصادر مفتوحة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مهندس برمجيات أوبونتو (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Design and engineer new software",
+    "Integrate the freshest open source into Ubuntu",
+    "Provide solid upgrade paths",
+    "Package, test and ship software",
+    "Work inside one of the core Ubuntu teams"
+  ],
+  "requirementsEn": [
+    "Hands-on software development experience in one or more languages",
+    "Knowledge of Linux and package management",
+    "Deep care for quality, performance and resilience",
+    "Excellent English",
+    "Open source experience is a plus"
+  ]
+}

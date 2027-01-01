@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "clickhouse-offensive-security-engineer-emea",
+  "company": "ClickHouse",
+  "companyUrl": "https://clickhouse.com",
+  "titleAr": "مهندس أمن هجومي",
+  "titleEn": "Offensive Security Engineer - EMEA",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب ممارس أمن خبيراً وعملياً",
+  "datePosted": "2026-08-03",
+  "applyUrl": "https://jobs.ashbyhq.com/clickhouse/75561c67-9c76-4f45-b1a3-70848470bd1e",
+  "sourceName": "ClickHouse Careers",
+  "sourceUrl": "https://jobs.ashbyhq.com/clickhouse",
+  "eligibilityNote": "الإعلان منشور لمنطقة EMEA، ومصر داخل منطقة EMEA، ولم يذكر الإعلان قصراً على دول بعينها.",
+  "summary": "توظّف ClickHouse مهندس أمن هجومياً لمنطقة EMEA، عن بعد، داخل فريق الأمن المسؤول عن أمن التطبيقات والسحابة والمؤسسة والاستجابة للحوادث والكشف والحوكمة. يشمل العمل اكتشاف الثغرات في منتجات ClickHouse وفرز ما يرد من برنامج مكافآت الثغرات والإفصاح المسؤول وتذاكر GitHub، وتطوير أنشطة ضمان الأمن من اختبارات اختراق وتقييمات ثغرات وتشويش، وتخطيط اختبارات فريق أحمر على البنية والبيئات السحابية وتنفيذها، وتقييم سطح الهجوم الخاص بالذكاء الاصطناعي والنماذج اللغوية من حقن التعليمات وتسريب البيانات وأنماط استخدام الوكلاء غير الآمنة، وبناء أدوات للاستطلاع واكتشاف مسارات الهجوم.",
+  "summaryEn": "ClickHouse is hiring an Offensive Security Engineer for EMEA, remote: find and triage vulnerabilities across ClickHouse offerings including low-level memory issues, run pentests, vulnerability assessments, fuzzing and internal red team exercises against cloud infrastructure, assess AI/LLM attack surface such as prompt injection and unsafe agentic tool use, and build tooling for reconnaissance and attack-path discovery. Salary not stated.",
+  "responsibilities": [
+    "تحديد الثغرات في منتجات ClickHouse وفرز البلاغات",
+    "تطوير أنشطة ضمان الأمن: اختبارات اختراق وتقييمات ثغرات وتشويش",
+    "تخطيط اختبارات فريق أحمر على البنية والبيئات السحابية وتنفيذها",
+    "تقييم سطح هجوم الذكاء الاصطناعي والنماذج اللغوية",
+    "بناء أدوات استطلاع واكتشاف مسارات الهجوم",
+    "العمل مع فرق الهندسة والمنتج على رفع مستوى الأمن"
+  ],
+  "requirements": [
+    "خبرة عملية في الأمن الهجومي أو اختبار الاختراق",
+    "فهم للثغرات منخفضة المستوى مثل تجاوزات الذاكرة",
+    "معرفة بالبنية السحابية وبيئات الحاويات",
+    "إجادة الإنجليزية",
+    "خبرة في أمن التطبيقات أو برامج مكافآت الثغرات ميزة"
+  ],
+  "skills": [
+    "أمن هجومي",
+    "اختبار اختراق",
+    "سحابة",
+    "LLM Security",
+    "Python"
+  ],
+  "suits": "مناسبة لمهندس أمن يحب العمل بيديه على الثغرات والاختبارات الهجومية، ويقدر يعمل عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "أمن",
+    "اختبار اختراق",
+    "سحابة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس أمن هجومي (عن بعد EMEA) — ClickHouse | مَسار",
+  "responsibilitiesEn": [
+    "Identify and triage vulnerabilities across ClickHouse offerings",
+    "Improve security assurance: pentests, vulnerability assessments and fuzzing",
+    "Plan and run internal red team assessments against cloud infrastructure",
+    "Assess AI/LLM attack surface including prompt injection and unsafe agentic tool use",
+    "Build tooling for reconnaissance and attack-path discovery",
+    "Work with engineering and product to raise the security bar"
+  ],
+  "requirementsEn": [
+    "Hands-on offensive security or penetration testing experience",
+    "Understanding of low-level issues such as heap or buffer overflows",
+    "Knowledge of cloud infrastructure and containers",
+    "Excellent English",
+    "Application security or bug bounty experience is a plus"
+  ]
+}

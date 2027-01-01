@@ -1,0 +1,73 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "toptal-practice-director-cloud-services",
+  "company": "Toptal",
+  "companyUrl": "https://www.toptal.com",
+  "titleAr": "مدير ممارسة الخدمات السحابية",
+  "titleEn": "Practice Director, Cloud Services",
+  "category": "business-ops",
+  "level": "senior",
+  "levelText": "الإعلان يطلب قائداً بنى وأدار فرق مهندسي حلول أو مستشارين تقنيين أولين",
+  "datePosted": "2026-11-06",
+  "applyUrl": "https://jobs.lever.co/toptal/9fcc44bf-c9cd-46f6-9f74-9218434cebf0",
+  "sourceName": "Toptal Careers",
+  "sourceUrl": "https://jobs.lever.co/toptal",
+  "eligibilityNote": "الإعلان مكتوب في الموقع «Anywhere»، والشركة تصف نفسها بأنها أكبر قوة عمل عن بعد بالكامل في العالم.",
+  "summary": "توظّف Toptal مدير ممارسة للخدمات السحابية، عن بعد من أي مكان في العالم، لقيادة فريق مهندسي الحلول الذين يصممون حلول السحابة الهجينة وDevOps ويبيعونها ويسلمونها للعملاء. يضع الدور الرؤية التقنية والمعايير للفريق، ويشكل الحلول التي تذهب إلى السوق، ويعمل عبر خطوط التنظيم لبناء ممارسة معمارية على مستوى عالمي. تطلب الشركة خبيراً مثبتاً في بنية السحابة الهجينة وممارسات DevOps الحديثة، وقائداً بنى وأدار فرق مهندسي حلول أو مستشارين تقنيين أولين، في شركة تصف نفسها بأنها أكبر قوة عمل عن بعد بالكامل في العالم.",
+  "summaryEn": "Toptal is hiring a Practice Director for its Cloud Services practice, remote from anywhere: lead the team of solution architects who design, sell and deliver hybrid cloud and DevOps solutions, set the technical vision and standards, shape the solutions taken to market, and build a world-class architecture practice. Proven hybrid cloud and DevOps expertise plus experience building and managing solution architect teams required. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق مهندسي الحلول وتطويره",
+    "وضع الرؤية التقنية والمعايير للممارسة",
+    "تشكيل الحلول التي تقدمها الممارسة إلى السوق",
+    "العمل عبر الوحدات التنظيمية لبناء ممارسة معمارية",
+    "دعم بيع حلول السحابة الهجينة وDevOps وتسليمها"
+  ],
+  "requirements": [
+    "خبرة مثبتة في بنية السحابة الهجينة وDevOps",
+    "خبرة في بناء وإدارة فرق مهندسي حلول أو مستشارين تقنيين أولين",
+    "قدرة على القيادة عبر الوحدات التنظيمية",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "سحابة هجينة",
+    "DevOps",
+    "قيادة فرق",
+    "معمارية"
+  ],
+  "suits": "مناسبة لقائد تقني عنده خبرة في السحابة الهجينة وDevOps وقاد فريق مهندسي حلول من قبل. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "سحابة",
+    "DevOps",
+    "قيادة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مدير ممارسة الخدمات السحابية (عن بعد عالمي) — Toptal | مَسار",
+  "responsibilitiesEn": [
+    "Lead and develop the team of solution architects",
+    "Set the technical vision and standards for the practice",
+    "Shape the solutions the practice takes to market",
+    "Work across organisational lines to build an architecture practice",
+    "Support selling and delivering hybrid cloud and DevOps solutions"
+  ],
+  "requirementsEn": [
+    "Proven hybrid cloud infrastructure and DevOps expertise",
+    "Experience building and managing teams of solution architects or senior technical consultants",
+    "Ability to lead across organisational lines",
+    "Excellent English"
+  ]
+}
