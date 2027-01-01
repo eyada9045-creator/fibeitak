@@ -4049,6 +4049,15 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/*.html
+  Cache-Control: no-store
+
+/
+  Cache-Control: no-store
+
+/en/
+  Cache-Control: no-store
 `);
 // The git-connected Pages project also builds this dist on a pages.dev hostname that is not
 // the site's address. It redirects everything to the real domain; the direct-upload deploy for
