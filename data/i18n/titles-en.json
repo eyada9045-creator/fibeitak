@@ -102,5 +102,10 @@
   "supabase-account-executive-german-speaking": "Account Executive (German-Speaking)",
   "metabase-engineering-manager": "Engineering Manager",
   "canonical-accounts-payable-clerk": "Accounts Payable Clerk",
-  "canonical-software-engineer-automotive-industrial-architecture": "Software Engineer, Automotive and Industrial Architecture"
+  "canonical-software-engineer-automotive-industrial-architecture": "Software Engineer, Automotive and Industrial Architecture",
+  "canonical-staff-design-engineer-cloud-networking-ux": "Staff Design Engineer - Cloud Networking UX",
+  "canonical-usability-engineer-user-science": "Usability Engineer - User Science",
+  "canonical-senior-product-marketing-manager": "Senior Product Marketing Manager",
+  "canonical-ubuntu-engineering-manager": "Ubuntu Engineering Manager",
+  "canonical-telecom-account-executive": "Telecom Account Executive"
 }

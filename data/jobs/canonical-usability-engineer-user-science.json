@@ -1,0 +1,82 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-usability-engineer-user-science",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس قابلية استخدام — علوم المستخدم",
+  "titleEn": "Usability Engineer - User Science",
+  "category": "design",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في مناهج البحث النوعية والكمية وملف أعمال يوضح تحويل الرؤى لأفعال",
+  "datePosted": "2026-01-11",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7528952",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical بتوظف مهندس قابلية استخدام لفريق علوم المستخدم، عن بعد داخل منطقة EMEA. الفريق مهمته توسيع نموذج أبحاث تجربة المستخدم التقليدي ودمج احتياجات المستخدم في عمليات التطوير ومعايير الجودة عبر الشركة. الدور بيشمل جمع وتركيب بيانات المستخدم وتحليل نتائج اختبارات A/B واختبارات القابلية ومناهج أخرى، وبناء نماذج أولية ولوحات بيانات وسكربتات أتمتة، وتقديم نتائج البحث للمست stakeholders بمستوى عمق مناسب لكل جمهور، ودمج البحث في قرارات المنتج والهندسة، وبناء بنية عمليات بحث قابلة للتوسع. الإعلان بيطلب خبرة في المناهج النوعية والكمية وملف أعمال قوي. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Usability Engineer for its User Science team, remote in EMEA, to widen user research beyond traditional models and embed it in development process and quality standards: synthesise user data, analyse A/B tests and usability studies, build lightweight prototypes and dashboards, present findings to different audiences, and build research ops. Salary not stated.",
+  "responsibilities": [
+    "جمع وتركيب بيانات المستخدم بصيغ متنوعة",
+    "تحليل نتائج اختبارات A/B واختبارات القابلية وغيرها بشكل علمي",
+    "بناء نماذج أولية خفيفة ولوحات بيانات وسكربتات أتمتة",
+    "تقديم نتائج البحث بعمق مناسب لكل جمهور",
+    "دمج أبحاث المستخدم في قرارات المنتج والهندسة",
+    "بناء بنية عمليات بحث قابلة للتوسع وقابلة للتكرار",
+    "نشر ثقافة مبنية على البيانات عبر الفرق"
+  ],
+  "requirements": [
+    "خبرة في مناهج البحث النوعية والكمية: مقابلات واختبار قابلية واختبارات A/B واستبيانات",
+    "قدرة تقنية على التعامل مع مفاهيم الهندسة وتحسين العمليات",
+    "مهارة في بناء أدوات وقياس وتنظيم أفضل الممارسات",
+    "تواصل قوي كتابةً وتحدثاً",
+    "ملف أعمال يوضح تحويل الرؤى لأفعال",
+    "إنجليزية ممتازة"
+  ],
+  "skills": [
+    "أبحاث مستخدمين",
+    "اختبار قابلية",
+    "تحليل بيانات",
+    "نماذج أولية",
+    "تصميم"
+  ],
+  "suits": "مناسبة لباحث تجربة مستخدم أو مصمم عنده حس تحليلي وتقني، وعايز يشتغل على بحث المستخدم في شركة تقنية من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "تصميم",
+    "أبحاث",
+    "بيانات",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس قابلية استخدام — علوم المستخدم (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Collect and synthesise user data in diverse formats",
+    "Analyse A/B tests and usability studies scientifically",
+    "Build lightweight prototypes, dashboards and automation scripts",
+    "Present research at the right depth for each audience",
+    "Embed user research into product and engineering decisions",
+    "Build scalable, repeatable research ops",
+    "Promote a data-informed culture across teams"
+  ],
+  "requirementsEn": [
+    "Qualitative and quantitative research methods: interviews, usability testing, A/B tests, surveys",
+    "Technical fluency with engineering and process teams",
+    "Skill in building tooling and systematising practice",
+    "Strong written and verbal communication",
+    "Portfolio showing insight turned into action",
+    "Excellent English"
+  ]
+}

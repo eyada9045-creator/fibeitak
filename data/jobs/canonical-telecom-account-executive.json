@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "slug": "canonical-telecom-account-executive",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير حسابات تنفيذي — الاتصالات",
+  "titleEn": "Telecom Account Executive",
+  "category": "sales",
+  "level": "mid",
+  "levelText": "الإعلان بيطلب خبرة في بيع البرمجيات المؤسسية وحصة سنوية",
+  "datePosted": "2025-12-03",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7440248",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، وبيذكر مناطق منها الشرق الأوسط، ويقول إن عندهم أدواراً في كل منطقة.",
+  "summary": "Canonical بتوظف مدير حسابات تنفيذي لقطاع الاتصالات، عن بعد من المنزل من أي مكان في العالم، ضمن فريق مبيعات بيتوسّع عالمياً وبيغطي مناطق منها الشرق الأوسط وأوروبا والولايات المتحدة. الدور بيحمل حصة حجوزات سنوية في منطقته: بناء خطة منطقة وأولوية للتواصل والتنقيب، وتطوير خط فرص جديد بالتواصل والفعاليات والتسويق المحلي، وإغلاق العقود لتحقيق الأهداف، وبيع برمجيات مؤسسية وحلول سحابة وافتراضية وحاويات لمستويات عليا في المؤسسات، والتقارير المستمرة عن حالة الخط. الإعلان بيطلب خبرة في بيع البرمجيات المؤسسية، واستعداداً للسفر الإقليمي وسفرين دوليين في السنة، ويفضّل إجادة لغة المنطقة. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring Telecom Account Executives, home based anywhere in the world, across regions that include the Middle East. Carry an annual bookings quota: territory plan, prospecting, pipeline, closing, and selling enterprise software, cloud, virtualisation and containers to senior stakeholders, with continuous pipeline reporting and regional travel. Salary not stated.",
+  "responsibilities": [
+    "تمثيل الشركة وحلولها في منطقتك",
+    "بناء وتنفيذ خطة منطقة لأولويات التواصل والتنقيب",
+    "تطوير خط فرص جديد بالتواصل والتسويق المحلي والفعاليات",
+    "إغلاق العقود وتحقيق الحصة الربعية والسنوية",
+    "بيع حلول مؤسسية وسحابة وافتراضية وحاويات لمستويات عليا",
+    "التقارير المستمرة عن حالة الخط والنشاط"
+  ],
+  "requirements": [
+    "خبرة في بيع البرمجيات المؤسسية أو المصادر المفتوحة",
+    "قدرة على بناء خطة منطقة وإدارة خط فرص",
+    "مهارات تفاوض وتواصل مع المستويات العليا",
+    "استعداد للسفر الإقليمي وسفر دولي مرتين في السنة",
+    "إنجليزية احترافية وإجادة لغة المنطقة ميزة"
+  ],
+  "skills": [
+    "مبيعات",
+    "مبيعات مؤسسية",
+    "اتصالات",
+    "تخطيط مناطق",
+    "تفاوض"
+  ],
+  "suits": "مناسبة لمدير حسابات في بيع البرمجيات المؤسسية أو الاتصالات، وعايز يشتغل من أي مكان في العالم على منطقة الشرق الأوسط.",
+  "tags": [
+    "مبيعات",
+    "اتصالات",
+    "عن بعد",
+    "عالمي",
+    "مؤسسات"
+  ],
+  "seoTitle": "مدير حسابات تنفيذي للاتصالات (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Represent the company and its solutions in your territory",
+    "Build and execute a territory plan for outreach and prospecting",
+    "Develop pipeline through outreach, local marketing and events",
+    "Close contracts against quarterly and annual bookings targets",
+    "Sell enterprise software, cloud, virtualisation and containers to senior stakeholders",
+    "Report pipeline status and activity continuously"
+  ],
+  "requirementsEn": [
+    "Experience selling enterprise or open source software",
+    "Ability to build a territory plan and manage pipeline",
+    "Negotiation and communication with senior stakeholders",
+    "Willing to travel regionally and internationally twice a year",
+    "Professional English; local language a plus"
+  ]
+}

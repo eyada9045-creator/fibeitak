@@ -1,0 +1,78 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "العمل من المنزل — أي مكان في العالم",
+  "slug": "canonical-ubuntu-engineering-manager",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسي — Ubuntu",
+  "titleEn": "Ubuntu Engineering Manager",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب خبرة في القيادة التقنية وخلفية في هندسة البرمجيات",
+  "datePosted": "2026-01-07",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7521220",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب Home based - Worldwide، ويقول إن لديهم أدواراً عن بعد في كل المناطق الزمنية.",
+  "summary": "Canonical بتوظف مديرين هندسيين لفريق هندسة Ubuntu، عن بعد من أي منطقة زمنية. الأدوار بتغطي فرق Foundations وServer وDesktop وDebcrafters، والمدير مسؤول عن خريطة طريقه التقنية وفريقه: تطوير المهندسين وقيادتهم وتحدي افتراضاتهم، والبقاء قريباً من الكود والعمليات، وتصميم وبناء برمجيات عالية الجودة بـRust وGo وPython، والمساهمة في مراجعات التصميم والكود، والتخطيط والتقدير والتنفيذ، والعمل مع إدارة المنتج على رؤية Ubuntu واستراتيجيته. الإعلان بيطلب خبرة في القيادة التقنية وخلفية في هندسة البرمجيات. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring engineering managers for the Ubuntu engineering organisation, remote from any time zone, across Foundations, Server, Desktop and Debcrafters. Own the technical roadmap and the team: coach and challenge engineers, stay close to code, ship quality software in Rust, Go and Python, run design and code reviews, plan and deliver, and work with product on Ubuntu's vision. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق هندسي ورفع جودة البرمجيات والأداء والموثوقية",
+    "البقاء قريباً من الكود والعمليات ومراجعات التصميم",
+    "تخطيط وتقدير وتنفيذ العمل التقني",
+    "العمل مع إدارة المنتج على رؤية Ubuntu واستراتيجيته",
+    "توجيه المهندسين وتطويرهم مهنياً",
+    "التنسيق مع فرق الهندسة الأخرى وأصحاب المصلحة"
+  ],
+  "requirements": [
+    "خبرة في القيادة التقنية وخلفية في هندسة البرمجيات",
+    "قدرة على قيادة مهندسين أقوياء وتحدي افتراضاتهم",
+    "معرفة بـRust أو Go أو Python",
+    "مبادئ هندسية سليمة في المعمارية والتطوير ومراجعة الكود",
+    "إنجليزية ممتازة"
+  ],
+  "skills": [
+    "قيادة",
+    "Rust",
+    "Go",
+    "Python",
+    "Linux"
+  ],
+  "suits": "مناسبة لمهندس أول أو مدير هندسي عنده خلفية قوية في Linux وتوزيعاتها، وعايز يشتغل من أي منطقة زمنية.",
+  "tags": [
+    "هندسة",
+    "Linux",
+    "قيادة",
+    "عن بعد",
+    "عالمي"
+  ],
+  "seoTitle": "مدير هندسي لفريق Ubuntu (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead an engineering team and raise software quality, performance and resilience",
+    "Stay close to code, operations and design reviews",
+    "Plan, estimate and deliver technical work",
+    "Work with product management on Ubuntu's vision and strategy",
+    "Coach and develop engineers",
+    "Coordinate with other engineering teams and stakeholders"
+  ],
+  "requirementsEn": [
+    "Technical leadership experience and a software engineering background",
+    "Able to lead strong engineers and challenge their assumptions",
+    "Knowledge of Rust, Go or Python",
+    "Sound engineering principles in architecture, development and code review",
+    "Excellent English"
+  ]
+}

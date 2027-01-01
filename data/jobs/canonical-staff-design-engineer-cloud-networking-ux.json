@@ -1,0 +1,84 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-01",
+  "lastReviewed": "2027-01-01",
+  "verifiedOn": "2027-01-01",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-staff-design-engineer-cloud-networking-ux",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس تصميم أول — تجربة شبكات السحابة",
+  "titleEn": "Staff Design Engineer - Cloud Networking UX",
+  "category": "design",
+  "level": "senior",
+  "levelText": "الإعلان بيطلب ٨ سنين خبرة على الأقل في تصميم المنتجات أو تجربة المستخدم مع ملف أعمال لمؤسسات",
+  "datePosted": "2026-01-29",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7574469",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب إن الدور عن بعد داخل منطقة EMEA، ومصر داخل المنطقة.",
+  "summary": "Canonical بتوظف مهندس تصميم أول لتجربة شبكات السحابة، عن بعد داخل منطقة EMEA، ضمن فريق التصميم ويتبع لمدير تصميم البنية التحتية. الدور بيحدد استراتيجية تجربة المستخدم لمنتجات الشبكات في محفظة Canonical من MAAS إلى MicroCloud وشبكات Ubuntu Server: تصميم واجهات لمفاهيم شبكية معقدة مثل الشبكات الخاصة الافتراضية والشبكات الفرعية وجداول التوجيه ومجموعات الأمان وموازنات الحمل، وبناء أنظمة تصميم قابلة للتوسع، وإجراء أبحاث مستخدمين مع مهندسي DevOps ومديري الشبكات وفرق SRE، وبناء نماذج أولية عالية الدقة، وتصميم تجارب استكشاف الأخطاء والمراقبة، والعمل على واجهات رسومية وأخرى طرفية، وتوجيه المصممين. الإعلان بيطلب ٨ سنين خبرة على الأقل في تصميم المنتجات أو تجربة المستخدم مع ملف أعمال قوي لمنتجات B2B. الراتب مش مذكور.",
+  "summaryEn": "Canonical is hiring a Staff Design Engineer for Cloud Networking UX, remote in EMEA, to define the UX strategy for networking across MAAS, MicroCloud and Ubuntu Server: interfaces for VPCs, subnets, routing tables, security groups and load balancers, scalable design systems, user research with DevOps and SRE teams, prototypes, troubleshooting and observability experiences, and both GUI and terminal work. 8+ years of product or UX design required. Salary not stated.",
+  "responsibilities": [
+    "تحديد وقيادة استراتيجية تجربة المستخدم لمنتجات الشبكات في المحفظة",
+    "تصميم واجهات لمفاهيم شبكية معقدة مثل الشبكات الفرعية وجداول التوجيه ومجموعات الأمان",
+    "بناء وتطوير أنظمة تصميم وأنماط قابلة للتوسع عبر منتجات متعددة",
+    "إجراء أبحاث مستخدمين مع مهندسي DevOps ومديري الشبكات وفرق SRE",
+    "بناء نماذج أولية وتصاميم عالية الدقة بأدوات مثل Figma",
+    "تصميم تجارب استكشاف الأخطاء والمراقبة والرؤية",
+    "العمل على واجهات رسومية وأخرى طرفية معاً",
+    "توجيه المصممين والمساهمة في ثقافة التصميم"
+  ],
+  "requirements": [
+    "٨ سنين خبرة على الأقل في تصميم المنتجات أو تجربة المستخدم أو التفاعل",
+    "ملف أعمال قوي لمنتجات B2B أو مؤسسية",
+    "فهم لأساسيات الحوسبة السحابية والشبكات",
+    "مهارات قوية في هندسة المعلومات وتنظيم أنظمة معقدة",
+    "خبرة في مناهج أبحاث المستخدمين وتحويل النتائج لقرارات تصميم",
+    "إنجليزية ممتازة وعمل عن بعد"
+  ],
+  "skills": [
+    "تصميم تجربة المستخدم",
+    "Figma",
+    "أنظمة تصميم",
+    "أبحاث مستخدمين",
+    "شبكات"
+  ],
+  "suits": "مناسبة لمصمم منتجات أول عنده ملف أعمال مؤسسي وحس تقني في الشبكات والسحابة، وعايز يشتغل من مصر أو أي دولة في EMEA.",
+  "tags": [
+    "تصميم",
+    "تجربة مستخدم",
+    "سحابة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس تصميم أول لتجربة شبكات السحابة (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Define and drive the UX strategy for cloud networking products",
+    "Design interfaces for complex networking concepts such as subnets, routing tables and security groups",
+    "Build and evolve design systems that scale across products",
+    "Run user research with DevOps engineers, network admins and SREs",
+    "Build prototypes and high-fidelity designs in Figma or similar",
+    "Design troubleshooting, monitoring and observability experiences",
+    "Work on both GUI and terminal experiences",
+    "Mentor designers and contribute to design culture"
+  ],
+  "requirementsEn": [
+    "8+ years in product, UX or interaction design",
+    "Strong portfolio of B2B or enterprise products",
+    "Understanding of cloud computing and networking fundamentals",
+    "Strong information architecture for complex systems",
+    "Experience with user research methods and turning findings into decisions",
+    "Excellent English and remote work"
+  ]
+}
