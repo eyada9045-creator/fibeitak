@@ -1264,7 +1264,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])
       <a class="inline-link" href="/companies/${slug}/">Company page in Arabic</a>
     </div>
   </div>
-  ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map((j) => enJobCard(j)).join('\n')}</div></div>`
+  ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map((j) => `<div class="job-item">${enJobCard(j)}</div>`).join('\n')}</div></div>`
     : `<div class="section"><p class="muted-note">No open roles at this company right now. An ad is removed the day it closes and reappears when the company posts again.</p>
        <p style="margin-top:14px"><a class="btn btn-ghost" href="/en/jobs/">Browse open jobs</a></p></div>`}
 </div>`;
@@ -1356,7 +1356,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
       <a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">كل وظائف الشركة على الموقع</a>
     </div>
   </div>
-  ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map(jobCard).join('\n')}</div></div>`
+  ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map(jobItem).join('\n')}</div></div>`
     : `<div class="section"><p class="muted-note">لا توجد وظائف مفتوحة لهذه الشركة على ${esc(site.name)} الآن. بنحذف الإعلان أول ما يتقفل، وبيرجع يظهر أول ما ينزل إعلان جديد منها.</p>
        <p style="margin-top:14px"><a class="btn btn-ghost" href="/jobs/">تصفح الوظائف المفتوحة</a></p></div>`}
   ${others.length ? `<section class="section"><div class="section-head"><div><div class="label">شركات أخرى</div><h2>شركات توظف عن بعد الآن</h2></div><a class="link-more" href="/companies/">كل الشركات ${icon('arrow')}</a></div>
