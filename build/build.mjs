@@ -1022,7 +1022,7 @@ const FIELD_COUNTRY_COPY = {
   'ai-training|jordan': {
     ar: {
       h1: 'وظائف تدريب وتقييم نماذج الذكاء الاصطناعي عن بعد في الأردن',
-      intro: 'نفس نوع الشغل اللي في مصر تقريباً، بعدد إعلانات أقل: تقييم ردود النماذج وتدقيق بيانات عربية وتسجيل صوتي، بعقود بالمهمة أو بالساعة. قبل ما تقدم، اتأكد إن الإعلان بيفتح التقديم من الأردن فعلاً، لأن شرط الدولة مكتوب في الإعلان.',
+      intro: 'نفس نوع الشغل اللي في مصر تقريباً، بعدد إعلانات أقل: تقييم ردود النماذج وتدقيق بيانات عربية وتسجيل صوتي، بعقود بالمهمة أو بالساعة. قبل أن تقدّم، تأكد أن الإعلان يقبل التقديم من الأردن فعلاً، لأن شرط الدولة مكتوب في الإعلان.',
       sections: [
         { h2: 'المهام اللي بتتكرر في الإعلانات', paragraphs: [
           'تقييم إجابات النموذج واختيار الأدق، تدقيق نص عربي أو ترجمة، تسجيل صوتي وتحويل كلام لمكتوب، وتصنيف بيانات حسب تعليمات.',
@@ -1221,7 +1221,7 @@ function companiesStrip(lang) {
     return `<a class="co-tile" href="${en ? '/en' : ''}/companies/${slug}/">${logo}<span class="co-name">${esc(name)}</span><small>${n === 1 ? (en ? '1 job' : 'وظيفة واحدة') : (en ? n + ' jobs' : n + ' وظائف')}</small></a>`;
   };
   return `<section class="section companies-strip"><div class="wrap">
-    <div class="section-head"><div><div class="label">${en ? 'Hiring now' : 'بيوظفوا دلوقتي'}</div><h2>${en ? 'Companies with open roles' : 'أشهر الشركات اللي عندها وظائف مفتوحة'}</h2></div><a class="link-more" href="${en ? '/en' : ''}/companies/">${en ? 'All companies' : 'عرض جميع الشركات'} ${icon('arrow')}</a></div>
+    <div class="section-head"><div><div class="label">${en ? 'Hiring now' : 'يوظّفون الآن'}</div><h2>${en ? 'Companies with open roles' : 'أبرز الشركات التي لديها وظائف مفتوحة'}</h2></div><a class="link-more" href="${en ? '/en' : ''}/companies/">${en ? 'All companies' : 'عرض جميع الشركات'} ${icon('arrow')}</a></div>
     <div class="co-strip">${top.map(tile).join('')}</div>
   </div></section>`;
 }
@@ -1432,7 +1432,7 @@ function jobsIndexPage() {
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
     <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${jobsCountAr(open.length)} عن بعد الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول إلى ما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
-    <p class="muted-note" style="margin:10px 0 0"><a class="inline-link" href="/match/">مش عارف تبدأ منين؟ رشّح لي وظائف حسب مجالك وخبرتك وبلدك</a></p>
+    <p class="muted-note" style="margin:10px 0 0"><a class="inline-link" href="/match/">لا تعرف من أين تبدأ؟ اعرض لي وظائف بحسب مجالك وخبرتك ودولتك</a></p>
   </div>
   ${jobsSearchBar()}
   <div class="jobs-layout">
@@ -1926,7 +1926,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الأقسام', 'Cate
     <h2>المجالات</h2>
     <p>بجانب نوع الشغل، فيه تصنيف تاني بالمجال: قانون وامتثال، محاسبة ومالية، موارد بشرية وتوظيف، تعليم وتدريس. الوظيفة بتظهر في الاتنين، فخبير قانوني في مشروع تقييم ذكاء اصطناعي تلاقيه تحت «تدريب الذكاء الاصطناعي» وتحت «قانون وامتثال» في نفس الوقت.</p>
     <div class="cat-grid">${domains.filter((d) => open.some((j) => j.domain === d.slug)).map(domainCard).join('\n')}</div>
-    <p class="muted-note">مجموع الأعداد في الأقسام والمجالات أكبر من عدد الوظائف المفتوحة، لأن الوظيفة الواحدة بتتحسب في كل قسم بتظهر فيه.</p>
+    <p class="muted-note">مجموع الأعداد في الأقسام والمجالات أكبر من عدد الوظائف المفتوحة، لأن الوظيفة الواحدة تُحسب في كل قسم تظهر فيه.</p>
   </div>
 </div>`;
   return layout({
@@ -1961,7 +1961,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
       <p>ننشر فقط الوظائف التي تُعلن صراحةً أنها عن بعد وتقبل التقديم من الدول العربية، ولا نضيف إعلاناً لنملأ الصفحة. ارجع قريباً أو <a href="/contact/">ابعتلنا وظيفة</a> تعرفها.</p></div>`}
   ${c.body && c.body.length ? `<div class="section">
-    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>عن وظائف ${esc(c.name)} عن بعد</h2></div></div>
+    <div class="section-head"><div><div class="label">قبل أن تقدّم</div><h2>عن وظائف ${esc(c.name)} عن بعد</h2></div></div>
     <div class="intro-body">${renderIntroBody(c.body)}</div>
   </div>` : ''}
   <div class="section"><div class="section-head"><div><div class="label">تصفح بطريقة أخرى</div><h2>الدول ومستويات الخبرة</h2></div></div>
@@ -2061,7 +2061,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
     ${unstated.length > 6 ? `<p class="muted-note" style="margin-top:12px">كل الوظائف ذات الأهلية غير المؤكدة: ${arJobNoun(unstated.length)} على <a class="inline-link" href="/jobs/">صفحة الوظائف</a>.</p>` : ''}
   </div>` : ''}
   ${c.body && c.body.length ? `<div class="section">
-    <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: ما يجب أن تعرفه</h2></div></div>
+    <div class="section-head"><div><div class="label">قبل أن تقدّم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: ما يجب أن تعرفه</h2></div></div>
     <div class="intro-body">${renderIntroBody(c.body)}</div>
   </div>` : ''}
   <div class="section"><div class="section-head"><div><div class="label">تصفح حسب المجال</div><h2>أقسام بها وظائف تقبل التقديم من ${esc(countryFrom(c))}</h2></div></div>
