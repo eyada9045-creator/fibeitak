@@ -997,3 +997,15 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 @media(max-width:520px){.co-strip{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.co-tile small{display:none}}
 .search select{border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 6px;min-width:120px}
 @media(max-width:700px){.search select{min-width:0;width:100%}}
+
+/* explicit flex layout for the split hero: predictable columns on every width */
+.hero-split .hero-grid{display:flex;align-items:center;gap:44px}
+.hero-split .hero-copy{flex:1 1 54%;min-width:0}
+.hero-split .hero-photo{flex:0 0 40%;max-width:520px;margin:0}
+.hero-split .hero-photo img{width:100%;height:auto;display:block}
+.hero-split .hs-btn{white-space:nowrap}
+.hero-split .hero-search{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){
+  .hero-split .hero-grid{display:block}
+  .hero-split .hero-photo{max-width:100%;margin-top:24px}
+}
