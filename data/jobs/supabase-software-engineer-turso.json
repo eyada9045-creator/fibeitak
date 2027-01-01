@@ -28,7 +28,7 @@
   "levelText": "الإعلان بيطلب خبرة هندسية عملية في تطوير قواعد البيانات أو الأنظمة",
   "datePosted": "2026-10-21",
   "applyUrl": "https://jobs.ashbyhq.com/supabase/7c5eb3fc-1087-4c1c-b3a2-a19fe01dd259",
-  "summary": "Supabase بتوظف مهندس برمجيات في فريق Turso، قاعدة بيانات مفتوحة المصدر بديلة لـSQLite وشغالة على دعم واجهة Postgres، وخدمة سحابية بقتنشئ قواعد بيانات عند الطلب. الدور بيقود تطوير القاعدة مفتوحة المصدر خصوصاً طبقة التوافق مع Postgres، ويضمن إن الكود شغال ومش بيتكسر، ويبني الضمانات والأنظمة اللي تخلي ده حقيقي، ويتعامل مع العملاء ومستخدمي الأداة. الإعلان بيطلب خبرة هندسية عملية. الشغل عن بعد",
+  "summary": "توظّف Supabase مهندس برمجيات في فريق Turso، وهي قاعدة بيانات مفتوحة المصدر بديلة لـSQLite تعمل على دعم واجهة Postgres، مع خدمة سحابية تنشئ قواعد بيانات عند الطلب. يقود الدور تطوير القاعدة مفتوحة المصدر وخصوصاً طبقة التوافق مع Postgres، ويضمن أن الكود يعمل ولا ينكسر، ويبني الضمانات والأنظمة التي تجعل ذلك حقيقياً، ويتعامل مع العملاء ومستخدمي الأداة. يطلب الإعلان خبرة هندسية عملية. العمل عن بعد.",
   "summaryEn": "Supabase is hiring a Software Engineer for Turso, its open source SQLite replacement with a Postgres interface, to drive the database forward, especially the Postgres compatibility layer, and keep it reliable. Remote, global; salary not stated.",
   "responsibilities": [
     "تطوير قاعدة Turso مفتوحة المصدر وطبقة التوافق مع Postgres",
