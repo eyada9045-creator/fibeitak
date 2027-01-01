@@ -1,0 +1,21 @@
+{
+  "slug": "canonical-senior-communications-manager-analyst-relations",
+  "entries": [
+    {
+      "ts": "2027-01-02T01:20:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7303629",
+      "method": "http",
+      "note": "ad read from the employer posting during the 01:00 pass"
+    },
+    {
+      "ts": "2027-01-02T01:20:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7303629",
+      "method": "http",
+      "note": "link returned 200 on the employer board during the 01:00 pass"
+    }
+  ]
+}

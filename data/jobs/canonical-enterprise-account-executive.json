@@ -1,0 +1,73 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-enterprise-account-executive",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير حسابات مؤسسات",
+  "titleEn": "Enterprise Account Executive",
+  "category": "sales",
+  "level": "mid",
+  "levelText": "الإعلان مسار عام يوظّف في كل مستويات الخبرة في فرق المبيعات ويطلب خبرة في تحقيق الإيرادات",
+  "datePosted": "2025-09-03",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7124193",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مدير حسابات مؤسسات ضمن مسار عام يوظّف في كل مستويات الخبرة في فرق المبيعات، عن بعد من المنزل من أي مكان في العالم. يبيع الدور حلول المصادر المفتوحة للشركات الكبرى والشركات الناشئة، من نظام التشغيل Ubuntu إلى حلول البنية التحتية والتطبيقات: التخزين المعرّف بالبرمجيات، والسحابة الخاصة، وبيئات تشغيل الحاويات، وقواعد البيانات ووسطاء الرسائل والهوية والمراقبة والتحليلات وتعلّم الآلة. يطلب الإعلان خبرة بارزة في تحقيق الإيرادات في قطاع التقنية، والوظيفة مفتوحة لمن لديه الخبرة المناسبة في أي مستوى.",
+  "summaryEn": "Canonical is hiring Enterprise Account Executives on a general track that hires across all levels of seniority in its sales teams, home based worldwide: sell open source solutions from Ubuntu to software defined storage, private cloud, containers, databases, messaging, identity, observability, analytics and machine learning to Global 500 enterprises and startups. Outstanding revenue generating experience in technology required. Salary not stated.",
+  "responsibilities": [
+    "بيع حلول المصادر المفتوحة للشركات الكبرى والشركات الناشئة",
+    "بناء خطة حسابية وخط فرص في السوق المستهدف",
+    "قيادة دورة البيع من أول تواصل إلى الإغلاق",
+    "العمل مع فرق الهندسة والمنتج على العروض وإثبات القيمة",
+    "تحقيق أهداف الإيرادات في المنطقة المسؤولة"
+  ],
+  "requirements": [
+    "خبرة بارزة في تحقيق الإيرادات في قطاع التقنية",
+    "فهم لبنية المؤسسات والمصادر المفتوحة",
+    "قدرة على إدارة دورة بيع مؤسسية كاملة",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "مبيعات مؤسسات",
+    "مصادر مفتوحة",
+    "حلول سحابة",
+    "تطوير أعمال"
+  ],
+  "suits": "مناسبة لمندوب مبيعات تقنية عنده سجل في تحقيق الإيرادات ويقدر يعمل عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "مبيعات",
+    "مؤسسات",
+    "مصادر مفتوحة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مدير حسابات مؤسسات (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Sell open source solutions to Global 500 enterprises and startups",
+    "Build account plans and pipeline in the target market",
+    "Lead the sales cycle from first contact to close",
+    "Work with engineering and product on proposals and proof of value",
+    "Hit revenue targets in the assigned territory"
+  ],
+  "requirementsEn": [
+    "Outstanding revenue generating experience in technology",
+    "Understanding of enterprise infrastructure and open source",
+    "Ability to run a full enterprise sales cycle",
+    "Excellent English"
+  ]
+}

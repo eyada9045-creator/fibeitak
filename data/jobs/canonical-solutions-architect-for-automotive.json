@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-solutions-architect-for-automotive",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس حلول لقطاع السيارات",
+  "titleEn": "Solutions Architect for Automotive",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان يطلب مهندس حلول يعمل مع شركاء كبار في قطاع السيارات على منصة المصادر المفتوحة",
+  "datePosted": "2025-10-08",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6292448",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مهندس حلول لقطاع السيارات، عن بعد من المنزل من أي مكان في العالم، لمساعدة شركائها والعملاء المحتملين على فهم منصة المصادر المفتوحة للشركة وتبنيها. يعمل الدور مع شركاء كبار في القطاع مثل شركات تصنيع السيارات ومورّدي أشباه الموصلات والبرمجيات، ويجمع بين الفهم التقني العميق لمنتجات Canonical من Ubuntu إلى السحابة والحاويات، وبين العمل المباشر مع فرق العملاء لتحديد الحل المناسب. الشركة موزعة عالمياً مع أدوار مكتبية قليلة جداً ولقاءات فريق حضورية من مرتين إلى أربع مرات في السنة.",
+  "summaryEn": "Canonical is hiring a Solutions Architect for Automotive, home based worldwide: help partners and prospects in the automotive sector understand and adopt Canonical's open source platform, working with companies such as car makers, silicon vendors and software suppliers, and combining deep technical knowledge of Ubuntu, cloud and containers with direct customer work. Salary not stated.",
+  "responsibilities": [
+    "مساعدة شركاء قطاع السيارات والعملاء المحتملين على تبني منصة الشركة",
+    "تصميم حلول تناسب احتياجات العملاء التقنية",
+    "تقديم العروض التوضيحية والمشورة التقنية قبل البيع",
+    "العمل مع فرق الهندسة والمنتج على متطلبات القطاع",
+    "متابعة المشاريع من التصميم إلى التسليم"
+  ],
+  "requirements": [
+    "خبرة تقنية عملية في لينكس والسحابة والحاويات",
+    "قدرة على شرح حلول تقنية معقدة للعملاء",
+    "خبرة في التعامل مع شركاء أو عملاء مؤسسيين",
+    "إجادة الإنجليزية",
+    "معرفة بقطاع السيارات أو الأنظمة المدمجة ميزة"
+  ],
+  "skills": [
+    "لينكس",
+    "سحابة",
+    "حاويات",
+    "معمارية حلول",
+    "أنظمة مدمجة"
+  ],
+  "suits": "مناسبة لمهندس حلول أو مهندس أنظمة يحب العمل المباشر مع العملاء في قطاع السيارات، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "حلول",
+    "سيارات",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مهندس حلول لقطاع السيارات (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Help automotive partners and prospects adopt Canonical's platform",
+    "Design solutions that fit customers' technical needs",
+    "Run demos and provide technical presales advice",
+    "Work with engineering and product on sector requirements",
+    "Follow projects from design to delivery"
+  ],
+  "requirementsEn": [
+    "Hands-on technical experience in Linux, cloud and containers",
+    "Ability to explain complex technical solutions to customers",
+    "Experience working with partners or enterprise customers",
+    "Excellent English",
+    "Automotive or embedded systems knowledge is a plus"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-engineering-director-business-data",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسة لبيانات الأعمال",
+  "titleEn": "Engineering Director - Business Data",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب مديراً هندسياً يتولى تطوير وتشغيل أنظمة أعمال داخلية مبنية على المصادر المفتوحة",
+  "datePosted": "2026-02-23",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7646448",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical مديراً هندسياً يتولى تطوير أنظمة أعمال داخلية متكاملة وتشغيلها، وهي شبكة بيانات مبنية على تقنيات مصادر مفتوحة رائدة. يطلب الإعلان قائداً يأخذ الملكية الكاملة لتطوير هذه الأنظمة وتشغيلها، ويجمع بين الفهم المعماري للبيانات والتكاملات وبين قيادة فريق هندسي وتطويره. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٨٠ دولة مع أدوار مكتبية قليلة جداً، والوظيفة من المنزل داخل منطقة EMEA.",
+  "summaryEn": "Canonical is hiring an Engineering Director to own the development and operations of internal business systems integrations and a data mesh built on leading open source technologies, home based in EMEA: combine architectural understanding of data and integrations with leading and developing an engineering team. Salary not stated.",
+  "responsibilities": [
+    "امتلاك تطوير أنظمة الأعمال الداخلية وتشغيلها",
+    "قيادة فريق هندسي وتطويره",
+    "تحديد معمارية شبكة البيانات والتكاملات",
+    "ضمان موثوقية الأنظمة وجودتها",
+    "العمل مع فرق الأعمال والمالية على المتطلبات"
+  ],
+  "requirements": [
+    "خبرة في قيادة فرق هندسية",
+    "فهم معماري للبيانات والتكاملات بين الأنظمة",
+    "خبرة عملية في تقنيات المصادر المفتوحة",
+    "قدرة على إدارة مشاريع متعددة",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "هندسة",
+    "بيانات",
+    "تكاملات",
+    "قيادة فرق",
+    "مصادر مفتوحة"
+  ],
+  "suits": "مناسبة لمدير هندسي عنده خلفية في البيانات والتكاملات ويقود فريقاً موزعاً، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "بيانات",
+    "قيادة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير هندسة لبيانات الأعمال (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Own the development and operations of internal business systems",
+    "Lead and develop an engineering team",
+    "Set the architecture for the data mesh and integrations",
+    "Ensure reliability and quality of the systems",
+    "Work with business and finance teams on requirements"
+  ],
+  "requirementsEn": [
+    "Experience leading engineering teams",
+    "Architectural understanding of data and system integrations",
+    "Hands-on experience with open source technologies",
+    "Ability to manage multiple projects",
+    "Excellent English"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-ubuntu-engineering-lead",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "قائد هندسة أوبونتو",
+  "titleEn": "Ubuntu Engineering Lead",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب قادة هندسيين لديهم سجل في بناء فرق هندسية عالية الأداء وتطويرها",
+  "datePosted": "2025-11-07",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6707885",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical قادة هندسيين للعمل عبر منظمة هندسة Ubuntu، عن بعد من المنزل من أي مكان في العالم. يطلب الإعلان قادة يهتمون بعمق بجودة البرمجيات وأدائها وثباتها، ولديهم سجل مثبت في بناء فرق هندسية عالية الأداء ورعايتها وتطويرها. يشمل المسار قيادة الفرق التي تشحن Ubuntu: الأسس مثل المعماريات ومديري الحزم والمترجمات وأنظمة الملفات، وServer، وDesktop، وشحن الإصدارات، مع العمل مع المنتج والهندسة على الأولويات. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٧٥ دولة.",
+  "summaryEn": "Canonical is hiring engineering leaders across its Ubuntu engineering organisation, home based worldwide: leaders who care deeply about software quality, performance and resilience and have a proven record building and developing high performing engineering teams, covering Foundations, Server, Desktop and release shipping. Salary not stated.",
+  "responsibilities": [
+    "قيادة فريق هندسي داخل منظمة هندسة Ubuntu",
+    "بناء الفريق وتطويره ورعاية المهندسين",
+    "الإشراف على الجودة والأداء وثبات البرمجيات",
+    "العمل مع المنتج والهندسة على الأولويات وخريطة الطريق",
+    "متابعة التسليم عبر دورات إصدار Ubuntu"
+  ],
+  "requirements": [
+    "سجل مثبت في بناء فرق هندسية عالية الأداء وتطويرها",
+    "خبرة هندسية عملية في البرمجيات",
+    "اهتمام عميق بالجودة والأداء والثبات",
+    "قدرة على العمل في بيئة موزعة عالمياً",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "قيادة هندسية",
+    "لينكس",
+    "مصادر مفتوحة",
+    "إدارة فرق"
+  ],
+  "suits": "مناسبة لقائد هندسي أو مدير هندسة عنده فريق بناه وطوّره، ويحب لينكس والمصادر المفتوحة، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "قيادة",
+    "لينكس",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "قائد هندسة أوبونتو (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead an engineering team inside Ubuntu engineering",
+    "Build, nurture and develop the team",
+    "Oversee software quality, performance and resilience",
+    "Work with product and engineering on priorities and roadmap",
+    "Track delivery across Ubuntu release cycles"
+  ],
+  "requirementsEn": [
+    "Proven record building and developing high performing engineering teams",
+    "Hands-on software engineering experience",
+    "Deep care for quality, performance and resilience",
+    "Ability to work in a globally distributed company",
+    "Excellent English"
+  ]
+}

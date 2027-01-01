@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-kernel-build-automation-engineer-ubuntu-linux",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس أتمتة بناء نواة أوبونتو",
+  "titleEn": "Kernel Build Automation Engineer - Ubuntu Linux",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب مهندس برمجيات أول بخبرة واسعة في طبقات البرمجيات وقيادة تنفيذ مبادرة كاملة",
+  "datePosted": "2025-10-16",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7334725",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical مهندس برمجيات أولاً لقيادة مبادرة تنقل إعداد نواة Ubuntu Linux وبناءها إلى مستوى أعلى من البساطة والأتمتة، حتى يسهل توزيع النواة على العملاء بإعدادات تناسب أنظمتهم. يطلب الإعلان مهندساً مخضرماً عمل عبر طبقات واسعة من حزمة البرمجيات ويستطيع قيادة التنفيذ من الفكرة إلى التسليم، مع التزام دقيق بالمواعيد. لا يشترط الإعلان خبرة سابقة في تطوير داخل النواة، لكنه يشترط فهماً عميقاً لنظام البناء يتجاوز تنفيذ make، وخبرة متقدمة في git وتطبيق رقع النواة.",
+  "summaryEn": "Canonical is hiring a senior software engineer to lead an initiative that takes the configuration and build of the Ubuntu Linux kernel to a new level of simplicity and automation, home based in EMEA: own the implementation from concept to delivery, work with advanced git and kernel patching, and keep strict project schedules. Kernel internals experience is highly regarded but not required. Salary not stated.",
+  "responsibilities": [
+    "قيادة مبادرة أتمتة إعداد نواة Ubuntu وبنائها",
+    "امتلاك التنفيذ من الفكرة إلى التسليم",
+    "استخدام git المتقدم وتطبيق رقع النواة",
+    "ضبط إعدادات البناء لتناسب احتياجات العملاء",
+    "الالتزام بمواعيد المشروع ودقته"
+  ],
+  "requirements": [
+    "خبرة واسعة في طبقات متعددة من حزمة البرمجيات",
+    "فهم عميق لنظام البناء لا يقتصر على تنفيذ make",
+    "خبرة متقدمة في git وتطبيق الرقع",
+    "مهارات قيادة وتنظيم قوية",
+    "خبرة في داخل نواة لينكس ميزة"
+  ],
+  "skills": [
+    "لينكس",
+    "نواة",
+    "git",
+    "أتمتة البناء",
+    "C"
+  ],
+  "suits": "مناسبة لمهندس برمجيات أول عمل على أنظمة لينكس ويحب أنظمة البناء والأتمتة وقيادة مبادرة كاملة، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "لينكس",
+    "نواة",
+    "أتمتة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مهندس أتمتة بناء نواة أوبونتو (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead an initiative to automate Ubuntu kernel configuration and build",
+    "Own the implementation from concept to delivery",
+    "Use advanced git and kernel patching",
+    "Tailor build configurations to customer systems",
+    "Keep strict project schedules and detail"
+  ],
+  "requirementsEn": [
+    "Broad experience across the software stack",
+    "In-depth grasp of the build system beyond running make",
+    "Advanced git and kernel patching experience",
+    "Strong leadership and organisation",
+    "Linux kernel internals experience is highly regarded"
+  ]
+}
