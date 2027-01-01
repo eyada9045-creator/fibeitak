@@ -893,3 +893,12 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 .rl-link { color: #0B7C5E; text-decoration: none; }
 .rl-link:hover { text-decoration: underline; }
 .rl-more { font-size: 11px; color: #5b6b7c; margin: 8px 0 0; }
+
+/* ===== stretched link fix: the title must stay in flow, the card stays clickable =====
+   An absolutely positioned <a> takes the title out of flow, so the h3 collapses to zero
+   height and the text paints over the company logo on narrow cards. The link keeps its
+   text in flow and its clickable area moves to a pseudo-element that covers the card. */
+.job-card h3 a,.job-card-top h3 a{position:static}
+.job-card h3 a::after,.job-card-top h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius);z-index:1}
+.job-card h3,.job-card-top h3{position:relative;min-height:1px}
+.job-card .save-btn,.job-card .card-cta{position:relative;z-index:2}
