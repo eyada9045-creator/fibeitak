@@ -1,58 +1,61 @@
 {
-  "ashby": [
-    "supabase",
-    "Railway",
-    "oyster",
-    "resend",
-    "linear",
-    "attio",
-    "sanity",
-    "modal",
-    "neon",
-    "prefect",
-    "render",
-    "buffer",
-    "clickhouse",
-    "rain",
-    "circle",
-    "deepgram",
-    "percona",
-    "checkly"
-  ],
-  "greenhouse": [
-    "agency",
-    "airtable",
-    "canonical",
-    "careem",
-    "coinbase",
-    "correlationone",
-    "datadog",
-    "discord",
-    "duolingo",
-    "gitlab",
-    "monzo",
-    "reddit",
-    "stripe",
-    "tamara",
-    "twilio",
-    "unitriteam",
-    "netlify",
-    "bitwarden",
-    "planetscale",
-    "edb"
-  ],
-  "lever": [
-    "binance",
-    "metabase"
-  ],
-  "workable": [
-    "petroapp",
-    "lucidya",
-    "volga-partners"
-  ],
-  "smartrecruiters": [],
-  "teamtailor": [
-    "https://careers.learnatnoon.com/jobs.rss",
-    "https://careers.sigma.ai/jobs.rss"
-  ]
+ "ashby": [
+  "supabase",
+  "Railway",
+  "oyster",
+  "resend",
+  "linear",
+  "attio",
+  "sanity",
+  "modal",
+  "neon",
+  "prefect",
+  "render",
+  "buffer",
+  "clickhouse",
+  "rain",
+  "circle",
+  "deepgram",
+  "percona",
+  "checkly"
+ ],
+ "greenhouse": [
+  "agency",
+  "airtable",
+  "canonical",
+  "careem",
+  "coinbase",
+  "correlationone",
+  "datadog",
+  "discord",
+  "duolingo",
+  "gitlab",
+  "monzo",
+  "reddit",
+  "stripe",
+  "tamara",
+  "twilio",
+  "unitriteam",
+  "netlify",
+  "bitwarden",
+  "planetscale",
+  "edb",
+  "invisible",
+  "scaleai"
+ ],
+ "lever": [
+  "binance",
+  "metabase",
+  "toptal"
+ ],
+ "workable": [
+  "petroapp",
+  "lucidya",
+  "volga-partners"
+ ],
+ "smartrecruiters": [],
+ "teamtailor": [
+  "https://careers.learnatnoon.com/jobs.rss",
+  "https://careers.sigma.ai/jobs.rss"
+ ]
 }
