@@ -3182,7 +3182,7 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'Companies']])}
   <div class="section"><div class="company-grid">${names.map((n) => {
     const count = open.filter((j) => j.company === n).length;
     const url2 = (companies[n] || {}).url;
-    return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count} open ${count === 1 ? 'job' : 'jobs'}</span><p>${url2 ? `<a class="inline-link" href="${esc(url2)}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
+    return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count === 0 ? 'No open jobs right now' : `${count} open ${count === 1 ? 'job' : 'jobs'}`}</span><p>${url2 ? `<a class="inline-link" href="${esc(url2)}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
   }).join('\n')}</div></div>
 </div>`,
   });
