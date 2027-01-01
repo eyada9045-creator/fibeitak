@@ -12,10 +12,14 @@ import { validateJobs } from './lib/schema.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const LOGOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/logos.json'), 'utf8')); } catch { return {}; } })();
+/* A .example host is a placeholder, not the employer's site: never link to it or put it in
+   structured data, or the page promises a link that goes nowhere. */
+const realUrl = (u) => (u && !/\.example(\/|$)/i.test(String(u)) ? String(u) : '');
+
 function companyMark(name) {
   const l = LOGOS[name];
   if (l) return `<span class="logo logo-img ${l.tone}" aria-hidden="true"><img src="${l.src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`;
-  return `<span class="logo" data-tone="${tone(name)}" aria-hidden="true">${esc(initial(name))}</span>`;
+  return `<span class="logo logo-mono" aria-hidden="true">${esc(initial(name))}</span>`;
 }
 const ASSET_V = (() => {
   const h = (f) => { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
@@ -1646,7 +1650,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
     </div>
     ${co.about ? `<p class="co-about-full">${esc(co.about)}</p>` : ''}
     <div class="co-links">
-      ${co.url ? `<a class="inline-link" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}الموقع الرسمي</a>` : ''}
+      ${realUrl(co.url) ? `<a class="inline-link" href="${esc(realUrl(co.url))}" target="_blank" rel="nofollow noopener">${icon('external')}الموقع الرسمي</a>` : ''}
       <a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">كل وظائف الشركة على الموقع</a>
     </div>
   </div>
@@ -1665,7 +1669,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
     noindex: jobsOfCompany.length === 0,
     active: 'companies',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Organization', name, url: co.url || undefined, description: co.about || undefined },
+      { '@context': 'https://schema.org', '@type': 'Organization', name, url: realUrl(co.url) || undefined, description: co.about || undefined },
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `وظائف ${name}`, url: url(`/companies/${slug}/`), inLanguage: 'ar',
         mainEntity: { '@type': 'ItemList', numberOfItems: jobsOfCompany.length, itemListElement: jobsOfCompany.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: j.titleAr })) } },
       breadcrumbLd([['/', 'الرئيسية'], ['/companies/', 'دليل الشركات'], [`/companies/${slug}/`, name]]),
@@ -3263,7 +3267,7 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'Companies']])}
   <div class="section"><div class="company-grid">${names.map((n) => {
     const count = open.filter((j) => j.company === n).length;
     const url2 = (companies[n] || {}).url;
-    return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count === 0 ? 'No open jobs right now' : `${count} open ${count === 1 ? 'job' : 'jobs'}`}</span><p>${url2 ? `<a class="inline-link" href="${esc(url2)}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
+    return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count === 0 ? 'No open jobs right now' : `${count} open ${count === 1 ? 'job' : 'jobs'}`}</span><p>${realUrl(url2) ? `<a class="inline-link" href="${esc(realUrl(url2))}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
   }).join('\n')}</div></div>
 </div>`,
   });

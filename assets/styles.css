@@ -1140,3 +1140,9 @@ a.stat-card:hover{border-color:#BFD3E6}
 :root[data-theme="dark"] .jw-cta{background:#EAF2F8;color:#0B1B2B}
 :root[data-theme="dark"] .header-search{background:#EAF2F8;color:#0B1B2B}
 :root[data-theme="dark"] .header-search:hover{background:#fff;color:#0B1B2B}
+
+/* one quiet, deliberate tile for a company we have no official logo for */
+.logo-mono{background:var(--surface-2);color:#41586D;border:1px solid var(--line);font-size:13px;letter-spacing:.03em}
+:root[data-theme="dark"] .logo-mono{background:#16283A;color:#A8BECF;border-color:#243B4F}
+.co-mono{background:var(--surface-2);color:#41586D;border:1px solid var(--line);font-size:13px;letter-spacing:.03em}
+:root[data-theme="dark"] .co-mono{background:#16283A;color:#A8BECF;border-color:#243B4F}
