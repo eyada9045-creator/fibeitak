@@ -1192,7 +1192,7 @@ function homePage() {
   const companyCount = new Set(open.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
   const body = `
-<section class="hero hero-split">
+<section class="hero hero-media">
   <div class="wrap hero-inner hero-grid">
     <div class="hero-copy">
     <span class="hero-label"><span class="dot"></span><span data-i18n="heroLabel">${esc(I18N.ar.heroLabel)}</span></span>
@@ -2344,7 +2344,7 @@ function enHomePage() {
   const newest = open.slice(4, 10);
   const feat = featured.slice(0, 4);
   const body = `
-<section class="hero hero-center hero-split"><div class="wrap hero-inner hero-grid"><div class="hero-copy">
+<section class="hero hero-center hero-media"><div class="wrap hero-inner hero-grid"><div class="hero-copy">
   <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${enOpen.length} ${h.openJobsLabel || 'open jobs'}</span>
   <h1>${esc(h.h1)}</h1>
   <p class="lead">${esc(h.lead)}</p>
