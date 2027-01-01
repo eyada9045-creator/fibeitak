@@ -1290,7 +1290,7 @@ function homePage() {
   <a class="stat-card" href="/companies/"><span class="sc-icon" aria-hidden="true">${icon('building')}</span><span class="sc-body"><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><small>شركة عندها وظائف</small></span></a>
   <a class="stat-card" href="/jobs/?country=worldwide"><span class="sc-icon" aria-hidden="true">${icon('globe')}</span><span class="sc-body"><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><small>وظيفة من أي مكان</small></span></a>
 </div>
-<p class="stat-note">الوظائف موزّعة على <b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b> قسم. والشركات هنا هي اللي عندها وظيفة مفتوحة واحدة على الأقل، مش كل الشركات في الدليل (${Object.keys(companies).length}). والوظيفة الواحدة قد تكون متاحة من أكثر من دولة، فمجموع أعداد الدول أكبر من عدد الوظائف.</p>
+<p class="stat-note">الوظائف موزّعة على <b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b> قسمًا. والشركات المعروضة هنا هي التي لديها وظيفة مفتوحة واحدة على الأقل، من بين <b>${Object.keys(companies).length}</b> شركة في الدليل. قد تكون الوظيفة الواحدة متاحة في أكثر من دولة، لذلك مجموع أعداد الدول أكبر من عدد الوظائف.</p>
 </div></section>
 ${companiesStrip('ar')}
 
