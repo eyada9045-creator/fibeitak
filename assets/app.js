@@ -372,3 +372,44 @@
   if (grid) apply();
   if (window.__masarCoApply) window.__masarCoApply();
 })();
+
+/* ---------- saved jobs page: renders the local list from window.__MASAR_JOBS ---------- */
+(function () {
+  var grid = document.getElementById('savedGrid');
+  if (!grid || !window.__MASAR_JOBS) return;
+  var SKEY = 'remotik-saved';
+  var wrap = document.getElementById('savedWrap');
+  var empty = document.getElementById('savedEmpty');
+  var countEl = document.getElementById('savedCount');
+  var byslug = {};
+  window.__MASAR_JOBS.forEach(function (j) { byslug[j.s] = j; });
+  function list() {
+    try { var v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function card(j) {
+    return '<article class="job-card saved-card"><div class="job-card-top"><div class="jc-head">' +
+      '<h3><a href="/jobs/' + esc(j.s) + '/">' + esc(j.t) + '</a></h3>' +
+      '<span class="company">' + esc(j.c) + '</span></div></div>' +
+      '<div class="tags"><span class="chip chip-accent">' + esc(j.k) + '</span><span class="chip">' + esc(j.ty) + '</span><span class="chip">' + esc(j.lv) + '</span></div>' +
+      '<div class="foot"><span class="foot-loc">' + esc(j.loc) + '</span>' +
+      '<button type="button" class="save-btn" data-save="' + esc(j.s) + '" aria-pressed="true" aria-label="إزالة من المحفوظة" title="إزالة من المحفوظة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>' +
+      '<a class="card-cta" href="/jobs/' + esc(j.s) + '/">عرض الوظيفة</a></article>';
+  }
+  function render() {
+    var slugs = list().filter(function (s) { return byslug[s]; });
+    grid.innerHTML = slugs.map(function (s) { return card(byslug[s]); }).join('');
+    if (countEl) countEl.textContent = slugs.length ? slugs.length + ' وظيفة محفوظة' : '';
+    if (wrap) wrap.hidden = slugs.length === 0;
+    if (empty) empty.hidden = slugs.length > 0;
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-save]'), function (b) {
+      b.classList.add('is-on');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-save]') : null;
+    if (!b) return;
+    setTimeout(render, 0);
+  });
+  render();
+})();
