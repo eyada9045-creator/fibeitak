@@ -920,3 +920,5 @@ html[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.28}
 .admin-job{margin:8px 0 4px;font-weight:600}
 .admin-details{margin:0 0 8px;color:var(--text-soft)}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+/* [hidden] must win over the grid display above, or a submitted form stays on screen */
+.report-form[hidden],.report-done[hidden]{display:none!important}

@@ -40,6 +40,19 @@ export async function onRequestGet({ request, env }) {
   return out({ ok: true, counts, reports });
 }
 
+
+export async function onRequestDelete({ request, env }) {
+  if (!authorised(request, env)) return out({ ok: false, error: 'unauthorised' }, 401);
+  const kv = env.REPORTS;
+  if (!kv) return out({ ok: false, error: 'storage_unavailable' }, 503);
+  const id = String(new URL(request.url).searchParams.get('id') || '').trim().toUpperCase();
+  if (!/^R-[A-Z0-9]{6,10}$/.test(id)) return out({ ok: false, error: 'bad_id' }, 400);
+  const rec = await kv.get(`r:${id}`, 'json');
+  if (!rec) return out({ ok: false, error: 'not_found' }, 404);
+  await kv.delete(`r:${id}`);
+  return out({ ok: true, id, deleted: true });
+}
+
 export async function onRequestPost({ request, env }) {
   if (!authorised(request, env)) return out({ ok: false, error: 'unauthorised' }, 401);
   const kv = env.REPORTS;

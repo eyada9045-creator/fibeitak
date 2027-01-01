@@ -3256,12 +3256,19 @@ async function load(){
       return '<article class="admin-row" data-id="'+x.id+'"><div class="admin-row-head"><b>'+x.id+'</b><span class="admin-status" data-st="'+x.status+'">'+(STATUS[x.status]||x.status)+'</span><span class="admin-time">'+x.createdAt.slice(0,16).replace('T',' ')+'</span></div>'
         +'<p class="admin-job"><a href="'+jobLink+'" target="_blank" rel="noopener">'+x.job+'</a> — '+(REASON[x.reason]||x.reason)+'</p>'
         +(x.details?'<p class="admin-details">'+x.details.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})+'</p>':'')
-        +'<div class="admin-actions">'+Object.keys(STATUS).map(function(s){return '<button class="btn btn-ghost" data-set="'+s+'"'+(s===x.status?' disabled':'')+'>'+STATUS[s]+'</button>';}).join('')+'</div></article>';
+        +'<div class="admin-actions">'+Object.keys(STATUS).map(function(s){return '<button class="btn btn-ghost" data-set="'+s+'"'+(s===x.status?' disabled':'')+'>'+STATUS[s]+'</button>';}).join('')+'<button class="btn btn-ghost admin-del" data-del="1">حذف</button></div></article>';
     }).join(''):'<p class="muted-note">مفيش بلاغات.</p>';
   }catch(e){keyMsg.textContent='مش قادر أوصل للسيرفر.';}
 }
 keyForm.addEventListener('submit',function(e){e.preventDefault();try{sessionStorage.setItem(KEY,document.getElementById('adminKey').value.trim())}catch(err){}load();});
 document.getElementById('adminList').addEventListener('click',async function(e){
+  var del=e.target.closest('button[data-del]');
+  if(del){var row0=del.closest('.admin-row'),id0=row0.getAttribute('data-id');
+    if(!confirm('تحذف البلاغ '+id0+' نهائياً؟'))return;
+    del.disabled=true;
+    var rd=await fetch('/api/admin/reports?id='+encodeURIComponent(id0),{method:'DELETE',headers:{'x-admin-key':key()}});
+    if(rd.ok){load();}else{del.disabled=false;alert('مش قادر أحذف البلاغ.');}
+    return;}
   var b=e.target.closest('button[data-set]');if(!b)return;
   var row=b.closest('.admin-row'),id=row.getAttribute('data-id');
   b.disabled=true;
