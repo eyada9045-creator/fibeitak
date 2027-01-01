@@ -916,6 +916,204 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/domains/', 'المجالا�
     ] });
 }
 
+/* ---------------- field × country landing pages ----------------
+   A combination page exists only where the ads support one: at least seven open ads in that
+   field open to that country, plus a hand-written section for it. Nothing is generated just
+   to fill a URL, and no combination without ads is built. */
+const FIELD_COUNTRY_PAGES = ['ai-training|egypt', 'ai-training|jordan'];
+const FIELD_COUNTRY_COPY = {
+  'ai-training|egypt': {
+    ar: {
+      h1: 'وظائف تدريب وتقييم نماذج الذكاء الاصطناعي عن بعد في مصر',
+      intro: 'الشغل ده هو اللي بيتسمى تقييم نماذج أو AI training: بتقرأ ردود النموذج أو بيانات عربية وتحكم عليها، أو بتسجل صوتك وتدوّر على الأخطاء. أغلب الشركات اللي بتوظف شغل بالعربي بتفتح التقديم من مصر، والعقد غالباً بالمهمة أو بالساعة مش وظيفة بدوام كامل.',
+      sections: [
+        { h2: 'المهام اللي بتتكرر في الإعلانات', paragraphs: [
+          'تقييم إجابة نموذج: تقرأ إجابتين وتحكم أنهي واحدة أدق، أو تحدد الخطأ في إجابة واحدة. تدقيق نص عربي: تصحّح صياغة أو ترجمة. تسجيل صوتي وتحويل كلام لمكتوب. تصنيف بيانات (صور أو نصوص) حسب تعليمات مكتوبة.',
+          'الاختبار قبل الشغل جزء من التقديم في أغلب الحالات: بيدوك عيّنة صغيرة وتحكم عليها، والنتيجة هي اللي بتحدد تقبل ولا لأ. الاختبار نفسه مجاني دايماً.',
+        ] },
+        { h2: 'إيه اللي بيتطلبه منك الإعلان', paragraphs: [
+          'عربية سليمة، وفصحى في معظم الإعلانات، وأحياناً لهجة محددة بالاسم. إنجليزية كفاية لقراءة التعليمات والتقارير. حاسوب وإنترنت مستقر، وتركيز في التفاصيل لأن الشغل كله حكم على تفاصيل صغيرة.',
+          'الشهادة مش شرط في أغلب الإعلانات المفتوحة هنا؛ اللي بيتقاس هو أداؤك في الاختبار. وفي إعلانات بتحتاج خبرة سابقة في المجال اللي هتقيّم فيه (قانون أو مالية مثلاً)، وده مكتوب في الإعلان نفسه.',
+        ] },
+        { h2: 'إزاي تفرّق الإعلان الحقيقي من غيره', paragraphs: [
+          'مفيش رسوم تسجيل ولا «ادفع عشان تبدأ». أي إعلان بيطلب منك فلوس قبل الشغل تجاهله وبلّغ عنه.',
+          'الدفع بيكون بعقد مكتوب أو على منصة معروفة، والأجر بالساعة أو بالمهمة مذكور قبل ما تبدأ. ولو الإعلان ساكت عن الأجر، اسأل قبل ما تعمل أي شغل.',
+          'في كل صفحة وظيفة هنا تاريخ آخر مراجعة وتاريخ آخر فحص لرابط التقديم، وبنفتح الرابط ونتأكد إنه شغال قبل ما نسيب الإعلان منشور.',
+        ] },
+      ],
+      employersH2: 'مين بيوظف من مصر دلوقتي',
+      levelsH2: 'مستويات الخبرة في الوظائف دي',
+    },
+    en: {
+      h1: 'AI training and model-evaluation jobs, remote, open to Egypt',
+      intro: 'This is the work listed as AI training or model evaluation: you read model answers or Arabic data and judge them, or record speech and find the errors. Most employers hiring for Arabic work open applications to Egypt, and the contract is usually per task or hourly rather than a full-time job.',
+      sections: [
+        { h2: 'What the work actually is', paragraphs: [
+          'Rating a model answer: read two answers and decide which is more accurate, or point at the error in one. Checking Arabic text: fixing wording or a translation. Recording speech and transcribing it. Sorting data (images or text) against written instructions.',
+          'A short test before the work is part of applying in most cases: you get a small sample and judge it, and the result decides whether you are taken on. The test is always free.',
+        ] },
+        { h2: 'What the ads ask for', paragraphs: [
+          'Sound Arabic, usually Modern Standard, sometimes a named dialect. Enough English to read instructions and file reports. A computer, a stable connection, and patience with detail, because the work is judgement on small differences.',
+          'A degree is not required in most ads open here; what is measured is your test result. Some ads do ask for prior experience in the field you would be evaluating (law or finance, for example), and the ad says so.',
+        ] },
+        { h2: 'How to tell a real ad from the rest', paragraphs: [
+          'No registration fee and no "pay to start". Any ad asking you for money before the work should be ignored and reported.',
+          'Payment comes through a written contract or a known platform, and the rate per hour or per task is stated before you begin. If the ad is silent on pay, ask before doing any work.',
+          'Every job page here carries a last-reviewed date and a last apply-link check, and the link is opened before the listing stays up.',
+        ] },
+      ],
+      employersH2: 'Who is hiring from Egypt now',
+      levelsH2: 'Experience levels in these jobs',
+    },
+  },
+  'ai-training|jordan': {
+    ar: {
+      h1: 'وظائف تدريب وتقييم نماذج الذكاء الاصطناعي عن بعد في الأردن',
+      intro: 'نفس نوع الشغل اللي في مصر تقريباً، بعدد إعلانات أقل: تقييم ردود النماذج وتدقيق بيانات عربية وتسجيل صوتي، بعقود بالمهمة أو بالساعة. قبل ما تقدم، اتأكد إن الإعلان بيفتح التقديم من الأردن فعلاً، لأن شرط الدولة مكتوب في الإعلان.',
+      sections: [
+        { h2: 'المهام اللي بتتكرر في الإعلانات', paragraphs: [
+          'تقييم إجابات النموذج واختيار الأدق، تدقيق نص عربي أو ترجمة، تسجيل صوتي وتحويل كلام لمكتوب، وتصنيف بيانات حسب تعليمات.',
+          'الاختبار القصير قبل الشغل جزء من التقديم، ومجاني. نتيجته هي اللي بتحدد القبول، مش الشهادة.',
+        ] },
+        { h2: 'شرط الدولة قبل أي حاجة', paragraphs: [
+          'الإعلانات دي بتحدد الدول المؤهلة بالاسم، وبعضها بيشترط الإقامة أو رقم ضريبي أو حساب دفع في بلد معين. اقرأ سطر «الدول المؤهلة» في صفحة الوظيفة قبل ما تضيّع وقتك في الاختبار.',
+          'لو الإعلان مش ذاكر الأردن ومش بيقول إنه مفتوح للعالم كله، اعتبره غير مؤهل ليك لحد ما تتأكد من الشركة نفسها.',
+        ] },
+        { h2: 'إزاي تفرّق الإعلان الحقيقي من غيره', paragraphs: [
+          'مفيش رسوم تسجيل. الأجر مذكور قبل البدء، والدفع بعقد أو على منصة معروفة.',
+          'بنفتح رابط التقديم ونتأكد إنه شغال، وبنسيب تاريخ آخر مراجعة على كل صفحة، فتقدر تعرف الإعلان ده اتفحص امتى.',
+        ] },
+      ],
+      employersH2: 'مين بيوظف من الأردن دلوقتي',
+      levelsH2: 'مستويات الخبرة في الوظائف دي',
+    },
+    en: {
+      h1: 'AI training and model-evaluation jobs, remote, open to Jordan',
+      intro: 'The same kind of work as in Egypt with fewer ads: rating model answers, checking Arabic data and recording speech, on per-task or hourly contracts. Before applying, check that the ad really opens applications to Jordan, because the country condition is written into the ad.',
+      sections: [
+        { h2: 'What the work actually is', paragraphs: [
+          'Rating model answers and choosing the more accurate one, checking Arabic text or a translation, recording speech and transcribing it, and sorting data against written instructions.',
+          'The short test before the work is part of applying and is free. The result decides whether you are taken on, not a degree.',
+        ] },
+        { h2: 'The country condition comes first', paragraphs: [
+          'These ads name their eligible countries, and some require residency, a tax number or a payment account in a particular country. Read the eligible-countries line on the job page before spending time on a test.',
+          'If the ad does not mention Jordan and does not say it is open worldwide, treat it as not open to you until the employer confirms otherwise.',
+        ] },
+        { h2: 'How to tell a real ad from the rest', paragraphs: [
+          'No registration fee. The rate is stated before you start, and payment comes through a contract or a known platform.',
+          'The apply link is opened before a listing stays up, and every page carries a last-reviewed date so you can see when it was checked.',
+        ] },
+      ],
+      employersH2: 'Who is hiring from Jordan now',
+      levelsH2: 'Experience levels in these jobs',
+    },
+  },
+};
+
+/* links between a category or country page and the combination pages that exist for it */
+function comboLinksFor({ catSlug = null, countrySlug = null, lang = 'ar' }) {
+  const rows = [];
+  for (const key of FIELD_COUNTRY_PAGES) {
+    const [cs, os] = key.split('|');
+    const cat = categories.find((c) => c.slug === cs);
+    const country = countries.find((c) => c.slug === os);
+    if (!cat || !country) continue;
+    if (fieldCountryJobs(cat, country).length < 7) continue;
+    if (catSlug && cs !== catSlug) continue;
+    if (countrySlug && os !== countrySlug) continue;
+    rows.push(lang === 'en'
+      ? `<a class="filter" href="/en/categories/${cs}/${os}/">${esc(cat.nameEn || cat.name)} in ${esc(country.en || country.name)}</a>`
+      : `<a class="filter" href="/categories/${cs}/${os}/">${esc(cat.name)} في ${esc(country.name)}</a>`);
+  }
+  return rows;
+}
+
+function fieldCountryJobs(cat, country) {
+  return open.filter((j) => j.category === cat.slug && countrySlugsOf(j).includes(country.slug));
+}
+
+function fieldCountryPage(cat, country) {
+  const key = `${cat.slug}|${country.slug}`;
+  const copy = FIELD_COUNTRY_COPY[key];
+  const list = fieldCountryJobs(cat, country);
+  const en = false;
+  const c = copy.ar;
+  const employers = [...new Set(list.map((j) => j.company))].map((name) => ({ name, n: list.filter((j) => j.company === name).length, slug: COMPANY_SLUGS.get(name) })).sort((a, b) => b.n - a.n);
+  const lv = levels.filter((l) => list.some((j) => j.level === l.key));
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسام', 'Categories'], [`/categories/${cat.slug}/`, cat.name, cat.nameEn], [null, `في ${country.name}`, `in ${country.en || country.name}`]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>${esc(c.h1)}</h1>
+    <p>${esc(c.intro)}</p>
+    <div class="filters">
+      <a class="filter" href="/categories/${cat.slug}/">كل وظائف ${esc(cat.name)}</a>
+      <a class="filter" href="/countries/${country.slug}/">كل الوظائف المتاحة من ${esc(country.name)}</a>
+    </div>
+  </div>
+  <p class="count-line">${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${c.sections.map((s) => `<section class="doc" style="margin-top:26px"><h2>${esc(s.h2)}</h2>${s.paragraphs.map((t) => `<p>${rich(t)}</p>`).join('')}</section>`).join('\n')}
+  <section class="doc" style="margin-top:26px"><h2>${esc(c.employersH2)}</h2>
+    <ul>${employers.map((e) => `<li><a class="inline-link" href="/companies/${e.slug}/">${esc(e.name)}</a> — ${e.n === 1 ? 'وظيفة واحدة' : `${e.n} وظائف`}</li>`).join('')}</ul>
+  </section>
+  <section class="doc" style="margin-top:26px"><h2>${esc(c.levelsH2)}</h2>
+    <div class="filters">${lv.map((l) => `<a class="filter" href="/levels/${l.slug}/">${esc(l.name)}</a>`).join('')}<a class="filter" href="/levels/">كل المستويات</a></div>
+    <p class="muted-note" style="margin-top:14px">قبل التقديم: <a class="inline-link" href="/guides/spot-fake-remote-jobs/">كيف تتحقق من الإعلان</a> · <a class="inline-link" href="/guides/ai-training-jobs-arabic/">دليل شغل تدريب نماذج الذكاء الاصطناعي بالعربي</a> · <a class="inline-link" href="/report/?job=">بلّغ عن إعلان</a></p>
+  </section>
+</div>`;
+  return layout({
+    title: `${c.h1.slice(0, 44)} | ${site.name}`,
+    description: `${list.length} وظيفة مفتوحة في ${cat.name} عن بعد تقبل التقديم من ${country.name}، مع شرح المهام والمتطلبات وإزاي تتأكد إن الإعلان حقيقي.`.slice(0, 158),
+    canonical: url(`/categories/${cat.slug}/${country.slug}/`),
+    alt: url(`/en/categories/${cat.slug}/${country.slug}/`),
+    content: body,
+    active: 'categories',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, url: url(`/categories/${cat.slug}/${country.slug}/`), inLanguage: 'ar',
+        mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/categories/', 'الأقسام'], [`/categories/${cat.slug}/`, cat.name], [`/categories/${cat.slug}/${country.slug}/`, `في ${country.name}`]]),
+    ],
+  });
+}
+
+function enFieldCountryPage(cat, country) {
+  const key = `${cat.slug}|${country.slug}`;
+  const c = FIELD_COUNTRY_COPY[key].en;
+  const list = fieldCountryJobs(cat, country);
+  const employers = [...new Set(list.map((j) => j.company))].map((name) => ({ name, n: list.filter((j) => j.company === name).length, slug: COMPANY_SLUGS.get(name) })).sort((a, b) => b.n - a.n);
+  const lv = levels.filter((l) => list.some((j) => j.level === l.key));
+  return layout({
+    lang: 'en',
+    alt: url(`/categories/${cat.slug}/${country.slug}/`),
+    title: `${c.h1} | ${site.nameEn || site.name}`.slice(0, 60),
+    description: `${list.length} open ${(cat.nameEn || cat.name)} jobs open to applicants in ${country.en || country.name}, with what the work involves, what the ads ask for and how to check a listing.`.slice(0, 158),
+    canonical: url(`/en/categories/${cat.slug}/${country.slug}/`),
+    content: `
+${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [`/en/categories/${cat.slug}/`, cat.nameEn || cat.name], [null, `in ${country.en || country.name}`]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>${esc(c.h1)}</h1>
+    <p>${esc(c.intro)}</p>
+    <div class="filters">
+      <a class="filter" href="/en/categories/${cat.slug}/">All ${esc(cat.nameEn || cat.name)} jobs</a>
+      <a class="filter" href="/en/countries/${country.slug}/">All jobs open to ${esc(country.en || country.name)}</a>
+    </div>
+  </div>
+  <p class="count-line">${enJobsCount(list.length)} · last updated ${enFmtDate(TODAY)}</p>
+  <div class="job-grid">${list.map(enJobCard).join('\n')}</div>
+  ${c.sections.map((s) => `<section class="doc" style="margin-top:26px"><h2>${esc(s.h2)}</h2>${s.paragraphs.map((t) => `<p>${rich(t)}</p>`).join('')}</section>`).join('\n')}
+  <section class="doc" style="margin-top:26px"><h2>${esc(c.employersH2)}</h2>
+    <ul>${employers.map((e) => `<li><a class="inline-link" href="/en/companies/${e.slug}/">${esc(e.name)}</a> — ${e.n === 1 ? '1 job' : `${e.n} jobs`}</li>`).join('')}</ul>
+  </section>
+  <section class="doc" style="margin-top:26px"><h2>${esc(c.levelsH2)}</h2>
+    <div class="filters">${lv.map((l) => `<a class="filter" href="/en/levels/${l.slug}/">${esc(l.nameEn || l.name)}</a>`).join('')}<a class="filter" href="/en/levels/">All levels</a></div>
+    <p class="muted-note" style="margin-top:14px">Before you apply: <a class="inline-link" href="/en/guides/spot-fake-remote-jobs/">how to check a listing</a> · <a class="inline-link" href="/en/guides/ai-training-jobs-arabic/">the Arabic AI-training guide</a></p>
+  </section>
+</div>`,
+  });
+}
+
 function breadcrumbs(items) {
   const parts = items.map(([href, label, labelEn], i) => {
     const text = dual(label, labelEn || label);
@@ -1659,6 +1857,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
     </div>
   </div>
   ${fieldGuide(c.slug) ? `<p class="muted-note" style="margin:0 0 16px">دليل هذا المجال على الموقع: <a class="inline-link" href="/guides/${fieldGuide(c.slug).slug}/">${esc(fieldGuide(c.slug).title)}</a></p>` : ''}
+  ${comboLinksFor({ catSlug: c.slug }).length ? `<div class="filters" style="margin:0 0 14px">${comboLinksFor({ catSlug: c.slug }).join('')}</div>` : ''}
   <p class="count-line" data-count="cat:${c.slug}" data-count-n="${list.length}">${list.length ? `${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}` : 'لا توجد وظائف مفتوحة في هذا القسم الآن'}</p>
   ${list.length ? `<div class="job-grid">${list.map(jobCard).join('\n')}</div>`
     : `<div class="empty"><span class="empty-icon">${icon('briefcase')}</span><b>لا توجد وظائف مفتوحة في هذا القسم حالياً.</b>
@@ -1753,6 +1952,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
     </div>
   </div>
   <p class="count-line" data-count="country:${c.slug}" data-count-n="${list.length}">${arJobNoun(list.length)} تقبل التقديم من ${esc(countryFrom(c))}${c.slug === 'worldwide' ? '' : ' أو من أي مكان'} · آخر تحديث ${fmtDate(TODAY)}</p>
+  ${comboLinksFor({ countrySlug: c.slug }).length ? `<div class="filters" style="margin:0 0 14px">${comboLinksFor({ countrySlug: c.slug }).join('')}</div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
   ${c.body && c.body.length ? `<div class="section">
     <div class="section-head"><div><div class="label">قبل ما تقدم</div><h2>العمل عن بعد من ${esc(countryFrom(c))}: ما يجب أن تعرفه</h2></div></div>
@@ -2237,6 +2437,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/categories/', 'Categories'], [null, info.
     <p class="muted-note" style="margin-top:10px">${jobs.length} open ${jobs.length === 1 ? 'job' : 'jobs'} in this category. ${esc(enNote)}</p>
     ${(() => { const fg2 = fieldGuide(c.slug); return (fg2 && en.guides && en.guides[fg2.slug]) ? `<p class="muted-note" style="margin-top:6px">Field guide: <a class="inline-link" href="/en/guides/${fg2.slug}/">${esc(en.guides[fg2.slug].title)}</a></p>` : ''; })()}
     <div class="filters">${levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => `<a class="filter" href="/en/levels/${l.slug}/">${esc(enLevel(l.key).name)}</a>`).join('')}</div>
+    ${comboLinksFor({ catSlug: c.slug, lang: 'en' }).length ? `<div class="filters" style="margin-top:10px">${comboLinksFor({ catSlug: c.slug, lang: 'en' }).join('')}</div>` : ''}
   </div>
   <div class="job-grid">${jobs.map(enJobCard).join('\n')}</div>
   ${info.body && info.body.length ? `<div class="section">
@@ -2766,6 +2967,7 @@ function sitemap() {
     ['/domains/', JOBS_NEWEST, '0.6'],
     ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']),
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
+    ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ['/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
     ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
@@ -2777,6 +2979,7 @@ function sitemap() {
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
     ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountryEn(c.slug)), '0.6']),
+    ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/en/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ['/en/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
     ...enOpen.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
@@ -3064,6 +3267,16 @@ write('jobs/index.html', jobsIndexPage());
 /* A closed ad keeps its record in data/jobs but no page: its old URL 301s to /jobs/ (see _redirects below). */
 for (const j of jobs.filter((x) => x.status !== 'closed')) write(`jobs/${j.slug}/index.html`, jobPage(j));
 write('categories/index.html', categoriesPage());
+for (const key of FIELD_COUNTRY_PAGES) {
+  const [catSlug, countrySlug] = key.split('|');
+  const cat = categories.find((c) => c.slug === catSlug);
+  const country = countries.find((c) => c.slug === countrySlug);
+  if (!cat || !country) continue;
+  const n = fieldCountryJobs(cat, country).length;
+  if (n < 7) continue; // a combination page needs real ads behind it
+  write(`categories/${catSlug}/${countrySlug}/index.html`, fieldCountryPage(cat, country));
+  write(`en/categories/${catSlug}/${countrySlug}/index.html`, enFieldCountryPage(cat, country));
+}
 write('domains/index.html', domainsIndexPage());
 for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`domains/${d.slug}/index.html`, domainPage(d));
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
