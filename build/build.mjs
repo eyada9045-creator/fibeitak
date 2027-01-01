@@ -542,6 +542,11 @@ const ICONS = {
   sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>',
   moon:'<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
   bookmark:'<path d="M6.5 4h11a1 1 0 011 1v15.5l-6.5-4.4L5.5 20.5V5a1 1 0 011-1z"/>',
+  globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.6 2.6 3.9 5.5 3.9 8.6s-1.3 6-3.9 8.6c-2.6-2.6-3.9-5.5-3.9-8.6s1.3-6 3.9-8.6z"/>',
+  building:'<rect x="4" y="3.5" width="11" height="17" rx="1.6"/><path d="M15 9.5h4.2a.8.8 0 01.8.8v10.2M7 7.5h2M7 11h2M7 14.5h2M11.5 7.5h1M11.5 11h1M11.5 14.5h1M3 20.5h18"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>',
+  chevron:'<path d="M6 9.5l6 6 6-6"/>',
 };
 const renderIntroBody = (blocks) => blocks.map((b) => (typeof b === 'string'
   ? `<p>${rich(b)}</p>`
@@ -601,7 +606,7 @@ const CHROME = {
 };
 
 /* ---------------- layout ---------------- */
-const NAV = [['/jobs/', 'navJobs', 'jobs'], ['/categories/', 'navCategories', 'categories'], ['/guides/', 'navGuides', 'guides']];
+const NAV = [['/jobs/', 'navJobs', 'jobs'], ['/companies/', 'navCompanies', 'companies'], ['/guides/', 'navGuides', 'guides'], ['/categories/', 'navCategories', 'categories'], ['/tools/', 'navCareer', 'career']];
 const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/faq/', 'navFaq'], ['/employers/', 'navEmployers'], ['/about/', 'navAbout'], ['/contact/', 'navContact']];
 
 /* Every English path this build writes, so an Arabic page can point at its twin without each
@@ -721,7 +726,8 @@ ${ld}
     </a>
     <nav class="nav" aria-label="${esc(I18N.ar.navJobs)}" data-i18n-aria="navJobs">${navHtml}</nav>
     <div class="header-tools">
-      <a class="btn btn-primary header-cta" href="/jobs/" data-i18n="ctaBrowse">${esc(I18N.ar.ctaBrowse)}</a>
+      <a class="header-search" href="/jobs/" aria-label="${esc(tr('navSearch'))}" data-i18n-aria="navSearch">${icon('search')}<span data-i18n="navSearch">${esc(tr('navSearch'))}</span></a>
+      <a class="header-saved" href="/saved/" aria-label="${esc(tr('navSaved'))}" data-i18n-aria="navSaved">${icon('bookmark')}<span data-i18n="navSaved">${esc(tr('navSaved'))}</span></a>
       ${enSlot}
       <button class="theme-toggle" type="button" aria-label="${esc(I18N.ar.themeToNight)}" title="${esc(I18N.ar.themeToNight)}" aria-pressed="false" data-i18n-aria="themeToNight" data-i18n-title="themeToNight">${icon('sun', 'ic-sun')}${icon('moon', 'ic-moon')}</button>
       <button class="menu-toggle" type="button" aria-label="${esc(I18N.ar.menuLabel)}" aria-expanded="false" aria-controls="mobileNav" data-i18n-aria="menuLabel">${icon('menu')}</button>
@@ -832,6 +838,31 @@ function jobCard(j) {
   </div>
   <div class="foot-check">${dual(`✓ آخر مراجعة ${fmtDayMonth(j.lastReviewed)}`, `✓ Checked ${enFmtDayMonth(j.lastReviewed)}`)}</div>
   <a class="card-cta" href="/jobs/${j.slug}/"><span data-i18n="cardView">${esc(I18N.ar.cardView)}</span> ${icon('arrow')}</a>
+</article>`;
+}
+
+function jobCardWide(j) {
+  const c = catOf(j.category);
+  const lv = levelOf(j.level);
+  return `<article class="job-wide">
+  <div class="jw-main">
+    ${companyMark(j.company)}
+    <div class="jw-head">
+      <h3><a href="/jobs/${j.slug}/">${esc(j.titleAr)}</a></h3>
+      <div class="jw-meta">
+        <span class="company">${esc(j.company)}</span>
+        <span class="jw-sep" aria-hidden="true">·</span>
+        <span class="chip chip-tax">${dual(lv.name, lv.nameEn)}</span>
+        <span class="chip chip-tax">${typeDual(j)}</span>
+        <span class="chip chip-accent chip-tax">${dual(c.name, c.nameEn)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="jw-tags">
+    <span class="jw-remote">${icon('pin')} ${esc(scopeLabel(j))}</span>
+    <span class="jw-date">${icon('clock')} ${dual(arPosted(j.datePosted), enDateLabel(j.datePosted))}</span>
+  </div>
+  <a class="jw-cta" href="/jobs/${j.slug}/"><span data-i18n="cardView">${esc(I18N.ar.cardView)}</span></a>
 </article>`;
 }
 
@@ -1198,29 +1229,38 @@ function homePage() {
   const companyCount = new Set(open.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
   const body = `
+<div class="home-ref">
 <section class="hero-ref">
   <div class="hero-ref-map" aria-hidden="true"></div>
-  <div class="wrap hero-ref-inner">
+  <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
       <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="hero-credit">الصورة: Daniel Thomas على Unsplash</figcaption>
     </figure>
     <div class="hero-ref-copy">
-      <span class="hero-ref-eyebrow"><span class="dot"></span>منصة وظائف العمل عن بُعد</span>
+      <span class="hero-ref-brand">${esc(site.name)}</span>
       <h1>مسارك المهني يبدأ من هنا.</h1>
       <p class="hero-ref-lead">اكتشف مئات الوظائف عن بُعد من أفضل الشركات العالمية، وابدأ رحلتك المهنية اليوم.</p>
     </div>
   </div>
-  <div class="wrap">
+  <svg class="hero-ref-curve" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true"><path d="M112 0C30 130 104 320 26 600" fill="none" stroke="#0F9D78" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>
+  <div class="wrap hero-ref-search-wrap">
     <form class="hero-ref-search" action="/jobs/" method="get" role="search">
-      <button class="btn btn-primary hero-ref-btn" type="submit">${icon('search')}<span>بحث</span></button>
+      <div class="hrs-field hrs-input">
+        <span class="hrs-ic" aria-hidden="true">${icon('search')}</span>
+        <label for="q" class="visually-hidden">ابحث عن وظيفة</label>
+        <input id="q" name="q" type="search" placeholder="ابحث عن وظيفة..." autocomplete="off">
+      </div>
       <div class="hrs-field hrs-select">
-        <label for="heroLevel" class="visually-hidden">مستوى الخبرة</label>
-        <select id="heroLevel" name="level" aria-label="مستوى الخبرة">
-          <option value="">مستوى الخبرة</option>
-          ${levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
+        <span class="hrs-ic" aria-hidden="true">${icon('grid')}</span>
+        <label for="heroCat" class="visually-hidden">جميع المجالات</label>
+        <select id="heroCat" name="cat" aria-label="جميع المجالات">
+          <option value="">جميع المجالات</option>
+          ${categories.filter((c) => countIn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
         </select>
       </div>
       <div class="hrs-field hrs-select">
+        <span class="hrs-ic" aria-hidden="true">${icon('pin')}</span>
         <label for="heroCountry" class="visually-hidden">جميع الدول</label>
         <select id="heroCountry" name="country" aria-label="جميع الدول">
           <option value="">جميع الدول</option>
@@ -1228,25 +1268,23 @@ function homePage() {
         </select>
       </div>
       <div class="hrs-field hrs-select">
-        <label for="heroCat" class="visually-hidden">جميع المجالات</label>
-        <select id="heroCat" name="cat" aria-label="جميع المجالات">
-          <option value="">جميع المجالات</option>
-          ${categories.filter((c) => countIn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}
+        <span class="hrs-ic" aria-hidden="true">${icon('briefcase')}</span>
+        <label for="heroLevel" class="visually-hidden">مستوى الخبرة</label>
+        <select id="heroLevel" name="level" aria-label="مستوى الخبرة">
+          <option value="">مستوى الخبرة</option>
+          ${levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(l.name)}</option>`).join('')}
         </select>
       </div>
-      <div class="hrs-field hrs-input">
-        <label for="q" class="visually-hidden">ابحث عن وظيفة</label>
-        <input id="q" name="q" type="search" placeholder="ابحث عن وظيفة..." autocomplete="off">
-      </div>
+      <button class="btn btn-primary hero-ref-btn" type="submit"><span>بحث</span></button>
     </form>
   </div>
 </section>
 
 <section class="stat-cards-wrap"><div class="wrap"><div class="stat-cards">
-  <a class="stat-card" href="/jobs/?country=worldwide"><span class="sc-icon">${icon('globe')}</span><span class="sc-body"><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><small>وظيفة من أي مكان</small></span></a>
-  <a class="stat-card" href="/companies/"><span class="sc-icon">${icon('building')}</span><span class="sc-body"><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><small>شركة عندها وظائف</small></span></a>
-  <a class="stat-card" href="/jobs/"><span class="sc-icon">${icon('briefcase')}</span><span class="sc-body"><b data-count="total" data-count-n="${open.length}">${open.length}</b><small>وظيفة مفتوحة</small></span></a>
-  <span class="stat-card"><span class="sc-icon">${icon('calendar')}</span><span class="sc-body"><b>${fmtDate(TODAY)}</b><small>آخر تحديث</small></span></span>
+  <span class="stat-card"><span class="sc-icon" aria-hidden="true">${icon('calendar')}</span><span class="sc-body"><small>آخر تحديث</small><b>${fmtDate(TODAY)}</b></span></span>
+  <a class="stat-card" href="/jobs/"><span class="sc-icon" aria-hidden="true">${icon('briefcase')}</span><span class="sc-body"><b data-count="total" data-count-n="${open.length}">${open.length}</b><small>وظيفة مفتوحة</small></span></a>
+  <a class="stat-card" href="/companies/"><span class="sc-icon" aria-hidden="true">${icon('building')}</span><span class="sc-body"><b data-count="companies" data-count-n="${companyCount}">${companyCount}</b><small>شركة عندها وظائف</small></span></a>
+  <a class="stat-card" href="/jobs/?country=worldwide"><span class="sc-icon" aria-hidden="true">${icon('globe')}</span><span class="sc-body"><b data-count="anywhere" data-count-n="${anywhereCount}">${anywhereCount}</b><small>وظيفة من أي مكان</small></span></a>
 </div>
 <p class="stat-note">الوظائف موزّعة على <b data-count="cats" data-count-n="${visibleCats.length}">${visibleCats.length}</b> قسم. والشركات هنا هي اللي عندها وظيفة مفتوحة واحدة على الأقل، مش كل الشركات في الدليل (${Object.keys(companies).length}). والوظيفة الواحدة قد تكون متاحة من أكثر من دولة، فمجموع أعداد الدول أكبر من عدد الوظائف.</p>
 </div></section>
@@ -1279,7 +1317,7 @@ ${featured.length ? `<section class="section"><div class="wrap">
     <div><div class="label" data-i18n="secLatestLabel">${esc(I18N.ar.secLatestLabel)}</div><h2 data-i18n="secLatestTitle">${esc(I18N.ar.secLatestTitle)}</h2><p data-i18n="secLatestDesc">${esc(I18N.ar.secLatestDesc)}</p></div>
     <a class="link-more" href="/jobs/">${icon('arrow')}<span data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</span></a>
   </div>
-  <div class="job-grid">${latest.map(jobCard).join('\n')}</div>
+  <div class="job-wide-list">${latest.map(jobCardWide).join('\n')}</div>
   <div class="section-foot"><a class="btn btn-ghost" href="/jobs/"><span data-i18n="linkAllJobs">${esc(I18N.ar.linkAllJobs)}</span> (<span data-count="total" data-count-n="${open.length}">${open.length}</span>)</a></div>
 </div></section>
 
@@ -1315,7 +1353,7 @@ ${guides.length ? `<section class="section"><div class="wrap">
     <div class="step"><div class="num">2</div><b data-i18n="step2t">${esc(I18N.ar.step2t)}</b><p data-i18n="step2b">${esc(I18N.ar.step2b)}</p></div>
     <div class="step"><div class="num">3</div><b data-i18n="step3t">${esc(I18N.ar.step3t)}</b><p data-i18n="step3b">${esc(I18N.ar.step3b)}</p></div>
   </div>
-</div></section>`;
+</div></section></div>`;
   return layout({
     title: `وظائف عن بعد بالعربي — محدَّثة يومياً | ${site.name}`,
     description: `منصة عربية تجمع وظائف العمل عن بعد من شركات حول العالم، بملخص عربي ورابط التقديم الأصلي لكل وظيفة. ${open.length} وظيفة مفتوحة الآن في ${arFieldNoun(visibleCats.length)}.`,
@@ -2294,6 +2332,30 @@ function enFmtDate(iso) {
   const d = new Date(iso + 'T00:00:00Z');
   return `${d.getUTCDate()} ${enMonths[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+function enJobCardWide(j) {
+  const lv = enLevel(j.level);
+  return `<article class="job-wide">
+  <div class="jw-main">
+    ${companyMark(j.company)}
+    <div class="jw-head">
+      <h3><a href="${j.summaryEn ? `/en/jobs/${j.slug}/` : `/jobs/${j.slug}/`}">${esc(enTitle(j))}</a></h3>
+      <div class="jw-meta">
+        <span class="company">${esc(j.company)}</span>
+        <span class="jw-sep" aria-hidden="true">·</span>
+        <span class="chip chip-tax">${esc(lv.name)}</span>
+        <span class="chip chip-tax">${esc(enType(j))}</span>
+        <span class="chip chip-accent chip-tax">${esc(enCat(j.category).name)}</span>
+      </div>
+    </div>
+  </div>
+  <div class="jw-tags">
+    <span class="jw-remote">${icon('pin')} ${esc(scopeLabelEn(j))}</span>
+    <span class="jw-date">${icon('clock')} ${esc(enDateLabel(j.datePosted))}</span>
+  </div>
+  <a class="jw-cta" href="${j.summaryEn ? `/en/jobs/${j.slug}/` : `/jobs/${j.slug}/`}">View details</a>
+</article>`;
+}
+
 function enDateLabel(iso) {
   const n = daysAgo(iso);
   if (n <= 0) return 'Posted today';
@@ -2352,36 +2414,55 @@ function enHomePage() {
   const newest = open.slice(4, 10);
   const feat = featured.slice(0, 4);
   const body = `
-<section class="hero hero-center hero-media"><div class="wrap hero-inner hero-grid"><div class="hero-copy">
-  <span class="eyebrow"><span class="dot"></span>Updated ${enFmtDate(TODAY)} · ${enOpen.length} ${h.openJobsLabel || 'open jobs'}</span>
-  <h1>${esc(h.h1)}</h1>
-  <p class="lead">${esc(h.lead)}</p>
-  <form class="search" action="/en/jobs/" method="get" role="search">
-    <label for="q" class="visually-hidden">Search jobs</label>
-    <input id="q" name="q" type="search" placeholder="${esc(en.ui.search.placeholder)}" autocomplete="off">
-    <label for="heroCatEn" class="visually-hidden">Field</label>
-    <select id="heroCatEn" name="cat" aria-label="Field"><option value="">All fields</option>${categories.filter((c) => countInEn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(enCat(c.slug).name)}</option>`).join('')}</select>
-    <label for="heroLevelEn" class="visually-hidden">Experience</label>
-    <select id="heroLevelEn" name="level" aria-label="Experience"><option value="">Any level</option>${levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(enLevel(l.key).name)}</option>`).join('')}</select>
-    <label for="heroCountryEn" class="visually-hidden">Country</label>
-    <select id="heroCountryEn" name="country" aria-label="Country"><option value="">All countries</option>${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.en || c.name)}</option>`).join('')}</select>
-    <button class="btn btn-primary" type="submit">${esc(en.ui.search.submit)}</button>
-  </form>
-  <div class="quickfilters">
-    <a class="qf" href="/en/jobs/?level=none">No experience needed</a>
-    <a class="qf" href="/en/jobs/?country=worldwide">Anywhere in the world</a>
-    <a class="qf" href="/en/jobs/?salary=1">Salary listed</a>
-    <a class="qf" href="/en/jobs/?fresh=1">Added recently</a>
+<div class="home-ref">
+<section class="hero-ref">
+  <div class="hero-ref-map" aria-hidden="true"></div>
+  <div class="hero-ref-inner">
+    <figure class="hero-ref-photo">
+      <img src="/assets/img/hero-remote-work.jpg" srcset="/assets/img/hero-remote-work-sm.jpg 700w, /assets/img/hero-remote-work.jpg 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="hero-credit">Photo: Daniel Thomas on Unsplash</figcaption>
+    </figure>
+    <div class="hero-ref-copy">
+      <span class="hero-ref-brand">${esc(site.nameEn || 'MASAR')}</span>
+      <h1>${esc(h.h1)}</h1>
+      <p class="hero-ref-lead">${esc(h.lead)}</p>
+    </div>
   </div>
-  <div class="stats">
-    <span><b>${enOpen.length}</b> open jobs</span>
-    <span><b>${categories.filter((c) => countInEn(c.slug) > 0).length}</b> categories</span>
-    <span><b>${new Set(enOpen.map((j) => j.company)).size}</b> companies</span>
-    <span><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b> open worldwide</span>
+  <svg class="hero-ref-curve" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true"><path d="M112 0C30 130 104 320 26 600" fill="none" stroke="#0F9D78" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>
+  <div class="wrap hero-ref-search-wrap">
+    <form class="hero-ref-search" action="/en/jobs/" method="get" role="search">
+      <div class="hrs-field hrs-input">
+        <span class="hrs-ic" aria-hidden="true">${icon('search')}</span>
+        <label for="q" class="visually-hidden">Search jobs</label>
+        <input id="q" name="q" type="search" placeholder="${esc(en.ui.search.placeholder)}" autocomplete="off">
+      </div>
+      <div class="hrs-field hrs-select">
+        <span class="hrs-ic" aria-hidden="true">${icon('grid')}</span>
+        <label for="heroCatEn" class="visually-hidden">Field</label>
+        <select id="heroCatEn" name="cat" aria-label="Field"><option value="">All fields</option>${categories.filter((c) => countInEn(c.slug) > 0).map((c) => `<option value="${c.slug}">${esc(enCat(c.slug).name)}</option>`).join('')}</select>
+      </div>
+      <div class="hrs-field hrs-select">
+        <span class="hrs-ic" aria-hidden="true">${icon('pin')}</span>
+        <label for="heroCountryEn" class="visually-hidden">Country</label>
+        <select id="heroCountryEn" name="country" aria-label="Country"><option value="">All countries</option>${countries.filter((c) => c.built).map((c) => `<option value="${c.slug}">${esc(c.en || c.name)}</option>`).join('')}</select>
+      </div>
+      <div class="hrs-field hrs-select">
+        <span class="hrs-ic" aria-hidden="true">${icon('briefcase')}</span>
+        <label for="heroLevelEn" class="visually-hidden">Experience</label>
+        <select id="heroLevelEn" name="level" aria-label="Experience"><option value="">Any level</option>${levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => `<option value="${l.key}">${esc(enLevel(l.key).name)}</option>`).join('')}</select>
+      </div>
+      <button class="btn btn-primary hero-ref-btn" type="submit"><span>${esc(en.ui.search.submit)}</span></button>
+    </form>
   </div>
-  <p class="stat-note">The companies counted here are those with at least one open job, not every company in the directory (${Object.keys(companies).length}). One job can be open to more than one country, so country counts add up to more than the number of jobs.</p>
+</section>
+
+<section class="stat-cards-wrap"><div class="wrap"><div class="stat-cards">
+  <a class="stat-card" href="/en/jobs/?country=worldwide"><span class="sc-icon" aria-hidden="true">${icon('globe')}</span><span class="sc-body"><b>${enOpen.filter((j) => j.scope === 'worldwide').length}</b><small>jobs from anywhere</small></span></a>
+  <a class="stat-card" href="/en/companies/"><span class="sc-icon" aria-hidden="true">${icon('building')}</span><span class="sc-body"><b>${new Set(enOpen.map((j) => j.company)).size}</b><small>companies hiring</small></span></a>
+  <a class="stat-card" href="/en/jobs/"><span class="sc-icon" aria-hidden="true">${icon('briefcase')}</span><span class="sc-body"><b>${enOpen.length}</b><small>open jobs</small></span></a>
+  <span class="stat-card"><span class="sc-icon" aria-hidden="true">${icon('calendar')}</span><span class="sc-body"><small>Last updated</small><b>${enFmtDate(TODAY)}</b></span></span>
 </div>
-${heroPhoto('en')}
+<p class="stat-note">The companies counted here are those with at least one open job, not every company in the directory (${Object.keys(companies).length}). One job can be open to more than one country, so country counts add up to more than the number of jobs.</p>
 </div></section>
 ${companiesStrip('en')}
 
@@ -2400,7 +2481,7 @@ ${feat.length ? `<section class="section"><div class="wrap">
     <div><div class="label">${esc(h.latestLabel)}</div><h2>${esc(h.latestTitle)}</h2></div>
     <a class="link-more" href="/en/jobs/">${esc(h.allJobs)} ${icon('arrow')}</a>
   </div>
-  <div class="job-grid">${newest.map(enJobCard).join('\n')}</div>
+  <div class="job-wide-list">${newest.map(enJobCardWide).join('\n')}</div>
   <div style="margin-top:22px"><a class="btn btn-ghost" href="/en/jobs/">${esc(h.browseAllJobs)} (${enOpen.length})</a></div>
 </div></section>
 
@@ -2415,7 +2496,7 @@ ${feat.length ? `<section class="section"><div class="wrap">
   <div class="trustband">
     ${h.trustItems.map((it) => `<div class="trust-item">${icon('check')}<b>${esc(it.title)}</b><span>${esc(it.body)}</span></div>`).join('\n')}
   </div>
-</div></section>`;
+</div></section></div>`;
   return layout({
     lang: 'en',
     alt: url('/'),

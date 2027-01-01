@@ -8,8 +8,8 @@
     "langToEn": "التبديل إلى الإنجليزية",
     "langToAr": "التبديل إلى العربية",
     "navJobs": "الوظائف",
-    "navCategories": "التصنيفات",
-    "navGuides": "الدليل",
+    "navCategories": "المجالات",
+    "navGuides": "الأدلة",
     "navCountries": "الدول",
     "navTrust": "كيف نتحقق",
     "navEmployers": "للشركات",
@@ -41,7 +41,7 @@
     "secLatestTitle": "أحدث الوظائف",
     "secLatestDesc": "أحدث ما نُشر على الموقع، مرتباً من الأحدث.",
     "secCatsLabel": "ابحث حسب مجالك",
-    "secCatsTitle": "التصنيفات",
+    "secCatsTitle": "المجالات",
     "secCatsDesc": "الوظائف مقسمة بحسب نوع الشغل، لأن الباحث عن دعم فني لا يبحث بنفس كلمات المترجم.",
     "secCountriesLabel": "ابحث حسب الدولة",
     "secCountriesTitle": "وظائف عن بعد حسب الدولة",
@@ -198,7 +198,11 @@
     "verifyApplyNote": "الزر بيفتح الإعلان الأصلي. لو لقيته مقفول، بلّغنا من رابط البلاغ.",
     "applyOpening": "بنفتح موقع الشركة…",
     "navFaq": "الأسئلة الشائعة",
-    "footFaq": "الأسئلة الشائعة"
+    "footFaq": "الأسئلة الشائعة",
+    "navCompanies": "الشركات",
+    "navCareer": "مركز مهني",
+    "navSearch": "بحث",
+    "navSaved": "وظائف محفوظة"
   },
   "en": {
     "skip": "Skip to content",
@@ -209,7 +213,7 @@
     "langToEn": "التبديل إلى العربية",
     "langToAr": "Switch to Arabic",
     "navJobs": "Jobs",
-    "navCategories": "Categories",
+    "navCategories": "Fields",
     "navGuides": "Guides",
     "navCountries": "Countries",
     "navTrust": "How we verify",
@@ -242,7 +246,7 @@
     "secLatestTitle": "Latest jobs",
     "secLatestDesc": "The newest ads on the site, ordered by date.",
     "secCatsLabel": "Browse by field",
-    "secCatsTitle": "Categories",
+    "secCatsTitle": "Fields",
     "secCatsDesc": "Jobs are grouped by the kind of work, because someone looking for tech support does not search with a translator's words.",
     "secCountriesLabel": "Browse by country",
     "secCountriesTitle": "Remote jobs by country",
@@ -399,6 +403,10 @@
     "verifyApplyNote": "The button opens the original ad. If it is closed, report it below.",
     "applyOpening": "Opening the company site…",
     "navFaq": "FAQ",
-    "footFaq": "FAQ"
+    "footFaq": "FAQ",
+    "navCompanies": "Companies",
+    "navCareer": "Career centre",
+    "navSearch": "Search",
+    "navSaved": "Saved jobs"
   }
 }
