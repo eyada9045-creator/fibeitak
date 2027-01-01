@@ -2805,7 +2805,27 @@ const trustHtml = `
   <li><b>مصدر الإعلان:</b> ننشر فقط إعلانات من صفحات توظيف الشركات أو منصات توظيف معروفة، ونذكر المصدر في الصفحة.</li>
   <li><b>وضوح الإعلان:</b> يجب أن يذكر الإعلان مهام ومتطلبات حقيقية. الإعلانات الغامضة أو التي تطلب رسوماً لا ننشرها.</li>
   <li><b>الدول المؤهلة:</b> نذكر الدولة أو الدول المكتوبة في الإعلان، ومن أي مكان لو كان الإعلان مفتوحاً عالمياً.</li>
-  <li><b>المراجعة الدورية:</b> نعيد فحص روابط التقديم آلياً كل 6 ساعات، وإذا أُغلق الإعلان نشيل صفحته من الموقع ونحوّل رابطه القديم إلى صفحة الوظائف المفتوحة.</li>
+  <li><b>المراجعة الدورية:</b> نعيد فحص روابط التقديم آلياً كل 4 ساعات، وإذا أُغلق الإعلان نشيل صفحته من الموقع ونحوّل رابطه القديم إلى صفحة الوظائف المفتوحة.</li>
+</ul>
+<h2>منين بنجيب الإعلانات</h2>
+<p>بنقرأ الإعلانات من صفحات التوظيف الرسمية للشركات، ومن أنظمة التوظيف المعروفة اللي الشركات بتنشر عليها: Greenhouse وAshby وLever وWorkable وRippling. اسم المصدر ورابطه مكتوبين في كل صفحة وظيفة، فتقدر تفتح الإعلان الأصلي وتقارن.</p>
+<p>مش بننشر إعلان مصدره مجهول، ولا إعلان منشور في جروب أو قناة مش بتاعة الشركة نفسها، ولا إعلان مش بيقول مين بيوظف.</p>
+<h2>الفحص خطوة بخطوة</h2>
+<ul>
+  <li><b>فحص آلي للروابط:</b> كل 4 ساعات بنفتح روابط التقديم كلها ونسجل نتيجة كل رابط. الرابط اللي بيرجع «الصفحة غير موجودة» بيقفل الإعلان، والرابط اللي الموقع بيحجب فحصه بيتعلّم «محتاج إعادة تحقق» مش «مقفول».</li>
+  <li><b>مراجعة محتوى بتاريخ:</b> الوصف والمتطلبات والدول بتتراجع يدوياً، والتاريخ بيتكتب على الصفحة. التاريخ مش بيتحدث لوحده كل يوم؛ بيتغير لما المراجعة تحصل فعلاً.</li>
+  <li><b>الإغلاق:</b> الإعلان المقفول بتتشال صفحته، ورابطه القديم بيحوّل تحويل دائم (301) لصفحة الوظائف المفتوحة.</li>
+</ul>
+<h2>كلمة «متحقق» عندنا معناها إيه</h2>
+<p>معناها حاجة واحدة محددة: إننا فتحنا رابط التقديم واتأكدنا إنه بيرد، وإن الإعلان موجود على مصدر الشركة، وإننا قرينا المحتوى وكتبناه. خلاص.</p>
+<p>مش معناها إننا ضامنين الشركة، ولا إنها دفعت لنا، ولا إننا كلمنا حد فيها، ولا إن التوظيف مضمون. مفيش شركة على الموقع «موثوقة» كشهادة مننا؛ فيه إعلان اتفحص في تاريخ مكتوب.</p>
+<h2>البلاغات: إيه اللي بيحصل بعد ما تبلّغ</h2>
+<ul>
+  <li>في كل صفحة وظيفة زر <a href="/report/">أبلغ عن هذا الإعلان</a>، وفيه سبعة أسباب محددة: الوظيفة اتقفلت، رابط التقديم مش شغال، معلومات غلط، الوظيفة مش عن بعد، إعلان مكرر، بيطلب فلوس من المتقدم، أو سبب تاني.</li>
+  <li>بعد الإرسال بتاخد رقم بلاغ وكود متابعة، وتقدر تسأل عن حالة البلاغ في أي وقت من نفس الصفحة.</li>
+  <li>الحالات أربعة: جديد، تحت المراجعة، اتصلح، مرفوض. لو البلاغ صح بنصلّح الصفحة أو نشيل الإعلان، ولو مش صح بنقوله ليه في الحالة.</li>
+  <li>مفيش اسم ولا إيميل ولا عنوان بيتطلب في النموذج. عنوان IP بيتخزن كـhash مملّح لأجل منع التكرار والسبام بس، ومش بيظهر في أي مكان ولا بيتنشر.</li>
+  <li>بلاغ واحد عن نفس الوظيفة بنفس السبب من نفس الجهاز بيترفض تلقائياً خلال 24 ساعة، والحد الأقصى خمس بلاغات في الساعة من نفس الجهاز.</li>
 </ul>
 <h2>ما لا نضمنه</h2>
 <ul>
@@ -3010,7 +3030,7 @@ function faqPage() {
     ['إزاي بتتأكدوا إن الوظيفة حقيقية؟',
      'كل إعلان بنكتبه من صفحة التوظيف الأصلية للشركة، مش من تجميع مواقع تانية. بنفتح رابط التقديم ونتأكد إن الصفحة لسه بتعرض الإعلان، وبنكتب في صفحة الوظيفة تاريخ آخر مراجعة وتاريخ آخر فحص للرابط كحاجتين منفصلتين. لو الرابط وقف أو الإعلان اتقفل، بنشيل الوظيفة من القوائم.'],
     ['كل قد إيه بتراجعوا الإعلانات؟',
-     'فحص روابط التقديم بيتم آلياً كل 6 ساعات، وأي رابط بيرجع «الصفحة غير موجودة» بيقفل الإعلان. مراجعة المحتوى (الوصف والمتطلبات والدول) يدوية وبتتسجل بتاريخ في كل صفحة، وبنراجعها لما الإعلان يتغير أو حد يبلّغ عن خطأ.'],
+     'فحص روابط التقديم بيتم آلياً كل 4 ساعات، وأي رابط بيرجع «الصفحة غير موجودة» بيقفل الإعلان. مراجعة المحتوى (الوصف والمتطلبات والدول) يدوية وبتتسجل بتاريخ في كل صفحة، وبنراجعها لما الإعلان يتغير أو حد يبلّغ عن خطأ.'],
     ['هل الموقع بياخد فلوس من المتقدم؟',
      'لا. التصفح والتقديم مجاني بالكامل، ومفيش تسجيل ولا حساب. إحنا بنوصلك لرابط التقديم الأصلي على موقع الشركة، والتقديم نفسه بيحصل عندهم.'],
     ['ليه في وظائف من غير راتب مكتوب؟',
@@ -3084,7 +3104,7 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'Companies']])}
 function enFaqPage() {
   const qa = [
     ['How do you check that a job is real?', 'Every listing is written from the employer\'s own careers page or a recognised applicant tracking system, never copied from an aggregator. We open the application link and confirm the ad is still shown, and each job page states the date we last reviewed the content and the date we last checked the link as two separate dates.'],
-    ['How often are listings checked?', 'Application links are checked automatically every six hours, and a link that returns not-found closes the listing. Content review is manual and dated on every page; we re-review when the ad changes or when someone reports an error.'],
+    ['How often are listings checked?', 'Application links are checked automatically every four hours, and a link that returns not-found closes the listing. Content review is manual and dated on every page; we re-review when the ad changes or when someone reports an error.'],
     ['Does it cost anything to apply?', 'No. Browsing and applying are free, and there is no account. We send you to the employer\'s own application page.'],
     ['Why do some jobs have no salary?', 'Because many ads do not state one. We publish a salary only when the ad states it, and say "salary not stated" otherwise. We never estimate a number.'],
     ['What does "Anywhere in the world" mean?', 'It means the ad itself says it accepts applicants from any country. Those jobs are counted on every country page, which is why country totals add up to more than the number of open jobs.'],
@@ -3661,6 +3681,10 @@ function reportFormBody(lang) {
     <h2>${en ? 'Report received' : 'وصل البلاغ'}</h2>
     <p>${en ? 'Keep this reference to check the status later. It is also saved in this browser.' : 'احتفظ بالرقم ده عشان تتابع حالة البلاغ بعدين. محفوظ كمان في المتصفح ده.'}</p>
     <p class="report-ref">${en ? 'Reference' : 'رقم البلاغ'}: <b id="doneId"></b><br>${en ? 'Check code' : 'كود المتابعة'}: <b id="doneTok"></b></p>
+  </section>
+  <section class="doc">
+    <h2>${en ? 'What happens to a report' : 'إيه اللي بيحصل للبلاغ'}</h2>
+    <p>${en ? 'The report goes to the editorial team with the job it concerns and the time it was sent. We open the ad again: if it is closed or wrong, the page is fixed or the listing is removed, and the status moves from new to fixed or rejected. The reasons, the limits and the privacy of a report are written on the <a class="inline-link" href="/en/how-we-verify/">verification page</a>.' : 'البلاغ بيوصل لفريق التحرير مع الوظيفة اللي بيخصها ووقت الإرسال. بنفتح الإعلان تاني: لو مقفول أو فيه غلط بنصلّح الصفحة أو نشيل الإعلان، والحالة بتتحرك من «جديد» لـ«اتصلح» أو «مرفوض». الأسباب والحدود وخصوصية البلاغ مكتوبة في <a class="inline-link" href="/trust/">صفحة التحقق</a>.'}</p>
   </section>
   <section class="doc">
     <h2>${en ? 'Check a report you sent' : 'متابعة بلاغ سابق'}</h2>
