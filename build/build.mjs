@@ -1198,18 +1198,9 @@ function subscribeBand(lang) {
 }
 
 /* ---------------- home ---------------- */
-/* ---------------- homepage hero photo and company strip ----------------
-   The photo is Unsplash, licensed for commercial use with no permission needed; the credit
-   line stays on the page. The strip lists only companies that have open listings right now,
-   ordered by how many, and falls back to a monogram tile when we have no logo for one. */
-function heroPhoto(lang) {
-  const en = lang === 'en';
-  return `<figure class="hero-photo">
-      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="800" alt="${en ? 'Hands typing on a laptop at a desk, with a notebook and a cup of coffee beside it' : 'يدان بتكتب على لابتوب على مكتب، وجنبه دفتر وكوب قهوة'}" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="hero-credit">${en ? 'Photo: Daniel Thomas on Unsplash' : 'الصورة: Daniel Thomas على Unsplash'}</figcaption>
-    </figure>`;
-}
-
+/* ---------------- company strip ----------------
+   Lists only companies with open listings right now, ordered by how many, and falls back to
+   a unified tile when we have no official mark for one. */
 function companiesStrip(lang) {
   const en = lang === 'en';
   const counts = new Map();
@@ -1238,8 +1229,7 @@ function homePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="امرأة بتبتسم وهي بتشتغل على لابتوب على مكتب في البيت، وجنبها كتب ونباتات" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="hero-credit">الصورة: George Milton على Pexels</figcaption>
+      <img src="/assets/img/hero-ref-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-ref-work.jpg?v=${ASSET_V} 550w, /assets/img/hero-ref-work@2x.jpg?v=${ASSET_V} 1100w" sizes="(max-width: 900px) 100vw, 46vw" width="550" height="322" alt="شاب بقميص أسود ونظارة يعمل على لابتوب، وخلفه نباتات مكتب ورف كتب" loading="eager" fetchpriority="high" decoding="async">
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.name)}</span>
@@ -2423,8 +2413,7 @@ function enHomePage() {
   <div class="hero-ref-map" aria-hidden="true"></div>
   <div class="hero-ref-inner">
     <figure class="hero-ref-photo">
-      <img src="/assets/img/hero-remote-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-remote-work-sm.jpg?v=${ASSET_V} 700w, /assets/img/hero-remote-work.jpg?v=${ASSET_V} 1200w" sizes="(max-width: 900px) 100vw, 48vw" width="1200" height="800" alt="A woman smiling while she works on a laptop at a home desk, with books and plants beside her" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="hero-credit">Photo: George Milton on Pexels</figcaption>
+      <img src="/assets/img/hero-ref-work.jpg?v=${ASSET_V}" srcset="/assets/img/hero-ref-work.jpg?v=${ASSET_V} 550w, /assets/img/hero-ref-work@2x.jpg?v=${ASSET_V} 1100w" sizes="(max-width: 900px) 100vw, 46vw" width="550" height="322" alt="A young man in a black shirt and glasses working on a laptop, with office plants and a bookshelf behind him" loading="eager" fetchpriority="high" decoding="async">
     </figure>
     <div class="hero-ref-copy">
       <span class="hero-ref-brand">${esc(site.nameEn || 'MASAR')}</span>
