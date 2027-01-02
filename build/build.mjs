@@ -428,6 +428,16 @@ const spreadByEmployer = (list, gap = 3) => {
   return out;
 };
 const open = spreadByEmployer(capByEmployer(openAll, employerCap));
+/* Two records pointing at the same ad would be two pages for one job: say so on every build. */
+(() => {
+  const seen = new Map();
+  for (const j of openAll) {
+    const k = String(j.applyUrl || '').trim();
+    if (!k) continue;
+    if (seen.has(k)) console.warn(`! duplicate listing: ${j.slug} and ${seen.get(k)} share the same apply link (${k})`);
+    else seen.set(k, j.slug);
+  }
+})();
 const hiddenByCap = openAll.length - open.length;
 const enOpenAll = openAll.filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
 const enOpen = open.filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
@@ -1164,7 +1174,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
   </section>
 </div>`;
   return layout({
-    title: `${c.h1.slice(0, 44)} | ${site.name}`,
+    title: `${cat.name} في ${country.name} | ${site.name}`.slice(0, 62),
     description: `${jobsCountAr(list.length)} في ${cat.name} عن بعد تقبل التقديم من ${country.name}، مع شرح المهام والمتطلبات وكيف تتأكد من أن الإعلان حقيقي.`.slice(0, 158),
     canonical: url(`/categories/${cat.slug}/${country.slug}/`),
     alt: url(`/en/categories/${cat.slug}/${country.slug}/`),
@@ -1187,7 +1197,7 @@ function enFieldCountryPage(cat, country) {
   return layout({
     lang: 'en',
     alt: url(`/categories/${cat.slug}/${country.slug}/`),
-    title: `${c.h1} | ${site.nameEn || site.name}`.slice(0, 60),
+    title: `${cat.nameEn || cat.name} in ${country.en || country.name} | ${site.nameEn || site.name}`.slice(0, 62),
     description: `${list.length} open ${(cat.nameEn || cat.name)} jobs open to applicants in ${country.en || country.name}, with what the work involves, what the ads ask for and how to check a listing.`.slice(0, 158),
     canonical: url(`/en/categories/${cat.slug}/${country.slug}/`),
     content: `
@@ -1592,6 +1602,9 @@ function enCompanyPage(name) {
   const slug = COMPANY_SLUGS.get(name);
   const co = companies[name] || {};
   const jobsOfCompany = openAll.filter((j) => j.company === name);
+  const enCompanyFields = [...jobsOfCompany.reduce((m, j) => m.set(enCat(j.category).name, (m.get(enCat(j.category).name) || 0) + 1), new Map()).entries()]
+    .sort((a, b) => b[1] - a[1]).slice(0, 2).map(([n]) => n);
+  const enCompanyNewest = jobsOfCompany.slice().sort((a, b) => b.datePosted.localeCompare(a.datePosted))[0];
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])}
 <div class="wrap">
@@ -1604,6 +1617,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])
       </div>
     </div>
     <p class="co-about-full">The company profile and the Arabic summary of each role are written on the Arabic page, which is the reference version. This page lists the roles currently open at ${esc(name)} with the employer's own English titles.</p>
+    ${jobsOfCompany.length ? `<p class="co-about-full">Its open roles sit in ${enCompanyFields.map((f) => esc(f)).join(' and ')}, and the newest was posted on ${enFmtDate(enCompanyNewest.datePosted)}. The page is built from the listings themselves, so it changes when an ad is added or closes.</p>` : ''}
     <div class="co-links">
       ${co.url ? `<a class="inline-link" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}Official site</a>` : ''}
       <a class="inline-link" href="/companies/${slug}/">Company page in Arabic</a>
@@ -1683,6 +1697,11 @@ function companyPage(name) {
   const slug = COMPANY_SLUGS.get(name);
   const co = companies[name] || {};
   const jobsOfCompany = openAll.filter((j) => j.company === name);
+  /* A line of the page that is true only of this employer: which fields its open roles sit in
+     and when the newest one was posted. Computed from the ads, never written by hand. */
+  const companyFields = [...jobsOfCompany.reduce((m, j) => m.set(catOf(j.category).name, (m.get(catOf(j.category).name) || 0) + 1), new Map()).entries()]
+    .sort((a, b) => b[1] - a[1]).slice(0, 2).map(([n]) => n);
+  const companyNewest = jobsOfCompany.slice().sort((a, b) => b.datePosted.localeCompare(a.datePosted))[0];
   const others = Object.keys(companies).filter((n) => n !== name && open.some((j) => j.company === n)).slice(0, 8);
   const body = `
 ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركات'], [null, name]])}
@@ -1696,6 +1715,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
       </div>
     </div>
     ${co.about ? `<p class="co-about-full">${esc(co.about)}</p>` : ''}
+    ${jobsOfCompany.length ? `<p class="co-about-full">أدوار ${esc(name)} المفتوحة الآن في ${companyFields.map((f) => esc(f)).join(' و')}، وأحدث إعلان منها نُشر في ${fmtDate(companyNewest.datePosted)}. تُبنى هذه الصفحة من الإعلانات نفسها، فتتغير مع كل إعلان يُضاف أو يُغلق.</p>` : ''}
     <div class="co-links">
       ${realUrl(co.url) ? `<a class="inline-link" href="${esc(realUrl(co.url))}" target="_blank" rel="nofollow noopener">${icon('external')}الموقع الرسمي</a>` : ''}
       <a class="inline-link" href="/jobs/">الوظائف المفتوحة على الموقع</a>
