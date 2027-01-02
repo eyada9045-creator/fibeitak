@@ -48,6 +48,22 @@
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5191982",
       "method": "http",
       "note": "HTTP 403 on the posting page; job confirmed live on the employer Greenhouse API"
+    },
+    {
+      "ts": "2027-01-02T16:22:15+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5191982",
+      "method": "http",
+      "note": "HTTP 403"
+    },
+    {
+      "ts": "2027-01-02T16:22:15+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5191982",
+      "method": "http",
+      "note": "HTTP 403 on the posting page; job confirmed live on the employer Greenhouse API"
     }
   ]
 }

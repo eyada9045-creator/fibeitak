@@ -1,0 +1,73 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "countries",
+  "countries": [
+    "Jordan"
+  ],
+  "locationAr": "الأردن — عن بعد",
+  "slug": "foodics-junior-ai-forward-engineer",
+  "company": "Foodics",
+  "companyUrl": "https://www.foodics.com",
+  "titleAr": "مهندس ذكاء اصطناعي مبتدئ (Foodics Online)",
+  "titleEn": "Junior AI Forward Engineer, Foodics Online",
+  "category": "development",
+  "level": "junior",
+  "levelText": "الإعلان يطلب من ٠ إلى ٢ سنة خبرة، وتُحتسب التدريبات والمشاريع الشخصية القوية",
+  "datePosted": "2026-10-15",
+  "applyUrl": "https://apply.workable.com/j/C479F570CF",
+  "sourceName": "Foodics Careers",
+  "sourceUrl": "https://www.foodics.com",
+  "eligibilityNote": "الإعلان منشور لموقع عمّان ومكتوب فيه «Remote»، أي عن بعد من الأردن، والشركة تعمل في مصر والأردن والسعودية والإمارات والكويت.",
+  "summary": "توظّف Foodics، شركة تقنية تشغيل المطاعم والمدفوعات في الشرق الأوسط، مهندس ذكاء اصطناعي مبتدئاً في منتج Foodics Online الذي يشغّل تطبيقات الطلب لآلاف المطاعم في المنطقة مبنية على قاعدة كود واحدة بـFlutter. يقوم العمل على بناء خصائص ذكاء اصطناعي داخل تطبيق الطلب مثل البحث الذكي والتوصيات واقتراح إعادة الطلب وترجمة قوائم الطعام، واستخدام أدوات البرمجة بالذكاء الاصطناعي يومياً، وكتابة كود Flutter وDart وإصلاح الأخطاء والاختبارات والمشاركة في مراجعات الكود، مع مرشدين من المهندسين الأقدم. يطلب الإعلان من ٠ إلى ٢ سنة خبرة، وتُحتسب التدريبات والمشاريع الشخصية.",
+  "summaryEn": "Foodics is hiring a Junior AI Forward Engineer for Foodics Online, the ordering apps it runs for thousands of restaurants on one Flutter codebase, remote from Jordan: build AI features such as smart search, recommendations, reorder suggestions and menu translation, use AI coding tools daily, write Flutter/Dart code with tests and code review, and learn with senior mentors. 0-2 years of experience required; internships and side projects count. Salary not stated.",
+  "responsibilities": [
+    "بناء خصائص ذكاء اصطناعي في تطبيق الطلب مثل البحث الذكي والتوصيات وترجمة القوائم",
+    "استخدام أدوات البرمجة بالذكاء الاصطناعي يومياً ومساعدة الفريق على سرعة العمل",
+    "كتابة كود Flutter وDart وإصلاح الأخطاء وكتابة الاختبارات",
+    "المشاركة في مراجعات الكود",
+    "التعلم مع مرشدين من المهندسين الأقدم"
+  ],
+  "requirements": [
+    "من ٠ إلى ٢ سنة خبرة، وتُحتسب التدريبات والمشاريع الشخصية",
+    "خبرة في Flutter أو Dart أو تطوير الجوال أو الواجهات",
+    "تجربة في بناء شيء باستخدام واجهة نموذج لغوي ولو كمشروع شخصي",
+    "فضول ورغبة في التعلم وإنجليزية جيدة، والعربية ميزة"
+  ],
+  "skills": [
+    "Flutter",
+    "Dart",
+    "ذكاء اصطناعي",
+    "واجهات"
+  ],
+  "suits": "مناسبة لمن يبدأ مساره وعنده تجربة بـFlutter أو تطوير الجوال ومشروع صغير بواجهة نموذج لغوي، عن بعد من الأردن. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "برمجة",
+    "ذكاء اصطناعي",
+    "مبتدئ",
+    "عن بعد",
+    "الأردن"
+  ],
+  "seoTitle": "مهندس ذكاء اصطناعي مبتدئ (عن بعد من الأردن) — Foodics | مَسار",
+  "responsibilitiesEn": [
+    "Build AI features in the ordering app such as smart search, recommendations and menu translation",
+    "Use AI coding tools daily and help the team move faster",
+    "Write Flutter/Dart code, fix bugs and write tests",
+    "Join code reviews",
+    "Learn alongside senior engineer mentors"
+  ],
+  "requirementsEn": [
+    "0-2 years of experience; internships and strong side projects count",
+    "Flutter/Dart or mobile/frontend experience",
+    "Have built something with an LLM API, even a side project",
+    "Curiosity, eagerness to learn and good English; Arabic is a plus"
+  ]
+}
