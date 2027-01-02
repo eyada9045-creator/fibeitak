@@ -33,7 +33,7 @@
     "قواعد بيانات",
     "عمل مع فريق منتج"
   ],
-  "summary": "سوم بتوظف مهندس Backend يشتغل على خدمات السوق بتاعها بـ Node.js وTypeScript وNest.js، مع خدمات مصغّرة (microservices) وواجهات gRPC، وقواعد بيانات MongoDB وPostgreSQL وClickHouse. الشغل عن بعد بدوام كامل، من الأحد للخميس 9 الصبح لـ6 بالليل بتوقيت السعودية.",
+  "summary": "توظّف سوم مهندس Backend يعمل على خدمات سوقها بـNode.js وTypeScript وNest.js، مع خدمات مصغّرة (microservices) وواجهات gRPC، وقواعد بيانات MongoDB وPostgreSQL وClickHouse. الشغل عن بعد بدوام كامل، من الأحد للخميس 9 الصبح لـ6 بالليل بتوقيت السعودية.",
   "responsibilities": [
     "تطوير وصيانة خدمات الـBackend بـ Node.js وTypeScript وNest.js",
     "بناء خدمات مصغّرة تتحمل الضغط مع تركيز على الأداء والاعتمادية",

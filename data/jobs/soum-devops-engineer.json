@@ -27,7 +27,7 @@
   "applyUrl": "https://jobs.lever.co/soum/6830c8bf-4c09-4f8a-96cc-75d32eb76a64",
   "sourceName": "Soum Careers",
   "sourceUrl": "https://jobs.lever.co/soum",
-  "summary": "سوم بتدور على مهندس DevOps يمسك استقرار وتوفر الأنظمة الحساسة: تطوير خطوط CI/CD على GitHub Actions، وإدارة Kubernetes بـHelm، وبناء البنية التحتية بالكود بـTerraform، والمراقبة بـNew Relic وPrometheus وGrafana. الإعلان بيطلب سنتين خبرة على الأقل في DevOps على تطبيقات إنتاج، وسنة خبرة في Terraform. الوظيفة عن بعد بدوام كامل.",
+  "summary": "تبحث سوم عن مهندس DevOps يتولى استقرار الأنظمة الحساسة وتوافرها: تطوير خطوط CI/CD على GitHub Actions، وإدارة Kubernetes بـHelm، وبناء البنية التحتية بالكود بـTerraform، والمراقبة بـNew Relic وPrometheus وGrafana. يطلب الإعلان سنتين خبرة على الأقل في DevOps على تطبيقات إنتاج، وسنة خبرة في Terraform. الوظيفة عن بعد بدوام كامل.",
   "responsibilities": [
     "المسؤولية عن استقرار وتوفر الأنظمة الحساسة",
     "تطوير خطوط CI/CD على GitHub Actions",
@@ -41,7 +41,7 @@
     "سنة خبرة في أدوات مراقبة البنية التحتية",
     "معرفة قوية بـ AWS وGCP",
     "خبرة في Kubernetes وDocker وEKS",
-    "معرفة بـ GitOps وأدوات زي ArgoCD"
+    "معرفة بـGitOps وأدوات مثل ArgoCD"
   ],
   "skills": [
     "DevOps",
