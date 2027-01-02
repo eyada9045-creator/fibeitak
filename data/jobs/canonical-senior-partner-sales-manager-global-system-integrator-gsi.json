@@ -1,0 +1,73 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-senior-partner-sales-manager-global-system-integrator-gsi",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير مبيعات شراكات أول لتكامُل الأنظمة العالمي",
+  "titleEn": "Senior Partner Sales Manager - Global System Integrator (GSI)",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان يطلب خبرة في إدارة شراكات التكامل العالمي ودورة بيع مشتركة معها",
+  "datePosted": "2025-07-29",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7086483",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مدير مبيعات شراكات أولاً لتكامُل الأنظمة العالمي، عن بعد من المنزل من أي مكان في العالم. يذكر الإعلان أن شركاء التكامل العالمي جزء أساسي من خطط نمو الشركة في السنوات الثلاث القادمة، وأن الدور يعمل معهم في دورات بيعهم وعبر منظمات مبيعاتهم لتسهيل حلول وفرص مبنية على Ubuntu، ومساعدة الشريك على بناء أعمال طويلة الأمد حول منصة الشركة. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٧٥ دولة.",
+  "summaryEn": "Canonical is hiring a Senior Partner Sales Manager for Global System Integrators, home based worldwide: work with GSI partners across their sales cycles and sales organisations to facilitate Ubuntu-based solutions and opportunities, and help partners build long-term businesses on Canonical's platform, which the ad calls central to its next three years of growth. Salary not stated.",
+  "responsibilities": [
+    "العمل مع شركاء التكامل العالمي في دورات بيعهم",
+    "بناء فرص وحلول مبنية على Ubuntu مع الشركاء",
+    "مساعدة الشريك على بناء أعمال طويلة الأمد حول منصة الشركة",
+    "التنسيق مع فرق المبيعات والمنتج داخل الشركة",
+    "متابعة خط الفرص المشترك مع الشركاء"
+  ],
+  "requirements": [
+    "خبرة في إدارة شراكات التكامل أو قنوات البيع",
+    "قدرة على العمل مع منظمات مبيعات الشركاء",
+    "فهم لبنية المؤسسات والمصادر المفتوحة",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "مبيعات شراكات",
+    "تكامل أنظمة",
+    "مصادر مفتوحة",
+    "تطوير أعمال"
+  ],
+  "suits": "مناسبة لمدير شراكات أو مبيعات لديه خبرة مع شركاء التكامل العالمي، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "مبيعات",
+    "شراكات",
+    "مؤسسات",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مدير مبيعات شراكات أول (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Work with GSI partners across their sales cycles",
+    "Build Ubuntu-based solutions and opportunities with partners",
+    "Help partners build long-term businesses on the platform",
+    "Coordinate with internal sales and product teams",
+    "Track the joint pipeline with partners"
+  ],
+  "requirementsEn": [
+    "Experience managing systems integrator partnerships or channels",
+    "Ability to work with partners' sales organisations",
+    "Understanding of enterprise infrastructure and open source",
+    "Excellent English"
+  ]
+}

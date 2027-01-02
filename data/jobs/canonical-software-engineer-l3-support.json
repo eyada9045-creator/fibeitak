@@ -1,0 +1,76 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "salary": null,
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-software-engineer-l3-support",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس برمجيات لدعم المستوى الثالث",
+  "titleEn": "Software Engineer - L3 Support",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان يطلب مهندساً بخبرة عملية في بنية لينكس وتطبيقاته عبر طبقات الحزمة",
+  "datePosted": "2025-07-14",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6635671",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مهندس برمجيات لدعم المستوى الثالث، عن بعد من المنزل من أي مكان في العالم، في دور هندسي داخل بنية لينكس وتطبيقاتها. يغطي العمل كل طبقات الحزمة: الأجهزة الفعلية، والمحاكاة الافتراضية بـKVM، والحاويات بـDocker وLXC وLXD، والتخزين بـCeph وأنظمة ملفات لينكس، والشبكات بـOVS وOVN والشبكات الأساسية، وOpenStack وKubernetes، والتطبيقات مفتوحة المصدر التي تعمل عليها. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٧٥ دولة، ولقاءات الفريق الحضورية من مرتين إلى أربع مرات في السنة.",
+  "summaryEn": "Canonical is hiring a Software Engineer for L3 Support, home based worldwide: an engineering role across Linux infrastructure and applications covering bare metal, KVM virtualisation, Docker/LXC/LXD containers, Ceph and Linux filesystems, OVS/OVN networking, OpenStack, Kubernetes and the open source applications on top. Salary not stated.",
+  "responsibilities": [
+    "تشخيص مشكلات العملاء على كل طبقات بنية لينكس",
+    "العمل على المحاكاة الافتراضية والحاويات والتخزين والشبكات",
+    "دعم OpenStack وKubernetes والتطبيقات مفتوحة المصدر",
+    "إعادة إنتاج المشكلات وتحليل جذرها",
+    "توثيق الحلول ومشاركتها مع الفريق"
+  ],
+  "requirements": [
+    "خبرة عملية في لينكس وبنية الأنظمة",
+    "معرفة بالحاويات والمحاكاة الافتراضية",
+    "معرفة بالشبكات والتخزين في بيئات لينكس",
+    "قدرة على التحليل وحل المشكلات المعقدة",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "لينكس",
+    "Kubernetes",
+    "OpenStack",
+    "Ceph",
+    "شبكات"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو دعم تقني لديه خبرة عملية في لينكس ويحب التحقيق في المشكلات المعقدة، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "دعم فني",
+    "لينكس",
+    "سحابة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مهندس برمجيات لدعم المستوى الثالث (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Diagnose customer problems across every layer of Linux infrastructure",
+    "Work on virtualisation, containers, storage and networking",
+    "Support OpenStack, Kubernetes and open source applications",
+    "Reproduce issues and analyse root cause",
+    "Document solutions and share them with the team"
+  ],
+  "requirementsEn": [
+    "Hands-on experience with Linux and systems infrastructure",
+    "Knowledge of containers and virtualisation",
+    "Knowledge of networking and storage in Linux environments",
+    "Strong analysis and complex problem solving",
+    "Excellent English"
+  ]
+}
