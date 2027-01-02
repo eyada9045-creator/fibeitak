@@ -1,0 +1,71 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-junior-ads-specialist",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "أخصائي إعلانات مبتدئ",
+  "titleEn": "Junior Ads Specialist",
+  "category": "marketing",
+  "level": "junior",
+  "levelText": "الإعلان موجّه لمن يبدأ في التسويق الرقمي ويطلب فضولاً تقنياً وقدرة على إدارة الحملات",
+  "datePosted": "2025-07-10",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6642933",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical أخصائي إعلانات مبتدئاً، عن بعد من المنزل داخل منطقة EMEA، ضمن فريق التسويق الذي يقود النتائج التجارية للشركة عبر الحملات الرقمية وإدارة دورة حياة العملاء والفعاليات والشراكات. يعمل الدور على الاستراتيجية المدفوعة وإدارة الحملات وقياسها وتحسينها، ويتبع لمدير هندسة النمو. يطلب الإعلان شخصاً يحب حل المشكلات والتجريب والقياس واستخدام الأتمتة في العمل اليومي.",
+  "responsibilities": [
+    "تشغيل الحملات المدفوعة وتحسينها",
+    "قياس النتائج والتكرار عليها",
+    "العمل مع مدير هندسة النمو",
+    "استخدام الأتمتة في العمل اليومي",
+    "التعاون مع فريق التسويق"
+  ],
+  "requirements": [
+    "فضول تقني وفهم للتسويق الرقمي",
+    "قدرة على التحليل والقياس",
+    "مبادرة وملكية للعمل",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "تسويق رقمي",
+    "إعلانات",
+    "تحليلات"
+  ],
+  "suits": "مناسبة لمن يبدأ مساره في التسويق الرقمي ويحب الأرقام والتجريب، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "تسويق",
+    "إعلانات",
+    "مبتدئ",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "أخصائي إعلانات مبتدئ (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Run and optimise paid campaigns",
+    "Measure results and iterate",
+    "Work with the growth engineering manager",
+    "Use automation to speed up daily work",
+    "Collaborate with the wider marketing team"
+  ],
+  "requirementsEn": [
+    "Technical curiosity and digital marketing understanding",
+    "Analytical and measurement skills",
+    "Ownership and initiative",
+    "Excellent English"
+  ]
+}

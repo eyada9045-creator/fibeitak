@@ -1,0 +1,72 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-telco-field-engineering-director",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسة ميدانية لقطاع الاتصالات",
+  "titleEn": "Telco Field Engineering Director",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب مديراً هندسياً بخبرة تقنية وقيادية في حلول السحابة والمصادر المفتوحة",
+  "datePosted": "2026-04-03",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7778744",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical مديراً هندسياً ميدانياً لقطاع الاتصالات، عن بعد من المنزل داخل منطقة EMEA. يقود الدور فريقاً إقليمياً في قسم الاتصالات، وهو أحد ثلاثة فرق إقليمية تغطي آسيا والمحيط الهادئ وأوروبا والشرق الأوسط وأفريقيا والأمريكتين، ويعمل مع العملاء على حلول المصادر المفتوحة من Ubuntu إلى المحاكاة الافتراضية والسحابة الخاصة وKubernetes ومنصات تعلم الآلة والبيانات. تذكر الشركة أنها تريد مديرين مهندسين بارعين بأنفسهم، يشاركون في حل المشكلات التقنية والمحادثات قبل البيع، ويقودون الفريق في الوقت نفسه.",
+  "responsibilities": [
+    "قيادة فريق هندسي إقليمي لقطاع الاتصالات",
+    "تحديد اتجاه الفريق وتركيزه وتسليمه",
+    "حل المشكلات التقنية والمشاركة في المحادثات قبل البيع",
+    "المساهمة في تسليم المشاريع",
+    "تدريب المهندسين وتطويرهم"
+  ],
+  "requirements": [
+    "خبرة في قيادة فرق هندسية",
+    "خبرة تقنية عملية في السحابة والمصادر المفتوحة",
+    "قدرة على إدارة محادثات العملاء التقنية",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "قيادة",
+    "اتصالات",
+    "سحابة",
+    "Kubernetes"
+  ],
+  "suits": "مناسبة لمدير هندسي بخبرة في حلول السحابة والمصادر المفتوحة ويقود فريقاً إقليمياً، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "اتصالات",
+    "قيادة",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير هندسة ميدانية لقطاع الاتصالات (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead a regional telco field engineering team",
+    "Shape team direction, focus and delivery",
+    "Troubleshoot technical issues and join presales conversations",
+    "Contribute to project delivery",
+    "Coach and develop engineers"
+  ],
+  "requirementsEn": [
+    "Experience leading engineering teams",
+    "Hands-on cloud and open source experience",
+    "Confidence in technical customer conversations",
+    "Excellent English"
+  ]
+}

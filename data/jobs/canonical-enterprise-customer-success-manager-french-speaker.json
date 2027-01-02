@@ -1,0 +1,70 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-enterprise-customer-success-manager-french-speaker",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير نجاح عملاء مؤسسيين (متحدث بالفرنسية)",
+  "titleEn": "Enterprise Customer Success Manager (French speaker)",
+  "category": "support",
+  "level": "senior",
+  "levelText": "الإعلان يطلب خبرة في إدارة نجاح عملاء مؤسسيين وإتقان الفرنسية",
+  "datePosted": "2025-07-18",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7084000",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA، ويطلب إتقان الفرنسية.",
+  "summary": "توظّف Canonical مدير نجاح عملاء مؤسسيين يتحدث الفرنسية، عن بعد من المنزل داخل منطقة EMEA. يبني الدور ثقة مع العملاء المسندين إليه ويقدم لهم أفضل تجربة في التعامل مع محفظة الشركة الواسعة: فهم أهداف العميل ومواءمة التوقعات، واقتراح خدمات وقدرات إضافية، ومعالجة نقاط الألم، ووضع خطة تعاون وتسليمها، ودعم تبني المنتجات الجديدة والتوسع داخل الحسابات القائمة.",
+  "responsibilities": [
+    "بناء الثقة مع العملاء المؤسسيين المسندين",
+    "فهم أهداف العميل ومواءمة التوقعات",
+    "اقتراح خدمات وقدرات إضافية",
+    "دعم تبني المنتجات والتوسع داخل الحسابات",
+    "وضع خطة تعاون وتسليمها"
+  ],
+  "requirements": [
+    "خبرة في إدارة نجاح عملاء مؤسسيين",
+    "إتقان الفرنسية والإنجليزية",
+    "قدرة على فهم الحلول التقنية",
+    "مهارات تواصل وبناء علاقات"
+  ],
+  "skills": [
+    "نجاح عملاء",
+    "فرنسية",
+    "مؤسسات"
+  ],
+  "suits": "مناسبة لمدير نجاح عملاء يتحدث الفرنسية وعنده خبرة مع عملاء مؤسسيين، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "نجاح عملاء",
+    "فرنسية",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير نجاح عملاء مؤسسيين (فرنسية، عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Build trust with assigned enterprise customers",
+    "Understand objectives and align expectations",
+    "Propose additional services and capacity",
+    "Support adoption and expansion",
+    "Deliver a collaboration roadmap"
+  ],
+  "requirementsEn": [
+    "Enterprise customer success experience",
+    "Fluent French and English",
+    "Ability to understand technical solutions",
+    "Strong communication and relationship skills"
+  ]
+}

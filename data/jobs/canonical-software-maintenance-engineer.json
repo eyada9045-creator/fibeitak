@@ -1,0 +1,72 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-software-maintenance-engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس صيانة برمجيات",
+  "titleEn": "Software Maintenance Engineer",
+  "category": "development",
+  "level": "mid",
+  "levelText": "الإعلان يطلب مهندساً بخبرة عملية في بنية لينكس وتطبيقاته عبر طبقات الحزمة",
+  "datePosted": "2025-07-14",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6635681",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مهندس صيانة برمجيات، عن بعد من المنزل من أي مكان في العالم، في دور هندسي على بنية لينكس وتطبيقاتها عبر طبقات الحزمة كاملة. يشمل العمل صيانة الأنظمة والتطبيقات مفتوحة المصدر التي تعمل عليها المؤسسات الكبرى، وتشخيص المشكلات وإصلاحها، والمساهمة في تحسين استقرار المنصة على المدى الطويل.",
+  "responsibilities": [
+    "صيانة بنية لينكس والتطبيقات مفتوحة المصدر",
+    "تشخيص المشكلات وإصلاحها عبر طبقات الحزمة",
+    "تحسين استقرار المنصة على المدى الطويل",
+    "توثيق الإصلاحات ومشاركتها مع الفريق",
+    "العمل مع فرق الهندسة على الأسباب الجذرية"
+  ],
+  "requirements": [
+    "خبرة عملية في لينكس وبنية الأنظمة",
+    "معرفة بالحاويات والشبكات والتخزين",
+    "قدرة على التحليل وحل المشكلات",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "لينكس",
+    "صيانة",
+    "C",
+    "Python"
+  ],
+  "suits": "مناسبة لمهندس أنظمة أو برمجيات لديه خبرة عملية في لينكس ويحب الصيانة وإصلاح المشكلات، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "لينكس",
+    "صيانة",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مهندس صيانة برمجيات (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Maintain Linux infrastructure and open source applications",
+    "Diagnose and fix problems across the stack",
+    "Improve long-term platform stability",
+    "Document fixes and share them with the team",
+    "Work with engineering teams on root causes"
+  ],
+  "requirementsEn": [
+    "Hands-on Linux and systems experience",
+    "Knowledge of containers, networking and storage",
+    "Strong analysis and problem solving",
+    "Excellent English"
+  ]
+}

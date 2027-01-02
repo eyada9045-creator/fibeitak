@@ -1,0 +1,70 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-executive-search-lead-technology",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "قائد بحث تنفيذي للتقنية",
+  "titleEn": "Executive Search Lead - Technology",
+  "category": "hr",
+  "level": "senior",
+  "levelText": "الإعلان يطلب خبرة في البحث التنفيذي للمواهب التقنية وقيادة عمليات اختيار",
+  "datePosted": "2025-07-11",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7064135",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical قائد بحث تنفيذي للتقنية، عن بعد من المنزل داخل منطقة EMEA. تعمل الشركة كشركة تقنية عالمية تعمل عن بعد من الأصل وتستقبل عدداً كبيراً من المتقدمين، وقد بنت عملية توظيف تعتمد على فريق قيادة توظيف تابع للعمل، ويقود الدور البحث عن المواهب التقنية القيادية واختيارها بأسلوب موضوعي ومنهجي.",
+  "responsibilities": [
+    "قيادة عمليات البحث عن مواهب تقنية قيادية",
+    "إدارة اختيار موضوعي ومنهجي",
+    "بناء قنوات مواهب للأدوار العليا",
+    "العمل مع فريق قيادة التوظيف",
+    "تحسين عملية التوظيف"
+  ],
+  "requirements": [
+    "خبرة في البحث التنفيذي أو التوظيف القيادي",
+    "فهم للمجال التقني",
+    "قدرة على التقييم والتحليل",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "بحث تنفيذي",
+    "توظيف",
+    "تقنية"
+  ],
+  "suits": "مناسبة لقائد بحث أو أخصائي توظيف قيادي عنده خبرة في المجال التقني، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "موارد بشرية",
+    "بحث تنفيذي",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "قائد بحث تنفيذي للتقنية (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead executive technology searches",
+    "Run objective, structured selection",
+    "Build talent pipelines for senior roles",
+    "Work with the hiring leadership team",
+    "Improve the hiring process"
+  ],
+  "requirementsEn": [
+    "Executive search or leadership hiring experience",
+    "Understanding of the technology field",
+    "Assessment and analytical skills",
+    "Excellent English"
+  ]
+}

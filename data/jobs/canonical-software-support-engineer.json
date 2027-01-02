@@ -1,0 +1,71 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "canonical-software-support-engineer",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مهندس دعم برمجيات",
+  "titleEn": "Software Support Engineer",
+  "category": "support",
+  "level": "mid",
+  "levelText": "الإعلان يطلب مهندساً بخبرة عملية في لينكس ودعم عملاء مؤسسيين",
+  "datePosted": "2025-07-14",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - Worldwide» أي العمل من المنزل من أي مكان في العالم.",
+  "summary": "توظّف Canonical مهندس دعم برمجيات، عن بعد من المنزل من أي مكان في العالم، لدعم العملاء المؤسسيين على بنية لينكس وتطبيقاتها. يغطي العمل كل الطبقات: الأجهزة الفعلية، والمحاكاة الافتراضية بـKVM، والحاويات بـDocker وLXC وLXD، والتخزين بـCeph، والشبكات، وOpenStack وKubernetes والتطبيقات التي تعمل عليها. يطلب الإعلان اتساعاً هندسياً يسمح بالعمل على أي جانب من Ubuntu والتطبيقات التي تشغلها المؤسسات.",
+  "responsibilities": [
+    "دعم العملاء المؤسسيين على بنية لينكس",
+    "العمل على المحاكاة الافتراضية والحاويات والتخزين والشبكات",
+    "إعادة إنتاج مشكلات العملاء وتشخيصها",
+    "توثيق الحلول ومدخلات قاعدة المعرفة",
+    "التصعيد والتعاون مع فرق الهندسة"
+  ],
+  "requirements": [
+    "خبرة عملية في لينكس",
+    "معرفة بـKubernetes وOpenStack ميزة",
+    "مهارات تواصل مع عملاء تقنيين",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "دعم فني",
+    "لينكس",
+    "Kubernetes",
+    "شبكات"
+  ],
+  "suits": "مناسبة لمهندس دعم تقني أو مهندس أنظمة لديه خبرة في لينكس ويحب التعامل مع العملاء، عن بعد من أي مكان في العالم. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "دعم فني",
+    "لينكس",
+    "عن بعد",
+    "أي مكان في العالم"
+  ],
+  "seoTitle": "مهندس دعم برمجيات (عن بعد عالمي) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Support enterprise customers on Linux infrastructure",
+    "Work across virtualisation, containers, storage and networking",
+    "Reproduce and diagnose customer problems",
+    "Document solutions and knowledge base entries",
+    "Escalate and collaborate with engineering"
+  ],
+  "requirementsEn": [
+    "Hands-on Linux experience",
+    "Kubernetes and OpenStack knowledge is a plus",
+    "Communication skills with technical customers",
+    "Excellent English"
+  ]
+}

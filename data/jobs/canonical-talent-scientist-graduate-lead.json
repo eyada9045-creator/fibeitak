@@ -1,0 +1,71 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-talent-scientist-graduate-lead",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "عالم مواهب لقيادة الخريجين",
+  "titleEn": "Talent Scientist - Graduate Lead",
+  "category": "hr",
+  "level": "mid",
+  "levelText": "الإعلان يطلب خبرة في الاختيار القائم على الأدلة وقيادة عمليات توظيف الخريجين",
+  "datePosted": "2025-09-02",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7214510",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical عالم مواهب لقيادة توظيف الخريجين، عن بعد من المنزل داخل منطقة EMEA، ضمن فريق علوم المواهب الذي يضمن أن تكون عمليات الاختيار فعالة وأن يصل العمل إلى أفضل المرشحين. يعمل الدور على عمليات موضوعية وعلمية ودقيقة لاختيار الزملاء الجدد بغض النظر عن الموقع أو الثقافة أو الخلفية، مع بناء أدوات وتقييمات ومتابعة نتائج.",
+  "responsibilities": [
+    "قيادة اختيار الخريجين",
+    "تصميم خطوات اختيار موضوعية قائمة على الأدلة",
+    "بناء التقييمات والأدوات",
+    "متابعة نتائج التوظيف وتحسينها",
+    "العمل مع فريق قيادة التوظيف"
+  ],
+  "requirements": [
+    "خبرة في الاختيار أو التوظيف القائم على الأدلة",
+    "خلفية في علم النفس أو الإحصاء أو مجال قريب",
+    "قدرة على تحليل البيانات",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "توظيف",
+    "تقييم",
+    "إحصاء",
+    "تحليل"
+  ],
+  "suits": "مناسبة لأخصائي توظيف أو عالم مواهب عنده أساس إحصائي ويحب القرارات المبنية على الأدلة، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "موارد بشرية",
+    "توظيف",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "عالم مواهب لقيادة الخريجين (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Lead graduate hiring selection",
+    "Design objective, evidence-based selection steps",
+    "Build assessments and tooling",
+    "Track hiring outcomes and improve them",
+    "Work with the hiring leadership team"
+  ],
+  "requirementsEn": [
+    "Experience in evidence-based selection or hiring",
+    "Background in psychology, statistics or a related field",
+    "Ability to analyse data",
+    "Excellent English"
+  ]
+}

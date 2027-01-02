@@ -1,0 +1,72 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "region",
+  "countries": [
+    "EMEA"
+  ],
+  "locationAr": "أوروبا والشرق الأوسط وأفريقيا — عن بعد",
+  "slug": "canonical-engineering-director-commercial-systems",
+  "company": "Canonical",
+  "companyUrl": "https://canonical.com",
+  "titleAr": "مدير هندسة للأنظمة التجارية",
+  "titleEn": "Engineering Director - Commercial Systems",
+  "category": "development",
+  "level": "senior",
+  "levelText": "الإعلان يطلب مديراً هندسياً يتولى تطوير وتشغيل منتجات برمجية داخلية وأحد حلول الأمان",
+  "datePosted": "2026-02-23",
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/7646454",
+  "sourceName": "Canonical Careers",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical",
+  "eligibilityNote": "الإعلان مكتوب «Home based - EMEA»، ومصر داخل منطقة EMEA.",
+  "summary": "توظّف Canonical مديراً هندسياً للأنظمة التجارية، عن بعد من المنزل داخل منطقة EMEA، يتولى تطوير منتجات برمجية داخلية تخدم أعمال الشركة وتشغيلها، ومن بينها حل الأمان Livepatch. يجمع الدور بين ملكية المنتج التقني وقيادة فريق هندسي، والعمل مع بقية الفرق على المتطلبات والتسليم. الشركة موزعة عالمياً وفيها أكثر من ١٢٠٠ شخص في أكثر من ٨٠ دولة.",
+  "responsibilities": [
+    "امتلاك تطوير منتجات برمجية داخلية وتشغيلها",
+    "قيادة فريق هندسي وتطويره",
+    "العمل مع بقية الفرق على المتطلبات والتسليم",
+    "ضمان موثوقية الأنظمة وأمنها",
+    "المساهمة في التصميم ومعايير الجودة"
+  ],
+  "requirements": [
+    "خبرة في قيادة فرق هندسية",
+    "خبرة عملية في تطوير البرمجيات",
+    "معرفة بالأنظمة الموزعة والأمان ميزة",
+    "إجادة الإنجليزية"
+  ],
+  "skills": [
+    "هندسة",
+    "قيادة",
+    "برمجيات",
+    "أمان"
+  ],
+  "suits": "مناسبة لمدير هندسي عنده خلفية تطوير قوية ويقود فريقاً موزعاً، عن بعد من مصر أو أي دولة في EMEA. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "هندسة",
+    "قيادة",
+    "برمجيات",
+    "عن بعد",
+    "EMEA"
+  ],
+  "seoTitle": "مدير هندسة للأنظمة التجارية (عن بعد EMEA) — Canonical | مَسار",
+  "responsibilitiesEn": [
+    "Own development and operations of internal commercial products",
+    "Lead an engineering team",
+    "Work with other teams on requirements and delivery",
+    "Keep systems reliable and secure",
+    "Contribute to design and quality standards"
+  ],
+  "requirementsEn": [
+    "Experience leading engineering teams",
+    "Hands-on software development experience",
+    "Distributed systems or security knowledge is a plus",
+    "Excellent English"
+  ]
+}
