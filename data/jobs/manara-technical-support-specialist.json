@@ -1,0 +1,72 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "countries",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر — عن بعد",
+  "slug": "manara-technical-support-specialist",
+  "company": "Manara",
+  "companyUrl": "https://manara.tech",
+  "titleAr": "أخصائي دعم فني",
+  "titleEn": "Technical Support Specialist",
+  "category": "support",
+  "level": "junior",
+  "levelText": "الإعلان يطلب خبرة في دعم العملاء وبناء أنظمة الدعم من الصفر",
+  "datePosted": "2026-11-09",
+  "applyUrl": "https://manara.breezy.hr/p/9cb747f94240-technical-support-specialist",
+  "sourceName": "Manara Careers",
+  "sourceUrl": "https://manara.tech",
+  "eligibilityNote": "الإعلان مكتوب «Remote (Egypt)» بدوام كامل، أي عن بعد من مصر.",
+  "summary": "توظّف Manara، الشريك التقني لتدريب المواهب في الشرق الأوسط وشمال أفريقيا، أخصائي دعم فني عن بعد من مصر لبناء عملية دعم جديدة بالشراكة مع Google. يكون الدور نقطة التواصل الأولى للمتعلمين والمعلّمين المصريين في التعليم المدرسي والجامعي: إدارة المحادثات عبر الشات والبريد وواتساب من أول رد حتى الحل، ومساعدة المستخدمين في التسجيل والدخول وتسليم المشاريع والاستعداد للجلسات الحضورية، وكتابة مقالات مساعدة بالإنجليزية والعربية الفصحى المبسطة، وتحسين روبوت المحادثة بناءً على الأسئلة المتكررة.",
+  "summaryEn": "Manara, a MENA tech upskilling partner, is hiring a Technical Support Specialist, remote from Egypt, to build a new support operation with Google: own support conversations across chat, email and WhatsApp, help learners and educators with sign-up, sign-in and project submission, write help articles in English and simplified Modern Standard Arabic, and improve the support chatbot. Salary not stated.",
+  "responsibilities": [
+    "إدارة محادثات الدعم عبر الشات والبريد وواتساب حتى الحل",
+    "مساعدة المستخدمين في التسجيل والدخول وتسليم المشاريع",
+    "كتابة مقالات مساعدة بالإنجليزية والعربية الفصحى المبسطة",
+    "تحسين روبوت المحادثة حسب الأسئلة المتكررة",
+    "بناء صناديق البريد وقاعدة المعرفة وسير العمل في HubSpot"
+  ],
+  "requirements": [
+    "خبرة في دعم العملاء",
+    "كتابة واضحة بالإنجليزية والعربية الفصحى",
+    "تنظيم وبناء إجراءات من الصفر",
+    "معرفة بأدوات مثل HubSpot ميزة"
+  ],
+  "skills": [
+    "دعم فني",
+    "كتابة",
+    "HubSpot",
+    "عربية فصحى"
+  ],
+  "suits": "مناسبة لشخص يحب الدعم المباشر والكتابة الواضحة بالعربية والإنجليزية، ويعمل عن بعد من مصر بدوام كامل. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "دعم فني",
+    "خدمة عملاء",
+    "عن بعد",
+    "مصر"
+  ],
+  "seoTitle": "أخصائي دعم فني (عن بعد من مصر) — Manara | مَسار",
+  "responsibilitiesEn": [
+    "Own support conversations across chat, email and WhatsApp to resolution",
+    "Help users with sign-up, sign-in and project submission",
+    "Write help articles in English and simplified Modern Standard Arabic",
+    "Improve the support chatbot from recurring questions",
+    "Build inboxes, knowledge base and workflows in HubSpot"
+  ],
+  "requirementsEn": [
+    "Customer support experience",
+    "Clear writing in English and Modern Standard Arabic",
+    "Organisation and building processes from scratch",
+    "HubSpot experience is a plus"
+  ]
+}

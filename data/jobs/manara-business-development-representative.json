@@ -1,0 +1,72 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "countries",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر — عن بعد",
+  "slug": "manara-business-development-representative",
+  "company": "Manara",
+  "companyUrl": "https://manara.tech",
+  "titleAr": "ممثل تطوير أعمال (SDR)",
+  "titleEn": "Business Development Representative (SDR/BDR)",
+  "category": "sales",
+  "level": "junior",
+  "levelText": "الإعلان يطلب قدرة على البحث والتنقيب وبناء اجتماعات مؤهلة مع جهات حكومية ومؤسسية",
+  "datePosted": "2026-11-12",
+  "applyUrl": "https://manara.breezy.hr/p/092f89cc8a87-business-development-representative-sdr-bdr",
+  "sourceName": "Manara Careers",
+  "sourceUrl": "https://manara.tech",
+  "eligibilityNote": "الإعلان مكتوب «Egypt — Remote» والعمل عن بعد من مصر.",
+  "summary": "توظّف Manara، الشريك التقني لتدريب المواهب في الشرق الأوسط وشمال أفريقيا، ممثل تطوير أعمال عن بعد من مصر، ودوره بناء أول اجتماعات مؤهلة مع من يقررون برامج القوى العاملة والمهارات. يشمل العمل بناء قوائم حسابات مستهدفة بحسب السوق والقطاع من الحكومة والشركات شبه الحكومية والمؤسسات الكبرى والمؤسسات المانحة، ورسم خريطة لجان الشراء من قادة الموارد البشرية والتعلّم والتطوير والتحول الرقمي، ورصد المحفزات التي تجعل الحساب مناسباً في وقته، والتواصل عبر قنوات متعددة بالبريد وLinkedIn والهاتف وواتساب، وكتابة رسائل قصيرة بالإنجليزية والعربية، ثم تأهيل الفرص وتسليمها لفريق المبيعات.",
+  "summaryEn": "Manara is hiring a Business Development Representative, remote from Egypt: build target account lists by market and segment across government, semi-government, enterprise and foundations, map buying committees, run multi-channel outreach by email, LinkedIn, phone and WhatsApp, write short personalised messages in English and Arabic, and hand qualified meetings to the commercial team. Salary not stated.",
+  "responsibilities": [
+    "بناء قوائم حسابات مستهدفة بحسب السوق والقطاع",
+    "رسم خريطة لجان الشراء ومتابعة المحفزات",
+    "التواصل عبر البريد وLinkedIn والهاتف وواتساب",
+    "كتابة رسائل قصيرة مخصصة بالإنجليزية والعربية",
+    "تأهيل الاجتماعات وتسليمها لفريق المبيعات"
+  ],
+  "requirements": [
+    "قدرة على البحث والتنقيب في الحسابات",
+    "كتابة مقنعة بالإنجليزية والعربية",
+    "تنظيم ومتابعة منظمة للفرص",
+    "معرفة بأدوات مثل Apollo أو LinkedIn ميزة"
+  ],
+  "skills": [
+    "تطوير أعمال",
+    "تنقيب",
+    "مبيعات",
+    "عربية وإنجليزية"
+  ],
+  "suits": "مناسبة لمن يبدأ أو يبني مساره في تطوير الأعمال ويجيد الكتابة بالعربية والإنجليزية، عن بعد من مصر. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "مبيعات",
+    "تطوير أعمال",
+    "عن بعد",
+    "مصر"
+  ],
+  "seoTitle": "ممثل تطوير أعمال (عن بعد من مصر) — Manara | مَسار",
+  "responsibilitiesEn": [
+    "Build target account lists by market and segment",
+    "Map buying committees and track account triggers",
+    "Run outreach by email, LinkedIn, phone and WhatsApp",
+    "Write short personalised messages in English and Arabic",
+    "Qualify meetings and hand them to the commercial team"
+  ],
+  "requirementsEn": [
+    "Ability to research and prospect accounts",
+    "Persuasive writing in English and Arabic",
+    "Organisation and structured follow-up",
+    "Apollo or LinkedIn tooling experience is a plus"
+  ]
+}

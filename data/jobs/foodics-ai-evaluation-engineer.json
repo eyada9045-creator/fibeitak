@@ -1,0 +1,70 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "countries",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر — عن بعد",
+  "slug": "foodics-ai-evaluation-engineer",
+  "company": "Foodics",
+  "companyUrl": "https://www.foodics.com",
+  "titleAr": "مهندس تقييم ذكاء اصطناعي",
+  "titleEn": "AI Evaluation Engineer",
+  "category": "ai-training",
+  "level": "mid",
+  "levelText": "الإعلان يطلب خبرة عملية في تقييم النماذج أو ضمان الجودة التقني",
+  "datePosted": "2026-12-24",
+  "applyUrl": "https://apply.workable.com/j/BA7E741EF6",
+  "sourceName": "Foodics Careers",
+  "sourceUrl": "https://www.foodics.com",
+  "eligibilityNote": "الإعلان منشور لموقع القاهرة ومكتوب فيه «Remote»، أي عن بعد من مصر، وللشركة مكاتب في مصر والسعودية والأردن والكويت والإمارات.",
+  "summary": "توظّف Foodics، شركة تقنية تشغيل المطاعم والمدفوعات في منطقة الشرق الأوسط، مهندس تقييم ذكاء اصطناعي عن بعد من مصر. يعمل الدور على تقييم مخرجات نماذج الذكاء الاصطناعي وضمان جودتها داخل فريق التقنية، في شركة تخدم أكثر من ٣٠ ألف مطعم وتعمل في خمس دول ولها فريق موزع على ٢٦ دولة. الإعلان منشور لموقع القاهرة بصفة عن بعد.",
+  "summaryEn": "Foodics, the MENA restaurant operations and payments platform serving more than 30,000 restaurants, is hiring an AI Evaluation Engineer, remote from Cairo, Egypt: evaluate AI model output and keep its quality inside the technology team. Salary not stated.",
+  "responsibilities": [
+    "تقييم مخرجات نماذج الذكاء الاصطناعي وقياس جودتها",
+    "بناء معايير التقييم وحالات الاختبار",
+    "توثيق الأخطاء ورفعها لفرق التطوير",
+    "العمل مع فريق ضمان الجودة والتقنية على التحسين"
+  ],
+  "requirements": [
+    "خبرة عملية في تقييم النماذج أو اختبار البرمجيات",
+    "معرفة بأدوات الذكاء الاصطناعي وتقييمها",
+    "دقة عالية في التوثيق",
+    "إجادة العربية والإنجليزية"
+  ],
+  "skills": [
+    "تقييم نماذج",
+    "ذكاء اصطناعي",
+    "ضمان جودة",
+    "تحليل"
+  ],
+  "suits": "مناسبة لمهندس أو محلل جودة عنده خبرة في تقييم مخرجات الذكاء الاصطناعي، ويعمل عن بعد من مصر. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "تقييم",
+    "عن بعد",
+    "مصر"
+  ],
+  "seoTitle": "مهندس تقييم ذكاء اصطناعي (عن بعد من مصر) — Foodics | مَسار",
+  "responsibilitiesEn": [
+    "Evaluate AI model output and measure its quality",
+    "Build evaluation criteria and test cases",
+    "Document errors and raise them to engineering",
+    "Work with QA and engineering on improvements"
+  ],
+  "requirementsEn": [
+    "Hands-on experience evaluating models or testing software",
+    "Knowledge of AI tools and evaluation",
+    "High attention to detail in documentation",
+    "Arabic and English"
+  ]
+}
