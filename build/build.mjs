@@ -559,6 +559,10 @@ const jobsForCountry = (slug) => slug === 'worldwide'
   ? open.filter((j) => j.scope === 'worldwide')
   : open.filter((j) => j.scope === 'worldwide' || countrySlugsOf(j).includes(slug));
 const jobsForLevel = (key) => open.filter((j) => j.level === key);
+/* A country page ships only when it has real inventory behind it: at least 15 listed jobs open
+   to that country. Below that it would be a thin copy of the worldwide page. */
+const COUNTRY_MIN_JOBS = 15;
+for (const c of countries) if (c.built && c.slug !== 'worldwide') c.built = jobsForCountry(c.slug).length >= COUNTRY_MIN_JOBS;
 const scopeLabel = (j) => j.scope === 'worldwide' ? 'من أي مكان في العالم' : (j.scope === 'remote-unspecified' ? 'عن بعد (الدول غير محددة)' : j.locationAr);
 const scopeLabelEn = (j) => j.scope === 'remote-unspecified' ? 'Remote (countries not stated)' : (j.locationEn || LOC_EN[j.locationAr] || (j.scope === 'worldwide' ? 'Anywhere in the world' : j.locationAr));
 const countryNamesAr = (j) => j.countries.map((en) => (countries.find((c) => c.en === en) || {}).name || en).join('، ');
@@ -1036,7 +1040,13 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/domains/', 'المجالا�
    A combination page exists only where the ads support one: at least seven open ads in that
    field open to that country, plus a hand-written section for it. Nothing is generated just
    to fill a URL, and no combination without ads is built. */
-const FIELD_COUNTRY_PAGES = ['ai-training|egypt', 'ai-training|jordan'];
+const FIELD_COUNTRY_PAGES = [
+  'ai-training|egypt', 'ai-training|jordan',
+  'development|egypt', 'development|saudi-arabia', 'development|uae',
+  'business-ops|egypt', 'business-ops|saudi-arabia',
+  'sales|egypt', 'sales|saudi-arabia',
+  'marketing|egypt',
+];
 const FIELD_COUNTRY_COPY = {
   'ai-training|egypt': {
     ar: {
@@ -1124,6 +1134,151 @@ const FIELD_COUNTRY_COPY = {
       levelsH2: 'Experience levels in these jobs',
     },
   },
+  'development|egypt': {
+    ar: {
+      h1: 'وظائف تطوير البرمجيات عن بعد في مصر',
+      intro: 'البرمجة أكبر مجال على الموقع، وأغلب أدواره في مصر تأتي من شركات منتجات وشركات خدمات برمجية تعمل مع عملاء في أوروبا وأمريكا. بعض الإعلانات تذكر مصر صراحةً، وبعضها مفتوح من أي مكان، والفرق بينهما مكتوب في سطر الأهلية.',
+      sections: [
+        { h2: 'ما يطلبه الإعلان فعلاً', paragraphs: [
+          'اللغة والمكدس: أغلب الإعلانات تطلب JavaScript أو TypeScript أو Python، ومعها إطار واحد على الأقل. الإعلان الذي يطلب خمس تقنيات في وقت واحد يكون عادة دوراً استشارياً.',
+          'الإنجليزية: قراءة وكتابة تقنية واجتماعات قصيرة. الاختبار التقني غالباً في المرحلة الثانية، وبعض الشركات تطلب مشروعاً صغيراً مدفوعاً، وهذا مكتوب في الإعلان.',
+        ] },
+        { h2: 'كيف تقرأ الأهلية والراتب', paragraphs: [
+          'الإعلان الذي يذكر مصر يقبل التقديم منك مباشرة، والإعلان الإقليمي (EMEA) يشمل مصر لأنه يغطي المنطقة. أما الإعلان الذي يسمّي دولة واحدة فلا يقبلك حتى لو كان عن بعد.',
+          'الراتب يظهر فقط عندما ينشره الإعلان، وبالعملة التي كتبها. ولا نقدّر رقماً من عندنا.',
+        ] },
+      ],
+      employersH2: 'شركات توظف مطورين من مصر الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'development|saudi-arabia': {
+    ar: {
+      h1: 'وظائف تطوير البرمجيات عن بعد في السعودية',
+      intro: 'السوق السعودي يطلب مطورين بالعربية والإنجليزية معاً، وكثير من الإعلانات يأتي من شركات تقنية ومنصات تخدم السوق المحلي. بعضها يقبل العمل عن بعد من داخل المملكة فقط، وهذا مكتوب في الإعلان.',
+      sections: [
+        { h2: 'ما يميز الإعلان السعودي', paragraphs: [
+          'كثير من الأدوار تطلب العربية للتواصل مع العميل أو الفريق، حتى في الوظائف التقنية. والإعلان الذي يذكر مدينة مع كلمة Remote قد يعني عملاً هجيناً، فاقرأ الوصف لا العنوان.',
+          'العقد قد يكون مع الشركة مباشرة أو عبر شركة توظيف محلية، وهذا يغيّر طريقة القبض والضرائب.',
+        ] },
+        { h2: 'قبل أن ترسل سيرتك', paragraphs: [
+          'تحقق من شرط الإقامة: إعلان يذكر السعودية صراحةً قد يشترط إقامة سارية أو حساباً بنكياً سعودياً.',
+          'وإن كنت خارج المملكة، فالوظائف المكتوب فيها «من أي مكان في العالم» مفتوحة لك، وهي شريحة كبيرة في هذه الصفحة.',
+        ] },
+      ],
+      employersH2: 'شركات توظف مطورين من السعودية الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'development|uae': {
+    ar: {
+      h1: 'وظائف تطوير البرمجيات عن بعد في الإمارات',
+      intro: 'الإمارات مركز إقليمي لشركات التقنية والمالية، وكثير من أدوارها التقنية عن بعد أو هجينة. الإعلانات التي تذكر الإمارات صراحةً قد تشترط إقامة أو رخصة عمل، وهذا مكتوب في سطر الأهلية.',
+      sections: [
+        { h2: 'ثلاثة أنواع من الإعلانات', paragraphs: [
+          'إعلان محلي: يذكر دبي أو أبوظبي ويشترط إقامة أو رخصة عمل، وقد يكون العمل هجيناً.',
+          'إعلان إقليمي: يذكر الشرق الأوسط أو EMEA ويقبل مصر والإمارات معاً، وهذه أكبر شريحة في الصفحة.',
+          'إعلان عالمي: مكتوب فيه من أي مكان في العالم ولا يشترط إقامة.',
+        ] },
+        { h2: 'الراتب والعقد', paragraphs: [
+          'الرواتب هنا تُنشر بالدرهم أو بالدولار، وكثير من الإعلانات لا ينشرها أصلاً. نكتب الراتب فقط عندما يذكره الإعلان.',
+          'العقد قد يكون مع الشركة مباشرة أو عبر وكيل توظيف محلي، وهذا يحدد من يتحمل التأمين والرسوم.',
+        ] },
+      ],
+      employersH2: 'شركات توظف مطورين من الإمارات الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'business-ops|egypt': {
+    ar: {
+      h1: 'وظائف إدارة الأعمال والعمليات عن بعد في مصر',
+      intro: 'هذه الوظائف ليست هندسة ولا مبيعات: محاسبة، وإدارة عمليات، وتنسيق مشاريع، وتحليل أعمال. الإعلانات تطلب عادة أدوات محددة وخبرة في عملية كاملة، لا معرفة عامة.',
+      sections: [
+        { h2: 'ما يطلبه الإعلان', paragraphs: [
+          'أداة واحدة بإتقان أفضل من عشر أدوات بمعرفة سطحية: إكسل متقدم، أو نظام محاسبة، أو ERP، أو أداة إدارة مشاريع.',
+          'الإعلان غالباً يطلب مثالاً على عملية أتممتها أو مشروع نسّقته من البداية إلى النهاية، وليس شهادة.',
+        ] },
+        { h2: 'كيف تتأكد أن الدور محدد', paragraphs: [
+          'الإعلان الذي يطلب «خبرة إدارية» دون تسمية أدوات أو مهام يكون عادة غير محدد، والتقديم عليه يضيع وقتك.',
+          'اقرأ المهام: إن لم تجد فيها شيئاً يُقاس (إقفال شهر، دورة شراء، تقرير أسبوعي) فالإعلان عام.',
+        ] },
+      ],
+      employersH2: 'شركات توظف أدوار عمليات من مصر الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'business-ops|saudi-arabia': {
+    ar: {
+      h1: 'وظائف إدارة الأعمال والعمليات عن بعد في السعودية',
+      intro: 'السوق السعودي يطلب أدوار عمليات ومحاسبة بالعربية، وكثير منها في شركات تنمو بسرعة وتحتاج من يبني العملية لا من يديرها فقط. الإعلانات تذكر أدوات محددة، وكثيراً ما تطلب العربية والإنجليزية معاً.',
+      sections: [
+        { h2: 'ما الذي يختلف هنا', paragraphs: [
+          'العربية شرط في أغلب الأدوار التي تتعامل مع جهات محلية أو عملاء سعوديين، حتى لو كان بقية الفريق بالإنجليزية.',
+          'بعض الإعلانات تطلب معرفة بالأنظمة المحلية (الفاتورة الإلكترونية، الزكاة، الضريبة)، وهذه ميزة حقيقية إن كانت عندك.',
+        ] },
+        { h2: 'قبل التقديم', paragraphs: [
+          'تحقق من الإقامة إن كان الإعلان يذكر السعودية صراحةً، ومن طريقة القبض إن كنت خارج المملكة.',
+          'وإن لم تكن لديك خبرة في الأنظمة المحلية، فابحث في هذه الصفحة عن الأدوار المفتوحة عالمياً، فهي لا تشترطها.',
+        ] },
+      ],
+      employersH2: 'شركات توظف أدوار عمليات من السعودية الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'sales|egypt': {
+    ar: {
+      h1: 'وظائف المبيعات عن بعد في مصر',
+      intro: 'أدوار المبيعات عن بعد في مصر تتركز في تطوير الأعمال والحسابات الصغيرة، وأغلبها بالإنجليزية أو بالعربية حسب سوق العميل. الإعلان يحدد إن كان الدور تنقيباً أم إغلاقاً، والفرق بينهما كبير في الأجر والضغط.',
+      sections: [
+        { h2: 'تنقيب أم إغلاق', paragraphs: [
+          'دور التنقيب يبني اجتماعات مؤهلة: بحث عن جهات، وتواصل بارد، وتأهيل. ودور الإغلاق يدير صفقة حتى التوقيع. الإعلان يذكر أيهما، والمسمى وحده لا يكفي.',
+          'الأدوار التي تذكر حصة في الإعلان تكون عادة أدوار إغلاق أو أدوار تنقيب بأهداف واضحة.',
+        ] },
+        { h2: 'ما يسألون عنه في المقابلة', paragraphs: [
+          'غالباً يطلبون مثالاً على تسلسل تواصل استخدمته ونتيجته بالأرقام، وأداة CRM تعرفها.',
+          'واسأل عن المنطقة التي يخدمها الدور وعن اللغة المطلوبة، لأن الاثنين يحددان يومك.',
+        ] },
+      ],
+      employersH2: 'شركات توظف مبيعات من مصر الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'sales|saudi-arabia': {
+    ar: {
+      h1: 'وظائف المبيعات عن بعد في السعودية',
+      intro: 'المبيعات في السوق السعودي تطلب العربية في أغلب الأدوار، لأن العميل محلي والاجتماعات بالعربية. بعض الإعلانات تذكر مدينة مع كلمة Remote، فتحقق إن كان العمل عن بعد فعلاً أم هجيناً.',
+      sections: [
+        { h2: 'العربية ليست ميزة هنا بل شرط', paragraphs: [
+          'أغلب إعلانات المبيعات السعودية تطلب العربية مع الإنجليزية، لأن العرض والتفاوض يجريان مع عميل محلي.',
+          'الأدوار المؤسسية تحتاج معرفة بدورة الشراء المحلية، وهذا ما يسألون عنه في المقابلة.',
+        ] },
+        { h2: 'قبل التقديم', paragraphs: [
+          'اقرأ سطر الأهلية: الإعلان الذي يذكر السعودية قد يشترط إقامة أو رخصة عمل.',
+          'وإن كنت خارج المملكة، فالأدوار المفتوحة عالمياً في هذه الصفحة لا تشترط ذلك.',
+        ] },
+      ],
+      employersH2: 'شركات توظف مبيعات من السعودية الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
+  'marketing|egypt': {
+    ar: {
+      h1: 'وظائف التسويق الرقمي عن بعد في مصر',
+      intro: 'أدوار التسويق عن بعد في مصر تتركز في المحتوى والتسويق الرقمي وإدارة الحملات، وأغلب الإعلانات تطلب أداة محددة ونتيجة قابلة للقياس.',
+      sections: [
+        { h2: 'ما يطلبه الإعلان', paragraphs: [
+          'الإعلان الجيد يذكر قناة وهدفاً: نمو جمهور، أو تكلفة استحواذ، أو تحويل. والإعلان الذي يقول «تسويق» فقط لا يحدد شيئاً.',
+          'سيطلبون في المقابلة رقماً عن حملة أدرتها أو محتوى أنتجته وأثره، فجهّز مثالاً واحداً واضحاً.',
+        ] },
+        { h2: 'قبل التقديم', paragraphs: [
+          'تأكد من اللغة المطلوبة: بعض الأدوار عربية بالكامل وبعضها إنجليزية بالكامل، وهذا يظهر في نص الإعلان.',
+          'وإذا كان الإعلان لا يذكر راتباً فلن نضع رقماً من عندنا؛ اسأل عنه في أول مقابلة.',
+        ] },
+      ],
+      employersH2: 'شركات توظيف تسويقاً من مصر الآن',
+      levelsH2: 'مستويات الخبرة في هذه الوظائف',
+    },
+  },
 };
 
 /* links between a category or country page and the combination pages that exist for it */
@@ -1182,7 +1337,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
     title: `${cat.name} في ${country.name} | ${site.name}`.slice(0, 62),
     description: `${jobsCountAr(list.length)} في ${cat.name} عن بعد تقبل التقديم من ${country.name}، مع شرح المهام والمتطلبات وكيف تتأكد من أن الإعلان حقيقي.`.slice(0, 158),
     canonical: url(`/categories/${cat.slug}/${country.slug}/`),
-    alt: url(`/en/categories/${cat.slug}/${country.slug}/`),
+    alt: FIELD_COUNTRY_COPY[key].en ? url(`/en/categories/${cat.slug}/${country.slug}/`) : false,
     content: body,
     active: 'categories',
     jsonLd: [
@@ -1493,7 +1648,7 @@ function jobsIndexPage() {
 <div class="wrap">
   <div class="page-head">
     <h1 data-i18n="jobsH1">${esc(I18N.ar.jobsH1)}</h1>
-    <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${jobsCountAr(open.length)} عن بعد الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول إلى ما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
+    <p>${swapHtml('jobsLead', `<span data-count="total" data-count-n="${open.length}">${jobsCountAr(open.length)} عن بعد أون لاين الآن، مرتبة من الأحدث. استخدم الفلاتر للوصول إلى ما يناسبك، أو <a href="/categories/" class="inline-link">تصفح حسب المجال</a>.</span>`, `<span data-count="total" data-count-n="${open.length}">${open.length} remote jobs open now, newest first. Use the filters to narrow the list, or <a href="/categories/" class="inline-link">browse by field</a>.</span>`)}</p>
     <p class="muted-note page-note" data-i18n="jobsNote">${esc(I18N.ar.jobsNote)}</p>
     <p class="muted-note" style="margin:10px 0 0"><a class="inline-link" href="/match/">لا تعرف من أين تبدأ؟ اعرض لي وظائف بحسب مجالك وخبرتك ودولتك</a></p>
   </div>
@@ -1503,6 +1658,7 @@ function jobsIndexPage() {
     <div class="jobs-results">
       <p class="count-line" id="countLine" aria-live="polite">${swapCount(jobsCountAr(open.length), `${open.length} jobs`, `data-count="total" data-count-n="${open.length}"`)}</p>
       <p class="clear-filters"><button type="button" class="link-btn" id="clearFilters" hidden data-i18n="jobsFilterReset">${esc(I18N.ar.jobsFilterReset)}</button></p>
+      <p class="muted-note" style="margin:0 0 12px">صفحات مختارة: ${topicPagesBuilt().map((t) => `<a class="inline-link" href="/topics/${t.slug}/">${esc(t.h1)}</a>`).join(' · ')}</p>
       <div class="job-grid" id="jobGrid">
         ${open.map(jobItem).join('\n')}
       </div>
@@ -1535,6 +1691,112 @@ function jobsIndexPage() {
       { '@context':'https://schema.org', '@type':'CollectionPage', name:'كل الوظائف', url: url('/jobs/'), inLanguage:'ar',
         mainEntity: { '@type':'ItemList', numberOfItems: open.length, itemListElement: open.map((j,i)=>({ '@type':'ListItem', position:i+1, url:url(`/jobs/${j.slug}/`), name:j.titleAr })) } },
       breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف']]),
+    ],
+  });
+}
+
+/* ---------------- topic pages ----------------
+   A topic page exists only when the board has the inventory behind it: each one names a minimum
+   number of listed jobs and is skipped below that, so a topic never becomes a thin page that
+   repeats the jobs list under a different heading. The copy is written once, by hand. */
+const GCC = ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+const TOPIC_PAGES = [
+  {
+    slug: 'students',
+    h1: 'وظائف أون لاين للطلاب في مصر والخليج',
+    title: `وظائف أون لاين للطلاب: عمل يناسب الدراسة | ${site.name}`,
+    description: 'وظائف أونلاين لا تشترط خبرة سابقة أو تطلب خبرة بسيطة، بمهام أو بالساعة، مع ما يجب أن تتأكد منه قبل أول تقديم وأنت طالب.',
+    intro: 'هذه الصفحة تجمع الوظائف التي لا تشترط خبرة سابقة أو تطلب خبرة بسيطة فقط، وأغلبها بمهام أو بالساعة بدل الدوام الكامل. الفلتر هنا على مستوى الخبرة وحده، لا على العمر ولا على شهادة؛ اقرأ سطر الأهلية وسطر نوع التعاقد في كل وظيفة قبل أن ترسل سيرتك.',
+    min: 8,
+    filter: (j) => j.level === 'none' || j.level === 'junior',
+    sections: [
+      { h2: 'أي نوع يناسب الطالب', paragraphs: [
+        'العمل بالمهمة هو الأنسب عادة: تستلم مجموعة مهام وتنجزها في الوقت الذي يناسبك، ويُحسب الأجر على ما أنجزته. العمل بالساعة يحتاج تواجداً في ساعات محددة، وهو أقل مرونة في وقت الامتحانات.',
+        'الوظائف بدوام كامل موجودة هنا أيضاً لأنها تظهر في الفلتر، لكنها تطلب ساعات يومية ثابتة، فلا تقدم عليها في منتصف الفصل الدراسي.'] },
+      { h2: 'قبل أول مهمة', paragraphs: [
+        'العمل الحقيقي لا يطلب منك أن تدفع: لا رسوم تسجيل ولا تأمين ولا «تدريب مدفوع إلزامي قبل العمل». أي إعلان يطلب مالاً قبل العمل فتجاهله وبلّغ عنه.',
+        'تأكد من طريقة القبض قبل أن تبدأ، ومن أن السن المطلوب يسمح لك بالتعاقد. الشركات الأجنبية تطلب عادة 18 سنة على الأقل.'] },
+    ],
+    related: [['/guides/online-jobs-students-egypt/', 'دليل العمل عبر الإنترنت للطلاب'], ['/levels/none/', 'كل الوظائف بدون خبرة سابقة'], ['/guides/start-remote-work-from-egypt/', 'كيف تبدأ العمل عن بعد من مصر']],
+  },
+  {
+    slug: 'gulf',
+    h1: 'وظائف الخليج عن بعد',
+    title: `وظائف الخليج عن بعد: السعودية والإمارات وقطر والكويت | ${site.name}`,
+    description: 'وظائف عن بعد تقبل التقديم من السعودية والإمارات وقطر والكويت والبحرين وعُمان، ومن أي مكان في العالم، مع ما تحققه قبل التقديم.',
+    intro: 'هذه الصفحة تجمع الوظائف التي تقبل التقديم من دول الخليج الست، إضافة إلى الوظائف المفتوحة من أي مكان في العالم لأنها تشملها. ليست كل وظيفة هنا تحتاج إقامة خليجية؛ الإعلان الذي يسمّي دولة قد يشترط إقامة أو حساباً بنكياً محلياً، وهذا مكتوب في سطر الأهلية في صفحة كل وظيفة.',
+    min: 20,
+    filter: (j) => j.scope === 'worldwide' || (j.countries || []).some((c) => GCC.includes(c)),
+    sections: [
+      { h2: 'ثلاثة أشياء تختلف بين دول الخليج', paragraphs: [
+        'الإقامة: بعض الإعلانات يذكر الدولة ويشترط إقامة سارية أو رخصة عمل، وبعضها يقبل التقديم من خارجها. لا تفترض أن «عن بعد» تعني «من أي دولة».',
+        'القبض: الشركات تختلف بين تحويل دولي وحساب محلي، ومن يتحمل عمولة التحويل. اسأل قبل أول مهمة.',
+        'التوقيت: أسبوع العمل من الأحد إلى الخميس في معظم دول الخليج، والساعات بين UTC+3 وUTC+4، وكثير من الشركات العالمية يطلب تغطية جزء من ساعات أوروبا أو أمريكا.'] },
+    ],
+    related: [['/countries/saudi-arabia/', 'وظائف تقبل التقديم من السعودية'], ['/countries/uae/', 'وظائف تقبل التقديم من الإمارات'], ['/countries/qatar/', 'وظائف تقبل التقديم من قطر'], ['/countries/kuwait/', 'وظائف تقبل التقديم من الكويت']],
+  },
+  {
+    slug: 'women',
+    h1: 'وظائف مرنة: عمل من البيت بأوقات تناسبك',
+    title: `وظائف مرنة من البيت: بمهام أو بدوام جزئي | ${site.name}`,
+    description: 'وظائف عن بعد مرنة تناسب من تعمل من البيت: بالمهمة، أو بالساعة، أو بدوام جزئي، مع ما يجب التحقق منه قبل التقديم.',
+    intro: 'هذه الصفحة لا تصنّف أي وظيفة بأنها «للنساء»، لأن الشركات هي التي تحدد ذلك في إعلانها، وإن كان إعلان يذكر ذلك فسيظهر في نصه. ما هنا وظائف مرنة فعلاً بحسب نوع التعاقد أو المستوى: بالمهمة، أو بالساعة، أو بدوام جزئي، أو لا تشترط خبرة سابقة. والاختيار لك، والشرط الحقيقي هو ما يكتبه الإعلان.',
+    min: 20,
+    filter: (j) => ['PART_TIME', 'CONTRACTOR'].includes(j.employmentType) || j.level === 'none' || j.level === 'junior',
+    sections: [
+      { h2: 'ما تحققه قبل التقديم', paragraphs: [
+        'المرونة الحقيقية مكتوبة في الإعلان: «بالمهمة» أو «بالساعة» أو «بدوام جزئي». أما الإعلان الذي يقول «مرن» فقط ويطلب حضوراً كاملاً فلا تعتمد عليه.',
+        'اسأل عن ساعات الاجتماعات إن كان العمل عن بعد، لأن كثيراً من الوظائف المرنة تطلب تواجداً في نطاق زمني محدد، وهذا هو أول ما يصطدم بجدولك.',
+        'وتأكد من طريقة القبض والسن المطلوب قبل أن تبدأ، فالعمل الحقيقي لا يطلب منك دفع مال.'] },
+    ],
+    related: [['/guides/work-from-home-egypt/', 'العمل من المنزل في مصر: ما ينجح فعلاً'], ['/guides/start-remote-work-from-egypt/', 'كيف تبدأ العمل عن بعد من مصر'], ['/levels/none/', 'وظائف بدون خبرة سابقة']],
+  },
+  {
+    slug: 'part-time',
+    h1: 'وظائف عن بعد بدوام جزئي',
+    title: `وظائف عن بعد بدوام جزئي | ${site.name}`,
+    description: 'الوظائف المنشورة صراحةً بدوام جزئي على مَسار، مع ما تحققه قبل التقديم.',
+    intro: 'هذه الصفحة تعرض فقط الإعلانات المكتوب فيها صراحةً أن الدوام جزئي. العدد صغير لأن معظم الشركات تنشر دواماً كاملاً أو عقوداً بالمهمة، ولا نضع هنا وظيفة بدوام كامل ونسمّيها جزئية.',
+    min: 8,
+    filter: (j) => j.employmentType === 'PART_TIME',
+    sections: [
+      { h2: 'الفرق بين «دوام جزئي» و«بالمهمة»', paragraphs: [
+        'الدوام الجزئي يعني ساعات محددة أقل من الدوام الكامل، وغالباً مع التزام بحضور اجتماعات. العمل بالمهمة يعني أجراً على ما تنجزه دون ساعات ثابتة. الاثنان يظهران في الوظائف المرنة، لكن الالتزام اليومي مختلف.',
+        'اقرأ سطر نوع التعاقد في كل وظيفة قبل التقديم، فهو مأخوذ من الإعلان نفسه.'] },
+    ],
+    related: [['/topics/women/', 'الوظائف المرنة'], ['/topics/students/', 'وظائف تناسب الدراسة']],
+  },
+];
+const topicJobs = (t) => open.filter(t.filter);
+const topicPagesBuilt = () => TOPIC_PAGES.filter((t) => topicJobs(t).length >= t.min);
+
+function topicPage(t) {
+  const list = topicJobs(t);
+  const body = `
+${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/jobs/', 'كل الوظائف', 'All jobs'], [null, t.h1, t.h1]])}
+<div class="wrap">
+  <div class="page-head">
+    <h1>${esc(t.h1)}</h1>
+    <p>${esc(t.intro)}</p>
+  </div>
+  <p class="count-line">${jobsCountAr(list.length)} · آخر تحديث ${fmtDate(TODAY)}</p>
+  <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${t.sections.map((sec) => `<section class="doc" style="margin-top:26px"><h2>${esc(sec.h2)}</h2>${sec.paragraphs.map((x) => `<p>${rich(x)}</p>`).join('')}</section>`).join('\n')}
+  <section class="doc" style="margin-top:26px"><h2>اقرأ أيضاً</h2>
+    <ul>${t.related.map(([href, label]) => `<li><a class="inline-link" href="${href}">${esc(label)}</a></li>`).join('')}</ul>
+  </section>
+</div>`;
+  return layout({
+    title: t.title.slice(0, 62),
+    description: t.description.slice(0, 158),
+    canonical: url(`/topics/${t.slug}/`),
+    alt: false,
+    content: body,
+    active: 'jobs',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, url: url(`/topics/${t.slug}/`), inLanguage: 'ar',
+        mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.slice(0, 25).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/jobs/${j.slug}/`), name: j.titleAr })) } },
+      breadcrumbLd([['/', 'الرئيسية'], ['/jobs/', 'كل الوظائف'], [`/topics/${t.slug}/`, t.h1]]),
     ],
   });
 }
@@ -2119,7 +2381,7 @@ function countryPage(c) {
 ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 'Countries'], [null, c.name, (en.countries || {})[c.slug] || c.name]])}
 <div class="wrap">
   <div class="page-head">
-    <h1>وظائف عن بعد تقبل التقديم من ${esc(countryFrom(c))}</h1>
+    <h1>${c.slug === 'worldwide' ? 'وظائف عن بعد من أي مكان في العالم' : `وظائف عن بعد في ${esc(c.name)}`}</h1>
     <p>${esc(c.intro)}</p>
     <div class="filters">
       <a class="filter is-active" href="/countries/${c.slug}/">${esc(c.name)}</a>
@@ -2130,6 +2392,19 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
   <p class="stat-note">يشمل هذا العدد الوظائف المتاحة من أي مكان في العالم، والوظائف المتاحة من أكثر من دولة في الوقت نفسه. أي أن الوظيفة الواحدة تُحسب هنا وفي صفحات دول أخرى، لذلك يكون مجموع أعداد كل الدول أكبر من إجمالي الوظائف المفتوحة على الموقع.</p>
   ${comboLinksFor({ countrySlug: c.slug }).length ? `<div class="filters" style="margin:0 0 14px">${comboLinksFor({ countrySlug: c.slug }).join('')}</div>` : ''}
   <div class="job-grid">${list.map(jobCard).join('\n')}</div>
+  ${c.slug === 'saudi-arabia' ? (() => {
+    const openWorldwide = list.filter((j) => j.scope === 'worldwide');
+    const unstatedHere = list.filter((j) => remoteUnstated(j));
+    return `<div class="section" id="non-saudis">
+    <div class="section-head"><div><div class="label">لغير السعوديين</div><h2>وظائف تقبل التقديم من خارج السعودية</h2></div></div>
+    <p>ليست كل وظيفة على هذه الصفحة تحتاج إقامة سعودية. الإعلان المكتوب فيه «من أي مكان في العالم» مفتوح للمتقدم من أي دولة، والإعلان الذي لا يسمّي دولة نضع له تنبيهاً في صفحته. أما الإعلان الذي يذكر السعودية صراحةً فقد يشترط إقامة سارية أو حساباً بنكياً سعودياً، وهذا مكتوب في سطر الأهلية.</p>
+    <p>على هذه الصفحة الآن ${arJobNoun(openWorldwide.length)} مفتوحة للمتقدم من أي مكان في العالم، و${arJobNoun(unstatedHere.length)} إعلاناً لم يحدد دولاً. أي أن أكثر من نصف ما هنا لا يحتاج إقامة سعودية، والباقي يحتاج أن تقرأ سطره قبل التقديم.</p>
+    <div class="filters">
+      <a class="filter" href="/countries/worldwide/">كل الوظائف من أي مكان في العالم</a>
+      <a class="filter" href="#unconfirmed">الإعلانات التي لم تحدد دولاً</a>
+    </div>
+  </div>`;
+  })() : ''}
   ${unstated.length ? `<div class="section" id="unconfirmed">
     <div class="section-head"><div><div class="label">الأهلية غير مؤكدة</div><h2>وظائف عن بعد لم تحدد الإعلانات دولاً لها</h2></div></div>
     <p class="muted-note" style="margin:0 0 14px">تقول هذه الإعلانات إن العمل عن بعد دون أن تسمّي دولة أو منطقة، لذلك لا نضعها ضمن «من أي مكان في العالم» ولا ننسبها إلى دولة بعينها. اقرأ الإعلان الأصلي قبل التقديم للتأكد من الدول المقبولة.</p>
@@ -2146,7 +2421,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/countries/', 'الدول', 
   </div>
 </div>`;
   return layout({
-    title: `وظائف عن بعد من ${countryFrom(c)} — محدَّثة يومياً | ${site.name}`,
+    title: (c.slug === 'worldwide' ? `وظائف عن بعد من أي مكان في العالم | ${site.name}` : `وظائف عن بعد في ${c.name} — تقديم من ${c.name} | ${site.name}`).slice(0, 62),
     description: `${c.slug === 'worldwide' ? 'وظائف عن بعد مفتوحة للتقديم من أي مكان في العالم' : `وظائف عن بعد تقبل التقديم من ${c.name} أو من أي مكان`}، محدَّثة يومياً: عقود ومهام ووظائف بدوام كامل وجزئي، بملخص عربي لكل وظيفة. العدد الحالي: ${arJobNoun(list.length)}.`,
     canonical: url(`/countries/${c.slug}/`),
     alt: url(`/en/countries/${c.slug}/`),
@@ -3249,6 +3524,7 @@ function sitemap() {
     ['/domains/', JOBS_NEWEST, '0.6'],
     ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => [`/domains/${d.slug}/`, newest(open.filter((j) => j.domain === d.slug)), '0.6']),
     ...countries.filter((c) => c.built).map((c) => [`/countries/${c.slug}/`, newest(jobsForCountry(c.slug)), '0.6']),
+    ...topicPagesBuilt().map((t) => [`/topics/${t.slug}/`, newest(topicJobs(t)), '0.5']),
     ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ['/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
@@ -3263,7 +3539,7 @@ function sitemap() {
     ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
     ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountryEn(c.slug)), '0.6']),
-    ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/en/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
+    ...FIELD_COUNTRY_PAGES.filter((k) => FIELD_COUNTRY_COPY[k] && FIELD_COUNTRY_COPY[k].en).map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/en/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
     ...enOpenAll.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
@@ -3560,13 +3836,15 @@ for (const key of FIELD_COUNTRY_PAGES) {
   const n = fieldCountryJobs(cat, country).length;
   if (n < 7) continue; // a combination page needs real ads behind it
   write(`categories/${catSlug}/${countrySlug}/index.html`, fieldCountryPage(cat, country));
-  write(`en/categories/${catSlug}/${countrySlug}/index.html`, enFieldCountryPage(cat, country));
+  /* The English twin ships only where English copy exists; the rest are Arabic-only pages. */
+  if (FIELD_COUNTRY_COPY[key] && FIELD_COUNTRY_COPY[key].en) write(`en/categories/${catSlug}/${countrySlug}/index.html`, enFieldCountryPage(cat, country));
 }
 write('domains/index.html', domainsIndexPage());
 for (const d of domains.filter((x) => open.some((j) => j.domain === x.slug))) write(`domains/${d.slug}/index.html`, domainPage(d));
 for (const c of categories) write(`categories/${c.slug}/index.html`, categoryPage(c));
 write('countries/index.html', countriesPage());
 for (const c of countries.filter((x) => x.built)) write(`countries/${c.slug}/index.html`, countryPage(c));
+for (const t of topicPagesBuilt()) write(`topics/${t.slug}/index.html`, topicPage(t));
 write('levels/index.html', levelsPage());
 for (const l of levels.filter((x) => jobsForLevel(x.key).length > 0)) write(`levels/${l.slug}/index.html`, levelPage(l));
 const editorialHtml = `
@@ -4401,6 +4679,8 @@ const hrefAlt = (html, code) => {
   return m ? m[1].replace(site.baseUrl, '') : null;
 };
 const fileFor = (pathname) => path.join(OUT, pathname.replace(/^\//, ''), pathname.endsWith('/') ? 'index.html' : '');
+/* Pages that exist in Arabic only, on purpose. */
+const AR_ONLY_PATHS = [/^\/topics\//];
 const hrefProblems = [];
 let hrefPairs = 0;
 for (const rel of fs.readdirSync(OUT, { recursive: true }).map(String).filter((f) => f.endsWith('.html'))) {
@@ -4419,6 +4699,9 @@ for (const rel of fs.readdirSync(OUT, { recursive: true }).map(String).filter((f
     const candidateNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(candidateHtml);
     const selfNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
     if (selfNoindex || (candidateHtml && candidateNoindex)) continue;
+    /* Arabic-only pages: written in Arabic for an Arabic query and deliberately without an
+       English twin, so there is no pair to declare. */
+    if (AR_ONLY_PATHS.some((rx) => rx.test(self))) continue;
     hrefProblems.push(`${rel}: no ${rel.startsWith('en/') ? 'ar' : 'en'} alternate`); continue;
   }
   const twinFile = fileFor(twinPath);
