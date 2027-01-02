@@ -13,7 +13,7 @@
   "verifiedOn": "2027-01-02",
   "sourceName": "Coinbase Careers",
   "sourceUrl": "https://www.coinbase.com/careers/positions",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -84,5 +84,8 @@
     "Ability to manage competing priorities in a fast-moving environment",
     "Excellent written and verbal English",
     "A degree in law, finance, business, risk or a related field, or equivalent experience"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "سجل مكرر لنفس الإعلان",
+  "closedNote": "هذا السجل يكرر إعلان «coinbase-senior-compliance-associate-uae» بالرابط نفسه والعنوان نفسه، فاعتُمد سجل واحد وأُغلق المكرر."
 }

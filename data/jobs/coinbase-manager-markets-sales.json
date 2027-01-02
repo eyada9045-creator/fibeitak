@@ -13,7 +13,7 @@
   "verifiedOn": "2027-01-02",
   "sourceName": "Coinbase Careers",
   "sourceUrl": "https://www.coinbase.com/careers/positions",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -78,5 +78,8 @@
     "Hands-on expertise in perpetual futures, futures and options, with existing client relationships in the region",
     "Willingness to travel regularly across the UAE, MENA and Europe",
     "Excellent written and verbal English"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "سجل مكرر لنفس الإعلان",
+  "closedNote": "هذا السجل يكرر إعلان «coinbase-manager-markets-sales-uae» بالرابط نفسه والعنوان نفسه، فاعتُمد سجل واحد وأُغلق المكرر."
 }
