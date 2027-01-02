@@ -51,7 +51,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase توظّف من أي مكان في العالم.",
   "summaryEn": "Supabase is hiring an engineer to work on Multigres, its open-source distributed database system that brings horizontal scaling to Postgres. The work covers architecting and implementing critical distributed infrastructure: sharding, consensus protocols and materialisation systems, in close collaboration with the Postgres, networking and infrastructure teams. Fully remote and open worldwide; pay is not stated.",
   "responsibilitiesEn": [
     "Design and implement query routing for a sharded database",

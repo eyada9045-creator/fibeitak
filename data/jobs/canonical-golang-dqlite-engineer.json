@@ -47,7 +47,7 @@
     "قواعد بيانات",
     "EMEA"
   ],
-  "eligibilityNote": "الإعلان بيقول «This is a remote position available in EMEA» أي عن بعد من منطقة EMEA، ومصر داخلة فيها.",
+  "eligibilityNote": "يقول الإعلان «This is a remote position available in EMEA» أي عن بعد من منطقة EMEA، ومصر ضمنها.",
   "slug": "canonical-golang-dqlite-engineer",
   "status": "open",
   "featured": false,

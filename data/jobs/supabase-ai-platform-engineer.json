@@ -51,7 +51,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global»، وشركة Supabase بتقول في صفحة الوظيفة إنها بتوظف من أي مكان في العالم وملها مكاتب.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global»، وتقول Supabase في صفحة الوظيفة إنها توظّف من أي مكان في العالم وليس لديها مكاتب.",
   "summaryEn": "Supabase, the Postgres development platform, is hiring an engineer to build the execution layer for its internal AI systems: an event-triggered queue and a runtime for agents, with clear limits on what requires human approval. The role is fully remote and the company says it hires from anywhere in the world. You would be the only engineer on the platform, own the infrastructure end to end, and make the open architecture decisions yourself.",
   "responsibilitiesEn": [
     "Build an event-triggered queue and a production runtime for agents",

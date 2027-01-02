@@ -51,7 +51,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase توظّف من أي مكان في العالم.",
   "summaryEn": "Supabase is hiring a storage platform engineer to build and operate software-defined block storage for the platform, working with NVMe/TCP and NVMe-oF and failover behaviour. Fully remote and open worldwide; pay is not stated.",
   "responsibilitiesEn": [
     "Build and operate distributed or software-defined block storage",

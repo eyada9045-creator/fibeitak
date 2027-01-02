@@ -51,7 +51,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase توظّف من أي مكان في العالم.",
   "summaryEn": "Supabase is hiring an engineer for Pipelines, its managed data replication product that lets developers use Postgres data in analytics systems without running replication themselves. Work spans the open-source Rust engine, infrastructure and destination integrations. Fully remote and open worldwide; pay is not stated.",
   "responsibilitiesEn": [
     "Improve the open-source Rust replication engine",

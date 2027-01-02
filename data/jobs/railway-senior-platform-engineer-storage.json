@@ -51,7 +51,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Global» وتقول صفحة الشركة إن الوظائف عن بعد من أي مكان في العالم.",
   "summaryEn": "Railway is hiring a Senior Platform Engineer focused on storage to build and operate distributed storage systems and set the architectural direction for scaling the platform. The ad asks for strong systems engineering across filesystems, block devices, kernel I/O paths, SPDK, io_uring or virtualisation. Remote from anywhere in the world; pay is not stated.",
   "responsibilitiesEn": [
     "Build and operate distributed storage for the platform",

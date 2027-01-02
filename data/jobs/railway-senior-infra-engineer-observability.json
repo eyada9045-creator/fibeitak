@@ -50,7 +50,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Global» وتقول صفحة الشركة إن الوظائف عن بعد من أي مكان في العالم.",
   "summaryEn": "Railway is hiring a senior infrastructure engineer for observability to build the services that measure platform health and help diagnose problems before they become incidents, including microservices behind a TypeScript and GraphQL edge. Remote from anywhere in the world; pay is not stated.",
   "responsibilitiesEn": [
     "Build observability and measurement systems for the platform",

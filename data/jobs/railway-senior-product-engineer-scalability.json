@@ -50,7 +50,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Global» وصفحة الشركة بتقول إن الوظايف عن بعد من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Global» وتقول صفحة الشركة إن الوظائف عن بعد من أي مكان في العالم.",
   "summaryEn": "Railway is hiring a senior product engineer on the scalability team to re-architect core systems such as per-second usage metering and billing at platform scale, and to contribute to the open-source repositories. Remote from anywhere in the world; pay is not stated.",
   "responsibilitiesEn": [
     "Re-architect billing and usage metering at platform scale",

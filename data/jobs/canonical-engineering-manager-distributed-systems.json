@@ -27,7 +27,7 @@
   "salary": null,
   "salaryAr": null,
   "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8179506",
-  "eligibilityNote": "الإعلان بيقول إن الدور عن بعد عالمياً (globally remote) وغالباً بيقود فريقاً في منطقة زمنية كبيرة زي EMEA أو الأمريكتين.",
+  "eligibilityNote": "يقول الإعلان إن الدور عن بعد عالمياً (globally remote) وغالباً يقود فريقاً في منطقة زمنية كبيرة مثل EMEA أو الأمريكتين.",
   "summary": "توظّف Canonical مدير هندسة لفريق اختبار الأنظمة الموزعة، ويعمل عن بعد عالمياً وغالباً يقود فريقاً في منطقة زمنية مثل EMEA أو الأمريكتين. الفريق مسؤول عن منصة هندسة الجودة التي تجعل نشر الأنظمة الموزعة والتحقق منها ممكناً، ويجمع الدور بين الإدارة التقنية، أي تحديد الاتجاه والمعمارية، وتطوير المهندسين ومراجعة التصميم. يطلب الإعلان خبرة إدارية وخبرة عملية في Python أو Go والأنظمة الموزعة.",
   "summaryEn": "Canonical is hiring an Engineering Manager for Distributed Systems Testing to lead the quality engineering platform that validates distributed deployments, remote globally and typically leading a team in EMEA or the Americas. Salary not stated.",
   "responsibilities": [

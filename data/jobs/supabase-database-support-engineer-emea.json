@@ -50,7 +50,7 @@
     "عن بعد",
     "EMEA"
   ],
-  "eligibilityNote": "الإعلان بيقول «Required residency/location within EMEA time zones» أي الإقامة داخل توقيتات أوروبا والشرق الأوسط وأفريقيا، ومصر (UTC+2) داخلة في النطاق ده.",
+  "eligibilityNote": "يقول الإعلان «Required residency/location within EMEA time zones» أي الإقامة داخل توقيتات أوروبا والشرق الأوسط وأفريقيا، ومصر (UTC+2) ضمن النطاق.",
   "summaryEn": "Supabase is hiring a database support engineer to resolve advanced customer issues across Postgres, Auth and RLS and work with engineering on product quality. The ad requires residency within EMEA time zones. Remote; pay is not stated.",
   "responsibilitiesEn": [
     "Investigate and resolve advanced customer issues across Postgres, Auth and RLS",

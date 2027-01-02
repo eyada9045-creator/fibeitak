@@ -52,7 +52,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتقول إنها بتوظف من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وتقول Supabase إنها توظّف من أي مكان في العالم.",
   "summaryEn": "Supabase is hiring an engineer for Auth, one of the most popular products in its stack, written in Go on the server with TypeScript and SSR client libraries for several frameworks. The work covers designing and shipping secure, scalable authentication features and owning the Auth server's performance, reliability and scalability. The role is fully remote and open worldwide.",
   "responsibilitiesEn": [
     "Design and implement secure, scalable authentication features in Go and TypeScript",

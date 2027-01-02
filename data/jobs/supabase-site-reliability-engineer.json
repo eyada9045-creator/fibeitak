@@ -52,7 +52,7 @@
     "عن بعد",
     "عالمي"
   ],
-  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase بتوظف من أي مكان في العالم.",
+  "eligibilityNote": "الإعلان مكتوب «Remote, Global» وشركة Supabase توظّف من أي مكان في العالم.",
   "summaryEn": "Supabase runs millions of Postgres instances and is concentrating its reliability work into a dedicated SRE practice inside Service Operations. The job is to make every engineering team more reliable by building the practices, frameworks and feedback loops that let them own reliability themselves, rather than owning their infrastructure for them. The role is fully remote and open worldwide.",
   "responsibilitiesEn": [
     "Build the reliability practices and frameworks used across engineering",
