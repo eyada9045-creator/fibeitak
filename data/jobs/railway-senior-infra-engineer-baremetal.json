@@ -60,5 +60,6 @@
     "location": "Global",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "Railway, a platform that makes deploying and running applications easier, is hiring a Senior Infrastructure Engineer for bare metal orchestration: work on the machine provisioning path itself, with PXE boot, Ansible tooling and agents that check new hardware so servers enter service quickly and reliably. Salary not stated."
 }

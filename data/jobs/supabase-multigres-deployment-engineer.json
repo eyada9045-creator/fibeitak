@@ -60,5 +60,6 @@
     "location": "Remote, Global",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "Supabase is hiring a deployment engineer for Multigres, its distributed Postgres platform: build and maintain the Multigres Operator, a Go operator on Kubernetes that manages distributed Postgres deployments, design deployment patterns on EKS and other Kubernetes platforms, and handle storage, networking and CSI layers. Salary not stated."
 }

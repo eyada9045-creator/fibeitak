@@ -53,5 +53,6 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "summaryEn": "Meridial is hiring an Alexandrian dialect specialist for an AI training project: write and evaluate language data in the dialect so models understand its vocabulary, grammar and cultural context. Remote and freelance. Salary not stated."
 }

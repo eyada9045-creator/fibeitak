@@ -53,5 +53,6 @@
     "السعودية",
     "عن بعد"
   ],
-  "eligibilityNote": "الإعلان منشور بموقع «Riyadh, Saudi Arabia, Remote» أي عن بعد من السعودية، والسعودية ضمن جمهور الموقع."
+  "eligibilityNote": "الإعلان منشور بموقع «Riyadh, Saudi Arabia, Remote» أي عن بعد من السعودية، والسعودية ضمن جمهور الموقع.",
+  "summaryEn": "Lucidya is hiring an AI Ops Engineer who owns the operational infrastructure of its AI systems: CI/CD pipelines for models and agents with versioning, automated evaluation, gradual rollout and rollback, running models on AWS and Google Cloud including GPUs, and monitoring latency, quality and cost. Remote from Saudi Arabia. Salary not stated."
 }

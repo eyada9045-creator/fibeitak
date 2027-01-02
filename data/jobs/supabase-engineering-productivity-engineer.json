@@ -59,5 +59,6 @@
     "location": "Remote, Global",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "A role in Supabase's engineering operations team: own the engineer experience from local setup to production deployment, covering development tools, code search, tests, review, CI, AI workflows and the metrics that show where time is lost. Suited to an engineer who works well in a fast, asynchronous environment. Salary not stated."
 }

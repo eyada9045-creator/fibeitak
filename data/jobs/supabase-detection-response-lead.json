@@ -58,5 +58,6 @@
     "location": "Remote, Global",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "Supabase is hiring a Detection & Response Lead to build the detection and response function on a large cloud platform: design, test and tune detection rules from cloud, identity, infrastructure and application data, build the data pipelines and automation that make security data usable, and coordinate with security, abuse and platform teams. Remote. Salary not stated."
 }

@@ -54,5 +54,6 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "summaryEn": "Canonical is hiring a C and Go software engineer to work on dqlite, its distributed SQLite database built on its own Raft library: design and implement improvements in libraft, dqlite and go-dqlite, the components that projects such as MicroK8s and LXD depend on. Salary not stated."
 }

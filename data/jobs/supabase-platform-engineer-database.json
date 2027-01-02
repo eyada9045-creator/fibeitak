@@ -53,5 +53,6 @@
   "validThrough": null,
   "benefits": [],
   "sourceName": "Ashby Careers",
-  "sourceUrl": "https://jobs.ashbyhq.com/supabase/"
+  "sourceUrl": "https://jobs.ashbyhq.com/supabase/",
+  "summaryEn": "Supabase is hiring a Platform Engineer for its internal databases: size, configure and pool Postgres on RDS according to service load and growth, tune performance, queries and schemas, run PostgreSQL upgrades, join incident response and root cause analysis, and build tools and tests that deploy with minimal downtime. Remote from EMEA. Salary not stated."
 }

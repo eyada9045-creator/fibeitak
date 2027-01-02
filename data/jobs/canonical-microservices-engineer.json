@@ -55,5 +55,6 @@
     "location": "Home based - Worldwide",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "Canonical is hiring a Microservices Engineer to build and run distributed services behind its products: design service interfaces, write Python or Go, run and monitor production systems, and coordinate with product teams on operational requirements, with containers and Linux experience. Salary not stated."
 }

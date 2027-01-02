@@ -59,5 +59,6 @@
     "location": "Remote, Global",
     "explicitAnywhere": true,
     "checkedOn": "2027-01-01"
-  }
+  },
+  "summaryEn": "Supabase is hiring an Engineering Manager for its Realtime team, the service that lets developers send low-latency messages between clients, track user presence and receive database changes through Broadcast, Presence and Postgres Changes. The service is a globally distributed Elixir cluster on Phoenix; the role leads experienced engineers and owns delivery without writing production code. Salary not stated."
 }

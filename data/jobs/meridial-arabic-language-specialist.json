@@ -53,5 +53,6 @@
   "salary": null,
   "salaryAr": null,
   "validThrough": null,
-  "benefits": []
+  "benefits": [],
+  "summaryEn": "Meridial is hiring a Modern Standard Arabic specialist for an AI training project: write and evaluate Arabic language data so models understand vocabulary, grammar and cultural context. Remote and freelance. Salary not stated."
 }
