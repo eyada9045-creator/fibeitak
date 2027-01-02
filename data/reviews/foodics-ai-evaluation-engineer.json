@@ -16,6 +16,14 @@
       "url": "https://apply.workable.com/j/BA7E741EF6",
       "method": "http",
       "note": "posting page returned 200 during the 09:00 pass"
+    },
+    {
+      "ts": "2027-01-02T12:03:18+02:00",
+      "check": "apply_link",
+      "outcome": "blocked",
+      "url": "https://apply.workable.com/j/BA7E741EF6",
+      "method": "http",
+      "note": "host throttled this run (429 earlier), not re-requested"
     }
   ]
 }
