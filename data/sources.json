@@ -61,5 +61,9 @@
   "teamtailor": [
     "https://careers.learnatnoon.com/jobs.rss",
     "https://careers.sigma.ai/jobs.rss"
+  ],
+  "breezy": [
+    "manara",
+    "almentor"
   ]
 }

@@ -136,7 +136,24 @@ async function fromWorkable(account) {
   }));
 }
 
-const fetchers = { ashby: fromAshby, greenhouse: fromGreenhouse, lever: fromLever, workable: fromWorkable };
+/* Breezy HR: the public board JSON carries the listing but not the description, so the location
+   string is built from every named location plus the remote flag. Ads are read by hand at write time. */
+async function fromBreezy(token) {
+  const d = await jget(`https://${token}.breezy.hr/json`);
+  return (Array.isArray(d) ? d : []).map((j) => {
+    const names = [...new Set((j.locations || [j.location]).filter(Boolean).map((l) => l.name || (l.country && l.country.name) || '').filter(Boolean))];
+    const remote = !!(j.location && j.location.is_remote) || (j.locations || []).some((l) => l && l.is_remote);
+    if (remote && !names.some((n) => /remote/i.test(n))) names.push('Remote');
+    return {
+      source: 'breezy', board: token, title: j.name, company: token,
+      location: names.join(', '), url: j.url,
+      posted: (j.published_date || '').slice(0, 10), type: (j.type && j.type.name) || '',
+      text: '', pay: null,
+    };
+  });
+}
+
+const fetchers = { ashby: fromAshby, greenhouse: fromGreenhouse, lever: fromLever, workable: fromWorkable, breezy: fromBreezy };
 const raw = [];
 const errors = [];
 for (const [kind, tokens] of Object.entries(sources)) {
