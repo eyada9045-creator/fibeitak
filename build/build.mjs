@@ -387,6 +387,11 @@ const openAll = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.date
    display rule, not a data rule: every open job keeps its page, its sitemap entry, its link on
    the company page and its row in the saved-jobs index. The kept listings are then spread, so
    the capped employer's roles do not sit in a block at the top of the list. */
+/* English company pages that carry only a short job list stay out of the index until they have
+   their own text: at six or more open roles the page is a real listing, below that it is a stub.
+   The page still ships, and the Arabic page still links to it. */
+const EN_COMPANY_MIN_JOBS = 6;
+const enCompanyIndexable = (name) => openAll.filter((j) => j.company === name).length >= EN_COMPANY_MIN_JOBS;
 const EMPLOYER_CAP_SHARE = 0.15;
 const capByEmployer = (list, cap) => {
   const seen = new Map();
@@ -692,7 +697,7 @@ const EN_PATHS = new Set([
   ...domains.filter((d) => open.some((j) => j.domain === d.slug)).map((d) => `/en/domains/${d.slug}/`),
 ]);
 
-function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null }) {
+function layout({ title, description, canonical, content, active = '', jsonLd = [], noindex = false, ogType = 'website', lang = 'ar', alt = null, altNoHreflang = false }) {
   if (lang === 'ar' && !alt) {
     const selfPath = canonical.replace(site.baseUrl, '');
     const RENAMED = { '/editorial/': '/en/editorial-policy/', '/trust/': '/en/how-we-verify/' };
@@ -754,7 +759,7 @@ function layout({ title, description, canonical, content, active = '', jsonLd = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(String(description).slice(0, 158))}">
 <link rel="canonical" href="${esc(canonical)}">
-${alt ? `<link rel="alternate" hreflang="ar" href="${esc(lang === 'ar' ? canonical : alt)}">
+${alt && !altNoHreflang ? `<link rel="alternate" hreflang="ar" href="${esc(lang === 'ar' ? canonical : alt)}">
 <link rel="alternate" hreflang="en" href="${esc(lang === 'ar' ? alt : canonical)}">
 <link rel="alternate" hreflang="x-default" href="${esc(lang === 'ar' ? canonical : alt)}">` : `<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">`}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
@@ -1633,8 +1638,9 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])
     description: `Open remote roles at ${name}, with the employer's own job titles and the original apply link.`,
     canonical: url(`/en/companies/${slug}/`),
     alt: url(`/companies/${slug}/`),
+    altNoHreflang: jobsOfCompany.length < EN_COMPANY_MIN_JOBS,
     content: body,
-    noindex: jobsOfCompany.length === 0,
+    noindex: jobsOfCompany.length < EN_COMPANY_MIN_JOBS,
     active: 'companies',
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'Organization', name, url: co.url || undefined },
@@ -1732,6 +1738,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
     description: `${co.about ? co.about.slice(0, 120) : `وظائف شركة ${name} عن بعد`} الوظائف المفتوحة الآن على ${site.name}.`,
     canonical: url(`/companies/${slug}/`),
     alt: url(`/en/companies/${slug}/`),
+    altNoHreflang: !enCompanyIndexable(name),
     content: body,
     noindex: jobsOfCompany.length === 0,
     active: 'companies',
@@ -2098,6 +2105,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], [null, 'الدول', 'Countrie
     description: 'وظائف العمل عن بعد التي تقبل التقديم من مصر والسعودية والإمارات والأردن والمغرب والجزائر، وأي مكان في العالم.',
     canonical: url('/countries/'),
     alt: url('/en/countries/'),
+    altNoHreflang: true,
     content: body,
     active: 'countries',
     jsonLd: [breadcrumbLd([['/', 'الرئيسية'], ['/countries/', 'الدول']])],
@@ -2172,6 +2180,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/levels/', 'مستويات �
     description: 'وظائف العمل عن بعد مقسمة حسب مستوى الخبرة: بدون خبرة، مبتدئ، متوسط، وخبير. كل وظيفة لها رابط تقديم أصلي وتاريخ آخر مراجعة.',
     canonical: url('/levels/'),
     alt: url('/en/levels/'),
+    altNoHreflang: true,
     content: body,
     active: 'jobs',
     jsonLd: [
@@ -2698,7 +2707,10 @@ function enCountriesPage() {
 </div>`;
   return layout({
     lang: 'en', alt: url('/countries/'),
+    altNoHreflang: true,
     title: `Remote jobs by country | ${site.nameEn || site.name}`,
+    /* A hub that is only a list of countries: kept out of the index until it carries its own text. */
+    noindex: true,
     description: 'Remote jobs by country: Egypt, Saudi Arabia, the UAE, Jordan, Morocco, Algeria and roles open worldwide.',
     canonical: url('/en/countries/'),
     content: body,
@@ -2748,7 +2760,9 @@ function enLevelsPage() {
 </div>`;
   return layout({
     lang: 'en', alt: url('/levels/'),
+    altNoHreflang: true,
     title: `Remote jobs by experience level | ${site.nameEn || site.name}`,
+    noindex: true,
     description: 'Remote jobs grouped by experience level: no experience, junior, mid level and senior.',
     canonical: url('/en/levels/'),
     content: body,
@@ -3246,16 +3260,15 @@ function sitemap() {
     ...['cv','resume-check','cover-letter','interview'].map((k) => [`/tools/${k}/`, JOBS_NEWEST, '0.5']),
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/style-guide/', STATIC_UPDATED.trust, '0.4'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
     /* English twin tree */
-    ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'], ['/en/countries/', JOBS_NEWEST, '0.7'],
+    ['/en/', JOBS_NEWEST, '1.0'], ['/en/jobs/', JOBS_NEWEST, '0.9'], ['/en/categories/', JOBS_NEWEST, '0.7'],
     ...categories.filter((c) => countInEn(c.slug) > 0).map((c) => [`/en/categories/${c.slug}/`, newest(enOpen.filter((j) => j.category === c.slug)), '0.7']),
     ...countries.filter((c) => c.built).map((c) => [`/en/countries/${c.slug}/`, newest(jobsForCountryEn(c.slug)), '0.6']),
     ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/en/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
-    ['/en/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
     ...enOpenAll.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
-    ...Object.keys(companies).filter((n) => openAll.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(openAll.filter((j) => j.company === n)), '0.5']),
+    ...Object.keys(companies).filter((n) => enCompanyIndexable(n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(openAll.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'], ['/en/style-guide/', STATIC_UPDATED.trust, '0.4'],
     ['/en/match/', JOBS_NEWEST, '0.6'], ['/en/tools/', JOBS_NEWEST, '0.5'],
@@ -4398,7 +4411,16 @@ for (const rel of fs.readdirSync(OUT, { recursive: true }).map(String).filter((f
   const en = hrefAlt(html, 'en');
   const ar = hrefAlt(html, 'ar');
   const twinPath = rel.startsWith('en/') ? ar : en;
-  if (!twinPath) { hrefProblems.push(`${rel}: no ${rel.startsWith('en/') ? 'ar' : 'en'} alternate`); continue; }
+  if (!twinPath) {
+    /* A twin that ships as noindex is deliberately unpaired: the two pages must not point at
+       each other, so "no alternate" is correct here and is not a broken pair. */
+    const candidate = fileFor('/' + (rel.startsWith('en/') ? rel.replace(/^en\//, '') : 'en/' + rel).replace(/index\.html$/, ''));
+    const candidateHtml = fs.existsSync(candidate) ? fs.readFileSync(candidate, 'utf8') : '';
+    const candidateNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(candidateHtml);
+    const selfNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+    if (selfNoindex || (candidateHtml && candidateNoindex)) continue;
+    hrefProblems.push(`${rel}: no ${rel.startsWith('en/') ? 'ar' : 'en'} alternate`); continue;
+  }
   const twinFile = fileFor(twinPath);
   if (!fs.existsSync(twinFile)) { hrefProblems.push(`${rel}: alternate ${twinPath} has no file`); continue; }
   const twinHtml = fs.readFileSync(twinFile, 'utf8');
