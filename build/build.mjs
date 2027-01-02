@@ -1972,7 +1972,7 @@ ${breadcrumbs([['/', 'الرئيسية', 'Home'], ['/categories/', 'الأقسا
     </div>
     ${guides.length ? `<p class="muted-note" style="margin-top:14px">قبل التقديم: <a href="/guides/spot-fake-remote-jobs/" class="inline-link">كيف تتحقق من الإعلان</a> · <a href="/guides/remote-cv-guide/" class="inline-link">كيف تكتب سيرتك</a> · <a href="/guides/remote-interview-questions/" class="inline-link">أسئلة المقابلة</a></p>` : ''}
   </div>
-  ${others.length ? `<div class="section"><div class="section-head"><div><div class="label">أقسام أخرى</div><h2>جرّب مجالاً قريباً</h2></div></div>
+  ${others.length ? `<div class="section"><div class="section-head"><div><div class="label">أقسام أخرى</div><h2>تصفح مجالاً قريباً</h2></div></div>
   <div class="cat-grid">${others.map(catCard).join('\n')}</div></div>` : ''}
 </div>`;
   return layout({
