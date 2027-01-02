@@ -3,6 +3,7 @@
   "openJobs": 250,
   "blocked": [
     "coinbase-manager-markets-sales-uae",
+    "foodics-ai-evaluation-engineer",
     "coinbase-mlro-adgm",
     "perle-expert-audio-transcriber-egyptian-arabic",
     "coinbase-senior-compliance-associate-uae",
@@ -10,7 +11,5 @@
     "perle-expert-audio-transcriber-najdi-arabic",
     "perle-expert-audio-transcriber-saidi-arabic"
   ],
-  "backedOff": [
-    "apply.workable.com"
-  ]
+  "backedOff": []
 }

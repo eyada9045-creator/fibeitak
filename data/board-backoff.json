@@ -1,43 +1,43 @@
 {
   "greenhouse:stripe": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:tamara": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:twilio": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:unitriteam": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:netlify": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:bitwarden": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:planetscale": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:edb": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "greenhouse:invisible": {
-    "strikes": 1,
-    "until": "2027-01-02T10:37:07.807Z"
+    "strikes": 2,
+    "until": "2027-01-02T16:15:01.457Z"
   },
   "host:apply.workable.com": {
-    "strikes": 1,
-    "hours": 2,
-    "until": "2027-01-02T12:06:12.936Z"
+    "strikes": 2,
+    "hours": 4,
+    "until": "2027-01-02T16:15:56.564Z"
   }
 }
