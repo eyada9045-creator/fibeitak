@@ -19,7 +19,8 @@
     "percona",
     "checkly",
     "cohere",
-    "elevenlabs"
+    "elevenlabs",
+    "lilt-production"
   ],
   "greenhouse": [
     "agency",
@@ -47,7 +48,8 @@
   "lever": [
     "binance",
     "metabase",
-    "toptal"
+    "toptal",
+    "weloglobal"
   ],
   "workable": [
     "petroapp",
