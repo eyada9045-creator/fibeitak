@@ -1,0 +1,38 @@
+{
+  "greenhouse:stripe": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:tamara": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:twilio": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:unitriteam": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:netlify": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:bitwarden": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:planetscale": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:edb": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  },
+  "greenhouse:invisible": {
+    "strikes": 1,
+    "until": "2027-01-02T10:37:07.807Z"
+  }
+}

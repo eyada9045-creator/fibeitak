@@ -156,21 +156,42 @@ async function fromBreezy(token) {
 const fetchers = { ashby: fromAshby, greenhouse: fromGreenhouse, lever: fromLever, workable: fromWorkable, breezy: fromBreezy };
 const raw = [];
 const errors = [];
+/* Per-board backoff: a board that answers 429/403 is not the same as a board with no jobs. Slowing
+   down only the board that pushed back keeps it from locking us out for good, while every other
+   board stays on the normal schedule. State lives in data/board-backoff.json. */
+const backoffPath = path.join(ROOT, 'data/board-backoff.json');
+let backoff = {};
+try { backoff = JSON.parse(fs.readFileSync(backoffPath, 'utf8')); } catch { backoff = {}; }
+const now = Date.now();
+const backedOff = [];
+const hoursUntil = (strikes) => Math.min(2 ** Math.max(1, strikes), 24);
 for (const [kind, tokens] of Object.entries(sources)) {
   const fn = fetchers[kind];
   if (!fn) continue;
   for (const token of tokens) {
+    const key = `${kind}:${token}`;
+    const state = backoff[key];
+    if (state && state.until && Date.parse(state.until) > now) { backedOff.push(key); continue; }
     try {
       const rows = await fn(token);
       raw.push(...rows.map((r) => ({ ...r, kind })));
-    } catch (e) { errors.push(String(e.message || e)); }
+      if (backoff[key]) delete backoff[key];
+    } catch (e) {
+      const msg = String(e.message || e);
+      errors.push(msg);
+      if (/\b(429|403)\b/.test(msg)) {
+        const strikes = ((backoff[key] && backoff[key].strikes) || 0) + 1;
+        backoff[key] = { strikes, until: new Date(now + hoursUntil(strikes) * 3600 * 1000).toISOString() };
+      }
+    }
   }
 }
+fs.writeFileSync(backoffPath, JSON.stringify(backoff, null, 2) + '\n');
 
 // التكرار: نفس رابط التقديم، أو نفس الشركة + نفس العنوان
 const seenUrl = new Set(); const seenCT = new Set();
 for (const j of existing) { seenUrl.add(norm(j.applyUrl)); seenCT.add(norm(j.company) + '|' + norm(j.titleEn)); }
-const stats = { fetched: raw.length, accept: 0, review: 0, reject: 0, dup: 0, dead: 0 };
+const stats = { fetched: raw.length, accept: 0, review: 0, reject: 0, dup: 0, dead: 0, backedOff: backedOff.length };
 const accepted = []; const review = [];
 const rejReasons = {};
 for (const j of raw) {
