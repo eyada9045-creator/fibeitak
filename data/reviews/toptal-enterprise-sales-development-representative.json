@@ -1,0 +1,21 @@
+{
+  "slug": "toptal-enterprise-sales-development-representative",
+  "entries": [
+    {
+      "ts": "2027-01-02T18:15:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22",
+      "method": "http",
+      "note": "ad read from the employer posting during the 18:00 pass"
+    },
+    {
+      "ts": "2027-01-02T18:15:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22",
+      "method": "http",
+      "note": "posting page returned content on the employer board during the 18:00 pass"
+    }
+  ]
+}

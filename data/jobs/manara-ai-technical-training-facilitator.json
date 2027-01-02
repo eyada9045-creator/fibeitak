@@ -1,0 +1,81 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "countries",
+  "countries": [
+    "Egypt",
+    "Saudi Arabia"
+  ],
+  "locationAr": "مصر والسعودية — حضوري",
+  "slug": "manara-ai-technical-training-facilitator",
+  "company": "Manara",
+  "companyUrl": "https://manara.tech",
+  "titleAr": "مدرب تقني في الذكاء الاصطناعي",
+  "titleEn": "AI Technical Training Facilitator",
+  "category": "ai-training",
+  "level": "mid",
+  "levelText": "الإعلان يطلب ٣ سنوات خبرة على الأقل في الذكاء الاصطناعي أو تعلّم الآلة أو تطوير البرمجيات",
+  "datePosted": "2026-11-09",
+  "applyUrl": "https://manara.breezy.hr/p/0e3808cdfa93-ai-technical-training-facilitator",
+  "sourceName": "Manara Careers",
+  "sourceUrl": "https://manara.tech",
+  "eligibilityNote": "الإعلان مكتوب لموقعين، مصر والسعودية، والعمل حضوري في أحدهما.",
+  "summary": "توظّف Manara مدرباً تقنياً يقود ورشاً تطبيقية للمهنيين الذين يتعلمون تصميم وكلاء الذكاء الاصطناعي ونشرها. يقوم العمل على شرح أطر بناء الوكلاء مثل Flowise وLangChain وReAct، وتقديم عروض عملية على أدوات مايكروسوفت المؤسسية مثل Copilot وPower Automate وAzure OpenAI، ومساعدة المتدربين على بناء حلول تعمل فعلاً، مع قدرة على فهم أي منصة بسرعة وشرحها وعرضها. لا يشترط الإعلان إتقان كل أداة، بل المرونة التقنية والقدرة على التبسيط أمام جمهور غير تقني، ويطلب درجة جامعية في علوم الحاسب أو الهندسة أو علوم البيانات أو ما يعادلها من الخبرة العملية، و٣ سنوات خبرة على الأقل في الذكاء الاصطناعي أو تعلّم الآلة أو تطوير البرمجيات.",
+  "summaryEn": "Manara is hiring an AI Technical Training Facilitator in Egypt or Saudi Arabia, on-site: lead hands-on workshops on designing and deploying AI agents, demo frameworks such as Flowise, LangChain and ReAct and Microsoft tools including Copilot, Power Automate and Azure OpenAI, and help learners build working solutions. 3+ years in AI, machine learning or software development required. Salary not stated.",
+  "responsibilities": [
+    "قيادة ورش تطبيقية في تصميم وكلاء الذكاء الاصطناعي ونشرها",
+    "شرح أطر مثل Flowise وLangChain وReAct وعرضها عملياً",
+    "تقديم أدوات مايكروسوفت المؤسسية: Copilot وPower Automate وAzure OpenAI",
+    "مساعدة المتدربين على بناء حلول تعمل من أول تجربة",
+    "تبسيط المفاهيم التقنية لجمهور غير تقني",
+    "المساهمة في تصميم برامج تدريب تفاعلية"
+  ],
+  "requirements": [
+    "درجة جامعية في علوم الحاسب أو الهندسة أو علوم البيانات أو خبرة عملية مكافئة",
+    "٣ سنوات خبرة على الأقل في الذكاء الاصطناعي أو تعلّم الآلة أو تطوير البرمجيات",
+    "خبرة عملية في بناء وكلاء أو سير عمل بالذكاء الاصطناعي",
+    "معرفة بالتوليد المعزّز بالاسترجاع وهندسة الأوامر",
+    "خبرة في تقديم ورش أو تدريبات تقنية",
+    "إجادة الكتابة والتحدث وشرح المفاهيم بوضوح"
+  ],
+  "skills": [
+    "LangChain",
+    "Flowise",
+    "RAG",
+    "Azure OpenAI",
+    "تدريب"
+  ],
+  "suits": "مناسبة لمن يعمل في الذكاء الاصطناعي ويحب الشرح والتدريب، حضوري في مصر أو السعودية. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "ذكاء اصطناعي",
+    "تدريب",
+    "حضوري",
+    "مصر",
+    "السعودية"
+  ],
+  "seoTitle": "مدرب تقني في الذكاء الاصطناعي (مصر أو السعودية) — Manara | مَسار",
+  "responsibilitiesEn": [
+    "Lead hands-on workshops on designing and deploying AI agents",
+    "Explain and demo Flowise, LangChain and ReAct",
+    "Present Microsoft tools: Copilot, Power Automate, Azure OpenAI",
+    "Help learners build working solutions",
+    "Explain technical concepts to non-technical audiences",
+    "Help design interactive learning programs"
+  ],
+  "requirementsEn": [
+    "Degree in computer science, engineering, data science or equivalent practice",
+    "3+ years in AI, machine learning or software development",
+    "Practical experience building agents or AI workflows",
+    "Knowledge of RAG and prompt engineering",
+    "Experience facilitating technical workshops",
+    "Strong written and verbal communication"
+  ]
+}

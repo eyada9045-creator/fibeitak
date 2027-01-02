@@ -1,0 +1,77 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "country",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر (القاهرة) — حضوري",
+  "slug": "petroapp-customer-support-specialist",
+  "company": "PetroApp",
+  "companyUrl": "https://petroapp.com",
+  "titleAr": "أخصائي دعم عملاء",
+  "titleEn": "Customer Support Specialist",
+  "category": "support",
+  "level": "junior",
+  "levelText": "الإعلان يطلب من سنة إلى ٣ سنوات خبرة في دعم العملاء أو دور مشابه",
+  "datePosted": "2026-12-23",
+  "applyUrl": "https://apply.workable.com/petroapp/j/6F3427D09C/",
+  "sourceName": "PetroApp Careers",
+  "sourceUrl": "https://petroapp.com",
+  "eligibilityNote": "الإعلان مكتوب لموقع القاهرة في مصر، والعمل من مقر الشركة.",
+  "summary": "توظّف PetroApp، شركة تقنية إدارة الوقود التي تعمل في السعودية ومصر وتايلاند ونيجيريا، أخصائي دعم عملاء في القاهرة. يقوم العمل على الرد على استفسارات العملاء عبر الهاتف والبريد وقنوات التواصل الأخرى، وتقديم معلومات دقيقة ومساعدة العملاء في أسئلتهم، والتعامل مع الشكاوى باحتراف والوصول إلى حلول عملية، ومتابعة مشكلات العملاء حتى تُحل، والتنسيق مع الأقسام الداخلية في الحالات المصعّدة، وتوثيق تفاعلات العملاء وملاحظاتهم بدقة، ورصد المشكلات المتكررة واقتراح تحسينات.",
+  "summaryEn": "PetroApp is hiring a Customer Support Specialist in Cairo, on-site: answer customer enquiries by phone, email and other channels, handle complaints and follow issues to resolution, coordinate with internal teams on escalated cases, keep accurate records of interactions and flag recurring issues. 1-3 years of experience required. Salary not stated.",
+  "responsibilities": [
+    "الرد على استفسارات العملاء عبر الهاتف والبريد والقنوات الأخرى",
+    "تقديم معلومات دقيقة ومساعدة العملاء في أسئلتهم وشكاواهم",
+    "التعامل مع الشكاوى والوصول إلى حلول عملية",
+    "متابعة مشكلات العملاء حتى تُحل",
+    "التنسيق مع الأقسام الداخلية في الحالات المصعّدة",
+    "توثيق تفاعلات العملاء ورصد المشكلات المتكررة"
+  ],
+  "requirements": [
+    "بكالوريوس في إدارة الأعمال أو تخصص مشابه",
+    "خبرة من سنة إلى ٣ سنوات في دعم العملاء أو دور مشابه",
+    "معرفة جيدة ببرامج مايكروسوفت أوفيس",
+    "مهارات تواصل وتعامل قوية",
+    "قدرة على حل المشكلات وتوجّه لخدمة العميل",
+    "تنظيم ودقة في التفاصيل"
+  ],
+  "skills": [
+    "دعم عملاء",
+    "تواصل",
+    "مايكروسوفت أوفيس",
+    "حل مشكلات"
+  ],
+  "suits": "مناسبة لمن يبدأ أو يبني مساره في دعم العملاء ويجيد التواصل بالعربية والإنجليزية، من مقر الشركة في القاهرة. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "دعم عملاء",
+    "حضوري",
+    "مصر"
+  ],
+  "seoTitle": "أخصائي دعم عملاء (القاهرة) — PetroApp | مَسار",
+  "responsibilitiesEn": [
+    "Answer customer enquiries by phone, email and other channels",
+    "Give accurate information and help with questions and concerns",
+    "Handle complaints professionally and find practical solutions",
+    "Follow up on customer issues until resolved",
+    "Coordinate with internal teams on escalated cases",
+    "Record interactions and flag recurring issues"
+  ],
+  "requirementsEn": [
+    "Bachelor degree in business administration or a related field",
+    "1-3 years in customer support or a similar role",
+    "Good knowledge of Microsoft Office",
+    "Strong communication and interpersonal skills",
+    "Problem-solving with a customer-first mindset",
+    "Organisation and attention to detail"
+  ]
+}

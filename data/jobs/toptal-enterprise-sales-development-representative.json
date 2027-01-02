@@ -1,0 +1,79 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "worldwide",
+  "countries": [
+    "Worldwide"
+  ],
+  "locationAr": "أي مكان في العالم — عن بعد",
+  "slug": "toptal-enterprise-sales-development-representative",
+  "company": "Toptal",
+  "companyUrl": "https://www.toptal.com",
+  "titleAr": "ممثل تطوير مبيعات المؤسسات",
+  "titleEn": "Enterprise Sales Development Representative",
+  "category": "sales",
+  "level": "junior",
+  "levelText": "الإعلان يطلب سنة خبرة في تطوير المبيعات المؤسسية ودرجة جامعية",
+  "datePosted": "2026-02-20",
+  "applyUrl": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22",
+  "sourceName": "Toptal Careers",
+  "sourceUrl": "https://www.toptal.com",
+  "eligibilityNote": "الإعلان مكتوب «Anywhere» والعمل عن بعد بالكامل من أي مكان في العالم، والمقابلات والمراسلات بالإنجليزية.",
+  "summary": "توظّف Toptal، شبكة المواهب التقنية العاملة عن بعد بالكامل، ممثل تطوير مبيعات للمؤسسات عن بعد من أي مكان في العالم. يقوم العمل على التنقيب عن عملاء جدد من الشركات الكبيرة والتواصل معهم بالهاتف والبريد وLinkedIn، وشرح قيمة الشركة وإثارة الاهتمام، وتأهيل الفرص وتحديد الاجتماعات لفريق المبيعات، ودراسة الحسابات وقطاعاتها، والعمل مع ممثلي المبيعات على متابعة الفرص، وتسجيل كل نشاط بدقة في Salesforce، واستخدام أدوات مثل ZoomInfo وSalesloft وLinkedIn Sales Navigator. يطلب الإعلان درجة جامعية وسنة خبرة في تطوير المبيعات المؤسسية، وإنجليزية ممتازة تحدثاً وكتابة.",
+  "summaryEn": "Toptal is hiring an Enterprise Sales Development Representative, fully remote from anywhere: prospect and cold-call enterprise accounts, explain Toptal value, qualify leads and book meetings for the sales team, research accounts and industries, and keep Salesforce accurate using ZoomInfo, Salesloft and LinkedIn Sales Navigator. Bachelor degree and 1 year of enterprise SDR experience required; English required. Salary not stated.",
+  "responsibilities": [
+    "التنقيب عن عملاء جدد من الشركات الكبيرة والتواصل معهم بالهاتف والبريد وLinkedIn",
+    "شرح قيمة الشركة وإثارة اهتمام العملاء المحتملين",
+    "تأهيل الفرص وحجز اجتماعات مؤهلة لفريق المبيعات",
+    "دراسة الحسابات والقطاعات ومتابعة توجهاتها",
+    "العمل مع ممثلي المبيعات على متابعة الفرص",
+    "تسجيل كل نشاط بدقة في Salesforce"
+  ],
+  "requirements": [
+    "درجة جامعية",
+    "سنة خبرة في تطوير المبيعات المؤسسية",
+    "فهم لتحديات الأعمال لدى العملاء المؤسسيين",
+    "إنجليزية ممتازة تحدثاً وكتابة",
+    "قدرة على العمل باستقلال وتنظيم الأولويات",
+    "مرونة في بيئة سريعة النمو"
+  ],
+  "skills": [
+    "تطوير مبيعات",
+    "تنقيب",
+    "Salesforce",
+    "LinkedIn",
+    "إنجليزية"
+  ],
+  "suits": "مناسبة لمن لديه سنة خبرة في تطوير المبيعات المؤسسية ويجيد الإنجليزية، عن بعد من أي مكان. الراتب يُحدَّد حسب موقع العمل ولا يذكره الإعلان كرقم.",
+  "tags": [
+    "مبيعات",
+    "تطوير مبيعات",
+    "عن بعد",
+    "أي مكان"
+  ],
+  "seoTitle": "ممثل تطوير مبيعات المؤسسات (عن بعد) — Toptal | مَسار",
+  "responsibilitiesEn": [
+    "Prospect and cold-call enterprise accounts by phone, email and LinkedIn",
+    "Explain Toptal value and generate interest",
+    "Qualify leads and book qualified meetings for the sales team",
+    "Research accounts and industries",
+    "Work with sales executives to pursue opportunities",
+    "Keep Salesforce accurate"
+  ],
+  "requirementsEn": [
+    "Bachelor degree",
+    "1 year of enterprise SDR experience",
+    "Understanding of enterprise business challenges",
+    "Outstanding written and verbal English",
+    "Ability to work independently and prioritise",
+    "Comfort in a fast-growing company"
+  ]
+}

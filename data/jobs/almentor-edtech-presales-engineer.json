@@ -1,0 +1,83 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "country",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر (القاهرة) — هجين",
+  "slug": "almentor-edtech-presales-engineer",
+  "company": "Almentor",
+  "companyUrl": "https://www.almentor.net",
+  "titleAr": "مهندس ما قبل البيع في تكنولوجيا التعليم",
+  "titleEn": "EdTech Presales Engineer",
+  "category": "sales",
+  "level": "senior",
+  "levelText": "الإعلان يطلب ٦ سنوات خبرة على الأقل في الاستشارات التقنية أو ما قبل البيع أو استشارات التعلّم والتطوير",
+  "datePosted": "2026-12-17",
+  "applyUrl": "https://almentor.breezy.hr/p/5623afd0f204-edtech-presales-engineer",
+  "sourceName": "Almentor Careers",
+  "sourceUrl": "https://almentor.me",
+  "eligibilityNote": "الإعلان لمقرّه المعادي في القاهرة ونظام العمل فيه هجين بين المكتب والبيت.",
+  "summary": "توظّف almentor، منصة الفيديو التعليمية العربية، مهندس ما قبل بيع للعملاء المؤسسيين مقرّه المعادي بالقاهرة. المهمة فهم مشكلة العميل الحقيقية في المهارات والتعلّم، وتصميم الحل المناسب على منصة المهارات والتقييمات ومسارات التعلّم ومكتبة المحتوى والمرشد الذكي، ثم تقديم عرض مقنع بالعرض العملي ونموذج أولي سريع يُبنى بأدوات الذكاء الاصطناعي. يشمل العمل قيادة جلسات الاستكشاف مع قادة الموارد البشرية والتعلّم والتطوير، وكتابة مقترحات واضحة تشمل المشكلة والحل وخطة التنفيذ ومقاييس النجاح، وتقديم العروض أمام الإدارة العليا، والعمل مع فريق المبيعات حتى توقيع العقد، وبناء قوالب حلول ونصوص عرض ودراسات حالة يعيد الفريق استخدامها.",
+  "summaryEn": "Almentor is hiring an EdTech Presales Engineer in Maadi, Cairo, hybrid: run discovery with HR and L&D leaders, design solutions on the skills platform, assessments, learning paths and AI mentor, write solution proposals with rollout and success measures, present to senior stakeholders, build quick proofs of concept with AI tools, and support sales through signature. 6+ years in solution consulting, presales or L&D consulting required. Salary not stated.",
+  "responsibilities": [
+    "قيادة جلسات الاستكشاف مع قادة الموارد البشرية والتعلّم والتطوير",
+    "تصميم الحل على منصة المهارات والتقييمات ومسارات التعلّم",
+    "كتابة مقترحات حلول تشمل المشكلة والحل وخطة التنفيذ ومقاييس النجاح",
+    "تقديم العروض والعروض العملية أمام الإدارة العليا",
+    "بناء نماذج أولية سريعة بأدوات الذكاء الاصطناعي",
+    "مرافقة فريق المبيعات حتى التوقيع والتسليم للتنفيذ",
+    "بناء قوالب ونصوص عرض ودراسات حالة قابلة لإعادة الاستخدام"
+  ],
+  "requirements": [
+    "٦ سنوات خبرة على الأقل في الاستشارات التقنية أو ما قبل البيع أو استشارات التعلّم والتطوير",
+    "خبرة مع منتجات الموارد البشرية أو التعلّم أو البرمجيات كخدمة للمؤسسات",
+    "فهم قوي للتعلّم المؤسسي: أطر المهارات ونماذج الكفاءات وتحليل الاحتياجات",
+    "إجادة العربية والإنجليزية تحدثاً وكتابة",
+    "استخدام عملي لأدوات الذكاء الاصطناعي في البحث والكتابة وبناء النماذج",
+    "معرفة بأدوات النماذج السريعة مثل Lovable أو Bolt أو n8n",
+    "الراحة في التعامل مع البيانات والجداول وواجهات البرمجة الأساسية"
+  ],
+  "skills": [
+    "ما قبل البيع",
+    "تعلّم مؤسسي",
+    "عروض تقديمية",
+    "ذكاء اصطناعي",
+    "عربية وإنجليزية"
+  ],
+  "suits": "مناسبة لمن يعمل في ما قبل البيع أو استشارات التعلّم ويجيد بناء العروض والنماذج السريعة، من القاهرة بنظام هجين. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "مبيعات",
+    "تعلّم",
+    "هجين",
+    "مصر"
+  ],
+  "seoTitle": "مهندس ما قبل البيع في تكنولوجيا التعليم (القاهرة) — almentor | مَسار",
+  "responsibilitiesEn": [
+    "Lead discovery with HR and L&D leaders",
+    "Design solutions on the skills platform, assessments and learning paths",
+    "Write solution proposals with rollout and success measures",
+    "Present and demo to senior stakeholders",
+    "Build quick proofs of concept with AI tools",
+    "Support sales through signature and handover",
+    "Build reusable templates, demo scripts and case studies"
+  ],
+  "requirementsEn": [
+    "6+ years in solution consulting, presales or L&D consulting",
+    "Experience with HR tech, learning or enterprise SaaS products",
+    "Strong grasp of corporate L&D: skills frameworks, competency models, needs analysis",
+    "Fluent Arabic and English",
+    "Hands-on with AI tools for research, writing and prototypes",
+    "No-code or AI prototyping tools such as Lovable, Bolt, n8n",
+    "Comfort with spreadsheets, CSVs and basic APIs"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "employmentType": "FULL_TIME",
+  "typeAr": "دوام كامل",
+  "status": "open",
+  "featured": false,
+  "validThrough": null,
+  "benefits": [],
+  "salary": null,
+  "addedOn": "2027-01-02",
+  "lastReviewed": "2027-01-02",
+  "verifiedOn": "2027-01-02",
+  "scope": "country",
+  "countries": [
+    "Egypt"
+  ],
+  "locationAr": "مصر (القاهرة) — حضوري",
+  "slug": "foodics-customer-onboarding-specialist",
+  "company": "Foodics",
+  "companyUrl": "https://www.foodics.com",
+  "titleAr": "أخصائي تهيئة عملاء",
+  "titleEn": "Customer Onboarding Specialist",
+  "category": "support",
+  "level": "junior",
+  "levelText": "الإعلان يطلب خبرة من سنة إلى سنتين، ويفضّل في منتجات تقنية أو برمجيات كخدمة",
+  "datePosted": "2026-12-14",
+  "applyUrl": "https://apply.workable.com/foodics/j/6B1612DAAA/",
+  "sourceName": "Foodics Careers",
+  "sourceUrl": "https://www.foodics.com",
+  "eligibilityNote": "الإعلان مكتوب لفريق الشركة في مصر وخدمة عملائها في الإمارات، والعمل من مقر الشركة في القاهرة.",
+  "summary": "توظّف Foodics، شركة إدارة المطاعم والمدفوعات في الشرق الأوسط، أخصائي تهيئة عملاء ضمن فريقها في مصر لخدمة عملائها في سوق الإمارات. يقوم العمل على تدريب العملاء على منصة نقاط البيع ومرافقتهم في تركيب الأجهزة وتشغيلها، وجدولة مواعيد التركيب والتأكد من جاهزية الموقع، وجدولة زيارات الدعم الفني والتدريب في الموقع، وتهيئة العميل على منتجات الشركة الثلاثة، ومتابعة المهام والمواعيد وفق اتفاقيات مستوى الخدمة، وبناء قوائم الطعام والوصفات والمخزون وتحديثها، والتواصل الهاتفي مع العملاء لشرح خطوات التهيئة.",
+  "summaryEn": "Foodics is hiring a Customer Onboarding Specialist in its Egypt team, on-site in Cairo, serving UAE clients: train clients on the POS platform, guide device installation and setup, schedule installation visits and on-site training, onboard clients across the company products, build and update menus, recipes and inventory, and keep tasks within SLAs. 1-2 years of experience required; fluent Arabic and English required. Salary not stated.",
+  "responsibilities": [
+    "تدريب العملاء على منصة نقاط البيع ومرافقتهم في التركيب",
+    "جدولة مواعيد التركيب والتأكد من جاهزية الموقع",
+    "جدولة زيارات الدعم الفني والتدريب في الموقع",
+    "تهيئة العميل على منتجات الشركة: إدارة المطاعم والطلب والمدفوعات",
+    "بناء قوائم الطعام والوصفات والمخزون وتحديثها",
+    "متابعة المهام والمواعيد وفق اتفاقيات مستوى الخدمة"
+  ],
+  "requirements": [
+    "دبلوم أو بكالوريوس، ويفضّل في الشبكات أو نظم المعلومات أو علوم الحاسب",
+    "خبرة من سنة إلى سنتين، ويفضّل في منتجات تقنية أو برمجيات كخدمة",
+    "قدرة قوية على حل المشكلات",
+    "إجادة العربية والإنجليزية تحدثاً وكتابة",
+    "تنظيم وتنفيذ مهام متعددة في وقت واحد",
+    "مرونة في بيئة عمل سريعة التغيّر"
+  ],
+  "skills": [
+    "تهيئة عملاء",
+    "دعم فني",
+    "نقاط بيع",
+    "مخزون",
+    "عربية وإنجليزية"
+  ],
+  "suits": "مناسبة لمن بدأ مساره في دعم العملاء أو التهيئة التقنية ويجيد العربية والإنجليزية، من مقر الشركة في القاهرة مع خدمة عملاء الإمارات. الراتب غير مذكور في الإعلان.",
+  "tags": [
+    "دعم",
+    "تهيئة عملاء",
+    "حضوري",
+    "مصر"
+  ],
+  "seoTitle": "أخصائي تهيئة عملاء (القاهرة) — Foodics | مَسار",
+  "responsibilitiesEn": [
+    "Train clients on the POS platform and guide installation",
+    "Schedule installation visits and confirm site readiness",
+    "Schedule on-site support and training visits",
+    "Onboard clients across the restaurant, ordering and payments products",
+    "Build and update menus, recipes and inventory",
+    "Keep tasks and deadlines within SLAs"
+  ],
+  "requirementsEn": [
+    "Diploma or bachelor degree, preferably in networking, information systems or computer science",
+    "1-2 years of experience, preferably with tech or SaaS products",
+    "Strong problem-solving skills",
+    "Fluent Arabic and English",
+    "Organisation and handling several tasks at once",
+    "Flexibility in a fast-moving environment"
+  ]
+}

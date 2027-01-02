@@ -1,0 +1,21 @@
+{
+  "slug": "manara-ai-technical-training-facilitator",
+  "entries": [
+    {
+      "ts": "2027-01-02T18:15:00+02:00",
+      "check": "ad_open",
+      "outcome": "ok",
+      "url": "https://manara.breezy.hr/p/0e3808cdfa93-ai-technical-training-facilitator",
+      "method": "http",
+      "note": "ad read from the employer posting during the 18:00 pass"
+    },
+    {
+      "ts": "2027-01-02T18:15:00+02:00",
+      "check": "apply_link",
+      "outcome": "ok",
+      "url": "https://manara.breezy.hr/p/0e3808cdfa93-ai-technical-training-facilitator",
+      "method": "http",
+      "note": "posting page returned content on the employer board during the 18:00 pass"
+    }
+  ]
+}
