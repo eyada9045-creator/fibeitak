@@ -155,15 +155,15 @@ function countExpectations() {
   const m = {
     total: open.length,
     cats: categories.filter((c) => countIn(c.slug) > 0).length,
-    companies: new Set(open.map((j) => j.company)).size,
+    companies: new Set(openAll.map((j) => j.company)).size,
     anywhere: open.filter((j) => j.scope === 'worldwide').length,
-    dirCompanies: new Set([...open.map((j) => j.company), ...Object.keys(companies)]).size,
+    dirCompanies: new Set([...openAll.map((j) => j.company), ...Object.keys(companies)]).size,
   };
   for (const c of categories) m[`cat:${c.slug}`] = countIn(c.slug);
   for (const d of domains) m[`domain:${d.slug}`] = open.filter((j) => j.domain === d.slug).length;
   for (const c of countries) m[`country:${c.slug}`] = jobsForCountry(c.slug).length;
   for (const l of levels) m[`level:${l.key}`] = jobsForLevel(l.key).length;
-  for (const name of Object.keys(companies)) m[`company:${name}`] = open.filter((j) => j.company === name).length;
+  for (const name of Object.keys(companies)) m[`company:${name}`] = openAll.filter((j) => j.company === name).length;
   return m;
 }
 
@@ -202,7 +202,7 @@ function auditCounts() {
     return false;
   }
   const spots = [...seen.values()].reduce((a, b) => a + b, 0);
-  console.log(`✓ job counts: ${seen.size} keys over ${spots} spots, all equal to the ${open.length} open jobs in data/jobs`);
+  console.log(`✓ job counts: ${seen.size} keys over ${spots} spots, all equal to the ${open.length} listed jobs (${openAll.length} open in data/jobs, ${hiddenByCap} held back by the employer cap of ${employerCap})`);
   return true;
 }
 
@@ -315,7 +315,7 @@ const inventoryValue = (key, lang) => {
   const mCat = key.match(/^category:(.+)$/);
   if (mCat) return String(open.filter((j) => j.category === mCat[1]).length);
   const mCo = key.match(/^company:(.+)$/);
-  if (mCo) return String(open.filter((j) => j.company === mCo[1].trim()).length);
+  if (mCo) return String(openAll.filter((j) => j.company === mCo[1].trim()).length);
   return null;
 };
 function fillInventory(text, lang = 'ar') {
@@ -381,7 +381,55 @@ for (const j of allJobs) {
 const thinSummaries = allJobs.filter((j) => j.status === 'open' && j.summary.trim().length < 250).map((j) => j.slug);
 if (thinSummaries.length) console.warn(`! ${thinSummaries.length} open jobs have a summary under 250 characters: ${thinSummaries.join(', ')}`);
 
-const open = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
+const openAll = allJobs.filter((j) => j.status === 'open').sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.company.localeCompare(b.company));
+/* Display cap. No single employer takes more than about 15% of the listings, or of any count
+   derived from them, so the board reads as a market and not as one company's feed. It is a
+   display rule, not a data rule: every open job keeps its page, its sitemap entry, its link on
+   the company page and its row in the saved-jobs index. The kept listings are then spread, so
+   the capped employer's roles do not sit in a block at the top of the list. */
+const EMPLOYER_CAP_SHARE = 0.15;
+const capByEmployer = (list, cap) => {
+  const seen = new Map();
+  return list.filter((j) => {
+    const n = (seen.get(j.company) || 0) + 1;
+    seen.set(j.company, n);
+    return n <= cap;
+  });
+};
+/* The cap has to hold against the number that is actually left on the board, not against the
+   raw count: capping 249 jobs at 37 leaves 203 listed, and 37 is 18% of 203. So take the
+   largest per-employer cap whose result still keeps every employer at or under the share. */
+const employerCap = (() => {
+  const share = (list) => {
+    const c = new Map();
+    for (const j of list) c.set(j.company, (c.get(j.company) || 0) + 1);
+    return list.length ? Math.max(...c.values()) / list.length : 0;
+  };
+  let best = 1;
+  for (let cap = Math.max(1, Math.floor(openAll.length * EMPLOYER_CAP_SHARE)); cap >= 1; cap -= 1) {
+    if (share(capByEmployer(openAll, cap)) <= EMPLOYER_CAP_SHARE) { best = cap; break; }
+  }
+  return best;
+})();
+/* Newest-first, except that the same employer may not appear twice within `gap` rows: the next
+   row is the newest job whose company is not among the last `gap` companies shown. */
+const spreadByEmployer = (list, gap = 3) => {
+  const pool = [...list];
+  const out = [];
+  const recent = [];
+  while (pool.length) {
+    let idx = pool.findIndex((j) => !recent.includes(j.company));
+    if (idx < 0) idx = 0;
+    const [j] = pool.splice(idx, 1);
+    out.push(j);
+    recent.push(j.company);
+    if (recent.length >= gap) recent.shift();
+  }
+  return out;
+};
+const open = spreadByEmployer(capByEmployer(openAll, employerCap));
+const hiddenByCap = openAll.length - open.length;
+const enOpenAll = openAll.filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
 const enOpen = open.filter((j) => typeof j.summaryEn === 'string' && j.summaryEn.trim());
 const enGap = open.length - enOpen.length;
 const countInEn = (slug) => enOpen.filter((j) => j.category === slug).length;
@@ -627,7 +675,7 @@ const NAV_MORE = [['/countries/', 'navCountries'], ['/trust/', 'navTrust'], ['/f
 const EN_PATHS = new Set([
   '/en/', '/en/jobs/', '/en/categories/', '/en/countries/', '/en/companies/', '/en/guides/', '/en/faq/', '/en/domains/', '/en/404/',
   '/en/about/', '/en/contact/', '/en/privacy/', '/en/terms/', '/en/editorial-policy/', '/en/how-we-verify/', '/en/employers/',
-  ...enOpen.map((j) => `/en/jobs/${j.slug}/`),
+  ...enOpenAll.map((j) => `/en/jobs/${j.slug}/`),
   ...categories.filter((c) => countIn(c.slug) > 0).map((c) => `/en/categories/${c.slug}/`),
   ...countries.filter((c) => c.built).map((c) => `/en/countries/${c.slug}/`),
   ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => `/en/levels/${l.slug}/`),
@@ -1213,7 +1261,7 @@ function subscribeBand(lang) {
 function companiesStrip(lang) {
   const en = lang === 'en';
   const counts = new Map();
-  for (const j of open) counts.set(j.company, (counts.get(j.company) || 0) + 1);
+  for (const j of openAll) counts.set(j.company, (counts.get(j.company) || 0) + 1);
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
   const tile = ([name, n]) => {
     const slug = COMPANY_SLUGS.get(name);
@@ -1230,7 +1278,7 @@ function homePage() {
   const featuredSlugs = new Set(featured.map((j) => j.slug));
   const latest = open.filter((j) => !featuredSlugs.has(j.slug)).slice(0, 9);
   const visibleCats = categories.filter((c) => countIn(c.slug) > 0);
-  const companyCount = new Set(open.map((j) => j.company)).size;
+  const companyCount = new Set(openAll.map((j) => j.company)).size;
   const anywhereCount = open.filter((j) => j.scope === 'worldwide').length;
   const body = `
 <div class="home-ref">
@@ -1478,7 +1526,7 @@ function jobsIndexPage() {
 
 /* ---------------- companies directory ---------------- */
 function companyCard(name) {
-  const jobsOfCompany = open.filter((j) => j.company === name);
+  const jobsOfCompany = openAll.filter((j) => j.company === name);
   const co = companies[name] || {};
   const list = jobsOfCompany.slice(0, 2).map((j) => `<a class="co-job" href="/jobs/${j.slug}/">${esc(j.titleAr)}</a>`).join('');
   return `<article class="company-card" data-name="${esc(name.toLowerCase())}">
@@ -1492,7 +1540,7 @@ function companyCard(name) {
   ${co.about ? `<p class="co-about">${esc(co.about)}</p>` : ''}
   ${list ? `<div class="co-jobs">${list}</div>` : ''}
   <div class="co-links">
-    ${jobsOfCompany.length ? `<a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">${dual('كل وظائف الشركة', 'All jobs at this company')}</a>` : ''}
+    ${jobsOfCompany.length ? `<a class="inline-link" href="/companies/${COMPANY_SLUGS.get(name)}/">${dual('كل وظائف الشركة', 'All jobs at this company')}</a>` : ''}
     ${co.url ? `<a class="inline-link co-site" href="${esc(co.url)}" target="_blank" rel="nofollow noopener">${icon('external')}${dual('موقع الشركة', 'Company site')}</a>` : ''}
   </div>
 </article>`;
@@ -1500,7 +1548,7 @@ function companyCard(name) {
 
 /* ---------------- saved jobs (localStorage only, no account) ---------------- */
 function savedPage() {
-  const index = open.map((j) => ({
+  const index = openAll.map((j) => ({
     s: j.slug, t: j.titleAr, c: j.company,
     k: catOf(j.category).name, ty: j.typeAr, lv: levelOf(j.level).name,
     loc: scopeLabel(j), d: j.datePosted,
@@ -1543,7 +1591,7 @@ function savedPage() {
 function enCompanyPage(name) {
   const slug = COMPANY_SLUGS.get(name);
   const co = companies[name] || {};
-  const jobsOfCompany = open.filter((j) => j.company === name);
+  const jobsOfCompany = openAll.filter((j) => j.company === name);
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])}
 <div class="wrap">
@@ -1584,7 +1632,7 @@ ${breadcrumbs([['/en/', 'Home'], ['/en/companies/', 'Companies'], [null, name]])
 
 /* ---------------- EN twin: saved jobs ---------------- */
 function enSavedPage() {
-  const index = open.map((j) => ({ s: j.slug, t: enTitle(j), c: j.company, k: enCat(j.category).name, ty: j.employmentType.replace('_', '-').toLowerCase(), lv: enLevel(j.level).name, loc: j.scope === 'worldwide' ? 'Anywhere in the world' : (j.countries || []).join(', ') }));
+  const index = openAll.map((j) => ({ s: j.slug, t: enTitle(j), c: j.company, k: enCat(j.category).name, ty: j.employmentType.replace('_', '-').toLowerCase(), lv: enLevel(j.level).name, loc: j.scope === 'worldwide' ? 'Anywhere in the world' : (j.countries || []).join(', ') }));
   const body = `
 <div class="wrap">
   <div class="page-head">
@@ -1634,7 +1682,7 @@ const COMPANY_SLUGS = (() => {
 function companyPage(name) {
   const slug = COMPANY_SLUGS.get(name);
   const co = companies[name] || {};
-  const jobsOfCompany = open.filter((j) => j.company === name);
+  const jobsOfCompany = openAll.filter((j) => j.company === name);
   const others = Object.keys(companies).filter((n) => n !== name && open.some((j) => j.company === n)).slice(0, 8);
   const body = `
 ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركات'], [null, name]])}
@@ -1650,7 +1698,7 @@ ${breadcrumbs([['/', 'الرئيسية'], ['/companies/', 'دليل الشركا
     ${co.about ? `<p class="co-about-full">${esc(co.about)}</p>` : ''}
     <div class="co-links">
       ${realUrl(co.url) ? `<a class="inline-link" href="${esc(realUrl(co.url))}" target="_blank" rel="nofollow noopener">${icon('external')}الموقع الرسمي</a>` : ''}
-      <a class="inline-link" href="/jobs/?q=${encodeURIComponent(name)}">كل وظائف الشركة على الموقع</a>
+      <a class="inline-link" href="/jobs/">الوظائف المفتوحة على الموقع</a>
     </div>
   </div>
   ${jobsOfCompany.length ? `<div class="section"><div class="job-grid">${jobsOfCompany.map(jobItem).join('\n')}</div></div>`
@@ -1727,7 +1775,7 @@ function jobPage(j) {
   const isClosed = j.status === 'closed';
   const isVerify = jobState(j) === 'verify';
   // وظائف تانية من نفس الشركة: بتفيد الزائر اللي عاجبته الشركة نفسها
-  const sameCompany = open.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
+  const sameCompany = openAll.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
   const sameSlugs = new Set(sameCompany.map((x) => x.slug));
   const related = open.filter((x) => x.category === j.category && x.slug !== j.slug && !sameSlugs.has(x.slug)).slice(0, 3);
   const primaryCountry = (() => {
@@ -2780,7 +2828,7 @@ function enJobPage(j) {
   const enSummary = typeof j.summaryEn === 'string' && j.summaryEn.trim() ? j.summaryEn : null;
   const fg = fieldGuide(j.category);
   const enField = (fg && en.guides && en.guides[fg.slug]) ? fg.slug : null;
-  const sameCompany = enOpen.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
+  const sameCompany = enOpenAll.filter((x) => x.company === j.company && x.slug !== j.slug).slice(0, 3);
   const related = enOpen.filter((x) => x.category === j.category && x.slug !== j.slug && !sameCompany.some((s2) => s2.slug === x.slug)).slice(0, 3);
   const body = `
 ${breadcrumbs([['/en/', 'Home'], ['/en/jobs/', 'All jobs'], [null, enTitle(j)]])}
@@ -3170,10 +3218,10 @@ function sitemap() {
     ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ['/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevel(l.key).length > 0).map((l) => [`/levels/${l.slug}/`, newest(jobsForLevel(l.key)), '0.6']),
-    ...open.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...openAll.map((j) => [`/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.map((g) => [`/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/about/', STATIC_UPDATED.about, '0.4'], ['/trust/', STATIC_UPDATED.trust, '0.5'], ['/companies/', STATIC_UPDATED.companies, '0.6'], ['/employers/', STATIC_UPDATED.employers, '0.5'],
-    ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
+    ...Object.keys(companies).filter((n) => openAll.some((j) => j.company === n)).map((n) => [`/companies/${COMPANY_SLUGS.get(n)}/`, newest(openAll.filter((j) => j.company === n)), '0.5']),
     ['/match/', JOBS_NEWEST, '0.6'], ['/tools/', JOBS_NEWEST, '0.5'],
     ...['cv','resume-check','cover-letter','interview'].map((k) => [`/tools/${k}/`, JOBS_NEWEST, '0.5']),
     ['/editorial/', STATIC_UPDATED.trust, '0.5'], ['/style-guide/', STATIC_UPDATED.trust, '0.4'], ['/faq/', STATIC_UPDATED.contact, '0.5'], ['/contact/', STATIC_UPDATED.contact, '0.3'], ['/privacy/', STATIC_UPDATED.privacy, '0.2'], ['/terms/', STATIC_UPDATED.terms, '0.2'],
@@ -3184,10 +3232,10 @@ function sitemap() {
     ...FIELD_COUNTRY_PAGES.map((key) => key.split('|')).filter(([cs, os]) => { const cc = categories.find((x) => x.slug === cs); const oc = countries.find((x) => x.slug === os); return cc && oc && fieldCountryJobs(cc, oc).length >= 7; }).map(([cs, os]) => [`/en/categories/${cs}/${os}/`, JOBS_NEWEST, '0.6']),
     ['/en/levels/', JOBS_NEWEST, '0.6'],
     ...levels.filter((l) => jobsForLevelEn(l.key).length > 0).map((l) => [`/en/levels/${l.slug}/`, newest(jobsForLevelEn(l.key)), '0.6']),
-    ...enOpen.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
+    ...enOpenAll.map((j) => [`/en/jobs/${j.slug}/`, j.lastReviewed, '0.8']),
     ...(guides.length ? [['/en/guides/', guides.reduce((a, g) => (g.updated > a ? g.updated : a), '2026-12-01'), '0.6'], ...guides.filter((g) => en.guides[g.slug]).map((g) => [`/en/guides/${g.slug}/`, g.updated, '0.6'])] : []),
     ['/en/companies/', STATIC_UPDATED.companies, '0.6'], ['/en/domains/', JOBS_NEWEST, '0.6'],
-    ...Object.keys(companies).filter((n) => open.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(open.filter((j) => j.company === n)), '0.5']),
+    ...Object.keys(companies).filter((n) => openAll.some((j) => j.company === n)).map((n) => [`/en/companies/${COMPANY_SLUGS.get(n)}/`, newest(openAll.filter((j) => j.company === n)), '0.5']),
     ...domains.filter((d) => enOpen.some((j) => j.domain === d.slug)).map((d) => [`/en/domains/${d.slug}/`, newest(enOpen.filter((j) => j.domain === d.slug)), '0.6']), ['/en/faq/', STATIC_UPDATED.contact, '0.5'], ['/en/about/', STATIC_UPDATED.about, '0.4'],
     ['/en/how-we-verify/', STATIC_UPDATED.trust, '0.5'], ['/en/editorial-policy/', STATIC_UPDATED.trust, '0.5'], ['/en/style-guide/', STATIC_UPDATED.trust, '0.4'],
     ['/en/match/', JOBS_NEWEST, '0.6'], ['/en/tools/', JOBS_NEWEST, '0.5'],
@@ -3269,7 +3317,7 @@ ${breadcrumbs([['/en/', 'Home'], [null, 'Companies']])}
 <div class="wrap">
   <div class="page-head"><h1>Companies hiring remotely</h1><p>${names.length} companies, ${withJobs.length} of them with open roles right now. Every listing links to the employer's own application page.</p></div>
   <div class="section"><div class="company-grid">${names.map((n) => {
-    const count = open.filter((j) => j.company === n).length;
+    const count = openAll.filter((j) => j.company === n).length;
     const url2 = (companies[n] || {}).url;
     return `<article class="company-card">${companyMark(n)}<b>${esc(n)}</b><span>${count === 0 ? 'No open jobs right now' : `${count} open ${count === 1 ? 'job' : 'jobs'}`}</span><p>${realUrl(url2) ? `<a class="inline-link" href="${esc(realUrl(url2))}" target="_blank" rel="nofollow noopener">Company site</a>` : ''}<a class="inline-link" href="/en/jobs/?q=${encodeURIComponent(n)}">Open roles</a></p></article>`;
   }).join('\n')}</div></div>
@@ -3446,7 +3494,7 @@ const write = (rel, html) => {
 /* ---- English tree: one twin per Arabic page, same paths under /en/ ---- */
 write('en/index.html', enHomePage());
 write('en/jobs/index.html', enJobsIndexPage());
-for (const j of enOpen) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
+for (const j of enOpenAll) write(`en/jobs/${j.slug}/index.html`, enJobPage(j));
 write('en/categories/index.html', enCategoriesPage());
 for (const c of categories.filter((x) => countInEn(x.slug) > 0)) write(`en/categories/${c.slug}/index.html`, enCategoryPage(c));
 write('en/countries/index.html', enCountriesPage());
@@ -4263,7 +4311,7 @@ if (!tokenOk) {
     console.error(`✗ summary mentions pay on ${offenders.length} job(s): ${offenders.slice(0, 5).map((j) => j.slug).join(', ')}`);
     process.exitCode = 1;
   } else {
-    console.log(`✓ salaries: ${open.filter((j) => j.salary).length} of ${open.length} open jobs carry a structured salary, and no summary repeats it`);
+    console.log(`✓ salaries: ${openAll.filter((j) => j.salary).length} of ${openAll.length} open jobs carry a structured salary, and no summary repeats it`);
   }
 }
 console.log(`✓ built ${pages} pages · ${open.length} open jobs · ${categories.length} categories · ${countries.filter((c) => c.built).length} countries`);
