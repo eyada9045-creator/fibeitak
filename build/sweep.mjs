@@ -29,6 +29,27 @@ const offset = (new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', tim
 const STAMP = `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:${g('minute')}:${g('second')}${offset}`;
 const DAY = `${g('year')}-${g('month')}-${g('day')}`;
 
+/* تبريد المضيف بين الجولات: نفس ملف data/board-backoff.json اللي بيستخدمه الإدخال، بمفاتيح
+   host:<host>. المضيف اللي بيرد 429 بيتستثنى في الجولات الجاية لفترة بتتضاعف (٢ ثم ٤ ... حتى ٢٤
+   ساعة)، ويرجع تلقائياً عند أول نجاح. الوظائف اللي بتتخطى كده بتتعدّ محجوبة وبتظهر في تقرير
+   الجولة بعددها، عشان التبريد الطويل ما يخفيش تراكم وظائف غير مفحوصة. */
+const backoffPath = path.join(ROOT, 'data/board-backoff.json');
+let backoff = {};
+try { backoff = JSON.parse(fs.readFileSync(backoffPath, 'utf8')); } catch { backoff = {}; }
+const bootNow = Date.now();
+const hostKey = (h) => `host:${h}`;
+const backedOffUntil = (h) => {
+  const st = backoff[hostKey(h)];
+  return st && st.until && Date.parse(st.until) > bootNow ? st.until : null;
+};
+const bumpHost = (h) => {
+  const k = hostKey(h);
+  const strikes = ((backoff[k] && backoff[k].strikes) || 0) + 1;
+  const hours = Math.min(2 ** Math.max(1, strikes), 24);
+  backoff[k] = { strikes, hours, until: new Date(Date.now() + hours * 3600 * 1000).toISOString() };
+};
+const clearHost = (h) => { const k = hostKey(h); if (backoff[k]) delete backoff[k]; };
+
 function logReview(slug, check, outcome, url, note) {
   fs.mkdirSync(reviewsDir, { recursive: true });
   const file = path.join(reviewsDir, `${slug}.json`);
@@ -70,7 +91,8 @@ async function pacedGet(url) {
   try {
     const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow' });
     const body = (await res.text()).slice(0, 300000);
-    if (res.status === 429) throttled.set(host, Date.now());
+    if (res.status === 429) { throttled.set(host, Date.now()); bumpHost(host); }
+    else if (res.ok) clearHost(host);
     return { status: res.status, body };
   } catch {
     return { status: 0, body: '' };
@@ -116,9 +138,12 @@ async function checkJob(j) {
   }
 }
 let hostCursor = 0;
+const backedOff = []; // { host, jobs, until }
 async function hostWorker() {
   while (hostCursor < hostGroups.length) {
     const group = hostGroups[hostCursor++];
+    const until = backedOffUntil(hostOf(group[0].applyUrl));
+    if (until) { backedOff.push({ host: hostOf(group[0].applyUrl), jobs: group.length, until }); continue; }
     for (const j of group) await checkJob(j);
   }
 }
@@ -226,14 +251,26 @@ if (ghBlocked.length) {
 // تاريخ آخر فحص للروابط بيتحدّث كل تشغيل، حتى لو مفيش وظيفة اتقفلت ولا اتسجل سطر.
 try {
   fs.writeFileSync(path.join(ROOT, 'data/linkcheck.json'),
-    JSON.stringify({ checkedOn: DAY, openJobs: jobs.length, blocked }, null, 2) + '\n');
+    JSON.stringify({ checkedOn: DAY, openJobs: jobs.length, blocked, backedOff: backedOff.map((b) => b.host) }, null, 2) + '\n');
 } catch (e) {
   console.error('تعذر تحديث data/linkcheck.json:', e.message);
 }
 
+try {
+  fs.writeFileSync(backoffPath, JSON.stringify(backoff, null, 2) + '\n');
+} catch (e) {
+  console.error('تعذر تحديث data/board-backoff.json:', e.message);
+}
+const longBlocked = Object.entries(backoff)
+  .filter(([k, v]) => k.startsWith('host:') && v && v.strikes >= 5)
+  .map(([k, v]) => ({ host: k.slice(5), strikes: v.strikes, until: v.until }));
 console.log(JSON.stringify({
   checked: jobs.length, dead, blocked: blocked.length,
-  throttledHosts: [...throttled.keys()], checkedOn: DAY,
+  throttledHosts: [...throttled.keys()],
+  backedOff,
+  backedOffJobs: backedOff.reduce((n, b) => n + b.jobs, 0),
+  longBlocked,
+  checkedOn: DAY,
 }, null, 1));
 if (DO_CLOSE && dead.length) {
   for (const slug of dead) execFileSync('node', [path.join(ROOT, 'admin/admin.mjs'), 'close', slug], { stdio: 'inherit' });

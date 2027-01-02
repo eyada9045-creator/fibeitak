@@ -34,5 +34,10 @@
   "greenhouse:invisible": {
     "strikes": 1,
     "until": "2027-01-02T10:37:07.807Z"
+  },
+  "host:apply.workable.com": {
+    "strikes": 1,
+    "hours": 2,
+    "until": "2027-01-02T12:06:12.936Z"
   }
 }
