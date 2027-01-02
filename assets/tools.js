@@ -13,13 +13,13 @@
     clNeed: 'Fill in your name and the role first.',
     ivPick: 'Choose a job to see its questions.',
   } : {
-    saved: 'اتحفظ في المتصفح.', cleared: 'اتمسح.', copied: 'اتنسخ.', copyFail: 'النسخ مش شغال — حدد النص وانسخه بنفسك.',
+    saved: 'حُفظ في المتصفح.', cleared: 'مُسح.', copied: 'نُسخ.', copyFail: 'النسخ لا يعمل — حدد النص وانسخه بنفسك.',
     noName: 'اكتب اسمك الأول.', sheetTitle: 'السيرة الذاتية', exp: 'الخبرة', edu: 'التعليم', skills: 'المهارات', langs: 'اللغات', contact: 'بيانات التواصل', summary: 'نبذة',
     print: 'اطبع أو احفظ PDF',
     rcEmpty: 'الصق نص سيرتك الأول.',
     rcScore: 'النتيجة', rcGood: 'تمام', rcWarn: 'محتاج تحسين', rcBad: 'لازم يتصلح',
     clNeed: 'اكتب اسمك والوظيفة الأول.',
-    ivPick: 'اختار وظيفة عشان تشوف أسئلتها.',
+    ivPick: 'اختر وظيفة لترى أسئلتها.',
   };
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
@@ -123,7 +123,7 @@
     var rcOut = $('rcOut'), rcMsg = $('rcMsg');
     var LOAD = $('rcLoad');
     if (LOAD) LOAD.addEventListener('click', function () {
-      try { var d = JSON.parse(localStorage.getItem('masar-cv') || 'null'); if (!d) { flash(rcMsg, EN ? 'No saved CV in this browser yet.' : 'مفيش سيرة محفوظة في المتصفح ده لسه.'); return; } $('rcText').value = [$('rcName') ? '' : '', d.name, d.role, [d.email, d.phone, d.city].filter(Boolean).join(' · '), '', d.summary, '', d.skills, '', (d.exp || []).map(function (e) { return [e.title, e.company, e.dates].filter(Boolean).join(' — ') + '\n' + (e.bullets || ''); }).join('\n'), '', (d.edu || []).map(function (e) { return [e.degree, e.school, e.year].filter(Boolean).join(' — '); }).join('\n')].filter(function (x) { return x !== undefined; }).join('\n'); } catch (err) {}
+      try { var d = JSON.parse(localStorage.getItem('masar-cv') || 'null'); if (!d) { flash(rcMsg, EN ? 'No saved CV in this browser yet.' : 'لا توجد سيرة محفوظة في هذا المتصفح بعد.'); return; } $('rcText').value = [$('rcName') ? '' : '', d.name, d.role, [d.email, d.phone, d.city].filter(Boolean).join(' · '), '', d.summary, '', d.skills, '', (d.exp || []).map(function (e) { return [e.title, e.company, e.dates].filter(Boolean).join(' — ') + '\n' + (e.bullets || ''); }).join('\n'), '', (d.edu || []).map(function (e) { return [e.degree, e.school, e.year].filter(Boolean).join(' — '); }).join('\n')].filter(function (x) { return x !== undefined; }).join('\n'); } catch (err) {}
     });
     rc.addEventListener('click', function () {
       var text = val('rcText');
@@ -134,23 +134,23 @@
       function add(state, title, detail) { checks.push({ state: state, title: title, detail: detail }); }
       /* length */
       if (words < 150) add('bad', EN ? 'Too short' : 'قصيرة جداً', EN ? 'Under 150 words. A CV that says nothing gets skipped; aim for 250-600 words.' : 'أقل من 150 كلمة. السيرة الفاضية بتترمي؛ خليها 250-600 كلمة.');
-      else if (words > 900) add('warn', EN ? 'Long' : 'طويلة', EN ? words + ' words. Most readers spend under a minute; cut to what supports the role.' : words + ' كلمة. اللي بيقرأ بيصرف أقل من دقيقة؛ اختصر للي يخدم الوظيفة.');
+      else if (words > 900) add('warn', EN ? 'Long' : 'طويلة', EN ? words + ' words. Most readers spend under a minute; cut to what supports the role.' : words + ' كلمة. القارئ يصرف أقل من دقيقة؛ اختصر إلى ما يخدم الوظيفة.');
       else add('good', EN ? 'Length is workable' : 'الطول مناسب', (EN ? words + ' words.' : words + ' كلمة.'));
       /* contact */
       var hasEmail = /[\w.+-]+@[\w-]+\.[\w.]+/.test(text);
       var hasPhone = /(\+?\d[\d\s-]{7,})/.test(text);
-      if (hasEmail || hasPhone) add('good', EN ? 'Contact details present' : 'بيانات التواصل موجودة', EN ? 'A reader can reach you from the CV itself.' : 'اللي بيقرأ يقدر يوصلك من السيرة نفسها.');
-      else add('bad', EN ? 'No email or phone' : 'مفيش إيميل ولا رقم', EN ? 'Add one email and one phone number at the top.' : 'حط إيميل ورقم تليفون في أول السيرة.');
+      if (hasEmail || hasPhone) add('good', EN ? 'Contact details present' : 'بيانات التواصل موجودة', EN ? 'A reader can reach you from the CV itself.' : 'يستطيع القارئ الوصول إليك من السيرة نفسها.');
+      else add('bad', EN ? 'No email or phone' : 'لا بريد إلكتروني ولا رقم', EN ? 'Add one email and one phone number at the top.' : 'ضع بريداً إلكترونياً ورقم هاتف في أول السيرة.');
       /* sections */
       var secWords = EN ? ['experience', 'education', 'skills'] : ['خبرة', 'خبرات', 'تعليم', 'دراسة', 'مهارات'];
       var found = secWords.filter(function (w) { return text.toLowerCase().indexOf(w) >= 0; });
       if (found.length >= 3) add('good', EN ? 'Main sections found' : 'الأقسام الأساسية موجودة', EN ? 'Experience, education and skills are named.' : 'الخبرة والتعليم والمهارات مكتوبين بعنوان.');
-      else add('warn', EN ? 'Sections are not named' : 'الأقسام مش معنونة', EN ? 'Name your sections (Experience, Education, Skills) so a reader can find them in seconds.' : 'عنون الأقسام (الخبرة، التعليم، المهارات) عشان القارئ يلاقيها في ثواني.');
+      else add('warn', EN ? 'Sections are not named' : 'الأقسام غير معنونة', EN ? 'Name your sections (Experience, Education, Skills) so a reader can find them in seconds.' : 'عنون الأقسام (الخبرة، التعليم، المهارات) ليجدها القارئ في ثوانٍ.');
       /* numbers */
       var numberLines = lines.filter(function (l) { return /\d/.test(l) && l.length > 25; }).length;
       var ratio = lines.length ? numberLines / lines.length : 0;
       if (ratio >= 0.25) add('good', EN ? 'Results carry numbers' : 'النتائج فيها أرقام', EN ? Math.round(ratio * 100) + '% of lines carry a number.' : Math.round(ratio * 100) + '% من السطور فيها رقم.');
-      else add('warn', EN ? 'Few numbers' : 'أرقام قليلة', EN ? 'Only ' + Math.round(ratio * 100) + '% of lines carry a number. Say how many, how much, how fast.' : Math.round(ratio * 100) + '% بس من السطور فيها رقم. اكتب كام وبنسبة قد إيه وفي قد إيه.');
+      else add('warn', EN ? 'Few numbers' : 'أرقام قليلة', EN ? 'Only ' + Math.round(ratio * 100) + '% of lines carry a number. Say how many, how much, how fast.' : Math.round(ratio * 100) + '% فقط من السطور فيها رقم. اكتب كم وبأي نسبة وفي أي مدة.');
       /* verbs at line start */
       var verbs = EN ? ['built', 'led', 'ran', 'wrote', 'shipped', 'cut', 'grew', 'fixed', 'designed', 'managed', 'trained', 'launched', 'reduced', 'increased'] : ['بنيت', 'قدت', 'أدرت', 'كتبت', 'طورت', 'قللت', 'زودت', 'صلحت', 'صممت', 'دربت', 'أطلقت', 'نظمت'];
       var verbLines = lines.filter(function (l) { var f = l.split(/\s+/)[0].replace(/[^\u0600-\u06FFa-zA-Z]/g, '').toLowerCase(); return verbs.some(function (v) { return f.indexOf(v) === 0; }); }).length;
@@ -160,15 +160,15 @@
       var filler = EN ? ['team player', 'hard worker', 'passionate', 'dynamic', 'synergy', 'go-getter', 'think outside the box'] : ['متحمس', 'شغوف', 'قادر على العمل تحت ضغط', 'روح الفريق', 'متفاني', 'مبدع'];
       var hits = filler.filter(function (w) { return text.toLowerCase().indexOf(w) >= 0; });
       if (hits.length) add('warn', EN ? 'Filler phrases' : 'عبارات محفوظة', (EN ? 'Found: ' : 'موجود: ') + hits.join(', ') + (EN ? '. Replace each with something you actually did.' : '. استبدل كل واحدة بحاجة عملتها فعلًا.'));
-      else add('good', EN ? 'No filler phrases' : 'مفيش عبارات محفوظة', EN ? 'Nothing generic from the usual list.' : 'مفيش عبارة من القائمة المعتادة.');
+      else add('good', EN ? 'No filler phrases' : 'لا عبارات محفوظة', EN ? 'Nothing generic from the usual list.' : 'لا عبارة من القائمة المعتادة.');
       /* structure */
       var longLines = lines.filter(function (l) { return l.split(/\s+/).length > 40; }).length;
       if (longLines) add('warn', EN ? 'Very long lines' : 'سطور طويلة', EN ? longLines + ' lines are over 40 words; split them into bullets.' : longLines + ' سطر أطول من 40 كلمة؛ قسّمهم نقاط.');
-      else add('good', EN ? 'Lines are readable' : 'السطور مقروءة', EN ? 'No line runs past 40 words.' : 'مفيش سطر أطول من 40 كلمة.');
+      else add('good', EN ? 'Lines are readable' : 'السطور مقروءة', EN ? 'No line runs past 40 words.' : 'لا سطر أطول من 40 كلمة.');
       /* score */
       var score = checks.reduce(function (a, c) { return a + (c.state === 'good' ? 1 : c.state === 'warn' ? 0.5 : 0); }, 0);
       var pct = Math.round((score / checks.length) * 100);
-      rcOut.innerHTML = '<div class="rc-head"><b>' + S.rcScore + ': ' + pct + '/100</b><span class="muted-note">' + (EN ? 'counting the rules below, nothing else' : 'محسوبة من القواعد اللي تحت، ومفيش غيرها') + '</span></div>' +
+      rcOut.innerHTML = '<div class="rc-head"><b>' + S.rcScore + ': ' + pct + '/100</b><span class="muted-note">' + (EN ? 'counting the rules below, nothing else' : 'محسوبة من القواعد أدناه، ولا شيء غيرها') + '</span></div>' +
         '<ul class="rc-list">' + checks.map(function (c) {
           var label = c.state === 'good' ? S.rcGood : c.state === 'warn' ? S.rcWarn : S.rcBad;
           return '<li class="rc-' + c.state + '"><b>' + esc(c.title) + '</b> <span class="rc-tag">' + label + '</span><p>' + esc(c.detail) + '</p></li>';
@@ -202,7 +202,7 @@
           (why ? 'ويهمني العمل في ' + co + ' لأن ' + why.replace(/\.$/, '') + '. ' : '') +
           '\n\nسيرتي الذاتية مرفقة، وأنا متاح لمقابلة في الوقت الذي يناسبكم.\n\nمع التحية،\n' + name + '\n' + today;
       clOut.innerHTML = '<div class="cl-sheet" id="clSheet">' + esc(body).replace(/\n/g, '<br>') + '</div>' +
-        '<p class="muted-note">' + (EN ? 'This is a template with your own words in it. Read it once before sending and change anything that does not sound like you.' : 'دي صيغة فيها كلامك إنت. اقراها مرة قبل ما تبعت وعدّل أي حاجة مش شبهك.') + '</p>' +
+        '<p class="muted-note">' + (EN ? 'This is a template with your own words in it. Read it once before sending and change anything that does not sound like you.' : 'هذه صيغة فيها كلامك أنت. اقرأها مرة قبل الإرسال وعدّل أي شيء لا يشبهك.') + '</p>' +
         '<div class="tool-actions"><button type="button" class="btn btn-ghost" id="clCopy">' + (EN ? 'Copy' : 'انسخ') + '</button><button type="button" class="btn btn-ghost" id="clPrint">' + (EN ? 'Print' : 'اطبع') + '</button></div>';
       clOut.hidden = false;
       $('clCopy').addEventListener('click', function () { copyText(body, clMsg); });
@@ -221,11 +221,11 @@
       'How do you organise a week when three things are urgent?',
       'What do you want to learn in the first three months?',
     ] : [
-      'احكي عن نفسك في دقيقتين، موجّه للوظيفة دي.',
-      'ليه الشركة دي، وليه دلوقتي؟',
-      'احكي عن مرة الشغل مشي غلط. عملت إيه؟',
-      'بتنظّم أسبوعك إزاي لما يكون فيه تلات حاجات مستعجلة؟',
-      'عايز تتعلم إيه في أول تلات شهور؟',
+      'تحدث عن نفسك في دقيقتين، موجهاً للوظيفة هذه.',
+      'لماذا هذه الشركة، ولماذا الآن؟',
+      'تحدث عن مرة سار العمل فيها على غير ما أردت. ماذا فعلت؟',
+      'كيف تنظم أسبوعك عندما تكون لديك ثلاثة أمور عاجلة؟',
+      'ما الذي تريد تعلمه في أول ثلاثة أشهر؟',
     ];
     function notesKey(job, i) { return 'masar-iv-' + job + '-' + i; }
     function renderIv() {
@@ -233,17 +233,17 @@
       var rec = (window.__MASAR_INTERVIEW || []).filter(function (j) { return j.s === job; })[0];
       if (!job || !rec) { ivOut.hidden = true; flash(ivMsg, S.ivPick); return; }
       var qs = [];
-      (rec.req || []).slice(0, 4).forEach(function (r) { qs.push((EN ? 'The ad asks for: ' : 'الإعلان بيطلب: ') + r + (EN ? ' — tell me how you have done that.' : ' — احكي إزاي عملتها.')); });
-      (rec.resp || []).slice(0, 2).forEach(function (r) { qs.push((EN ? 'The role includes: ' : 'الوظيفة فيها: ') + r + (EN ? ' — walk me through how you would handle it.' : ' — اشرح هتتعامل معاها إزاي.')); });
+      (rec.req || []).slice(0, 4).forEach(function (r) { qs.push((EN ? 'The ad asks for: ' : 'يطلب الإعلان: ') + r + (EN ? ' — tell me how you have done that.' : ' — تحدث عن كيف فعلتها.')); });
+      (rec.resp || []).slice(0, 2).forEach(function (r) { qs.push((EN ? 'The role includes: ' : 'تشمل الوظيفة: ') + r + (EN ? ' — walk me through how you would handle it.' : ' — اشرح كيف ستتعامل معها.')); });
       general.forEach(function (g) { qs.push(g); });
       ivOut.innerHTML = '<p class="count-line">' + (EN ? qs.length + ' questions for ' + rec.t : qs.length + ' سؤال لوظيفة ' + rec.t) + '</p>' +
         '<ol class="iv-list">' + qs.map(function (q, i) {
           var saved = ''; try { saved = localStorage.getItem(notesKey(job, i)) || ''; } catch (e) {}
-          return '<li><p class="iv-q">' + esc(q) + '</p><textarea class="iv-note" data-i="' + i + '" rows="3" placeholder="' + (EN ? 'Your answer notes (kept in this browser)' : 'ملاحظات إجابتك (بتتحفظ في المتصفح ده)') + '">' + esc(saved) + '</textarea></li>';
+          return '<li><p class="iv-q">' + esc(q) + '</p><textarea class="iv-note" data-i="' + i + '" rows="3" placeholder="' + (EN ? 'Your answer notes (kept in this browser)' : 'ملاحظات إجابتك (تُحفظ في هذا المتصفح)') + '">' + esc(saved) + '</textarea></li>';
         }).join('') + '</ol>' +
         '<section class="doc"><h2>' + (EN ? 'Answer shape' : 'شكل الإجابة') + '</h2><p>' + (EN
           ? 'Situation, what you did, and the result with a number. Two sentences for the first two, one for the result. If you have no example, say what you would do and why - do not invent one.'
-          : 'الموقف، اللي عملته إنت، والنتيجة برقم. جملتين للأول والتاني وجملة للنتيجة. لو مفيش مثال، قول هتعمل إيه وليه — ومتألفش مثال.') + '</p></section>';
+          : 'الموقف، وما فعلته أنت، والنتيجة برقم. جملتان للأول والثاني وجملة للنتيجة. وإن لم يكن لديك مثال، فقل ما ستفعله ولماذا — ولا تؤلف مثالاً.') + '</p></section>';
       ivOut.hidden = false;
       ivOut.querySelectorAll('.iv-note').forEach(function (t) {
         t.addEventListener('input', function () { try { localStorage.setItem(notesKey(job, t.getAttribute('data-i')), t.value); } catch (e) {} });

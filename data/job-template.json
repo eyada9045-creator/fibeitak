@@ -23,7 +23,7 @@
   "applyUrl": "https://company.com/careers/job-id",
   "sourceName": "Company Careers",
   "sourceUrl": "https://company.com/careers",
-  "summary": "ملخص من ٢-٣ جمل: الشركة بتدور على إيه، والشغل عبارة عن إيه. مكتوب بأسلوبنا، مش منقول.",
+  "summary": "ملخص من ٢-٣ جمل: ما تبحث عنه الشركة، وما يتضمنه العمل. مكتوب بأسلوبنا، لا منقول.",
   "responsibilities": ["مهمة أولى", "مهمة ثانية", "مهمة ثالثة"],
   "skills": ["مهارة أولى", "مهارة ثانية"],
   "requirements": ["شرط أول", "شرط ثاني", "شرط ثالث"],

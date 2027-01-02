@@ -456,7 +456,7 @@
     }).join('');
     cnt.textContent = res.length ? (EN ? res.length + ' matching open jobs' : 'في ' + res.length + ' وظيفة مفتوحة مطابقة') : '';
     more.hidden = res.length <= 12;
-    if (res.length > 12) more.textContent = EN ? ('Showing the newest 12 of ' + res.length + '. Narrow the field to see closer matches.') : ('معروض أحدث 12 من ' + res.length + '. ضيّق المجال عشان تشوف نتائج أقرب.');
+    if (res.length > 12) more.textContent = EN ? ('Showing the newest 12 of ' + res.length + '. Narrow the field to see closer matches.') : ('معروض أحدث 12 من ' + res.length + '. ضيّق المجال لترى نتائج أقرب.');
     out.hidden = false;
     var msg = document.getElementById('matchMsg');
     if (msg) msg.textContent = '';
@@ -541,11 +541,11 @@
   });
   document.getElementById('trExport').addEventListener('click', function () {
     var rows = read();
-    if (!rows.length) { flash(EN ? 'Nothing to copy yet.' : 'مفيش حاجة تنسخها لسه.'); return; }
+    if (!rows.length) { flash(EN ? 'Nothing to copy yet.' : 'لا يوجد ما تنسخه بعد.'); return; }
     var text = rows.map(function (r) { return [r.title, r.company, r.date, LABEL[r.status] || r.status, r.follow, r.notes].filter(Boolean).join(' | '); }).join('\n');
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash(EN ? 'Copied.' : 'اتنسخ.'); }).catch(function () { flash(EN ? 'Copy failed.' : 'النسخ مش شغال.'); });
-    } else { flash(EN ? 'Copy failed.' : 'النسخ مش شغال.'); }
+      navigator.clipboard.writeText(text).then(function () { flash(EN ? 'Copied.' : 'نُسخ.'); }).catch(function () { flash(EN ? 'Copy failed.' : 'النسخ لا يعمل.'); });
+    } else { flash(EN ? 'Copy failed.' : 'النسخ لا يعمل.'); }
   });
   document.getElementById('trDate').value = new Date().toISOString().slice(0, 10);
   render();
