@@ -1,7 +1,7 @@
 {
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -77,5 +77,8 @@
     "Knowledge of RAG and prompt engineering",
     "Experience facilitating technical workshops",
     "Strong written and verbal communication"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "ليس عن بعد: هجين أو حضوري",
+  "closedNote": "نُشر هذا الإعلان بالخطأ ثم أُغلق: العمل حضوري في مصر أو السعودية، والموقع يقبل الوظائف عن بعد فقط."
 }

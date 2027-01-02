@@ -1,7 +1,7 @@
 {
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -80,5 +80,8 @@
     "Ability to lead a team and manage deadlines",
     "A practical AI-first approach to improving operations",
     "High attention to detail in final sign-off"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "ليس عن بعد: هجين أو حضوري",
+  "closedNote": "نُشر هذا الإعلان بالخطأ ثم أُغلق: العمل هجين في المعادي بالقاهرة، والموقع يقبل الوظائف عن بعد فقط."
 }

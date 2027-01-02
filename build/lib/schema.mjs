@@ -32,6 +32,10 @@ export function validateJobs(jobs, { categories = [], companies = {}, levels = [
     if (typeof j.featured !== 'boolean') problems.push(`${where}: featured must be true or false`);
     if (j.eligibilityNote && j.eligibilityNote.trim().length < 15) problems.push(`${where}: eligibilityNote must say which country or region the posting names`);
     if (j.eligibilityNote && j.status === 'open' && /أوكرانيا|Ukraine|US only|United States only/i.test(j.eligibilityNote)) problems.push(`${where}: eligibilityNote says the posting is not open to Egypt or the Gulf, so it cannot be open`);
+    /* The site carries remote roles only. A hybrid or on-site location is not a middle
+       category: it must fail before a batch is pushed, not be softened in the wording. */
+    if (j.status === 'open' && /هجين|حضوري|من المكتب|on-?site|hybrid/i.test(`${j.locationAr || ''} ${j.locationEn || ''}`)) problems.push(`${where}: location says hybrid or on-site, and the site carries remote roles only`);
+
   }
   return problems;
 }

@@ -1,7 +1,7 @@
 {
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -76,5 +76,8 @@
     "Business development experience closing sponsors or partners",
     "Daily use of AI tools at work",
     "Fluent Arabic and English"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "ليس عن بعد: هجين أو حضوري",
+  "closedNote": "نُشر هذا الإعلان بالخطأ ثم أُغلق: العمل هجين في القاهرة مع سفر إقليمي، والموقع يقبل الوظائف عن بعد فقط."
 }

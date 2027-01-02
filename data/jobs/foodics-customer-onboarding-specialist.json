@@ -1,7 +1,7 @@
 {
   "employmentType": "FULL_TIME",
   "typeAr": "دوام كامل",
-  "status": "open",
+  "status": "closed",
   "featured": false,
   "validThrough": null,
   "benefits": [],
@@ -75,5 +75,8 @@
     "Fluent Arabic and English",
     "Organisation and handling several tasks at once",
     "Flexibility in a fast-moving environment"
-  ]
+  ],
+  "closedOn": "2027-01-02",
+  "closedReason": "ليس عن بعد: هجين أو حضوري",
+  "closedNote": "نُشر هذا الإعلان بالخطأ ثم أُغلق: العمل حضوري في القاهرة، والموقع يقبل الوظائف عن بعد فقط."
 }
